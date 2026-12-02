@@ -1,0 +1,59 @@
+const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3"]);
+const views = [...document.querySelectorAll("[data-view]")];
+const routeLinks = [...document.querySelectorAll("[data-route]")];
+
+function currentRoute() {
+  const route = window.location.hash.slice(1);
+  return validRoutes.has(route) ? route : "home";
+}
+
+function showRoute(route, updateHash = false) {
+  const nextRoute = validRoutes.has(route) ? route : "home";
+
+  views.forEach((view) => {
+    view.hidden = view.dataset.view !== nextRoute;
+  });
+
+  routeLinks.forEach((link) => {
+    const isActive = link.dataset.route === nextRoute;
+    link.classList.toggle("active", isActive);
+    if (link.closest(".site-nav")) {
+      link.setAttribute("aria-current", isActive ? "page" : "false");
+    }
+  });
+
+  if (updateHash && window.location.hash !== `#${nextRoute}`) {
+    history.pushState(null, "", `#${nextRoute}`);
+  }
+
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+routeLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showRoute(link.dataset.route, true);
+  });
+});
+
+window.addEventListener("hashchange", () => showRoute(currentRoute()));
+showRoute(currentRoute());
+
+const dialog = document.getElementById("image-dialog");
+const dialogImage = document.getElementById("dialog-image");
+const dialogCaption = document.getElementById("dialog-caption");
+
+document.querySelectorAll("[data-zoom]").forEach((image) => {
+  image.addEventListener("click", () => {
+    dialogImage.src = image.src;
+    dialogImage.alt = image.alt;
+    const caption = image.closest("figure")?.querySelector("figcaption")?.innerText || image.alt;
+    dialogCaption.textContent = caption;
+    dialog.showModal();
+  });
+});
+
+document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
