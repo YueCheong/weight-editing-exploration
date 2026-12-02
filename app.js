@@ -1,4 +1,4 @@
-const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3"]);
+const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3", "direction-4"]);
 const views = [...document.querySelectorAll("[data-view]")];
 const routeLinks = [...document.querySelectorAll("[data-route]")];
 

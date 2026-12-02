@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Weight Editing 三个探索方向的研究问题、实验设置与结果汇总。">
+  <meta name="description" content="Weight Editing 四个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -22,6 +22,7 @@
         <a href="#direction-1" data-route="direction-1">方向 1</a>
         <a href="#direction-2" data-route="direction-2">方向 2</a>
         <a href="#direction-3" data-route="direction-3">方向 3</a>
+        <a href="#direction-4" data-route="direction-4">方向 4</a>
       </nav>
     </div>
   </header>
@@ -30,8 +31,8 @@
     <section class="view" data-view="home">
       <div class="page-width page">
         <header class="page-heading">
-          <p class="meta">更新日期：2026-12-01</p>
-          <h1>Weight Editing：三个探索方向</h1>
+          <p class="meta">更新日期：2026-12-02</p>
+          <h1>Weight Editing：四个探索方向</h1>
         </header>
 
         <section class="content-section">
@@ -72,6 +73,13 @@
                   <td>Push-T agent-side shift 可恢复；物体动力学 shift 改善有限</td>
                   <td><span class="status status-next">第二优先级</span></td>
                 </tr>
+                <tr>
+                  <td><a class="direction-link" href="#direction-4" data-route="direction-4"><b>4</b> Grafting 定位任务技能</a></td>
+                  <td>预训练与微调后的 RoBERTa；编辑稀疏 graft mask</td>
+                  <td>定位承载任务技能的最小参数子集</td>
+                  <td>论文报告约 0.01% 参数保留 &gt;95% 性能；本地复现待运行</td>
+                  <td><span class="status status-next">先跑通基线</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -80,10 +88,11 @@
         <section class="content-section two-column">
           <article>
             <h2>当前优先级</h2>
-            <p class="priority-line"><strong>方向 2 → 方向 3 → 方向 1</strong></p>
+            <p class="priority-line"><strong>方向 2 → 方向 3 → 方向 4 → 方向 1</strong></p>
             <ul class="plain-list">
               <li>方向 2：先验证明确区域目标能否可靠写入参数。</li>
               <li>方向 3：选择解析坐标变换不能充分解决的条件变化。</li>
+              <li>方向 4：先完成 SST-2 fine-tune → graft → evaluation 闭环。</li>
               <li>方向 1：保留结果，暂不扩大 LLM 搜索预算。</li>
             </ul>
           </article>
@@ -99,7 +108,7 @@
 
         <section class="content-section source-note">
           <h2>内容口径</h2>
-          <p>研究问题与当前建议来自 <code>exploration_summary.md</code>；数值结果分别来自 Random Mask 的 <code>results.md</code>、HyperDiffusion 的正式实验报告，以及 Push-T 的 Astra reproduction / planning 汇总。尚未形成正式汇总的实验只标记状态，不提前给出结论。</p>
+          <p>研究问题与当前建议来自 <code>exploration_summary.md</code> 及各项目记录；数值结果分别来自 Random Mask 的 <code>results.md</code>、HyperDiffusion 的正式实验报告、Push-T 的 Astra reproduction / planning 汇总，以及 Grafting 原论文。尚未形成本地正式汇总的实验只标记状态，不提前给出本地结论。</p>
         </section>
 
         <section class="content-section references">
@@ -110,6 +119,7 @@
             <li><a href="https://arxiv.org/abs/2603.29860" target="_blank" rel="noreferrer">GENIE</a></li>
             <li><a href="https://arxiv.org/abs/2512.04514" target="_blank" rel="noreferrer">SPLICE</a></li>
             <li><a href="https://www.alphaxiv.org/abs/2611.wsp-jepa" target="_blank" rel="noreferrer">Weight-Space Programming of JEPA World Models</a></li>
+            <li><a href="https://arxiv.org/abs/2302.06600" target="_blank" rel="noreferrer">Task-Specific Skill Localization in Fine-tuned Language Models</a></li>
           </ul>
         </section>
       </div>
@@ -417,6 +427,86 @@
         </section>
       </div>
     </section>
+
+    <section class="view" data-view="direction-4" hidden>
+      <div class="page-width page">
+        <a class="back-link" href="#home" data-route="home">← 返回总览</a>
+        <header class="detail-heading">
+          <div class="detail-number">方向 4</div>
+          <h1>用 Grafting 定位微调模型中的任务技能</h1>
+          <p>在预训练模型与任务微调模型之间选择极小的参数子集，只把这些位置的微调值 graft 到预训练模型上，检验它们是否承载了主要任务能力。</p>
+          <span class="status status-next">当前状态：环境与数据就绪，本地复现待运行</span>
+        </header>
+
+        <section class="content-section readable">
+          <h2>Motivation</h2>
+          <p>微调能让语言模型快速获得下游任务能力，但新增技能究竟位于哪些参数中并不清楚。Grafting 把预训练参数记为 θ<sub>pre</sub>、微调参数记为 θ<sub>ft</sub>，学习稀疏 mask <em>m</em>，构造 θ<sub>graft</sub> = θ<sub>pre</sub> + <em>m</em> ⊙ (θ<sub>ft</sub> − θ<sub>pre</sub>)。若极小的 mask 仍保留大部分性能，就得到任务技能的参数级定位。</p>
+          <div class="note-box">
+            <strong>研究边界</strong>
+            <p>原方法使用下游数据和梯度优化 mask；它不重新训练被选中的参数值，但也不是零样本或无优化的权重编辑。编辑值来自已有微调模型，核心问题是“选择哪些参数”，而不是生成新的参数值。</p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2>本地复现设置</h2>
+          <dl class="definition-grid">
+            <div><dt>代码</dt><dd>官方仓库，commit 76f4aa8</dd></div>
+            <div><dt>模型</dt><dd>本地 RoBERTa-base</dd></div>
+            <div><dt>任务</dt><dd>SST-2，prompt-based，16-shot，seed 0</dd></div>
+            <div><dt>Fine-tune</dt><dd>batch size 2，lr 1e-3，1000 steps</dd></div>
+            <div><dt>软件环境</dt><dd>PyTorch 2.1.2 + CUDA 12.1；Transformers 3.4.0</dd></div>
+            <div><dt>已验证</dt><dd>依赖、数据路径与 CPU forward 正常</dd></div>
+          </dl>
+          <p class="small-note">当前执行环境未暴露 CUDA，因此 GPU 正式训练仍需在可见 GPU 的终端中运行。SST-2 16-shot 切分和本地基础模型已经准备完成。</p>
+        </section>
+
+        <section class="content-section">
+          <div class="section-title">
+            <h2>实验计划与状态</h2>
+            <p>顺序依赖为 fine-tune → 学习 graft mask → 独立评价。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table experiment-map">
+              <thead><tr><th>阶段</th><th>实验内容</th><th>需要产物</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td>0<br><span>部署检查</span></td><td>加载本地 RoBERTa-base、SST-2 16-shot，并执行前向计算</td><td>依赖版本、数据路径、forward loss</td><td><span class="status status-done">CPU 验证完成</span></td></tr>
+                <tr><td>1<br><span>任务微调</span></td><td>按仓库默认 SST-2 prompt 配置微调 RoBERTa-base</td><td>微调 checkpoint、验证与测试指标</td><td><span class="status status-pending">待运行</span></td></tr>
+                <tr><td>2<br><span>Graft 定位</span></td><td>冻结预训练与微调参数，只优化稀疏 graft mask</td><td>mask、参数占比、grafted checkpoint</td><td><span class="status status-pending">依赖阶段 1</span></td></tr>
+                <tr><td>3<br><span>结果评价</span></td><td>比较 Pretrained、Fine-tuned 与 Grafted 模型</td><td>准确率、性能保留率、校准与成本</td><td><span class="status status-pending">依赖阶段 2</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-title">
+            <h2>Results</h2>
+            <p>下列数值是原论文作者报告，不是当前机器上的复现结果。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>考察问题</th><th>原论文结果</th><th>本地验证状态</th></tr></thead>
+              <tbody>
+                <tr><td>技能是否稀疏定位</td><td>约 0.01% 的模型参数可保留超过 95% 的微调性能</td><td><span class="status status-pending">待复现</span></td></tr>
+                <tr><td>分布内校准</td><td>相对普通微调，校准误差下降 40–90%</td><td><span class="status status-pending">待复现</span></td></tr>
+                <tr><td>分布外预测</td><td>论文报告 Grafted 模型的 OOD 预测质量改善</td><td><span class="status status-pending">待复现</span></td></tr>
+                <tr><td>多任务技能重叠</td><td>不同任务的稀疏区域近乎不相交；重叠可作为任务相似度信号</td><td><span class="status status-pending">单任务闭环后再做</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            <strong>当前没有本地性能数字</strong>
+            <p><code>log_files</code> 与 <code>ckpt_paths</code> 仍为空；因此暂不展示 SST-2 accuracy、graft 参数比例或性能保留率。页面将在正式 checkpoint、mask 和日志生成后补充本地结果。</p>
+          </div>
+        </section>
+
+        <section class="content-section conclusion">
+          <h2>当前判断与下一步</h2>
+          <p>Grafting 与 Weight Editing 的关系清晰：它把稠密微调差分压缩成可解释的稀疏参数选择，但本地证据目前只到部署验证。下一步应先在 GPU 上完成 SST-2 微调，更新 graft 脚本中的 checkpoint 路径并训练 mask，再用独立测试集报告参数占比与性能保留率；在基线闭环之前，不应扩展到 LLM 引导的 graft 选择。</p>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -429,6 +519,6 @@
     <p id="dialog-caption"></p>
   </dialog>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
