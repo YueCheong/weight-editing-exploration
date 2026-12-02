@@ -6,7 +6,7 @@
   <meta name="description" content="Weight Editing 四个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -263,18 +263,20 @@
         <section class="content-section">
           <div class="section-title">
             <h2>实验与对应结果</h2>
-            <p>所有实验均直接编辑已训练实例 MLP；training_steps=0，无 optimizer、无 backward。</p>
+            <p>按主实验编号排列；每个扩展紧跟对应主实验，便于后续继续追加。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table experiment-map">
               <thead><tr><th>实验</th><th>问题与设置</th><th>核心结果</th><th>结论</th></tr></thead>
               <tbody>
+                <tr><td>0<br><span>表示核对</span></td><td>确认权重、网络结构与几何提取流程正确；从 4,045 个飞机 MLP 中固定检查前 100 个</td><td>100/100 均成功提取零等值面；连通体数为 1–35，部分实例有碎片或退化</td><td>实验管线可用；这是基础核对，不是编辑证据</td></tr>
+                <tr><td>1<br><span>解析基线</span></td><td>用输出 bias 控制占据体积，用位置编码相位关系实现整体平移；20 个实例</td><td>0.55× / 1.75× 体积的最大误差为 5.18e-4 / 1.89e-4；y 位移均值 +0.1500</td><td>解析操作精确，但体积变化与整体平移不等于局部语义编辑</td></tr>
                 <tr><td>2<br><span>分层扰动</span></td><td>6 个 test 实例；4 层、4 种扰动、3 档强度</td><td>L0 bias 在相对 L2=1e-3 时，平均 1-IoU=0.0153；输入层和输出层最敏感</td><td>敏感性集中在两端，但权重距离不等于几何距离</td></tr>
-                <tr><td>3<br><span>对齐插值</span></td><td>4 对实例；Hungarian 匹配、激活匹配与多种路径</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr>
+                <tr><td>3<br><span>对齐插值</span></td><td>直接插值碎裂，可能只是两网的神经元排列或尺度不同。先对齐再插值，以区分“坐标错位”与“权重空间本身不平滑”（4 对实例；Hungarian / 激活匹配）</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr>
+                <tr class="extension-row"><td>3 · 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr>
                 <tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr>
                 <tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr>
-                <tr><td>3 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr>
-                <tr><td>5 扩展<br><span>多部件编辑</span></td><td>24 个固定 test MLP；5 类删除 + 3 类新增</td><td>翼尖删除全条件成功率最高 45.8%；三类新增均为 0%</td><td>输出层对“减法”有信号，不能可靠完成局部新增</td></tr>
+                <tr class="extension-row"><td>5 · 扩展<br><span>多部件编辑</span></td><td>24 个固定 test MLP；5 类删除 + 3 类新增</td><td>翼尖删除全条件成功率最高 45.8%；三类新增均为 0%</td><td>输出层对“减法”有信号，不能可靠完成局部新增</td></tr>
               </tbody>
             </table>
           </div>
@@ -292,7 +294,11 @@
             </figure>
             <figure class="result-figure">
               <img src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量" data-zoom>
-              <figcaption><b>实验 3 · 对齐插值</b><span>对齐降低碎片，但与 SDF 几何参考仍有明显差距。</span></figcaption>
+              <figcaption><b>实验 3 · 对齐插值</b><span>对齐是为排除神经元排列与尺度错位；碎片虽减少，仍未接近 SDF 几何参考。</span></figcaption>
+            </figure>
+            <figure class="result-figure wide-figure">
+              <img src="assets/hyper/experiment3_extension_method_summary.png" alt="实验 3 扩展的路径方法汇总" data-zoom>
+              <figcaption><b>实验 3 扩展 · 非线性路径</b><span>SDF 引导 Bézier 只有弱平均改善，完整胜出为 4/12。</span></figcaption>
             </figure>
             <figure class="result-figure">
               <img src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom>
@@ -301,10 +307,6 @@
             <figure class="result-figure">
               <img src="assets/hyper/experiment5_method_bars.png" alt="实验 5 局部编辑方法对比" data-zoom>
               <figcaption><b>实验 5 · 局部翼尖移除</b><span>目标移除与保护损伤必须成对判断，当前损伤仍高。</span></figcaption>
-            </figure>
-            <figure class="result-figure wide-figure">
-              <img src="assets/hyper/experiment3_extension_method_summary.png" alt="实验 3 扩展的路径方法汇总" data-zoom>
-              <figcaption><b>实验 3 扩展 · 非线性路径</b><span>SDF 引导 Bézier 只有弱平均改善，完整胜出为 4/12。</span></figcaption>
             </figure>
             <figure class="result-figure">
               <img src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
