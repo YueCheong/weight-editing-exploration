@@ -55,7 +55,7 @@
                   <td><a class="direction-link" href="#direction-1" data-route="direction-1"><b>1</b> 随机权重中寻找有用连接</a></td>
                   <td>随机初始化且冻结的 Conv4；编辑二进制连接 mask</td>
                   <td>检验 Astra 是否优于同预算搜索和 edge-popup</td>
-                  <td>Direct Mask 11.61%，Edge-Popup 85.65%</td>
+                  <td>Direct Mask 11.61%，LLM Mask + Tools 11.67%，Edge-Popup 85.65%</td>
                   <td><span class="status status-hold">暂时收尾</span></td>
                 </tr>
                 <tr>
@@ -137,7 +137,7 @@
         <section class="content-section">
           <div class="section-title">
             <h2>实验设置与状态</h2>
-            <p>网络为 Conv4，数据集为 CIFAR-10。实验 0–2 已有正式汇总；实验 3–4 尚未纳入正式结果表。</p>
+            <p>网络为 Conv4，数据集为 CIFAR-10。实验 0–3 已有正式汇总；实验 4 尚待运行。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -146,7 +146,7 @@
                 <tr><td>0</td><td>Learned Dense Weights</td><td>全部网络权重</td><td>SGD，100 epochs，5 seeds</td><td><span class="status status-done">已完成</span></td></tr>
                 <tr><td>1</td><td>Edge-Popup</td><td>Mask scores；权重冻结</td><td>50% 保留率，100 epochs，5 seeds</td><td><span class="status status-done">已完成</span></td></tr>
                 <tr><td>2</td><td>Astra Direct Mask</td><td>二进制 mask；权重冻结</td><td>100 candidates / seed，25 calls / seed，5 seeds</td><td><span class="status status-done">已完成</span></td></tr>
-                <tr><td>3</td><td>Astra + tools</td><td>二进制 mask；扩展规则接口</td><td>允许权重查询、Python 分析和候选评估</td><td><span class="status status-pending">未形成正式汇总</span></td></tr>
+                <tr><td>3</td><td>Astra LLM Mask + Tools</td><td>二进制 mask；扩展规则接口</td><td>100 candidates / seed，25 controlled sessions / seed，5 seeds</td><td><span class="status status-done">已完成</span></td></tr>
                 <tr><td>4</td><td>Astra + mechanism diagnostics</td><td>二进制 mask；机制诊断</td><td>增加激活、类别统计与局部干预</td><td><span class="status status-pending">待运行</span></td></tr>
               </tbody>
             </table>
@@ -165,6 +165,7 @@
                 <tr><td>Learned Dense Weights</td><td>86.74 ± 0.22%</td><td>99.43 ± 0.05%</td><td>0.5452</td><td>训练全部权重的参考上界</td></tr>
                 <tr><td>Edge-Popup</td><td>85.65 ± 0.26%</td><td>99.41 ± 0.04%</td><td>0.5926</td><td>冻结权重、梯度优化 mask score</td></tr>
                 <tr class="result-negative"><td>GPT-6 Astra Direct Mask</td><td>11.61 ± 1.17%</td><td>55.50 ± 1.73%</td><td>1.4138</td><td>比 Edge-Popup 低 74.04 个百分点，成本约 2.4×</td></tr>
+                <tr class="result-negative"><td>GPT-6 Astra LLM Mask + Tools</td><td>11.67 ± 1.27%</td><td>54.11 ± 1.45%</td><td>5.7130</td><td>比 Direct Mask 仅高 0.06 个百分点，成本约 4.0×</td></tr>
               </tbody>
             </table>
           </div>
@@ -184,11 +185,27 @@
               </table>
             </div>
           </details>
+
+          <details class="details-block">
+            <summary>查看 LLM Mask + Tools 的逐种子结果</summary>
+            <div class="table-wrap">
+              <table class="data-table numeric-table compact-table">
+                <thead><tr><th>Seed</th><th>最佳训练 CE</th><th>测试 Top-1</th><th>测试 Top-5</th><th>Wall time</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>2.300048</td><td>11.27%</td><td>52.76%</td><td>1:36:18.67</td></tr>
+                  <tr><td>2</td><td>2.295435</td><td>12.45%</td><td>55.39%</td><td>1:10:08.83</td></tr>
+                  <tr><td>3</td><td>2.300580</td><td>9.94%</td><td>53.49%</td><td>1:02:02.96</td></tr>
+                  <tr><td>4</td><td>2.297836</td><td>11.39%</td><td>53.00%</td><td>0:58:22.14</td></tr>
+                  <tr><td>5</td><td>2.296135</td><td>13.30%</td><td>55.93%</td><td>0:55:54.07</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </section>
 
         <section class="content-section conclusion">
           <h2>当前判断</h2>
-          <p>在当前确定性规则接口和 100-candidate 预算下，Direct Mask 没有找到有效分类子网。现有证据不支持“LLM 搜索优于 edge-popup”。若继续，应先补齐同预算随机交换和固定启发式基线，再判断工具与机制信息是否真正带来增益。</p>
+          <p>在 100-candidate 预算下，Direct Mask 与开放工具的 LLM Mask 分别达到 11.61% 和 11.67% Top-1；工具版本没有带来实质提升，且计算成本更高。现有证据不支持“LLM 搜索优于 edge-popup”。若继续，应先补齐同预算随机交换和固定启发式基线，再判断机制信息是否真正带来增益。</p>
         </section>
       </div>
     </section>
