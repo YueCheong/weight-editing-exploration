@@ -6,7 +6,7 @@
   <meta name="description" content="Weight Editing 四个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -313,34 +313,142 @@
 
         <section class="content-section">
           <div class="section-title">
-            <h2>结果图</h2>
-            <p>每张图直接对应上表中的实验，不使用额外的示意图替代正式结果。</p>
+            <h2>逐实验可视化结果</h2>
+            <p>先看同视角的几何变化，再看量化结论。以下全部来自对应实验的真实输出，不用示意图替代结果。</p>
           </div>
-          <div class="figure-grid">
-            <figure class="result-figure">
-              <img src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom>
-              <figcaption><b>实验 2 · 分层敏感性</b><span>第一层仅 bias 与输出层扰动更敏感；敏感不等于可控。</span></figcaption>
-            </figure>
-            <figure class="result-figure">
-              <img src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量" data-zoom>
-              <figcaption><b>实验 3 · 对齐插值</b><span>对齐是为排除神经元排列与尺度错位；碎片虽减少，仍未接近 SDF 几何参考。</span></figcaption>
-            </figure>
-            <figure class="result-figure wide-figure">
-              <img src="assets/hyper/experiment3_extension_method_summary.png" alt="实验 3 扩展的路径方法汇总" data-zoom>
-              <figcaption><b>实验 3 扩展 · 非线性路径</b><span>SDF 引导 Bézier 只有弱平均改善，完整胜出为 4/12。</span></figcaption>
-            </figure>
-            <figure class="result-figure">
-              <img src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom>
-              <figcaption><b>实验 4 · 共享语义方向</b><span>翼展方向失败；高度方向放大后伴随显著非目标漂移。</span></figcaption>
-            </figure>
-            <figure class="result-figure">
-              <img src="assets/hyper/experiment5_method_bars.png" alt="实验 5 局部编辑方法对比" data-zoom>
-              <figcaption><b>实验 5 · 局部翼尖移除</b><span>目标移除与保护损伤必须成对判断，当前损伤仍高。</span></figcaption>
-            </figure>
-            <figure class="result-figure">
-              <img src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
-              <figcaption><b>实验 5 扩展 · 多部件编辑</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
-            </figure>
+          <div class="experiment-visuals">
+            <article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 0 · 表示核对</span><h3>权重能否稳定还原成几何？</h3></div>
+                <p><strong>100 / 100</strong> 个 MLP 均提取出零等值面；下图先展示前 20 个实例。</p>
+              </header>
+              <figure class="direct-result">
+                <img src="assets/hyper/experiment0/overview_001_020.png" alt="实验 0 前 20 个飞机 MLP 的真实几何提取结果" data-zoom>
+                <figcaption>同一提取流程下，主体轮廓可恢复，但部分实例出现碎片和退化；因此后续编辑要同时报告连通体。</figcaption>
+              </figure>
+              <details class="visual-details">
+                <summary>展开查看其余 80 个实例</summary>
+                <div class="overview-gallery">
+                  <img src="assets/hyper/experiment0/overview_021_040.png" alt="实验 0 第 21 到 40 个实例" data-zoom>
+                  <img src="assets/hyper/experiment0/overview_041_060.png" alt="实验 0 第 41 到 60 个实例" data-zoom>
+                  <img src="assets/hyper/experiment0/overview_061_080.png" alt="实验 0 第 61 到 80 个实例" data-zoom>
+                  <img src="assets/hyper/experiment0/overview_081_100.png" alt="实验 0 第 81 到 100 个实例" data-zoom>
+                </div>
+              </details>
+            </article>
+
+            <article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 1 · 解析基线</span><h3>简单权重操作究竟能控制什么？</h3></div>
+                <p>同一实例、同一视角。输出 bias 改变总体积；位置编码相位关系实现整体平移。</p>
+              </header>
+              <div class="comparison-board" aria-label="实验 1 解析编辑的同视角对比">
+                <div class="comparison-row">
+                  <div class="comparison-label"><b>总体积</b><span>输出 bias</span></div>
+                  <figure><img src="assets/hyper/experiment1/bias_0.65.png" alt="输出 bias 乘 0.65 的几何" data-zoom><figcaption>bias × 0.65</figcaption></figure>
+                  <figure class="baseline-cell"><img src="assets/hyper/experiment1/bias_1.00.png" alt="原始输出 bias 的几何" data-zoom><figcaption>原始 · × 1.00</figcaption></figure>
+                  <figure><img src="assets/hyper/experiment1/bias_1.50.png" alt="输出 bias 乘 1.50 的几何" data-zoom><figcaption>bias × 1.50</figcaption></figure>
+                </div>
+                <div class="comparison-row">
+                  <div class="comparison-label"><b>整体平移</b><span>目标 y 方向</span></div>
+                  <figure><img src="assets/hyper/experiment1/translate_-0.08.png" alt="沿 y 轴负方向平移 0.08 的几何" data-zoom><figcaption>y = −0.08</figcaption></figure>
+                  <figure class="baseline-cell"><img src="assets/hyper/experiment1/translate_+0.00.png" alt="未平移的原始几何" data-zoom><figcaption>原始 · y = 0</figcaption></figure>
+                  <figure><img src="assets/hyper/experiment1/translate_+0.08.png" alt="沿 y 轴正方向平移 0.08 的几何" data-zoom><figcaption>y = +0.08</figcaption></figure>
+                </div>
+              </div>
+              <p class="visual-verdict"><b>结论：</b>解析操作精确且可复现，但改变的是全局尺度或位置，不是语义部件。</p>
+            </article>
+
+            <article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 2 · 分层扰动</span><h3>哪一层的微小改动最先破坏几何？</h3></div>
+                <p>固定同一低秩扰动强度，直接比较原始形状与四层分别被扰动后的表面。</p>
+              </header>
+              <figure class="direct-result wide-strip">
+                <img src="assets/hyper/experiment2_qualitative_layers.png" alt="原始飞机与第 0 到第 3 层低秩扰动后的同视角对比" data-zoom>
+                <figcaption>输入层与输出层更敏感；中间层在相同权重范数下保留更多主体结构。</figcaption>
+              </figure>
+              <details class="visual-details">
+                <summary>查看 6 个 test 实例的量化热力图</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom></figure>
+              </details>
+            </article>
+
+            <article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 3 · 对齐插值</span><h3>插值碎裂，是坐标没对齐，还是路径本身不对？</h3></div>
+                <p>同一对端点、相同的 5 个插值位置。先看原始权重直线，再看激活匹配后的直线，并用 SDF 几何插值作参考。</p>
+              </header>
+              <div class="matrix-scroll">
+                <div class="shape-matrix" aria-label="实验 3 三种插值方法的同位置几何对比">
+                  <div class="matrix-corner">方法 / α</div><div class="matrix-step">0</div><div class="matrix-step">0.25</div><div class="matrix-step">0.50</div><div class="matrix-step">0.75</div><div class="matrix-step">1</div>
+                  <div class="matrix-label"><b>原始权重</b><span>未对齐</span></div>
+                  <img src="assets/hyper/experiment3/000.png" alt="原始权重插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/001.png" alt="原始权重插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/002.png" alt="原始权重插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/003.png" alt="原始权重插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/004.png" alt="原始权重插值 alpha 1" data-zoom>
+                  <div class="matrix-label"><b>激活匹配</b><span>对齐 + 缩放</span></div>
+                  <img src="assets/hyper/experiment3/020.png" alt="激活匹配插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/021.png" alt="激活匹配插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/022.png" alt="激活匹配插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/023.png" alt="激活匹配插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/024.png" alt="激活匹配插值 alpha 1" data-zoom>
+                  <div class="matrix-label reference-label"><b>SDF 参考</b><span>几何空间</span></div>
+                  <img src="assets/hyper/experiment3/025.png" alt="SDF 几何插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/026.png" alt="SDF 几何插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/027.png" alt="SDF 几何插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/028.png" alt="SDF 几何插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/029.png" alt="SDF 几何插值 alpha 1" data-zoom>
+                </div>
+              </div>
+              <p class="visual-verdict"><b>一眼可见：</b>对齐后中间形状的碎片减少，但仍明显落后于 SDF 几何参考；中点连通体从 12 降到 6，问题没有消失。</p>
+              <details class="visual-details">
+                <summary>查看 4 对实例的中点量化结果</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量量化图" data-zoom></figure>
+              </details>
+            </article>
+
+            <article class="experiment-visual extension-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 3 · 扩展 · 非线性路径</span><h3>绕开权重直线，能否得到更连续的中间形状？</h3></div>
+                <p>上：激活对齐后的直线路径；下：SDF 引导 Bézier。每一列是同一进度位置。</p>
+              </header>
+              <figure class="direct-result path-result">
+                <img src="assets/hyper/path_aligned_vs_bezier.png" alt="激活对齐直线路径与 SDF 引导 Bézier 路径的逐步几何对比" data-zoom>
+                <figcaption>Bézier 偶尔减少碎片，但 12 对中仅 4 对完整胜出，不能作为可靠修复。</figcaption>
+              </figure>
+              <details class="visual-details">
+                <summary>查看 k-NN、Bézier 与 DDIM 的汇总</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment3_extension_method_summary.png" alt="实验 3 扩展的路径方法汇总" data-zoom></figure>
+              </details>
+            </article>
+
+            <article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 4 · 语义方向</span><h3>共享方向能否只改变一个语义属性？</h3></div>
+                <p>每行从 α = −1 到 0 再到 +1；中间列始终是未编辑形状。前三行是语义方向与对照，后两行显示随机/单对方向的破坏。</p>
+              </header>
+              <figure class="direct-result semantic-result">
+                <img src="assets/hyper/experiment4_qualitative_directions.png" alt="对齐语义方向、未对齐方向、打乱标签、随机方向和单对方向的同视角对比" data-zoom>
+                <figcaption>对齐方向几乎看不出稳定目标变化；放大编辑后，非目标结构先发生明显漂移或破坏。</figcaption>
+              </figure>
+              <p class="visual-verdict negative"><b>结论：</b>翼展仅 1 / 12 成功；高度虽增加 3.43%，非目标漂移达到 28.4%。</p>
+              <details class="visual-details">
+                <summary>查看 held-out 数值判定</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom></figure>
+              </details>
+            </article>
+
+            <article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5 · 局部删除</span><h3>目标翼尖移除与保护区损伤</h3></div>
+                <p>目标效果和非目标损伤成对显示；完整逐实例 3D / 2D 结果见页面顶部入口。</p>
+              </header>
+              <figure class="result-figure">
+                <img src="assets/hyper/experiment5_method_bars.png" alt="实验 5 局部编辑方法对比" data-zoom>
+                <figcaption><b>实验 5 · 局部翼尖移除</b><span>目标移除与保护损伤必须成对判断，当前损伤仍高。</span></figcaption>
+              </figure>
+            </article>
+
+            <article class="experiment-visual extension-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5 · 扩展 · 多部件编辑</span><h3>24 个实例 × 8 类部件任务</h3></div>
+                <p>保留现有成功率热力图；删除有部分信号，三类新增任务均未成功。</p>
+              </header>
+              <figure class="result-figure">
+                <img src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
+                <figcaption><b>实验 5 扩展 · 多部件编辑</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
+              </figure>
+            </article>
           </div>
         </section>
 
