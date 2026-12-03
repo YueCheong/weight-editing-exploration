@@ -6,7 +6,7 @@
   <meta name="description" content="Weight Editing 四个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -362,14 +362,24 @@
             <article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 2 · 分层扰动</span><h3>哪一层的微小改动最先破坏几何？</h3></div>
-                <p>固定同一低秩扰动强度，直接比较原始形状与四层分别被扰动后的表面。</p>
+                <p>先用红/绿差分放大同一实例的变化位置，再汇总全部 6 个 test MLP；不要靠不同渲染颜色判断敏感性。</p>
               </header>
-              <figure class="direct-result wide-strip">
-                <img src="assets/hyper/experiment2_qualitative_layers.png" alt="原始飞机与第 0 到第 3 层低秩扰动后的同视角对比" data-zoom>
-                <figcaption>输入层与输出层更敏感；中间层在相同权重范数下保留更多主体结构。</figcaption>
+              <figure class="direct-result layer-difference-result">
+                <img src="assets/hyper/experiment2_geometry_difference.png" alt="实验 2 同一实例四层 bias 扰动的几何差分，灰色为保持、红色为删除、绿色为新增" data-zoom>
+                <figcaption><b>单个清晰实例：</b>同为 bias-only、相对权重 L2 = 0.001。灰色是保持，红色是删除，绿色是新增；L0 的变化最大。这个个例用于看变化发生在哪里，最终判断以下方全体均值为准。</figcaption>
               </figure>
-              <details class="visual-details">
-                <summary>查看 6 个 test 实例的量化热力图</summary>
+              <div class="layer-sensitivity-summary" aria-label="实验 2 四层平均几何变化">
+                <p><b>总体结果：</b>四种扰动方式等权平均的 1−IoU（6 个固定 test MLP × 2 个随机种子）</p>
+                <div class="layer-bars">
+                  <div class="layer-bar edge-layer"><span>L0 输入层</span><i><em style="width:88.5%"></em></i><strong>0.916%</strong></div>
+                  <div class="layer-bar middle-layer"><span>L1 隐藏层</span><i><em style="width:12.3%"></em></i><strong>0.127%</strong></div>
+                  <div class="layer-bar middle-layer"><span>L2 隐藏层</span><i><em style="width:3.7%"></em></i><strong>0.038%</strong></div>
+                  <div class="layer-bar edge-layer"><span>L3 输出层</span><i><em style="width:100%"></em></i><strong>1.035%</strong></div>
+                </div>
+                <small>数值越大，表示相同相对权重改变量造成的几何变化越大。两端层约为中间层的 7–27 倍。</small>
+              </div>
+              <details class="visual-details" open>
+                <summary>分项结果：每种扰动方式 × 每一层</summary>
                 <figure class="details-figure"><img src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom></figure>
               </details>
             </article>
