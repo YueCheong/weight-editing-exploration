@@ -56,7 +56,7 @@
                   <td><a class="direction-link" href="#direction-1" data-route="direction-1"><b>1</b> 随机权重中寻找有用连接</a></td>
                   <td>随机初始化且冻结的 Conv4；编辑二进制连接 mask</td>
                   <td>检验 Astra 是否优于同预算搜索和 edge-popup</td>
-                  <td>Direct Mask 11.61%，Tools 11.67%，Mechanism Diagnostics 14.92%，Edge-Popup 85.65%</td>
+                  <td>Direct Mask 11.61%，Tools 11.67%，Mechanism Diagnostics medium 14.92% / high 19.55%，Edge-Popup 85.65%</td>
                   <td><span class="status status-hold">暂时收尾</span></td>
                 </tr>
                 <tr>
@@ -147,7 +147,7 @@
         <section class="content-section">
           <div class="section-title">
             <h2>实验设置与状态</h2>
-            <p>网络为 Conv4，数据集为 CIFAR-10。实验 0–4 均已完成 5 个随机种子的正式运行。</p>
+            <p>网络为 Conv4，数据集为 CIFAR-10。实验 0–5 均已完成 5 个随机种子的正式运行。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -158,6 +158,7 @@
                 <tr><td>2</td><td>Astra Direct Mask</td><td>二进制 mask；权重冻结</td><td>100 candidates / seed，25 calls / seed，5 seeds</td><td><span class="status status-done">已完成</span></td></tr>
                 <tr><td>3</td><td>Astra LLM Mask + Tools</td><td>二进制 mask；扩展规则接口</td><td>100 candidates / seed，25 controlled sessions / seed，5 seeds</td><td><span class="status status-done">已完成</span></td></tr>
                 <tr><td>4</td><td>Astra + Mechanism Diagnostics</td><td>二进制 mask；机制诊断</td><td>100 candidates / seed；类别激活、分类头贡献与局部干预</td><td><span class="status status-done">已完成</span></td></tr>
+                <tr><td>5</td><td>Astra + Mechanism Diagnostics（high）</td><td>二进制 mask；机制诊断</td><td>与实验 4 相同，仅 reasoning effort 从 medium 提高到 high</td><td><span class="status status-done">已完成</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -177,6 +178,7 @@
                 <tr class="result-negative"><td>GPT-6 Astra Direct Mask</td><td>11.61 ± 1.17%</td><td>55.50 ± 1.73%</td><td>1.4138</td><td>比 Edge-Popup 低 74.04 个百分点，成本约 2.4×</td></tr>
                 <tr class="result-negative"><td>GPT-6 Astra LLM Mask + Tools</td><td>11.67 ± 1.27%</td><td>54.11 ± 1.45%</td><td>5.7130</td><td>比 Direct Mask 仅高 0.06 个百分点，成本约 4.0×</td></tr>
                 <tr class="result-negative"><td>GPT-6 Astra + Mechanism Diagnostics</td><td>14.92 ± 1.64%</td><td>61.94 ± 2.14%</td><td>5.9925</td><td>比 Tools 高 3.25 个百分点；仍比 Edge-Popup 低 70.73 个百分点</td></tr>
+                <tr class="result-negative"><td>GPT-6 Astra + Mechanism Diagnostics（high）</td><td>19.55 ± 2.54%</td><td>67.96 ± 2.07%</td><td>10.6094</td><td>比 medium 高 4.63 个百分点；tokens 2.11×、GPU-hours 1.77×</td></tr>
               </tbody>
             </table>
           </div>
@@ -228,11 +230,27 @@
               </table>
             </div>
           </details>
+
+          <details class="details-block">
+            <summary>查看 Mechanism Diagnostics（high）的逐种子结果</summary>
+            <div class="table-wrap">
+              <table class="data-table numeric-table compact-table">
+                <thead><tr><th>Seed</th><th>最佳训练 CE</th><th>测试 Top-1</th><th>测试 Top-5</th><th>Wall time</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>2.255488</td><td>19.97%</td><td>68.77%</td><td>1:54:51.24</td></tr>
+                  <tr><td>2</td><td>2.263749</td><td>16.00%</td><td>64.61%</td><td>3:35:45.27</td></tr>
+                  <tr><td>3</td><td>2.240848</td><td>21.45%</td><td>70.25%</td><td>1:27:58.05</td></tr>
+                  <tr><td>4</td><td>2.227672</td><td>22.26%</td><td>68.01%</td><td>2:08:22.61</td></tr>
+                  <tr><td>5</td><td>2.263701</td><td>18.08%</td><td>68.14%</td><td>1:29:36.81</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </section>
 
         <section class="content-section conclusion">
           <h2>当前判断</h2>
-          <p>在相同 100-candidate 预算下，Mechanism Diagnostics 达到 14.92 ± 1.64% Top-1，比基础 Tools 版本高 3.25 个百分点，且五个逐种子差值均为正；类别激活与分类头贡献信息确实改善了当前搜索。但 495 次干预全部位于最终分类头，其中 472 次只交换一对连接，因此证据更准确地支持“机制诊断引导的分类头局部搜索有效”，不能说明 Astra 理解了整网机制。结果仍比 Edge-Popup 低 70.73 个百分点；下一步应先补固定 head-contribution 贪心和同预算无 LLM 对照，再判断收益是否来自 LLM。</p>
+          <p>在相同起点、工具和 100-candidate 预算下，将 reasoning effort 从 medium 提高到 high 后，Top-1 从 14.92 ± 1.64% 提高到 19.55 ± 2.54%（+4.63 个百分点），Top-5 从 61.94 ± 2.14% 提高到 67.96 ± 2.07%（+6.01 个百分点）。Top-1 的逐种子差值为 +6.54、-0.43、+4.51、+8.53、+4.00，并非每个种子都改善；同时 high 消耗 2.11 倍报告 tokens 和 1.77 倍 GPU-hours。495 个 high 候选修改中仍有 489 个只作用于最终分类头，结果比 Edge-Popup 低 66.10 个百分点。因此当前证据支持“更高推理强度改善了机制引导的分类头搜索”，但不能说明 Astra 理解了整网机制，也不能在缺少固定 head-contribution 贪心与同预算无 LLM 对照时把全部收益归因于 LLM。</p>
         </section>
       </div>
     </section>
