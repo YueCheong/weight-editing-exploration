@@ -93,6 +93,12 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .detail-heading h1 { margin-top: 7px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -0.03em; }
 .detail-heading p { max-width: 800px; margin-top: 16px; color: var(--muted); font-size: 1rem; }
 .detail-heading .status { margin-top: 18px; }
+.visual-entry { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 38px; padding: 24px 26px; border: 1px solid #c7d7f1; background: var(--blue-soft); }
+.visual-entry-label { color: var(--blue); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.visual-entry h2 { margin-top: 4px; font-size: 1.25rem; }
+.visual-entry p { max-width: 720px; margin-top: 6px; color: #475467; font-size: 0.88rem; }
+.visual-entry-link { flex: 0 0 auto; padding: 10px 14px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 0.84rem; font-weight: 700; }
+.visual-entry-link:hover { text-decoration: none; background: #1d4b91; }
 
 .note-box { margin-top: 22px; padding: 16px 18px; border-left: 3px solid var(--line-dark); background: var(--surface); }
 .note-box strong { font-size: 0.86rem; }
@@ -157,6 +163,7 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
   .page { padding-top: 38px; padding-bottom: 64px; }
   .section-title { align-items: flex-start; flex-direction: column; gap: 6px; }
   .section-title p { text-align: left; }
+  .visual-entry { align-items: flex-start; flex-direction: column; gap: 16px; }
   .two-column, .figure-grid { grid-template-columns: 1fr; gap: 18px; }
   .wide-figure { grid-column: auto; }
   .wide-figure img { aspect-ratio: 16 / 10; }
