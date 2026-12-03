@@ -7,18 +7,19 @@
   <style>
     :root{color-scheme:dark;--bg:#08111d;--panel:#101d2d;--line:#2a4059;--muted:#9cb0c5;--blue:#59b9eb;--red:#ff6257;--yellow:#ffc94f;--green:#45d18a}
     *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:#f3f7fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;overflow:hidden}
-    button,input{font:inherit}.app{height:100%;display:grid;grid-template-columns:370px minmax(0,1fr)}
+    button,input,select{font:inherit}.app{height:100%;display:grid;grid-template-columns:370px minmax(0,1fr)}
     aside{overflow:auto;padding:24px;background:var(--panel);border-right:1px solid var(--line)}
     .eyebrow{color:#7fd0fa;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}.head h1{margin:5px 0 8px;font-size:23px;line-height:1.3}.head p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
     .nav{display:flex;gap:14px;margin:13px 0 22px}.nav a{color:#86d4ff;font-size:13px;text-decoration:none}.nav a:hover{text-decoration:underline}
     .label{display:block;margin:18px 0 8px;color:#bed0e1;font-size:12px;font-weight:700}.task-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.task-tabs button,.modes button,.views button,#reset{border:1px solid #38536f;border-radius:7px;background:#192d44;color:#dce8f3;cursor:pointer}
+    .instance-control{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}.instance-control button,.instance-control select{min-width:0;border:1px solid #38536f;border-radius:7px;background:#192d44;color:#eef6fd}.instance-control button{cursor:pointer}.instance-control select{padding:9px 7px;font-size:12px}.instance-state{margin-top:7px;color:#91a8bf;font-size:11px;overflow-wrap:anywhere}.instance-state.invalid{padding:8px;border-left:3px solid #ff897f;background:#281b22;color:#ffc3bd;line-height:1.45}
     .task-tabs button{min-height:42px;padding:7px 6px;font-size:12px;line-height:1.25}.task-tabs button.active,.modes button.active{border-color:#83d2fa;background:#24658e;color:#fff;font-weight:750}
     .task-copy{margin-top:12px;padding:12px;border-radius:8px;background:#0b1726}.task-copy b{display:block;font-size:14px}.task-copy span{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.45}
     .modes,.views{display:grid;gap:6px}.modes{grid-template-columns:repeat(3,1fr)}.views{grid-template-columns:repeat(3,1fr)}.modes button,.views button{padding:8px 4px;font-size:12px}.views button:hover,.modes button:hover,#reset:hover{border-color:#72bde8}
     .checks{display:grid;gap:8px;margin-top:12px}.check{display:flex;align-items:center;gap:8px;color:#c1d0df;font-size:12px}.check input{width:17px;height:17px;accent-color:#3f9ed1}
     #reset{width:100%;margin-top:10px;padding:9px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:18px}.metric{padding:9px 10px;border:1px solid #263c54;background:#0b1726}.metric span{display:block;color:#8ea4bb;font-size:10px}.metric b{font:700 15px/1.5 ui-monospace,SFMono-Regular,monospace}.metric.pass b{color:var(--green)}.metric.fail b{color:#ff897f}
     .note{margin:14px 0 0;color:#8298ae;font-size:11px;line-height:1.55}
-    main{position:relative;min-width:0}.viewer{display:block;width:100%;height:100%;cursor:grab;touch-action:none}.viewer:active{cursor:grabbing}.overlay{position:absolute;z-index:2;border:1px solid #314962;background:#0b1726dc;backdrop-filter:blur(5px);border-radius:8px}.title{left:17px;top:16px;padding:9px 12px}.title b{display:block;font-size:14px}.title span{display:block;margin-top:2px;color:#9fb3c7;font-size:11px}.legend{right:17px;top:16px;padding:9px 11px;font-size:11px;line-height:1.9}.dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}.help{right:17px;bottom:16px;padding:7px 10px;color:#9eb3c8;font-size:11px}
+    main{position:relative;min-width:0}.viewer{display:block;width:100%;height:100%;cursor:grab;touch-action:none}.viewer:active{cursor:grabbing}.overlay{position:absolute;z-index:2;border:1px solid #314962;background:#0b1726dc;backdrop-filter:blur(5px);border-radius:8px}.title{left:17px;top:16px;padding:9px 12px}.title b{display:block;font-size:14px}.title span{display:block;margin-top:2px;color:#9fb3c7;font-size:11px}.legend{right:17px;top:16px;padding:9px 11px;font-size:11px;line-height:1.9}.dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}.help{right:17px;bottom:16px;padding:7px 10px;color:#9eb3c8;font-size:11px}.loading{left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 16px;color:#cfe8fa}.loading[hidden]{display:none}
     @media(max-width:850px){body{overflow:auto}.app{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto 65vh}aside{border-right:0;border-bottom:1px solid var(--line)}main{min-height:560px}}
   </style>
 </head>
@@ -26,11 +27,19 @@
   <div class="app">
     <aside>
       <div class="head">
-        <div class="eyebrow">Experiment 5 · Representative MLP</div>
+        <div class="eyebrow">Experiment 5 · 24 held-out MLPs</div>
         <h1>部件编辑 · 交互式 3D</h1>
-        <p>8 个部件任务均来自同一个留出飞机。目标区域、原始表面与真实编辑后的表面使用同一坐标系。</p>
+        <p>可选择 24 个固定 test 飞机及 8 个部件任务。目标区域、原始表面与真实编辑后的表面使用同一坐标系。</p>
       </div>
-      <nav class="nav" aria-label="页面导航"><a href="index.html#direction-2">← 返回方向 2</a><a href="hyperdiffusion-part-edit-2d.html">打开 2D 对比</a></nav>
+      <nav class="nav" aria-label="页面导航"><a href="index.html#direction-2">← 返回方向 2</a><a id="two-d-link" href="hyperdiffusion-part-edit-2d.html">打开 2D 对比</a></nav>
+
+      <span class="label">选择 test MLP（24 个）</span>
+      <div class="instance-control">
+        <button id="previous-instance" type="button" aria-label="上一个实例">←</button>
+        <select id="instance-select" aria-label="选择 MLP 实例"></select>
+        <button id="next-instance" type="button" aria-label="下一个实例">→</button>
+      </div>
+      <div id="instance-state" class="instance-state"></div>
 
       <span class="label">选择部件任务</span>
       <div id="task-tabs" class="task-tabs"></div>
@@ -69,20 +78,33 @@
       <div class="overlay title"><b id="viewer-title"></b><span id="viewer-subtitle"></span></div>
       <div id="legend" class="overlay legend"></div>
       <div class="overlay help">拖动旋转 · 滚轮/双指缩放</div>
+      <div id="loading" class="overlay loading">正在加载实例…</div>
     </main>
   </div>
 
-  <script src="part-edit-data.js"></script>
+  <script src="part-edit-manifest.js"></script>
   <script>
-    const data=window.PART_EDIT_DATA;
+    const manifest=window.PART_EDIT_MANIFEST;
     const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
-    const taskTabs=document.getElementById('task-tabs');
+    const taskTabs=document.getElementById('task-tabs'),instanceSelect=document.getElementById('instance-select');
     const palette={base:[165,179,194],edited:[82,181,231],targetDelete:[255,98,87],targetAdd:[255,201,79],removed:[255,98,87],added:[69,209,138]};
-    let taskIndex=0,mode='result',yaw=-.72,pitch=.42,roll=0,zoom=1,drag=false,lastX=0,lastY=0;
+    let data=null,instanceIndex=0,taskIndex=0,loadToken=0,mode='result',yaw=-.72,pitch=.42,roll=0,zoom=1,drag=false,lastX=0,lastY=0;
+
+    manifest.instances.forEach((item,index)=>{const option=document.createElement('option');option.value=index;option.textContent=`${String(item.index).padStart(2,'0')} · ${item.shapeId.slice(0,14)}…`;instanceSelect.appendChild(option)});
 
     function pct(value){return `${(100*value).toFixed(1)}%`}
-    function task(){return data.tasks[taskIndex]}
+    function task(){return data&&data.tasks[taskIndex]}
+    function updateLocation(replace=true){
+      if(!data)return;
+      const item=task(),url=new URL(location.href);url.searchParams.set('instance',data.instanceIndex);url.hash=item.key;if(replace)history.replaceState(null,'',url);
+      document.getElementById('two-d-link').href=`hyperdiffusion-part-edit-2d.html?instance=${data.instanceIndex}#${item.key}`;
+    }
+    function populateTasks(){
+      if(taskTabs.children.length)return;
+      data.tasks.forEach((item,index)=>{const button=document.createElement('button');button.type='button';button.textContent=item.title;button.dataset.key=item.key;button.addEventListener('click',()=>setTask(index));taskTabs.appendChild(button)});
+    }
     function setTask(index,updateHash=true){
+      if(!data)return;
       taskIndex=index;
       [...taskTabs.children].forEach((button,i)=>button.classList.toggle('active',i===index));
       const item=task(),m=item.metrics;
@@ -92,16 +114,27 @@
       document.getElementById('achievement').textContent=pct(m.achievement);
       document.getElementById('protect').textContent=pct(m.protect);
       document.getElementById('leak').textContent=pct(m.leak);
-      document.getElementById('success').textContent=m.success?'通过':'未通过';
+      document.getElementById('success').textContent=!data.registeredValid?'未执行':!m.valid?'无有效表面':m.success?'通过':'未通过';
       document.getElementById('success-card').className=`metric ${m.success?'pass':'fail'}`;
-      if(updateHash)history.replaceState(null,'',`#${item.key}`);
+      updateLocation(updateHash);
       draw();
     }
-    data.tasks.forEach((item,index)=>{
-      const button=document.createElement('button');button.type='button';button.textContent=item.title;button.dataset.key=item.key;
-      button.addEventListener('click',()=>setTask(index));taskTabs.appendChild(button);
-    });
-    const requested=location.hash.slice(1),requestedIndex=data.tasks.findIndex(item=>item.key===requested);
+    function loadInstance(index,updateUrl=true){
+      index=Math.max(0,Math.min(manifest.instances.length-1,index));const token=++loadToken,entry=manifest.instances[index];
+      instanceSelect.value=index;document.getElementById('loading').hidden=false;document.getElementById('loading').textContent=`正在加载实例 ${String(entry.index).padStart(2,'0')}…`;
+      window.PART_EDIT_INSTANCE=null;
+      const script=document.createElement('script');script.src=entry.file;
+      script.onload=()=>{
+        script.remove();if(token!==loadToken)return;
+        data=window.PART_EDIT_INSTANCE;instanceIndex=index;populateTasks();
+        const state=document.getElementById('instance-state');
+        if(data.registeredValid){state.className='instance-state';state.textContent=`第 ${String(data.instanceIndex).padStart(2,'0')} / ${manifest.count} 个 · ${data.shapeId}`}
+        else{state.className='instance-state invalid';state.textContent='该 MLP 在注册的 40³ 网格上无占据体素；原实验标记为 invalid，未执行编辑。'}
+        document.getElementById('loading').hidden=true;setTask(taskIndex,false);if(updateUrl)updateLocation();draw();
+      };
+      script.onerror=()=>{if(token===loadToken){document.getElementById('loading').textContent='实例数据加载失败，请刷新重试。'}};
+      document.head.appendChild(script);
+    }
 
     function resize(){const d=window.devicePixelRatio||1,r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));draw()}
     function project(flat,color,alpha,size,output){
@@ -136,8 +169,8 @@
     function key(color,text){return `<div><span class="dot" style="background:rgb(${color.join(',')})"></span>${text}</div>`}
     function updateOverlay(item,showBase,showTarget){
       const modeNames={result:'真实编辑表面',target:'目标部件区域',difference:'实际占据差分'};
-      document.getElementById('viewer-title').textContent=item.title;
-      document.getElementById('viewer-subtitle').textContent=`${modeNames[mode]} · ${data.shapeId.slice(0,12)}…`;
+      document.getElementById('viewer-title').textContent=`${String(data.instanceIndex).padStart(2,'0')} · ${item.title}`;
+      document.getElementById('viewer-subtitle').textContent=`${modeNames[mode]} · ${data.shapeId.slice(0,14)}…`;
       const rows=[];
       if(mode==='result')rows.push(key(palette.edited,'真实编辑后表面'));
       if(mode==='target')rows.push(key(palette.base,'原始表面'));
@@ -150,12 +183,18 @@
     document.getElementById('modes').addEventListener('click',event=>{const button=event.target.closest('button[data-mode]');if(!button)return;mode=button.dataset.mode;document.querySelectorAll('#modes button').forEach(item=>item.classList.toggle('active',item===button));draw()});
     document.querySelectorAll('.views button').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.view;if(view==='top'){yaw=0;pitch=Math.PI/2;roll=0;zoom=1.02}else if(view==='side'){yaw=Math.PI/2;pitch=0;roll=-Math.PI/2;zoom=1.02}else{yaw=-.72;pitch=.42;roll=0;zoom=1}draw()}));
     ['show-base','show-target'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+    instanceSelect.addEventListener('change',()=>loadInstance(Number(instanceSelect.value)));
+    document.getElementById('previous-instance').addEventListener('click',()=>loadInstance((instanceIndex-1+manifest.count)%manifest.count));
+    document.getElementById('next-instance').addEventListener('click',()=>loadInstance((instanceIndex+1)%manifest.count));
     document.getElementById('reset').addEventListener('click',()=>{yaw=-.72;pitch=.42;roll=0;zoom=1;draw()});
     canvas.addEventListener('pointerdown',event=>{drag=true;lastX=event.clientX;lastY=event.clientY;canvas.setPointerCapture(event.pointerId)});
     canvas.addEventListener('pointermove',event=>{if(!drag)return;yaw+=(event.clientX-lastX)*.008;pitch=Math.max(-1.52,Math.min(1.52,pitch+(event.clientY-lastY)*.008));roll=0;lastX=event.clientX;lastY=event.clientY;draw()});
     canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
     canvas.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.max(.42,Math.min(3.4,zoom*Math.exp(-event.deltaY*.001)));draw()},{passive:false});
-    window.addEventListener('resize',resize);setTask(requestedIndex>=0?requestedIndex:0,false);resize();
+    const requestedTask=location.hash.slice(1),requestedInstance=Number(new URLSearchParams(location.search).get('instance'));
+    window.addEventListener('resize',resize);resize();
+    loadInstance(Number.isInteger(requestedInstance)&&requestedInstance>=1&&requestedInstance<=manifest.count?requestedInstance-1:0,false);
+    const taskPoll=setInterval(()=>{if(!data)return;const found=data.tasks.findIndex(item=>item.key===requestedTask);if(found>=0)setTask(found,false);clearInterval(taskPoll)},20);
   </script>
 </body>
 </html>
