@@ -259,6 +259,18 @@
           </div>
         </section>
 
+        <section class="visual-entry" aria-labelledby="hyper-wing-extension-title">
+          <div>
+            <div class="visual-entry-label">New · Experiment 5D</div>
+            <h2 id="hyper-wing-extension-title">受保护机翼延长 · 全部 24 例</h2>
+            <p>逐实例对齐查看理想的 1.25× 机翼目标与最后一层解析编辑的真实输出。2D 页面按俯视、侧视、正视对应比较；3D 页面可切换原始、目标、真实表面和占据差分。</p>
+          </div>
+          <div class="visual-entry-links">
+            <a class="visual-entry-link" href="hyperdiffusion-wing-extension-3d.html">机翼延长 · 交互式 3D →</a>
+            <a class="visual-entry-link secondary" href="hyperdiffusion-wing-extension-2d.html">目标 vs 真实 · 2D 对比 →</a>
+          </div>
+        </section>
+
         <section class="content-section readable">
           <h2>Motivation</h2>
           <p>编辑对象是 HyperDiffusion 流程中的单个形状 MLP，而不是默认修改 HyperDiffusion 生成器。希望读取形状、查询网络与内部特征后，一次生成参数修改；不依据最终编辑效果反复搜索。</p>
@@ -306,6 +318,7 @@
                 <tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr>
                 <tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr>
                 <tr class="extension-row"><td>5 · 扩展<br><span>多部件编辑</span></td><td>24 个固定 test MLP；5 类删除 + 3 类新增</td><td>翼尖删除全条件成功率最高 45.8%；三类新增均为 0%</td><td>输出层对“减法”有信号，不能可靠完成局部新增</td></tr>
+                <tr class="extension-row"><td>5 · 扩展 2<br><span>受保护机翼延长</span></td><td>翼根固定的 1.25× 逆变形目标；4 个 validation 定标，24 个固定 test；冻结隐藏层，只解最后层 129 个参数</td><td>新增召回 16.61%、精度 35.05%，保护损伤 0.396%；目标 IoU 比不编辑低 1.24 个百分点，成功 0/24</td><td>约束能保护机身，但最后层特征不足以表达连续的局部新增</td></tr>
               </tbody>
             </table>
           </div>
@@ -459,12 +472,32 @@
                 <figcaption><b>实验 5 扩展 · 多部件编辑</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
               </figure>
             </article>
+
+            <article class="experiment-visual extension-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5 · 扩展 2 · 受保护机翼延长</span><h3>保护机身后，最后一层能否真正延长机翼？</h3></div>
+                <p>先将原 occupancy logit 场做翼根固定的 1.25× 逆坐标变形，再冻结全部隐藏层，用编辑点、保护点和权重正则一次求解最后层改动。4 个 validation 只用于统一选择 λ / ridge；以下评价保留全部 24 个固定 test MLP。</p>
+              </header>
+              <figure class="direct-result">
+                <img src="assets/hyper/experiment5d_median_comparison.png" alt="实验 5D 中位实例的原始形状、目标机翼延长、受保护真实编辑与无保护真实编辑三视图" data-zoom>
+                <figcaption><b>固定评分的中位实例 test 01：</b>列为原始、理想目标、受保护真实输出、无保护输出；行是同坐标的俯视、侧视和正视。灰色保持、绿色新增、红色移除，不是人工绘制示意。</figcaption>
+              </figure>
+              <p class="visual-verdict negative"><b>结论：</b>受保护解平均只召回 16.61% 的目标新增，新增精度 35.05%；保护原占据损伤虽降至 0.396%，目标 IoU 仍比不编辑下降 1.24 个百分点，24 例全部失败。</p>
+              <details class="visual-details" open>
+                <summary>五种对照：不编辑 / 无保护 / 软保护 / 硬保护 / 全局 bias</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment5d_method_summary.png" alt="实验 5D 五种方法的新增、附带损伤、目标 IoU 和成功率汇总" data-zoom></figure>
+              </details>
+              <details class="visual-details">
+                <summary>展开全部 24 个固定 test MLP 的逐实例结果</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment5d_per_instance.png" alt="实验 5D 全部 24 个实例的目标新增召回与附带损伤" data-zoom></figure>
+              </details>
+            </article>
           </div>
         </section>
 
         <section class="content-section conclusion">
           <h2>当前判断与下一步</h2>
-          <p>现有结果说明输出层中存在与局部删除相关的信号，但跨实例可靠性不足，且局部新增失败。下一步应先由人工准确指定区域，建立不依赖 LLM 的方法上界；固定数值编辑机制后，再测试 LLM 是否能自动构造同样有效的区域与约束。</p>
+          <p>现有结果说明输出层中存在与局部删除相关的信号，但跨实例可靠性不足。新的逆变形目标和保护最小二乘进一步证明：失败不只是旧目标定义粗糙；无保护时新增大多落在错误位置，硬保护时几乎不能新增。下一步应把“解冻最后一个隐藏层的受约束更新”或“具有明确空间支持的局部残差分支”作为新的容量实验；固定有效的数值机制后，再测试 LLM 是否能自动构造区域与约束。</p>
         </section>
       </div>
     </section>
