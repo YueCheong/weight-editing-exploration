@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astra 多部件直接编辑 · 2D 对齐对比</title>
+  <style>
+    :root{--ink:#17212d;--muted:#68788a;--line:#dbe2e9;--paper:#f4f7fa;--blue:#2775b9;--blue-soft:#eaf3fc;--red:#eb5149;--yellow:#efb82c;--green:#27a86a}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;line-height:1.55}button,select{font:inherit}
+    header{border-bottom:1px solid var(--line);background:#fff}.inner,main{width:min(1240px,calc(100% - 40px));margin:auto}.inner{padding:27px 0 23px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}h1{margin:5px 0 7px;font-size:clamp(25px,4vw,38px);line-height:1.25}.lead{max-width:920px;margin:0;color:var(--muted);font-size:14px}.nav{display:flex;gap:16px;margin-top:14px}.nav a{color:var(--blue);font-size:13px;text-decoration:none}.nav a:hover{text-decoration:underline}
+    main{padding:28px 0 60px}.picker{padding:17px;border:1px solid var(--line);background:#fff}.picker h2{margin:0 0 10px;font-size:14px}.picker h2:nth-of-type(2){margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}.instance{display:grid;grid-template-columns:40px minmax(0,420px) 40px;gap:7px}.instance button,.instance select,.tabs button{border:1px solid #cad5e0;border-radius:5px;background:#fff;color:#334e68}.instance button,.tabs button{cursor:pointer}.instance select{min-width:0;padding:9px}.state{margin-top:6px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.tabs button{min-height:42px;padding:6px;font-size:12px}.tabs button.active{border-color:var(--blue);background:var(--blue-soft);color:#174f83;font-weight:750}
+    .task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:24px 0 14px}.task-head h2{margin:0;font-size:22px}.task-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.open-3d{flex:0 0 auto;padding:9px 13px;border-radius:5px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+    .compare-wrap{overflow:auto;border:1px solid var(--line);background:#fff}.compare{display:grid;grid-template-columns:74px repeat(2,minmax(300px,1fr));min-width:740px}.compare>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.compare>*:nth-child(3n){border-right:0}.compare>*:nth-last-child(-n+3){border-bottom:0}.head{padding:12px 14px;background:#f9fafb}.head b{display:block;font-size:14px}.head span{display:block;margin-top:2px;color:var(--muted);font-size:11px}.view{display:grid;place-items:center;padding:9px;color:#52677d;font-size:11px;font-weight:800;writing-mode:vertical-rl;letter-spacing:.1em}.cell{padding:15px}.canvas{display:grid;place-items:center;min-height:280px}.canvas canvas{width:min(100%,390px);height:auto;aspect-ratio:1;image-rendering:pixelated}.caption{margin:7px 0 0;color:var(--muted);font-size:11px;text-align:center}
+    .legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:12px;padding:11px 13px;border:1px solid var(--line);background:#fff;color:#52677d;font-size:12px}.key{display:flex;align-items:center;gap:6px}.swatch{width:12px;height:12px;border-radius:2px}.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}.metric{padding:11px 12px;border:1px solid var(--line);background:#fff}.metric span{display:block;color:var(--muted);font-size:10px}.metric b{display:block;margin-top:2px;font:750 16px/1.4 ui-monospace,SFMono-Regular,monospace}.metric.pass b{color:var(--green)}.metric.fail b{color:var(--red)}.note{margin:12px 0 0;padding:12px 14px;border-left:4px solid #d4932b;background:#fff9ed;color:#604c2a;font-size:12px}.note.fail{border-left-color:var(--red);background:#fff2f1;color:#713731}
+    @media(max-width:800px){.tabs{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.task-head{flex-direction:column}.inner,main{width:min(100% - 28px,1240px)}}
+  </style>
+</head>
+<body>
+  <header><div class="inner">
+    <div class="eyebrow">Experiment 5 · Extension 2 · fixed primary method</div>
+    <h1>Astra 多部件直接编辑：目标 vs 真实输出</h1>
+    <p class="lead">24 个固定 test MLP × 8 类部件任务。每一行都是同一坐标和视角：左侧是局部逆坐标变形定义的目标，右侧是固定主方法修改权重后的真实 occupancy 差分。</p>
+    <nav class="nav"><a href="index.html#direction-2">← 返回方向 2</a><a id="top-3d" href="hyperdiffusion-multipart-direct-3d.html">打开交互式 3D</a></nav>
+  </div></header>
+  <main>
+    <section class="picker">
+      <h2>选择 test MLP（24 个）</h2>
+      <div class="instance"><button id="prev" type="button">←</button><select id="instances"></select><button id="next" type="button">→</button></div>
+      <div id="state" class="state">正在加载…</div>
+      <h2>选择部件编辑任务</h2><div id="tabs" class="tabs"></div>
+    </section>
+    <div class="task-head"><div><h2 id="task-title"></h2><p id="task-prompt"></p></div><a id="open-3d" class="open-3d" href="hyperdiffusion-multipart-direct-3d.html">在 3D 中查看 →</a></div>
+    <section class="compare-wrap"><div class="compare">
+      <div class="head"></div><div class="head"><b>目标编辑</b><span>原始 occupancy → 固定局部逆变形目标</span></div><div class="head"><b>真实权重编辑</b><span>原始 occupancy → 一次修改最后隐藏层后的输出</span></div>
+      <div class="view">俯视 TOP</div><div class="cell"><div class="canvas"><canvas id="target-top"></canvas></div><p class="caption">目标 · 俯视</p></div><div class="cell"><div class="canvas"><canvas id="edited-top"></canvas></div><p class="caption">真实结果 · 俯视</p></div>
+      <div class="view">侧视 SIDE</div><div class="cell"><div class="canvas"><canvas id="target-side"></canvas></div><p class="caption">目标 · 侧视</p></div><div class="cell"><div class="canvas"><canvas id="edited-side"></canvas></div><p class="caption">真实结果 · 侧视</p></div>
+      <div class="view">正视 FRONT</div><div class="cell"><div class="canvas"><canvas id="target-front"></canvas></div><p class="caption">目标 · 正视</p></div><div class="cell"><div class="canvas"><canvas id="edited-front"></canvas></div><p class="caption">真实结果 · 正视</p></div>
+    </div></section>
+    <div class="legend"><span class="key"><i class="swatch" style="background:#748ca6"></i>保持占据</span><span class="key"><i class="swatch" style="background:#eb5149"></i>目标删除 / 真实移除</span><span class="key"><i class="swatch" style="background:#efb82c"></i>目标新增</span><span class="key"><i class="swatch" style="background:#27a86a"></i>真实新增</span></div>
+    <section class="metrics">
+      <div class="metric"><span>目标完成率</span><b id="achievement"></b></div><div class="metric"><span>精度</span><b id="precision"></b></div><div class="metric"><span>保护区损伤</span><b id="protect"></b></div><div class="metric"><span>禁止区泄漏</span><b id="leak"></b></div><div class="metric"><span>目标 IoU 增益</span><b id="iou"></b></div><div id="success-card" class="metric"><span>全条件判定</span><b id="success"></b></div>
+    </section>
+    <p id="note" class="note"></p>
+  </main>
+  <script src="multipart-direct-manifest.js"></script>
+  <script>
+    const manifest=window.MULTIPART_DIRECT_MANIFEST,select=document.getElementById('instances'),tabs=document.getElementById('tabs');let data=null,instanceIndex=0,taskIndex=0,token=0;
+    const targetColors=['#fff','#748ca6','#eb5149','#efb82c'],editedColors=['#fff','#748ca6','#eb5149','#27a86a'];
+    manifest.instances.forEach((item,i)=>{const option=document.createElement('option');option.value=i;option.textContent=`${String(item.index).padStart(2,'0')} · ${item.shapeId}`;select.appendChild(option)});
+    function decode(encoded,size){const output=new Uint8Array(size*size);let cursor=0;for(let i=0;i<encoded.length;i+=2){output.fill(encoded[i],cursor,cursor+encoded[i+1]);cursor+=encoded[i+1]}return output}
+    function draw(id,encoded,colors){const canvas=document.getElementById(id),size=data.resolution,values=decode(encoded,size),ctx=canvas.getContext('2d');canvas.width=size;canvas.height=size;ctx.imageSmoothingEnabled=false;for(let y=0;y<size;y++)for(let x=0;x<size;x++){ctx.fillStyle=colors[values[y*size+x]];ctx.fillRect(x,y,1,1)}}
+    function pct(x){return `${(100*x).toFixed(1)}%`}function signed(x){return `${x>=0?'+':''}${(100*x).toFixed(2)} pp`}
+    function updateUrl(){const item=data.tasks[taskIndex],url=new URL(location.href);url.searchParams.set('instance',data.instanceIndex);url.hash=item.key;history.replaceState(null,'',url);const href=`hyperdiffusion-multipart-direct-3d.html?instance=${data.instanceIndex}#${item.key}`;document.getElementById('open-3d').href=href;document.getElementById('top-3d').href=href}
+    function chooseTask(index){taskIndex=index;const item=data.tasks[index],m=item.metrics;[...tabs.children].forEach((button,i)=>button.classList.toggle('active',i===index));document.getElementById('task-title').textContent=item.title;document.getElementById('task-prompt').textContent=item.prompt;for(const view of ['top','side','front']){draw(`target-${view}`,item.views[view].target,targetColors);draw(`edited-${view}`,item.views[view].edited,editedColors)}document.getElementById('achievement').textContent=pct(m.achievement);document.getElementById('precision').textContent=pct(m.precision);document.getElementById('protect').textContent=pct(m.protect);document.getElementById('leak').textContent=pct(m.leak);document.getElementById('iou').textContent=signed(m.target_iou_gain);document.getElementById('success').textContent=m.success?'通过':'未通过';document.getElementById('success-card').className=`metric ${m.success?'pass':'fail'}`;document.getElementById('note').className=`note ${m.success?'':'fail'}`;document.getElementById('note').textContent=`固定主方法 hidden_jacobian：真实输出完成 ${pct(m.achievement)} 的目标变化，其中 ${pct(m.precision)} 落在目标区；保护区损伤 ${pct(m.protect)}。本例${m.success?'通过':'未通过'}事先固定的全部条件。`;updateUrl()}
+    function populate(){if(tabs.children.length)return;data.tasks.forEach((item,i)=>{const button=document.createElement('button');button.type='button';button.textContent=item.title;button.onclick=()=>chooseTask(i);tabs.appendChild(button)})}
+    function load(index){index=(index+manifest.count)%manifest.count;const id=++token,entry=manifest.instances[index];select.value=index;document.getElementById('state').textContent=`正在加载第 ${entry.index} 个实例…`;window.MULTIPART_DIRECT_INSTANCE=null;const script=document.createElement('script');script.src=entry.file;script.onload=()=>{script.remove();if(id!==token)return;data=window.MULTIPART_DIRECT_INSTANCE;instanceIndex=index;populate();document.getElementById('state').textContent=`第 ${String(data.instanceIndex).padStart(2,'0')} / ${manifest.count} 个 · ${data.shapeId}`;chooseTask(taskIndex)};script.onerror=()=>document.getElementById('state').textContent='数据加载失败';document.head.appendChild(script)}
+    select.onchange=()=>load(Number(select.value));document.getElementById('prev').onclick=()=>load(instanceIndex-1);document.getElementById('next').onclick=()=>load(instanceIndex+1);
+    const requestedTask=location.hash.slice(1),requested=Number(new URLSearchParams(location.search).get('instance'));load(Number.isInteger(requested)&&requested>=1&&requested<=manifest.count?requested-1:0);const poll=setInterval(()=>{if(!data)return;const found=data.tasks.findIndex(item=>item.key===requestedTask);if(found>=0)chooseTask(found);clearInterval(poll)},20);
+  </script>
+</body>
+</html>

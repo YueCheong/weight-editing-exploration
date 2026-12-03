@@ -259,9 +259,21 @@
           </div>
         </section>
 
+        <section class="visual-entry" aria-labelledby="hyper-multipart-direct-title">
+          <div>
+            <div class="visual-entry-label">New · Experiment 5 · Extension 2</div>
+            <h2 id="hyper-multipart-direct-title">Astra 多部件直接编辑 · 24 × 8</h2>
+            <p>覆盖 24 个固定 test MLP 的 8 类部件目标。最小二乘只作为输出层基线；固定主方法是 Astra 构造的最后隐藏层一次 rank-4 Jacobian 权重更新。可逐实例、逐任务对齐检查目标与真实结果。</p>
+          </div>
+          <div class="visual-entry-links">
+            <a class="visual-entry-link" href="hyperdiffusion-multipart-direct-3d.html">Astra 多部件 · 交互式 3D →</a>
+            <a class="visual-entry-link secondary" href="hyperdiffusion-multipart-direct-2d.html">目标 vs 真实 · 2D 三视图 →</a>
+          </div>
+        </section>
+
         <section class="visual-entry" aria-labelledby="hyper-wing-extension-title">
           <div>
-            <div class="visual-entry-label">New · Experiment 5D</div>
+            <div class="visual-entry-label">Experiment 5D-A · 单任务容量验证</div>
             <h2 id="hyper-wing-extension-title">受保护机翼延长 · 全部 24 例</h2>
             <p>逐实例对齐查看理想的 1.25× 机翼目标与最后一层解析编辑的真实输出。2D 页面按俯视、侧视、正视对应比较；3D 页面可切换原始、目标、真实表面和占据差分。</p>
           </div>
@@ -297,7 +309,7 @@
 
         <section class="content-section readable">
           <h2>GENIE 与 LLM 的位置</h2>
-          <p>GENIE 冻结前面的特征网络，只修改最后一层线性参数；给定特征矩阵与期望输出变化，通过最小二乘或正则化线性求解一次得到更新。因此，“局部编辑、一次性、无梯度”本身不足以构成创新。</p>
+          <p>GENIE 冻结前面的特征网络，只修改最后一层线性参数；给定特征矩阵与期望输出变化，通过最小二乘或正则化线性求解一次得到更新。这里的最小二乘只是 Astra 直接编辑的一个候选思路，不是框架对 Astra 的限制；Astra 也可根据激活对比、特征局部性、保护区响应或局部 Jacobian 直接构造其他权重更新。</p>
           <p>LLM 可能提供的增量是：把自然语言转换成部件定位、修改目标与保护约束，或根据内部特征选择更有效的编辑位置。若 LLM 只构造约束，应准确描述为“LLM 引导的约束构造 + 解析权重编辑”。</p>
         </section>
 
@@ -318,7 +330,8 @@
                 <tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr>
                 <tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr>
                 <tr class="extension-row"><td>5 · 扩展<br><span>多部件编辑</span></td><td>24 个固定 test MLP；5 类删除 + 3 类新增</td><td>翼尖删除全条件成功率最高 45.8%；三类新增均为 0%</td><td>输出层对“减法”有信号，不能可靠完成局部新增</td></tr>
-                <tr class="extension-row"><td>5 · 扩展 2<br><span>受保护机翼延长</span></td><td>翼根固定的 1.25× 逆变形目标；4 个 validation 定标，24 个固定 test；冻结隐藏层，只解最后层 129 个参数</td><td>新增召回 16.61%、精度 35.05%，保护损伤 0.396%；目标 IoU 比不编辑低 1.24 个百分点，成功 0/24</td><td>约束能保护机身，但最后层特征不足以表达连续的局部新增</td></tr>
+                <tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 多部件直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法；最小二乘只作基线，主方法一次更新最后隐藏层</td><td>主方法成功 7/192（3.65%）；平均目标完成 35.35%、精度 53.82%，保护损伤 0.646%，总体 IoU 增益接近 0</td><td>隐藏层直接更新明显优于随机与输出层基线，但仍不是可靠的部件编辑器</td></tr>
+                <tr class="extension-row"><td>5D-A<br><span>单任务容量验证</span></td><td>翼根固定的 1.25× 逆变形目标；4 个 validation 定标，24 个固定 test；冻结隐藏层，只解最后层 129 个参数</td><td>新增召回 16.61%、精度 35.05%，保护损伤 0.396%；目标 IoU 比不编辑低 1.24 个百分点，成功 0/24</td><td>这只是机翼延长的单任务容量验证，不代替多部件扩展</td></tr>
               </tbody>
             </table>
           </div>
@@ -475,7 +488,24 @@
 
             <article class="experiment-visual extension-visual">
               <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 5 · 扩展 2 · 受保护机翼延长</span><h3>保护机身后，最后一层能否真正延长机翼？</h3></div>
+                <div><span class="experiment-kicker">实验 5 · 扩展 2 · Astra 多部件直接编辑</span><h3>不把 Astra 限定在最小二乘后，直接隐藏层更新能否更可靠？</h3></div>
+                <p>4 个 validation 预先固定每任务超参；24 个 test 上统一评价不编辑、输出层 ridge、激活对比、rank-4 隐藏层 Jacobian、随机隐藏更新和全局 bias。</p>
+              </header>
+              <figure class="direct-result">
+                <img src="assets/hyper/experiment5e_success_heatmap.png" alt="实验 5 扩展 2 八类任务和六种方法的固定 test 成功率热力图" data-zoom>
+                <figcaption><b>全条件成功率：</b>主方法在 192 个实例任务中通过 7 个；机身增粗 3/24、左翼缩短 2/24、双翼缩短和机翼延长各 1/24，其余为 0。</figcaption>
+              </figure>
+              <p class="visual-verdict negative"><b>结论：</b>主方法平均目标完成 35.35%、精度 53.82%，保护损伤 0.646%、禁止泄漏 2.03%；明显优于匹配范数随机更新，但总体目标 IoU 增益仅 −0.033 个百分点，不能称为可靠编辑。</p>
+              <details class="visual-details" open>
+                <summary>查看目标完成率与目标 IoU 增益</summary>
+                <figure class="details-figure"><img src="assets/hyper/experiment5e_achievement_heatmap.png" alt="实验 5 扩展 2 目标完成率热力图" data-zoom></figure>
+                <figure class="details-figure"><img src="assets/hyper/experiment5e_target_iou_gain_heatmap.png" alt="实验 5 扩展 2 目标 IoU 增益热力图" data-zoom></figure>
+              </details>
+            </article>
+
+            <article class="experiment-visual extension-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5D-A · 单任务容量验证 · 受保护机翼延长</span><h3>保护机身后，最后一层能否真正延长机翼？</h3></div>
                 <p>先将原 occupancy logit 场做翼根固定的 1.25× 逆坐标变形，再冻结全部隐藏层，用编辑点、保护点和权重正则一次求解最后层改动。4 个 validation 只用于统一选择 λ / ridge；以下评价保留全部 24 个固定 test MLP。</p>
               </header>
               <figure class="direct-result">
@@ -497,7 +527,7 @@
 
         <section class="content-section conclusion">
           <h2>当前判断与下一步</h2>
-          <p>现有结果说明输出层中存在与局部删除相关的信号，但跨实例可靠性不足。新的逆变形目标和保护最小二乘进一步证明：失败不只是旧目标定义粗糙；无保护时新增大多落在错误位置，硬保护时几乎不能新增。下一步应把“解冻最后一个隐藏层的受约束更新”或“具有明确空间支持的局部残差分支”作为新的容量实验；固定有效的数值机制后，再测试 LLM 是否能自动构造区域与约束。</p>
+          <p>最小二乘并非 Astra 的固定框架。实验 5 · 扩展 2 已让 Astra 直接构造激活对比更新和最后隐藏层的一次低秩 Jacobian 更新。主方法相比输出层 ridge 将平均保护损伤从 2.60% 降到 0.646%、禁止泄漏从 21.43% 降到 2.03%，且通过数从 2/192 提高到 7/192；但 3.65% 总成功率仍远不能支持“可靠多部件编辑”。下一步应测试具有明确空间支持的局部残差分支，或在更多隐藏层上做严格受保护的容量实验；对 Astra/LLM 的贡献应继续与纯数值基线分开报告。</p>
         </section>
       </div>
     </section>
