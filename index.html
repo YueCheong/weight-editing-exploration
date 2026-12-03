@@ -250,11 +250,11 @@
         <section class="visual-entry" aria-labelledby="hyper-part-edit-title">
           <div>
             <div class="visual-entry-label">Experiment 5 · Extension 1 · Output-layer baseline</div>
-            <h2 id="hyper-part-edit-title">实验 5 · 扩展 1 · 输出层多部件编辑（24 × 8）</h2>
-            <p>覆盖 24 个固定 test MLP 的 5 类删除与 3 类新增任务；真实结果来自 12-neuron sparse ridge 输出层编辑。可逐实例在 3D 中查看表面，或在 2D 中对齐目标与真实改变。</p>
+            <h2 id="hyper-part-edit-title">实验 5 · 扩展 1 · 输出层解析编辑基线（24 × 8）</h2>
+            <p>覆盖 24 个固定 test MLP 的 5 类删除与 3 类新增任务，比较 5 种只修改输出层的数值方法；可视化固定展示 12-neuron sparse ridge。它是扩展 2 的输出层基线，不是 Astra 隐藏层方案。</p>
           </div>
           <div class="visual-entry-links">
-            <a class="visual-entry-link" href="hyperdiffusion-part-edit-3d.html">输出层编辑 · 交互式 3D →</a>
+            <a class="visual-entry-link" href="hyperdiffusion-part-edit-3d.html">输出层基线 · 交互式 3D →</a>
             <a class="visual-entry-link secondary" href="hyperdiffusion-part-edit-2d.html">目标 vs 真实 · 2D 对比 →</a>
           </div>
         </section>
@@ -304,7 +304,7 @@
         <section class="content-section">
           <div class="section-title">
             <h2>实验与对应结果</h2>
-            <p>按主实验编号排列；每个扩展紧跟对应主实验，便于后续继续追加。</p>
+            <p>按主实验编号排列；每个扩展紧跟对应主实验。扩展 1 与扩展 2 的目标定义、分辨率和成功条件不同，成功率只能在各自协议内解读，不能直接作横向提升比较。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table experiment-map">
@@ -317,8 +317,8 @@
                 <tr class="extension-row"><td>3 · 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr>
                 <tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr>
                 <tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr>
-                <tr class="extension-row"><td>5 · 扩展 1<br><span>输出层多部件编辑</span></td><td>24 个固定 test MLP；5 类删除 + 3 类新增</td><td>翼尖删除全条件成功率最高 45.8%；三类新增均为 0%</td><td>输出层对“减法”有信号，不能可靠完成局部新增</td></tr>
-                <tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 隐藏层直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法；最小二乘只作基线，主方法一次更新最后隐藏层</td><td>主方法成功 7/192（3.65%）；平均目标完成 35.35%、精度 53.82%，保护损伤 0.646%，总体 IoU 增益接近 0</td><td>隐藏层直接更新明显优于随机与输出层基线，但仍不是可靠的部件编辑器</td></tr>
+                <tr class="extension-row"><td>5 · 扩展 1<br><span>输出层解析编辑基线</span></td><td>24 个固定 test MLP × 8 任务，40³ 评估；5 种只改输出层的数值方法。可视化固定为 12-neuron sparse ridge</td><td><div class="result-lines"><b>sparse ridge：21/192 通过（10.94%）</b><span>删除 21/120（17.50%）；新增 0/72。平均目标完成 42.98%，保护损伤 8.16%，禁止泄漏 0.98%</span><span>分任务：双翼 5/24、左翼 9/24、右翼 5/24、尾部 1/24、垂尾 1/24；三类新增均 0/24</span><span>候选中最佳 dense ridge：39/192（20.31%）；双翼/左翼/右翼分别 11/24、10/24、10/24</span></div></td><td>输出层对“减法”有部分信号；dense 解强于稀疏解，但所有输出层方法都不能可靠完成局部新增</td></tr>
+                <tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 隐藏层直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法，80³ 独立评估；输出层最小二乘只作本轮基线，Astra 主方法一次更新最后隐藏层</td><td><div class="result-lines"><b>隐藏层主方法：7/192 通过（3.65%）</b><span>删除 3/120（2.50%）；新增 4/72（5.56%）。本轮输出层 ridge 对照为 2/192（1.04%）</span><span>分任务：机身增粗 3/24、左翼 2/24、双翼 1/24、机翼延长 1/24；其余四类为 0/24</span><span>平均目标完成 35.35%、精度 53.82%、保护损伤 0.646%、禁止泄漏 2.03%；目标 IoU 增益 −0.033 个百分点</span></div></td><td>Astra 隐藏层更新优于本轮输出层基线与随机更新，并首次在新增任务上通过 4 例，但 3.65% 总成功率仍不可靠</td></tr>
               </tbody>
             </table>
           </div>
@@ -464,12 +464,12 @@
 
             <article class="experiment-visual extension-visual">
               <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 5 · 扩展 1 · 输出层多部件编辑</span><h3>24 个实例 × 8 类部件任务</h3></div>
+                <div><span class="experiment-kicker">实验 5 · 扩展 1 · 输出层解析编辑基线</span><h3>24 个实例 × 8 类部件任务</h3></div>
                 <p>保留现有成功率热力图；删除有部分信号，三类新增任务均未成功。</p>
               </header>
               <figure class="result-figure">
                 <img src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
-                <figcaption><b>实验 5 · 扩展 1 · 输出层多部件编辑</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
+                <figcaption><b>实验 5 · 扩展 1 · 输出层解析编辑基线</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
               </figure>
             </article>
 

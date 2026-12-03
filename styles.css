@@ -113,6 +113,9 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .experiment-map td:first-child span { color: var(--muted); font-size: 0.74rem; font-weight: 400; }
 .experiment-map .extension-row td { background: var(--surface); }
 .experiment-map .extension-row td:first-child { color: var(--blue); }
+.result-lines { display: grid; gap: 5px; min-width: 285px; line-height: 1.45; }
+.result-lines b { color: var(--ink); font-weight: 700; }
+.result-lines span { color: #475467; font-size: 0.8rem; }
 .numeric-table td:not(:first-child), .numeric-table th:not(:first-child) { font-variant-numeric: tabular-nums; }
 .result-negative td { background: var(--red-soft); }
 .details-block { margin-top: 18px; border: 1px solid var(--line); }
