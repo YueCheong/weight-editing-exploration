@@ -148,6 +148,22 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .bad-cell { color: var(--red); font-weight: 650; background: var(--red-soft); }
 .findings article { padding: 20px; border: 1px solid var(--line); }
 
+.metric-guide { background: #fbfcfd; }
+.result-setting-list { display: grid; gap: 20px; }
+.result-setting { overflow: hidden; border: 1px solid var(--line-dark); background: #fff; }
+.result-setting > summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 18px; cursor: pointer; background: var(--surface); }
+.result-setting > summary strong { font-size: 1rem; }
+.result-setting > summary span { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.result-setting[open] > summary { border-bottom: 1px solid var(--line); }
+.result-setting-body { padding: 8px 18px 18px; }
+.result-setting-body > .table-wrap { margin-top: 12px; }
+.result-method-table td:not(:first-child), .result-method-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.result-subdetails { margin-top: 16px; border: 1px solid var(--line); }
+.result-subdetails > summary { padding: 10px 12px; cursor: pointer; color: #344054; font-size: 0.84rem; font-weight: 650; }
+.result-subdetails[open] > summary { border-bottom: 1px solid var(--line); background: #fbfcfd; }
+.result-subdetails > .small-note { padding: 0 12px; }
+.result-subdetails > .table-wrap { margin: 10px 12px 12px; }
+
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
 .site-footer .page-width { padding-top: 22px; padding-bottom: 22px; color: var(--muted); font-size: 0.76rem; }
 
@@ -175,6 +191,8 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
   .definition-grid div:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
   .definition-grid div:last-child { border-bottom: 0; }
   .references ul { columns: 1; }
+  .result-setting > summary { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .result-setting-body { padding-right: 12px; padding-left: 12px; }
 }
 
 @media (max-width: 520px) {
