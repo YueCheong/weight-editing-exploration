@@ -633,7 +633,7 @@
         <section class="content-section">
           <div class="section-title">
             <h2>已完成结果（滚动更新）</h2>
-            <p>最近更新：2026-12-03 06:57 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
+            <p>最近更新：2026-12-03 07:01 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
           </div>
           <div class="result-setting-list">
               <details class="result-setting" open>
@@ -774,35 +774,43 @@
           </div>
           <div class="note-box">
             <strong>定位与写入分开测</strong>
-            <p><b>任务先验定位 + 真实 FT 增量</b>：Astra 只看任务、结构和 W<sub>pre</sub> 汇总统计来冻结 mask，评测器事后填入真实增量，单独检验位置。<b>任务先验定位 + Astra 规则写入</b>：位置和值都由同一无 W<sub>ft</sub> 会话确定，检验完整 zero-shot 写入。两者均无任务样本、预测、梯度、原版 mask 或评价反馈。</p>
+            <p><b>真实 FT 增量</b>组在 mask 冻结后填入真实增量，只测定位；<b>Astra 规则写入</b>组完全不使用 W<sub>ft</sub>，只测冻结写入规则。新增的<b>梯度 Graft / Top-k + Astra 规则写入</b>固定高质量 mask，只替换写入值，从而分离定位错误和写入错误。Astra 会话不含任务样本、预测、梯度、原版 mask 或评价反馈。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table result-method-table">
               <thead><tr><th>方法</th><th>Accuracy ↑</th><th>ECE ↓</th><th>与完整 FT 一致率 ↑</th><th>微调收益保留率（%）↑</th></tr></thead>
-              <tbody><tr><td>预训练模型</td><td>77.75 ± 0.00</td><td>5.37 ± 0.00</td><td>79.43 ± 0.92</td><td>—</td></tr><tr><td>完整微调</td><td>89.89 ± 0.66</td><td>9.54 ± 0.41</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft + 真实 FT 增量</td><td>89.22 ± 0.40</td><td>7.49 ± 0.78</td><td>96.22 ± 0.93</td><td>94.72 ± 5.63</td></tr><tr><td>Top-k + 真实 FT 增量</td><td>89.77 ± 0.19</td><td>8.24 ± 0.71</td><td>96.95 ± 0.58</td><td>99.30 ± 5.79</td></tr><tr><td>Astra 任务先验定位 + 真实 FT 增量</td><td>77.80 ± 0.06</td><td>5.42 ± 0.06</td><td>79.47 ± 0.97</td><td>0.37 ± 0.50</td></tr><tr><td>Astra 任务先验定位 + Astra 规则写入</td><td>77.87 ± 0.00</td><td>5.49 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05</td></tr><tr><td>均匀随机定位 + 真实 FT 增量</td><td>77.78 ± 0.01</td><td>5.40 ± 0.01</td><td>79.45 ± 0.92</td><td>0.19 ± 0.10</td></tr></tbody>
+              <tbody><tr><td>预训练模型</td><td>77.75 ± 0.00</td><td>5.37 ± 0.00</td><td>79.43 ± 0.92</td><td>—</td></tr><tr><td>完整微调</td><td>89.89 ± 0.66</td><td>9.54 ± 0.41</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft + 真实 FT 增量</td><td>89.22 ± 0.40</td><td>7.49 ± 0.78</td><td>96.22 ± 0.93</td><td>94.72 ± 5.63</td></tr><tr><td>Top-k + 真实 FT 增量</td><td>89.77 ± 0.19</td><td>8.24 ± 0.71</td><td>96.95 ± 0.58</td><td>99.30 ± 5.79</td></tr><tr><td>W_pre 幅度 Top-k + 真实 FT 增量</td><td>77.89 ± 0.05</td><td>5.52 ± 0.05</td><td>79.56 ± 0.95</td><td>1.13 ± 0.37</td></tr><tr><td>Astra 任务先验定位 + 真实 FT 增量</td><td>77.80 ± 0.06</td><td>5.42 ± 0.06</td><td>79.47 ± 0.97</td><td>0.37 ± 0.50</td></tr><tr><td>Astra 任务先验定位 + Astra 规则写入</td><td>77.87 ± 0.00</td><td>5.49 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05</td></tr><tr><td>梯度 Graft + Astra 规则写入</td><td>77.66 ± 0.41</td><td>5.08 ± 0.35</td><td>79.43 ± 1.01</td><td>-0.82 ± 3.43</td></tr><tr><td>Top-k + Astra 规则写入</td><td>77.41 ± 0.41</td><td>5.09 ± 0.30</td><td>79.08 ± 0.97</td><td>-2.85 ± 3.32</td></tr><tr><td>均匀随机定位 + 真实 FT 增量</td><td>77.78 ± 0.01</td><td>5.40 ± 0.01</td><td>79.45 ± 0.92</td><td>0.19 ± 0.10</td></tr></tbody>
             </table>
           </div>
-          <details class="result-subdetails">
-            <summary>定位与写入诊断</summary>
+          <details class="result-subdetails" open>
+            <summary>相对梯度 Graft 的定位质量</summary>
+            <p class="small-note">精确坐标要求命中同一个标量参数；其余指标比较相同预算在同一张量、Transformer 层或模块上的数量分布。越高表示越接近梯度 Graft。</p>
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>诊断</th><th>5 seeds 均值 ± 标准差</th></tr></thead>
+                <thead><tr><th>定位方法</th><th>精确坐标重合率</th><th>张量分布重合率</th><th>层分布重合率</th><th>模块分布重合率</th></tr></thead>
+                <tbody><tr><td>Astra 任务先验定位</td><td>0.0000 ± 0.0000%</td><td>0.74 ± 0.33%</td><td>10.95 ± 1.14%</td><td>1.84 ± 0.13%</td></tr><tr><td>W_pre 幅度 Top-k</td><td>0.0491 ± 0.0698%</td><td>0.17 ± 0.06%</td><td>63.67 ± 4.78%</td><td>0.53 ± 0.07%</td></tr><tr><td>|W_ft-W_pre| Top-k</td><td>68.3648 ± 3.9894%</td><td>92.15 ± 3.09%</td><td>93.36 ± 3.91%</td><td>97.12 ± 1.26%</td></tr><tr><td>均匀随机（10×/seed）</td><td>0.0036 ± 0.0023%</td><td>25.94 ± 1.69%</td><td>65.27 ± 4.08%</td><td>30.67 ± 3.06%</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+          <details class="result-subdetails" open>
+            <summary>Astra 写入值诊断</summary>
+            <p class="small-note">只在各自固定 mask 内，将 Astra 写入增量与真实 FT 增量比较。</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>固定 mask</th><th>余弦相似度</th><th>符号一致率</th><th>Astra/真实 FT 平均绝对增量比</th></tr></thead>
                 <tbody>
-                  <tr><td>任务先验 mask 与梯度 Graft 重合率</td><td>0.0000 ± 0.0000%</td></tr>
-                  <tr><td>任务先验 mask 与 Top-k 重合率</td><td>0.0000 ± 0.0000%</td></tr>
-                  <tr><td>相同预算下随机期望重合率</td><td>0.0027 ± 0.0008%</td></tr>
-                  <tr><td>Astra 写入与真实 FT 增量余弦相似度</td><td>0.9402 ± 0.0018</td></tr>
-                  <tr><td>Astra 写入与真实 FT 增量符号一致率</td><td>99.80 ± 0.06%</td></tr>
-                  <tr><td>Astra/真实 FT 平均绝对增量比</td><td>22.68 ± 18.30×</td></tr>
+                  <tr><td>Astra 任务先验 mask</td><td>0.9402 ± 0.0018</td><td>99.80 ± 0.06%</td><td>22.68 ± 18.30×</td></tr>
+                  <tr><td>梯度 Graft mask</td><td>0.0331 ± 0.0292</td><td>51.58 ± 1.74%</td><td>0.21 ± 0.07×</td></tr>
+                  <tr><td>Top-k mask</td><td>0.0237 ± 0.0282</td><td>50.81 ± 1.66%</td><td>0.17 ± 0.05×</td></tr>
                 </tbody>
               </table>
             </div>
           </details>
           <div class="note-box">
             <strong>结果</strong>
-            <p>任务先验定位即使事后获得真实 FT 增量，也只保留 0.37 ± 0.50% 的微调收益，接近随机定位的 0.19 ± 0.10%；没有显示可靠的任务相关参数定位能力。Astra 自行规则写入保留 0.95 ± 0.05%，Accuracy 基本停留在预训练水平。高增量方向对齐来自 Astra 选择的通用“向张量均值收缩”规则，并未转化为任务技能。</p>
+            <p>任务先验定位即使事后获得真实 FT 增量，也只保留 0.37 ± 0.50% 的微调收益，接近随机定位的 0.19 ± 0.10%。即使直接使用高质量 mask，梯度 Graft + Astra 写入和 Top-k + Astra 写入也分别只保留 -0.82 ± 3.43% 与 -2.85 ± 3.32%。因此失败同时来自定位和写入；任务先验 mask 上看似很高的方向一致性没有转化成任务技能。</p>
           </div>
-          <p class="small-note">完整提示、策略、 transcript、五个精确预算 mask、逐 seed 指标和 logits 均已保存；每个 seed 的 mask 数量与 16 条评价记录通过审计。冻结策略 SHA-256：<code>fca5a321…63e48</code>。</p>
+          <p class="small-note">完整提示、策略、transcript、五个精确预算 mask、逐 seed 指标和 logits 均已保存；每个 seed 的 mask 数量与 19 条评价记录通过审计。冻结策略 SHA-256：<code>fca5a321…63e48</code>。</p>
         </section>
 
         <section class="content-section readable">
