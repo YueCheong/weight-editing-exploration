@@ -97,8 +97,11 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .visual-entry-label { color: var(--blue); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
 .visual-entry h2 { margin-top: 4px; font-size: 1.25rem; }
 .visual-entry p { max-width: 720px; margin-top: 6px; color: #475467; font-size: 0.88rem; }
+.visual-entry-links { display: flex; flex: 0 0 auto; flex-direction: column; gap: 8px; }
 .visual-entry-link { flex: 0 0 auto; padding: 10px 14px; border-radius: 4px; background: var(--blue); color: #fff; font-size: 0.84rem; font-weight: 700; }
 .visual-entry-link:hover { text-decoration: none; background: #1d4b91; }
+.visual-entry-link.secondary { border: 1px solid #a9c0e2; background: #fff; color: var(--blue); }
+.visual-entry-link.secondary:hover { background: #f8fbff; }
 
 .note-box { margin-top: 22px; padding: 16px 18px; border-left: 3px solid var(--line-dark); background: var(--surface); }
 .note-box strong { font-size: 0.86rem; }

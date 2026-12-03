@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HyperDiffusion 部件编辑 · 2D 目标与真实结果</title>
+  <style>
+    :root{--ink:#182230;--muted:#66758a;--line:#dbe2e9;--paper:#f4f7fa;--blue:#2e72b8;--blue-soft:#eaf3fc;--red:#ed5048;--yellow:#efb92d;--green:#25a967}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;line-height:1.55}button{font:inherit}
+    header{border-bottom:1px solid var(--line);background:#fff}.header-inner,main{width:min(1180px,calc(100% - 40px));margin:auto}.header-inner{padding:29px 0 25px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}h1{margin:5px 0 7px;font-size:clamp(25px,4vw,38px);line-height:1.25;letter-spacing:-.025em}.lead{max-width:850px;margin:0;color:var(--muted);font-size:14px}.nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:15px}.nav a{color:var(--blue);font-size:13px;text-decoration:none}.nav a:hover{text-decoration:underline}
+    main{padding:30px 0 60px}.task-picker{padding:18px;border:1px solid var(--line);background:#fff}.task-picker h2{margin:0 0 12px;font-size:15px}.task-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.task-tabs button{min-height:43px;padding:7px;border:1px solid #c9d5e1;border-radius:5px;background:#fff;color:#3d5268;cursor:pointer;font-size:12px}.task-tabs button:hover{border-color:#70a4d1}.task-tabs button.active{border-color:var(--blue);background:var(--blue-soft);color:#174f83;font-weight:750}
+    .task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:25px 0 15px}.task-head h2{margin:0;font-size:22px}.task-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.open-3d{flex:0 0 auto;padding:9px 13px;border-radius:5px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;text-decoration:none}.open-3d:hover{background:#245f99}
+    .compare-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff}.compare{display:grid;grid-template-columns:82px minmax(280px,1fr) minmax(280px,1fr);min-width:720px}.corner,.column-head,.row-head,.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.column-head{padding:13px 15px;background:#f9fafb}.column-head b{display:block;font-size:14px}.column-head span{display:block;margin-top:2px;color:var(--muted);font-size:11px}.row-head{display:grid;place-items:center;padding:10px;color:#4a6178;font-size:12px;font-weight:800;writing-mode:vertical-rl;letter-spacing:.12em}.corner{background:#f9fafb}.cell{padding:18px;min-width:0}.compare>*:nth-child(3n){border-right:0}.compare>*:nth-last-child(-n+3){border-bottom:0}
+    .canvas-frame{display:grid;place-items:center;min-height:300px;background:#fff}.canvas-frame canvas{display:block;width:min(100%,430px);height:auto;aspect-ratio:1;image-rendering:pixelated}.cell-caption{margin:10px 0 0;color:var(--muted);font-size:11px;text-align:center}
+    .legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);background:#fff;color:#52677d;font-size:12px}.key{display:flex;align-items:center;gap:6px}.swatch{width:12px;height:12px;border-radius:2px}.legend .split{width:1px;background:var(--line)}
+    .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}.metric{padding:13px 14px;border:1px solid var(--line);background:#fff}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:3px;font:750 18px/1.4 ui-monospace,SFMono-Regular,monospace}.metric.pass b{color:var(--green)}.metric.fail b{color:var(--red)}
+    .verdict{margin-top:12px;padding:14px 16px;border-left:4px solid #d29025;background:#fff9ed;color:#5f4c29;font-size:13px}.verdict.fail{border-left-color:var(--red);background:#fff2f1;color:#713731}.method-note{margin:15px 0 0;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.task-tabs{grid-template-columns:repeat(2,1fr)}.task-head{flex-direction:column}.summary{grid-template-columns:1fr 1fr}.header-inner,main{width:min(100% - 28px,1180px)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="eyebrow">Experiment 5 · View-aligned comparison</div>
+      <h1>部件编辑：目标 vs 真实结果</h1>
+      <p class="lead">每一行都是同一个相机方向：左侧显示目标编辑区域，右侧显示网络权重真正改变的占据体素。俯视只和俯视比较，侧视只和侧视比较。</p>
+      <nav class="nav" aria-label="页面导航"><a href="index.html#direction-2">← 返回方向 2</a><a id="top-3d-link" href="hyperdiffusion-part-edit-3d.html">打开交互式 3D</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="task-picker" aria-labelledby="task-picker-title">
+      <h2 id="task-picker-title">选择部件任务</h2>
+      <div id="task-tabs" class="task-tabs"></div>
+    </section>
+
+    <div class="task-head">
+      <div><h2 id="task-title"></h2><p id="task-prompt"></p></div>
+      <a id="task-3d-link" class="open-3d" href="hyperdiffusion-part-edit-3d.html">在 3D 中查看此任务 →</a>
+    </div>
+
+    <section class="compare-wrap" aria-label="目标编辑与真实编辑的同视角对比">
+      <div class="compare">
+        <div class="corner"></div>
+        <div class="column-head"><b>目标编辑</b><span>原始形状 + 指定的删除/新增区域</span></div>
+        <div class="column-head"><b>真实编辑</b><span>原始与编辑后 occupancy 的实际差分</span></div>
+
+        <div class="row-head">俯视 TOP</div>
+        <div class="cell"><div class="canvas-frame"><canvas id="target-top"></canvas></div><p class="cell-caption">目标区域 · 俯视</p></div>
+        <div class="cell"><div class="canvas-frame"><canvas id="result-top"></canvas></div><p class="cell-caption">真实改变 · 俯视</p></div>
+
+        <div class="row-head">侧视 SIDE</div>
+        <div class="cell"><div class="canvas-frame"><canvas id="target-side"></canvas></div><p class="cell-caption">目标区域 · 侧视</p></div>
+        <div class="cell"><div class="canvas-frame"><canvas id="result-side"></canvas></div><p class="cell-caption">真实改变 · 侧视</p></div>
+      </div>
+    </section>
+
+    <div class="legend" aria-label="颜色说明">
+      <span class="key"><i class="swatch" style="background:#6e9fd5"></i>目标图：原始形状</span>
+      <span class="key"><i class="swatch" style="background:#ed5048"></i>目标删除 / 真实移除</span>
+      <span class="key"><i class="swatch" style="background:#efb92d"></i>目标新增</span>
+      <span class="split"></span>
+      <span class="key"><i class="swatch" style="background:#aeb8c4"></i>结果图：保持占据</span>
+      <span class="key"><i class="swatch" style="background:#25a967"></i>真实新增</span>
+    </div>
+
+    <section class="summary" aria-label="代表实例指标">
+      <div class="metric"><span id="achievement-label">目标完成率</span><b id="achievement"></b></div>
+      <div class="metric"><span>保护区翻转</span><b id="protect"></b></div>
+      <div class="metric"><span>禁止区泄漏</span><b id="leak"></b></div>
+      <div id="success-card" class="metric"><span>本实例全条件</span><b id="success"></b></div>
+    </section>
+    <p id="verdict" class="verdict"></p>
+    <p class="method-note">真实结果来自代表留出 MLP（<span id="shape-id"></span>）的 12-neuron sparse ridge 输出层编辑，不是人工绘制的理想结果。图像由同一 56³ 采样网格生成；上方数值沿用已注册 40³ 评估。</p>
+  </main>
+
+  <script src="part-edit-data.js"></script>
+  <script>
+    const data=window.PART_EDIT_DATA,taskTabs=document.getElementById('task-tabs');
+    const targetColors=['#ffffff','#6e9fd5','#ed5048','#efb92d'];
+    const resultColors=['#ffffff','#aeb8c4','#ed5048','#25a967'];
+    let taskIndex=0;
+    function pct(value){return `${(100*value).toFixed(1)}%`}
+    function decode(encoded){const output=new Uint8Array(data.resolution*data.resolution);let cursor=0;for(let i=0;i<encoded.length;i+=2){output.fill(encoded[i],cursor,cursor+encoded[i+1]);cursor+=encoded[i+1]}return output}
+    function drawMap(id,encoded,colors){const canvas=document.getElementById(id),size=data.resolution;canvas.width=size;canvas.height=size;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;const values=decode(encoded);for(let y=0;y<size;y++)for(let x=0;x<size;x++){ctx.fillStyle=colors[values[y*size+x]];ctx.fillRect(x,y,1,1)}}
+    function selectTask(index,updateHash=true){
+      taskIndex=index;const item=data.tasks[index],m=item.metrics;
+      [...taskTabs.children].forEach((button,i)=>button.classList.toggle('active',i===index));
+      document.getElementById('task-title').textContent=item.title;document.getElementById('task-prompt').textContent=item.prompt;
+      ['top','side'].forEach(view=>{drawMap(`target-${view}`,item.projections[view].target,targetColors);drawMap(`result-${view}`,item.projections[view].result,resultColors)});
+      document.getElementById('achievement-label').textContent=item.operation==='delete'?'目标删除完成率':'允许新增区填充率';
+      document.getElementById('achievement').textContent=pct(m.achievement);document.getElementById('protect').textContent=pct(m.protect);document.getElementById('leak').textContent=pct(m.leak);
+      document.getElementById('success').textContent=m.success?'通过':'未通过';document.getElementById('success-card').className=`metric ${m.success?'pass':'fail'}`;
+      const result=item.operation==='delete'?`真实编辑完成了 ${pct(m.achievement)} 的目标删除，同时有 ${pct(m.protect)} 的保护区发生翻转。`:`真实编辑仅填充了 ${pct(m.achievement)} 的目标新增区；图中若几乎看不到绿色，表示新增确实没有发生。`;
+      document.getElementById('verdict').textContent=`${result} 该代表实例${m.success?'通过':'未通过'}预先注册的全部条件。`;
+      document.getElementById('verdict').className=`verdict ${m.success?'':'fail'}`;
+      const href=`hyperdiffusion-part-edit-3d.html#${item.key}`;document.getElementById('task-3d-link').href=href;document.getElementById('top-3d-link').href=href;
+      if(updateHash)history.replaceState(null,'',`#${item.key}`);
+    }
+    data.tasks.forEach((item,index)=>{const button=document.createElement('button');button.type='button';button.textContent=item.title;button.addEventListener('click',()=>selectTask(index));taskTabs.appendChild(button)});
+    document.getElementById('shape-id').textContent=data.shapeId;
+    const requested=location.hash.slice(1),requestedIndex=data.tasks.findIndex(item=>item.key===requested);selectTask(requestedIndex>=0?requestedIndex:0,false);
+  </script>
+</body>
+</html>
