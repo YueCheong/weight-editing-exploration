@@ -465,76 +465,80 @@
         <header class="detail-heading">
           <div class="detail-number">方向 4</div>
           <h1>用 Grafting 定位微调模型中的任务技能</h1>
-          <p>在预训练模型与任务微调模型之间选择极小的参数子集，只把这些位置的微调值 graft 到预训练模型上，检验它们是否承载了主要任务能力。</p>
-          <span class="status status-next">当前状态：环境与数据就绪，本地复现待运行</span>
+          <p>复现原论文 Table 2 的完整任务矩阵，并比较梯度 Graft、GPT-6 Astra 静态定位、最大更新与随机选择。</p>
+          <span class="status status-pending">当前状态：实验进行中（5/125 个模型对；0/25 个设置完成 5 seeds）</span>
         </header>
 
         <section class="content-section readable">
-          <h2>Motivation</h2>
-          <p>微调能让语言模型快速获得下游任务能力，但新增技能究竟位于哪些参数中并不清楚。Grafting 把预训练参数记为 θ<sub>pre</sub>、微调参数记为 θ<sub>ft</sub>，学习稀疏 mask <em>m</em>，构造 θ<sub>graft</sub> = θ<sub>pre</sub> + <em>m</em> ⊙ (θ<sub>ft</sub> − θ<sub>pre</sub>)。若极小的 mask 仍保留大部分性能，就得到任务技能的参数级定位。</p>
+          <h2>研究问题</h2>
+          <p>令 θ<sub>pre</sub> 为预训练权重、θ<sub>ft</sub> 为微调权重。所有稀疏方法只选择已有更新，构造 θ<sub>edit</sub> = θ<sub>pre</sub> + <em>m</em> ⊙ (θ<sub>ft</sub> − θ<sub>pre</sub>)；不生成或缩放新的参数值。每个静态方法严格使用同一模型对中原版 Graft 的实际参数预算。</p>
           <div class="note-box">
-            <strong>研究边界</strong>
-            <p>原方法使用下游数据和梯度优化 mask；它不重新训练被选中的参数值，但也不是零样本或无优化的权重编辑。编辑值来自已有微调模型，核心问题是“选择哪些参数”，而不是生成新的参数值。</p>
+            <strong>Astra 是否属于 zero-shot 编辑？</strong>
+            <p>在本实验定义下属于 <em>zero-shot mask selection</em>：每个模型对使用独立会话，只读取源码/配置、任务说明、微调前后权重的静态统计和精确预算；不读取任务样本、预测、梯度、原版 mask 或任何评价反馈。但整个流程仍依赖已存在的微调模型，因此不是“无需任务微调”的数据无关编辑。</p>
           </div>
         </section>
 
         <section class="content-section">
-          <h2>本地复现设置</h2>
+          <h2>完整实验设置</h2>
           <dl class="definition-grid">
-            <div><dt>代码</dt><dd>官方仓库，commit 76f4aa8</dd></div>
-            <div><dt>模型</dt><dd>本地 RoBERTa-base</dd></div>
-            <div><dt>任务</dt><dd>SST-2，prompt-based，16-shot，seed 0</dd></div>
-            <div><dt>Fine-tune</dt><dd>batch size 2，lr 1e-3，1000 steps</dd></div>
-            <div><dt>软件环境</dt><dd>PyTorch 2.1.2 + CUDA 12.1；Transformers 3.4.0</dd></div>
-            <div><dt>已验证</dt><dd>依赖、数据路径与 CPU forward 正常</dd></div>
+            <div><dt>模型</dt><dd>RoBERTa-base，prompt-based fine-tuning</dd></div>
+            <div><dt>范围</dt><dd>13 个任务的 64-shot；除 TREC 外 12 个任务的 4096-shot</dd></div>
+            <div><dt>重复</dt><dd>数据种子 13 / 21 / 42 / 87 / 100，共 125 个模型对</dd></div>
+            <div><dt>微调</dt><dd>SGD；batch {2,4,8} × lr {1e-2,5e-3,1e-3}，按验证集选优</dd></div>
+            <div><dt>Graft</dt><dd>top-1e-5 初始化，100 steps，lr 1e7，区域 ≤ 0.01%</dd></div>
+            <div><dt>指标</dt><dd>Accuracy；MRPC/QQP 为 F1；另记录 ECE、Agreement 与保留率</dd></div>
           </dl>
-          <p class="small-note">当前执行环境未暴露 CUDA，因此 GPU 正式训练仍需在可见 GPU 的终端中运行。SST-2 16-shot 切分和本地基础模型已经准备完成。</p>
+          <p class="small-note">shot 按论文定义为每类样本上限。原始数据不足 4096 的类别使用全部可用样本，并从训练源保留确定性验证子集；测试集从未用于调参。</p>
         </section>
 
         <section class="content-section">
           <div class="section-title">
-            <h2>实验计划与状态</h2>
-            <p>顺序依赖为 fine-tune → 学习 graft mask → 独立评价。</p>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table experiment-map">
-              <thead><tr><th>阶段</th><th>实验内容</th><th>需要产物</th><th>状态</th></tr></thead>
-              <tbody>
-                <tr><td>0<br><span>部署检查</span></td><td>加载本地 RoBERTa-base、SST-2 16-shot，并执行前向计算</td><td>依赖版本、数据路径、forward loss</td><td><span class="status status-done">CPU 验证完成</span></td></tr>
-                <tr><td>1<br><span>任务微调</span></td><td>按仓库默认 SST-2 prompt 配置微调 RoBERTa-base</td><td>微调 checkpoint、验证与测试指标</td><td><span class="status status-pending">待运行</span></td></tr>
-                <tr><td>2<br><span>Graft 定位</span></td><td>冻结预训练与微调参数，只优化稀疏 graft mask</td><td>mask、参数占比、grafted checkpoint</td><td><span class="status status-pending">依赖阶段 1</span></td></tr>
-                <tr><td>3<br><span>结果评价</span></td><td>比较 Pretrained、Fine-tuned 与 Grafted 模型</td><td>准确率、性能保留率、校准与成本</td><td><span class="status status-pending">依赖阶段 2</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="content-section">
-          <div class="section-title">
-            <h2>Results</h2>
-            <p>下列数值是原论文作者报告，不是当前机器上的复现结果。</p>
+            <h2>已完成结果（滚动更新）</h2>
+            <p>最近更新：2026-12-03 01:53 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>考察问题</th><th>原论文结果</th><th>本地验证状态</th></tr></thead>
+              <thead><tr><th>任务</th><th>Shot</th><th>指标</th><th>N</th><th>完整微调</th><th>梯度 Graft</th><th>Astra 静态</th><th>最大更新</th><th>随机</th><th>Mask</th></tr></thead>
               <tbody>
-                <tr><td>技能是否稀疏定位</td><td>约 0.01% 的模型参数可保留超过 95% 的微调性能</td><td><span class="status status-pending">待复现</span></td></tr>
-                <tr><td>分布内校准</td><td>相对普通微调，校准误差下降 40–90%</td><td><span class="status status-pending">待复现</span></td></tr>
-                <tr><td>分布外预测</td><td>论文报告 Grafted 模型的 OOD 预测质量改善</td><td><span class="status status-pending">待复现</span></td></tr>
-                <tr><td>多任务技能重叠</td><td>不同任务的稀疏区域近乎不相交；重叠可作为任务相似度信号</td><td><span class="status status-pending">单任务闭环后再做</span></td></tr>
+                <tr><td>SST-2</td><td>64</td><td>ACCURACY</td><td>4/5</td><td>90.05 ± 0.63</td><td>89.28 ± 0.43</td><td>89.13 ± 0.47</td><td>89.74 ± 0.20</td><td>77.77 ± 0.01</td><td>2124</td></tr>
+                <tr><td>SST-2</td><td>4096</td><td>ACCURACY</td><td>1/5</td><td>92.55</td><td>92.20</td><td>90.37</td><td>90.37</td><td>77.80</td><td>2413</td></tr>
               </tbody>
             </table>
           </div>
+        </section>
 
+        <section class="content-section">
+          <div class="section-title">
+            <h2>已完成模型对汇总</h2>
+            <p>以下对当前 5 个已完成模型对等权平均；“达到 95% FT”按每个模型对的主分数判断，并非最终 25 设置汇总。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>微调收益保留率</th><th>达到 95% FT</th></tr></thead>
+              <tbody>
+                <tr><td>梯度 Graft</td><td>89.86</td><td>-0.69</td><td>6.44</td><td>96.06</td><td>0.947</td><td>5/5</td></tr>
+                <tr><td>GPT-6 Astra 静态定位</td><td>89.38</td><td>-1.17</td><td>8.20</td><td>94.89</td><td>0.912</td><td>5/5</td></tr>
+                <tr><td>最大更新</td><td>89.86</td><td>-0.69</td><td>7.99</td><td>96.51</td><td>0.952</td><td>5/5</td></tr>
+                <tr><td>均匀随机</td><td>77.78</td><td>-12.77</td><td>5.40</td><td>79.29</td><td>0.002</td><td>0/5</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="note-box">
-            <strong>当前没有本地性能数字</strong>
-            <p><code>log_files</code> 与 <code>ckpt_paths</code> 仍为空；因此暂不展示 SST-2 accuracy、graft 参数比例或性能保留率。页面将在正式 checkpoint、mask 和日志生成后补充本地结果。</p>
+            <strong>阶段性静态定位表现</strong>
+            <p>Astra 在 2/5 个比较单元中不低于“最大更新”，在 1/5 个比较单元中不低于使用任务数据和梯度的原版 Graft。样本仍在累积，暂不作为完整 Table 2 结论。</p>
           </div>
         </section>
 
+        <section class="content-section readable">
+          <h2>完整性与可复现性</h2>
+          <p>当前页面仅纳入已生成完整 evaluation.json 的 5 个模型对；当前另有 1 个失败单元等待自动重试。125/125 后执行最终数量与 SHA-256 审计。</p>
+          <p>每个模型对保留 checkpoint、稀疏 mask、撤销更新的反向消融、逐次预测、LLM 隔离会话和机器可读 JSON。页面在监督进程检测到新模型对完成后自动重新生成、提交并推送。</p>
+          <p>方法来源：<a href="https://proceedings.mlr.press/v202/panigrahi23a/panigrahi23a.pdf">原论文与 Table 2</a>；<a href="https://github.com/abhishekpanigrahi1996/Skill-Localization-by-grafting">官方实现</a>。</p>
+        </section>
+
         <section class="content-section conclusion">
-          <h2>当前判断与下一步</h2>
-          <p>Grafting 与 Weight Editing 的关系清晰：它把稠密微调差分压缩成可解释的稀疏参数选择，但本地证据目前只到部署验证。下一步应先在 GPU 上完成 SST-2 微调，更新 graft 脚本中的 checkpoint 路径并训练 mask，再用独立测试集报告参数占比与性能保留率；在基线闭环之前，不应扩展到 LLM 引导的 graft 选择。</p>
+          <h2>当前判断</h2>
+          <p>梯度 Graft 回答“使用任务数据优化后，技能能否压缩到极少参数”；Astra 静态定位回答更严格的问题——仅从权重变化结构与任务语义出发，能否一次性找到同预算的关键更新。当前页面展示阶段性证据，完整结论将在 125 个模型对全部完成并通过审计后给出。</p>
         </section>
       </div>
     </section>
