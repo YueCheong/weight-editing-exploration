@@ -574,7 +574,7 @@
           <div class="detail-number">方向 4</div>
           <h1>用 Grafting 定位微调模型中的任务技能</h1>
           <p>复现原论文 Table 2 的完整任务矩阵，并比较梯度 Graft、GPT-6 Astra 静态定位、Top-k 与随机选择。</p>
-          <span class="status status-pending">当前状态：实验进行中（10/125 个模型对；0/25 个设置完成 5 seeds）</span>
+          <span class="status status-pending">当前状态：实验进行中（11/125 个模型对；0/25 个设置完成 5 seeds）</span>
         </header>
 
         <section class="content-section readable">
@@ -609,31 +609,31 @@
         <section class="content-section">
           <div class="section-title">
             <h2>已完成模型对汇总</h2>
-            <p>以下对当前 10 个已完成模型对等权平均；“达到 95% FT”按每个模型对的主分数判断，并非最终 25 设置汇总。</p>
+            <p>以下对当前 11 个已完成模型对等权平均；“达到 95% FT”按每个模型对的主分数判断，并非最终 25 设置汇总。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>微调收益保留率</th><th>达到 95% FT</th></tr></thead>
               <tbody>
-                <tr><td>预训练模型</td><td>78.15</td><td>-12.99</td><td>5.83</td><td>79.24</td><td>—</td><td>0/10</td></tr>
-                <tr><td>完整微调</td><td>91.14</td><td>+0.00</td><td>8.36</td><td>100.00</td><td>100.00%</td><td>10/10</td></tr>
-                <tr><td>梯度 Graft</td><td>90.47</td><td>-0.67</td><td>5.35</td><td>95.78</td><td>95.04%</td><td>10/10</td></tr>
-                <tr><td>GPT-6 Astra 静态定位</td><td>89.70</td><td>-1.45</td><td>8.12</td><td>94.38</td><td>90.07%</td><td>10/10</td></tr>
-                <tr><td>Top-k</td><td>89.65</td><td>-1.49</td><td>7.53</td><td>95.04</td><td>90.28%</td><td>9/10</td></tr>
-                <tr><td>均匀随机</td><td>78.17</td><td>-12.97</td><td>5.86</td><td>79.26</td><td>0.11%</td><td>0/10</td></tr>
+                <tr><td>预训练模型</td><td>78.30</td><td>-12.69</td><td>6.00</td><td>79.61</td><td>—</td><td>0/11</td></tr>
+                <tr><td>完整微调</td><td>90.98</td><td>+0.00</td><td>8.53</td><td>100.00</td><td>100.00%</td><td>11/11</td></tr>
+                <tr><td>梯度 Graft</td><td>90.37</td><td>-0.62</td><td>5.63</td><td>95.75</td><td>95.40%</td><td>11/11</td></tr>
+                <tr><td>GPT-6 Astra 静态定位</td><td>89.71</td><td>-1.28</td><td>8.22</td><td>94.55</td><td>91.35%</td><td>11/11</td></tr>
+                <tr><td>Top-k</td><td>89.65</td><td>-1.33</td><td>7.70</td><td>95.20</td><td>91.35%</td><td>10/11</td></tr>
+                <tr><td>均匀随机</td><td>78.31</td><td>-12.67</td><td>6.03</td><td>79.63</td><td>0.10%</td><td>0/11</td></tr>
               </tbody>
             </table>
           </div>
           <div class="note-box">
             <strong>阶段性静态定位表现</strong>
-            <p>Astra 在 6/10 个比较单元中不低于 Top-k，在 3/10 个比较单元中不低于使用任务数据和梯度的原版 Graft。样本仍在累积，暂不作为完整 Table 2 结论。</p>
+            <p>Astra 在 7/11 个比较单元中不低于 Top-k，在 4/11 个比较单元中不低于使用任务数据和梯度的原版 Graft。样本仍在累积，暂不作为完整 Table 2 结论。</p>
           </div>
         </section>
 
         <section class="content-section">
           <div class="section-title">
             <h2>已完成结果（滚动更新）</h2>
-            <p>最近更新：2026-12-03 06:22 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
+            <p>最近更新：2026-12-03 06:44 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
           </div>
           <div class="result-setting-list">
               <details class="result-setting" open>
@@ -701,13 +701,13 @@
               </div>
             </details>
               <details class="result-setting" open>
-              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 2/5 seeds</span></summary>
+              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 3/5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
                   <table class="data-table result-method-table">
                     <thead><tr><th>方法</th><th>Mask 大小</th><th>ACCURACY ↑</th><th>ECE ↓</th><th>Agreement ↑</th><th>微调收益保留率（%）↑</th></tr></thead>
-                    <tbody><tr><td>预训练模型</td><td>—</td><td>79.75 ± 0.00</td><td>7.68 ± 0.00</td><td>81.03 ± 1.73</td><td>—</td></tr><tr><td>完整微调</td><td>全部可编辑参数</td><td>90.18 ± 0.60</td><td>9.17 ± 0.90</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft</td><td>2042</td><td>89.88 ± 0.81</td><td>6.38 ± 0.22</td><td>94.90 ± 1.06</td><td>97.06 ± 2.20</td></tr><tr><td>GPT-6 Astra 静态定位</td><td>2042</td><td>90.45 ± 0.14</td><td>7.86 ± 0.53</td><td>95.03 ± 0.74</td><td>102.77 ± 4.57</td></tr><tr><td>Top-k</td><td>2042</td><td>90.47 ± 0.46</td><td>7.72 ± 0.36</td><td>95.65 ± 0.42</td><td>103.18 ± 10.36</td></tr><tr><td>均匀随机</td><td>2042</td><td>79.71 ± 0.05</td><td>7.69 ± 0.04</td><td>80.99 ± 1.78</td><td>-0.37 ± 0.46</td></tr></tbody>
+                    <tbody><tr><td>预训练模型</td><td>—</td><td>79.75 ± 0.00</td><td>7.68 ± 0.00</td><td>81.77 ± 1.78</td><td>—</td></tr><tr><td>完整微调</td><td>全部可编辑参数</td><td>89.92 ± 0.62</td><td>9.53 ± 0.89</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft</td><td>2249</td><td>89.68 ± 0.66</td><td>7.04 ± 1.14</td><td>95.10 ± 0.83</td><td>97.69 ± 1.91</td></tr><tr><td>GPT-6 Astra 静态定位</td><td>2249</td><td>90.23 ± 0.39</td><td>8.32 ± 0.89</td><td>95.42 ± 0.86</td><td>103.23 ± 3.33</td></tr><tr><td>Top-k</td><td>2249</td><td>90.18 ± 0.60</td><td>8.30 ± 1.04</td><td>96.03 ± 0.73</td><td>102.81 ± 7.35</td></tr><tr><td>均匀随机</td><td>2249</td><td>79.73 ± 0.04</td><td>7.68 ± 0.03</td><td>81.74 ± 1.81</td><td>-0.25 ± 0.39</td></tr></tbody>
                   </table>
                 </div>
                 <details class="result-subdetails">
@@ -716,17 +716,17 @@
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead><tr><th>方法</th><th>ACCURACY ↑</th><th>ECE ↓</th><th>Agreement ↑</th><th>微调收益保留率（%）↑</th></tr></thead>
-                      <tbody><tr><td>撤销梯度 Graft 所选更新</td><td>88.62 ± 0.53</td><td>10.11 ± 0.18</td><td>92.25 ± 0.42</td><td>85.42 ± 10.01</td></tr><tr><td>撤销 Astra 所选更新</td><td>90.47 ± 0.67</td><td>7.82 ± 0.12</td><td>95.70 ± 0.14</td><td>103.24 ± 12.40</td></tr><tr><td>撤销 Top-k 所选更新</td><td>90.85 ± 0.14</td><td>7.36 ± 0.34</td><td>95.62 ± 1.03</td><td>106.69 ± 7.51</td></tr><tr><td>撤销随机所选更新</td><td>90.17 ± 0.60</td><td>9.18 ± 0.90</td><td>99.99 ± 0.00</td><td>99.93 ± 0.03</td></tr></tbody>
+                      <tbody><tr><td>撤销梯度 Graft 所选更新</td><td>88.30 ± 0.68</td><td>10.51 ± 0.71</td><td>92.62 ± 0.70</td><td>84.24 ± 7.37</td></tr><tr><td>撤销 Astra 所选更新</td><td>90.12 ± 0.78</td><td>8.22 ± 0.69</td><td>95.80 ± 0.20</td><td>102.16 ± 8.96</td></tr><tr><td>撤销 Top-k 所选更新</td><td>90.48 ± 0.64</td><td>7.76 ± 0.73</td><td>95.67 ± 0.73</td><td>105.67 ± 5.60</td></tr><tr><td>撤销随机所选更新</td><td>89.91 ± 0.62</td><td>9.53 ± 0.88</td><td>99.99 ± 0.00</td><td>99.92 ± 0.03</td></tr></tbody>
                     </table>
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（2 个已完成 seed）</summary>
+                  <summary>逐模型对（3 个已完成 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead><tr><th>Seed</th><th>预算</th><th>预训练</th><th>完整微调</th><th>梯度 Graft</th><th>Astra</th><th>Top-k</th><th>随机</th></tr></thead>
-                      <tbody><tr><td>21</td><td>2198</td><td>79.75 / 7.68 / 82.25</td><td>90.60 / 8.53 / 100.00</td><td>90.45 / 6.23 / 95.65</td><td>90.55 / 7.48 / 95.55</td><td>90.15 / 7.97 / 95.95</td><td>79.75 / 7.66 / 82.25</td></tr><tr><td>87</td><td>1887</td><td>79.75 / 7.68 / 79.80</td><td>89.75 / 9.81 / 100.00</td><td>89.30 / 6.54 / 94.15</td><td>90.35 / 8.23 / 94.50</td><td>90.80 / 7.46 / 95.35</td><td>79.68 / 7.71 / 79.73</td></tr></tbody>
+                      <tbody><tr><td>13</td><td>2663</td><td>79.75 / 7.68 / 83.25</td><td>89.40 / 10.24 / 100.00</td><td>89.30 / 8.35 / 95.50</td><td>89.80 / 9.26 / 96.20</td><td>89.60 / 9.47 / 96.80</td><td>79.75 / 7.67 / 83.25</td></tr><tr><td>21</td><td>2198</td><td>79.75 / 7.68 / 82.25</td><td>90.60 / 8.53 / 100.00</td><td>90.45 / 6.23 / 95.65</td><td>90.55 / 7.48 / 95.55</td><td>90.15 / 7.97 / 95.95</td><td>79.75 / 7.66 / 82.25</td></tr><tr><td>87</td><td>1887</td><td>79.75 / 7.68 / 79.80</td><td>89.75 / 9.81 / 100.00</td><td>89.30 / 6.54 / 94.15</td><td>90.35 / 8.23 / 94.50</td><td>90.80 / 7.46 / 95.35</td><td>79.68 / 7.71 / 79.73</td></tr></tbody>
                     </table>
                   </div>
                 </details>
@@ -735,9 +735,47 @@
           </div>
         </section>
 
+        <section class="content-section">
+          <div class="section-title">
+            <h2>追加消融：完全不提供微调后权重</h2>
+            <p>SST-2 · 64-shot，5 个数据种子；Astra 的单一策略在任何评价前冻结并跨 seed 复用。</p>
+          </div>
+          <div class="note-box">
+            <strong>定位与写入分开测</strong>
+            <p><b>任务先验定位 + 真实 FT 增量</b>：Astra 只看任务、结构和 W<sub>pre</sub> 汇总统计来冻结 mask，评测器事后填入真实增量，单独检验位置。<b>任务先验定位 + Astra 规则写入</b>：位置和值都由同一无 W<sub>ft</sub> 会话确定，检验完整 zero-shot 写入。两者均无任务样本、预测、梯度、原版 mask 或评价反馈。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table result-method-table">
+              <thead><tr><th>方法</th><th>Accuracy ↑</th><th>ECE ↓</th><th>与完整 FT 一致率 ↑</th><th>微调收益保留率（%）↑</th></tr></thead>
+              <tbody><tr><td>预训练模型</td><td>77.75 ± 0.00</td><td>5.37 ± 0.00</td><td>79.43 ± 0.92</td><td>—</td></tr><tr><td>完整微调</td><td>89.89 ± 0.66</td><td>9.54 ± 0.41</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft + 真实 FT 增量</td><td>89.22 ± 0.40</td><td>7.49 ± 0.78</td><td>96.22 ± 0.93</td><td>94.72 ± 5.63</td></tr><tr><td>Top-k + 真实 FT 增量</td><td>89.77 ± 0.19</td><td>8.24 ± 0.71</td><td>96.95 ± 0.58</td><td>99.30 ± 5.79</td></tr><tr><td>Astra 任务先验定位 + 真实 FT 增量</td><td>77.80 ± 0.06</td><td>5.42 ± 0.06</td><td>79.47 ± 0.97</td><td>0.37 ± 0.50</td></tr><tr><td>Astra 任务先验定位 + Astra 规则写入</td><td>77.87 ± 0.00</td><td>5.49 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05</td></tr><tr><td>均匀随机定位 + 真实 FT 增量</td><td>77.78 ± 0.01</td><td>5.40 ± 0.01</td><td>79.45 ± 0.92</td><td>0.19 ± 0.10</td></tr></tbody>
+            </table>
+          </div>
+          <details class="result-subdetails">
+            <summary>定位与写入诊断</summary>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>诊断</th><th>5 seeds 均值 ± 标准差</th></tr></thead>
+                <tbody>
+                  <tr><td>任务先验 mask 与梯度 Graft 重合率</td><td>0.0000 ± 0.0000%</td></tr>
+                  <tr><td>任务先验 mask 与 Top-k 重合率</td><td>0.0000 ± 0.0000%</td></tr>
+                  <tr><td>相同预算下随机期望重合率</td><td>0.0027 ± 0.0008%</td></tr>
+                  <tr><td>Astra 写入与真实 FT 增量余弦相似度</td><td>0.9402 ± 0.0018</td></tr>
+                  <tr><td>Astra 写入与真实 FT 增量符号一致率</td><td>99.80 ± 0.06%</td></tr>
+                  <tr><td>Astra/真实 FT 平均绝对增量比</td><td>22.68 ± 18.30×</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <div class="note-box">
+            <strong>结果</strong>
+            <p>任务先验定位即使事后获得真实 FT 增量，也只保留 0.37 ± 0.50% 的微调收益，接近随机定位的 0.19 ± 0.10%；没有显示可靠的任务相关参数定位能力。Astra 自行规则写入保留 0.95 ± 0.05%，Accuracy 基本停留在预训练水平。高增量方向对齐来自 Astra 选择的通用“向张量均值收缩”规则，并未转化为任务技能。</p>
+          </div>
+          <p class="small-note">完整提示、策略、 transcript、五个精确预算 mask、逐 seed 指标和 logits 均已保存；每个 seed 的 mask 数量与 16 条评价记录通过审计。冻结策略 SHA-256：<code>fca5a321…63e48</code>。</p>
+        </section>
+
         <section class="content-section readable">
           <h2>完整性与可复现性</h2>
-          <p>当前页面仅纳入已生成完整 evaluation.json 的 10 个模型对；当前另有 2 个失败单元等待自动重试。125/125 后执行最终数量与 SHA-256 审计。</p>
+          <p>当前页面仅纳入已生成完整 evaluation.json 的 11 个模型对；当前另有 2 个失败单元等待自动重试。125/125 后执行最终数量与 SHA-256 审计。</p>
           <p>每个模型对保留 checkpoint、稀疏 mask、撤销更新的反向消融、逐次预测、LLM 隔离会话和机器可读 JSON。页面在监督进程检测到新模型对完成后自动重新生成、提交并推送。</p>
           <p>方法来源：<a href="https://proceedings.mlr.press/v202/panigrahi23a/panigrahi23a.pdf">原论文与 Table 2</a>；<a href="https://github.com/abhishekpanigrahi1996/Skill-Localization-by-grafting">官方实现</a>。</p>
         </section>
