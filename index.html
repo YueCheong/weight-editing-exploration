@@ -617,7 +617,7 @@
           <div class="detail-number">方向 4</div>
           <h1>用 Grafting 定位微调模型中的任务技能</h1>
           <p>复现原论文 Table 2 的完整任务矩阵，并比较梯度 Graft、GPT-6 Astra 静态定位、Top-k 与随机选择。</p>
-          <span class="status status-pending">当前状态：实验进行中（13/125 个模型对；0/25 个设置完成 5 seeds）</span>
+          <span class="status status-pending">当前状态：实验进行中（14/125 个模型对；1/25 个设置完成 5 seeds）</span>
         </header>
 
         <section class="content-section readable">
@@ -652,31 +652,31 @@
         <section class="content-section">
           <div class="section-title">
             <h2>已完成模型对汇总</h2>
-            <p>以下对当前 13 个已完成模型对等权平均；“达到 95% FT”按每个模型对的主分数判断，并非最终 25 设置汇总。</p>
+            <p>以下对当前 14 个已完成模型对等权平均；“达到 95% FT”按每个模型对的主分数判断，并非最终 25 设置汇总。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>微调收益保留率</th><th>达到 95% FT</th></tr></thead>
               <tbody>
-                <tr><td>预训练模型</td><td>78.52</td><td>-12.46</td><td>6.26</td><td>80.20</td><td>—</td><td>0/13</td></tr>
-                <tr><td>完整微调</td><td>90.98</td><td>+0.00</td><td>8.44</td><td>100.00</td><td>100.00%</td><td>13/13</td></tr>
-                <tr><td>梯度 Graft</td><td>90.34</td><td>-0.64</td><td>5.50</td><td>95.88</td><td>95.01%</td><td>13/13</td></tr>
-                <tr><td>GPT-6 Astra 静态定位</td><td>89.69</td><td>-1.29</td><td>7.94</td><td>94.60</td><td>90.75%</td><td>13/13</td></tr>
-                <tr><td>Top-k</td><td>89.72</td><td>-1.27</td><td>7.52</td><td>95.35</td><td>91.39%</td><td>12/13</td></tr>
-                <tr><td>均匀随机</td><td>78.53</td><td>-12.45</td><td>6.28</td><td>80.22</td><td>0.06%</td><td>0/13</td></tr>
+                <tr><td>预训练模型</td><td>78.61</td><td>-12.30</td><td>6.36</td><td>80.48</td><td>—</td><td>0/14</td></tr>
+                <tr><td>完整微调</td><td>90.91</td><td>+0.00</td><td>8.17</td><td>100.00</td><td>100.00%</td><td>14/14</td></tr>
+                <tr><td>梯度 Graft</td><td>90.25</td><td>-0.66</td><td>5.30</td><td>96.08</td><td>94.70%</td><td>14/14</td></tr>
+                <tr><td>GPT-6 Astra 静态定位</td><td>89.60</td><td>-1.31</td><td>7.65</td><td>94.71</td><td>90.36%</td><td>14/14</td></tr>
+                <tr><td>Top-k</td><td>89.65</td><td>-1.26</td><td>7.24</td><td>95.45</td><td>91.17%</td><td>13/14</td></tr>
+                <tr><td>均匀随机</td><td>78.62</td><td>-12.29</td><td>6.38</td><td>80.49</td><td>0.06%</td><td>0/14</td></tr>
               </tbody>
             </table>
           </div>
           <div class="note-box">
             <strong>阶段性静态定位表现</strong>
-            <p>Astra 在 7/13 个比较单元中不低于 Top-k，在 5/13 个比较单元中不低于使用任务数据和梯度的原版 Graft。样本仍在累积，暂不作为完整 Table 2 结论。</p>
+            <p>Astra 在 7/14 个比较单元中不低于 Top-k，在 5/14 个比较单元中不低于使用任务数据和梯度的原版 Graft。样本仍在累积，暂不作为完整 Table 2 结论。</p>
           </div>
         </section>
 
         <section class="content-section">
           <div class="section-title">
             <h2>已完成结果（滚动更新）</h2>
-            <p>最近更新：2026-12-03 07:05 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
+            <p>最近更新：2026-12-03 07:28 EST。N 表示当前已完成的数据种子数；N≥2 时报告均值 ± 样本标准差。未达到 5/5 的数值是阶段性结果，后续会变化。</p>
           </div>
           <div class="result-setting-list">
               <details class="result-setting" open>
@@ -744,13 +744,13 @@
               </div>
             </details>
               <details class="result-setting" open>
-              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 4/5 seeds</span></summary>
+              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 5/5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
                   <table class="data-table result-method-table">
                     <thead><tr><th>方法</th><th>Mask 大小</th><th>ACCURACY ↑</th><th>ECE ↓</th><th>Agreement ↑</th><th>微调收益保留率（%）↑</th></tr></thead>
-                    <tbody><tr><td>预训练模型</td><td>—</td><td>79.75 ± 0.00</td><td>7.68 ± 0.00</td><td>82.29 ± 1.78</td><td>—</td></tr><tr><td>完整微调</td><td>全部可编辑参数</td><td>90.06 ± 0.58</td><td>9.11 ± 1.10</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft</td><td>1902</td><td>89.56 ± 0.59</td><td>6.33 ± 1.69</td><td>95.50 ± 1.05</td><td>95.25 ± 5.14</td></tr><tr><td>GPT-6 Astra 静态定位</td><td>1902</td><td>89.64 ± 1.23</td><td>7.56 ± 1.69</td><td>95.35 ± 0.71</td><td>96.26 ± 14.20</td></tr><tr><td>Top-k</td><td>1902</td><td>89.79 ± 0.93</td><td>7.74 ± 1.42</td><td>96.10 ± 0.61</td><td>97.69 ± 11.87</td></tr><tr><td>均匀随机</td><td>1902</td><td>79.73 ± 0.03</td><td>7.68 ± 0.02</td><td>82.27 ± 1.82</td><td>-0.19 ± 0.34</td></tr></tbody>
+                    <tbody><tr><td>预训练模型</td><td>—</td><td>79.75 ± 0.00</td><td>7.68 ± 0.00</td><td>82.65 ± 1.75</td><td>—</td></tr><tr><td>完整微调</td><td>全部可编辑参数</td><td>90.04 ± 0.51</td><td>8.22 ± 2.21</td><td>100.00 ± 0.00</td><td>100.00 ± 0.00</td></tr><tr><td>梯度 Graft</td><td>2065</td><td>89.45 ± 0.57</td><td>5.60 ± 2.19</td><td>96.13 ± 1.68</td><td>94.33 ± 4.89</td></tr><tr><td>GPT-6 Astra 静态定位</td><td>2065</td><td>89.40 ± 1.19</td><td>6.82 ± 2.21</td><td>95.50 ± 0.70</td><td>94.07 ± 13.24</td></tr><tr><td>Top-k</td><td>2065</td><td>89.58 ± 0.93</td><td>6.93 ± 2.18</td><td>96.22 ± 0.59</td><td>95.80 ± 11.12</td></tr><tr><td>均匀随机</td><td>2065</td><td>79.73 ± 0.03</td><td>7.68 ± 0.02</td><td>82.64 ± 1.77</td><td>-0.15 ± 0.31</td></tr></tbody>
                   </table>
                 </div>
                 <details class="result-subdetails">
@@ -759,17 +759,17 @@
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead><tr><th>方法</th><th>ACCURACY ↑</th><th>ECE ↓</th><th>Agreement ↑</th><th>微调收益保留率（%）↑</th></tr></thead>
-                      <tbody><tr><td>撤销梯度 Graft 所选更新</td><td>88.26 ± 0.56</td><td>10.07 ± 1.06</td><td>93.00 ± 0.96</td><td>82.71 ± 6.75</td></tr><tr><td>撤销 Astra 所选更新</td><td>90.05 ± 0.65</td><td>8.00 ± 0.70</td><td>96.29 ± 0.99</td><td>100.11 ± 8.39</td></tr><tr><td>撤销 Top-k 所选更新</td><td>90.28 ± 0.67</td><td>7.47 ± 0.82</td><td>96.19 ± 1.20</td><td>102.28 ± 8.18</td></tr><tr><td>撤销随机所选更新</td><td>90.06 ± 0.58</td><td>9.11 ± 1.10</td><td>99.99 ± 0.01</td><td>99.94 ± 0.05</td></tr></tbody>
+                      <tbody><tr><td>撤销梯度 Graft 所选更新</td><td>87.62 ± 1.52</td><td>9.26 ± 2.03</td><td>92.52 ± 1.36</td><td>76.56 ± 14.94</td></tr><tr><td>撤销 Astra 所选更新</td><td>89.40 ± 1.56</td><td>7.19 ± 1.93</td><td>95.76 ± 1.46</td><td>93.91 ± 15.65</td></tr><tr><td>撤销 Top-k 所选更新</td><td>89.48 ± 1.87</td><td>6.83 ± 1.61</td><td>95.56 ± 1.75</td><td>94.66 ± 18.44</td></tr><tr><td>撤销随机所选更新</td><td>90.03 ± 0.51</td><td>8.22 ± 2.21</td><td>99.99 ± 0.01</td><td>99.95 ± 0.05</td></tr></tbody>
                     </table>
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（4 个已完成 seed）</summary>
+                  <summary>逐模型对（5 个已完成 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
                       <thead><tr><th>Seed</th><th>预算</th><th>预训练</th><th>完整微调</th><th>梯度 Graft</th><th>Astra</th><th>Top-k</th><th>随机</th></tr></thead>
-                      <tbody><tr><td>13</td><td>2663</td><td>79.75 / 7.68 / 83.25</td><td>89.40 / 10.24 / 100.00</td><td>89.30 / 8.35 / 95.50</td><td>89.80 / 9.26 / 96.20</td><td>89.60 / 9.47 / 96.80</td><td>79.75 / 7.67 / 83.25</td></tr><tr><td>21</td><td>2198</td><td>79.75 / 7.68 / 82.25</td><td>90.60 / 8.53 / 100.00</td><td>90.45 / 6.23 / 95.65</td><td>90.55 / 7.48 / 95.55</td><td>90.15 / 7.97 / 95.95</td><td>79.75 / 7.66 / 82.25</td></tr><tr><td>42</td><td>859</td><td>79.75 / 7.68 / 83.85</td><td>90.50 / 7.86 / 100.00</td><td>89.20 / 4.22 / 96.70</td><td>87.85 / 5.28 / 95.15</td><td>88.60 / 6.04 / 96.30</td><td>79.75 / 7.68 / 83.85</td></tr><tr><td>87</td><td>1887</td><td>79.75 / 7.68 / 79.80</td><td>89.75 / 9.81 / 100.00</td><td>89.30 / 6.54 / 94.15</td><td>90.35 / 8.23 / 94.50</td><td>90.80 / 7.46 / 95.35</td><td>79.68 / 7.71 / 79.73</td></tr></tbody>
+                      <tbody><tr><td>13</td><td>2663</td><td>79.75 / 7.68 / 83.25</td><td>89.40 / 10.24 / 100.00</td><td>89.30 / 8.35 / 95.50</td><td>89.80 / 9.26 / 96.20</td><td>89.60 / 9.47 / 96.80</td><td>79.75 / 7.67 / 83.25</td></tr><tr><td>21</td><td>2198</td><td>79.75 / 7.68 / 82.25</td><td>90.60 / 8.53 / 100.00</td><td>90.45 / 6.23 / 95.65</td><td>90.55 / 7.48 / 95.55</td><td>90.15 / 7.97 / 95.95</td><td>79.75 / 7.66 / 82.25</td></tr><tr><td>42</td><td>859</td><td>79.75 / 7.68 / 83.85</td><td>90.50 / 7.86 / 100.00</td><td>89.20 / 4.22 / 96.70</td><td>87.85 / 5.28 / 95.15</td><td>88.60 / 6.04 / 96.30</td><td>79.75 / 7.68 / 83.85</td></tr><tr><td>87</td><td>1887</td><td>79.75 / 7.68 / 79.80</td><td>89.75 / 9.81 / 100.00</td><td>89.30 / 6.54 / 94.15</td><td>90.35 / 8.23 / 94.50</td><td>90.80 / 7.46 / 95.35</td><td>79.68 / 7.71 / 79.73</td></tr><tr><td>100</td><td>2719</td><td>79.75 / 7.68 / 84.10</td><td>89.95 / 4.64 / 100.00</td><td>89.00 / 2.69 / 98.65</td><td>88.45 / 3.84 / 96.10</td><td>88.75 / 3.70 / 96.70</td><td>79.75 / 7.68 / 84.10</td></tr></tbody>
                     </table>
                   </div>
                 </details>
@@ -858,7 +858,7 @@
 
         <section class="content-section readable">
           <h2>完整性与可复现性</h2>
-          <p>当前页面仅纳入已生成完整 evaluation.json 的 13 个模型对；当前另有 2 个失败单元等待自动重试。125/125 后执行最终数量与 SHA-256 审计。</p>
+          <p>当前页面仅纳入已生成完整 evaluation.json 的 14 个模型对；当前另有 2 个失败单元等待自动重试。125/125 后执行最终数量与 SHA-256 审计。</p>
           <p>每个模型对保留 checkpoint、稀疏 mask、撤销更新的反向消融、逐次预测、LLM 隔离会话和机器可读 JSON。页面在监督进程检测到新模型对完成后自动重新生成、提交并推送。</p>
           <p>方法来源：<a href="https://proceedings.mlr.press/v202/panigrahi23a/panigrahi23a.pdf">原论文与 Table 2</a>；<a href="https://github.com/abhishekpanigrahi1996/Skill-Localization-by-grafting">官方实现</a>。</p>
         </section>
