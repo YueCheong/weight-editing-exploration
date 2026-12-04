@@ -136,6 +136,27 @@
     @media(max-width:800px) { .d2-semantic-flow { grid-template-columns: repeat(2, 1fr); } }
     @media(max-width:480px) { .d2-semantic-flow { grid-template-columns: 1fr; } }
   </style>
+
+  <style id="d2-records-and-viewers">
+    .d2-record { margin-top: 14px; border: 1px solid #dbe2ea; border-radius: 6px; overflow: hidden; }
+    .d2-record > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; padding: 17px 18px; background: #f6f8fb; }
+    .d2-record > summary span { color: #273e58; font-size: 1rem; font-weight: 650; }
+    .d2-record > summary small { font-size: .85rem; color: #667085; text-align: right; }
+    .d2-record[open] > summary { border-bottom: 1px solid #dbe2ea; }
+    .d2-record-body { padding: 18px; }
+    .d2-record-purpose { margin-bottom: 16px; color: #475467; font-size: .9rem; }
+    .d2-record-table { min-width: 760px; font-size: .9rem; }
+    .d2-record-table th { white-space: normal; }
+    .d2-record-table td:first-child { width: 24%; }
+    .d2-record-table td:nth-child(2) { width: 35%; }
+    .d2-viewer-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .d2-viewer-cards article { padding: 22px; border: 1px solid #c7d7f1; border-radius: 6px; background: #f7faff; }
+    .d2-viewer-cards h3 { font-size: 1.1rem; }
+    .d2-viewer-cards p { margin-top: 8px; color: #475467; }
+    .d2-viewer-links { display: flex; gap: 12px; margin-top: 18px; }
+    .d2-viewer-links a { padding: 8px 16px; border: 1px solid #b2c8e7; border-radius: 4px; background: #fff; font-weight: 650; }
+    @media(max-width:700px) { .d2-viewer-cards { grid-template-columns: 1fr; } .d2-record > summary { align-items: flex-start; flex-direction: column; gap: 5px; } .d2-record > summary small { text-align: left; } .d2-record-body { padding: 14px; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -428,8 +449,8 @@
             <table class="data-table d2-baseline-results" id="d2-motivation-results">
               <thead><tr><th>方法及研究角色</th><th>更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead>
               <tbody>
-                <tr><td><b>一次全参数求解</b><br>数值基线</td><td>1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
-                <tr><td><b>全参数迭代拟合</b><br>诊断对照</td><td>20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
+                <tr data-result-key="full_parameter:full_one_step"><td><b>一次全参数求解</b><br>数值基线</td><td>1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
+                <tr data-result-key="full_parameter:full_iterative"><td><b>全参数迭代拟合</b><br>诊断对照</td><td>20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
               </tbody>
             </table>
           </div>
@@ -440,6 +461,16 @@
             <p><b>评价怎样隔离：</b>每例最多 4,096 个拟合点。共同超参数在 4 个验证实例上选择，测试前冻结；24 个测试实例 × 8 类任务使用独立 80³ 网格评价。两组均使用数值目标监督；20 步不代表最优拟合。</p>
             <p><b>判据与核验：</b>沿用原标准，45/192 个精确目标自身不通过（36 个连通体变化超限、9 个目标过小），未删除案例。384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。</p>
           </div></details>
+        </section>
+
+        <section class="content-section" id="d2-full-parameter-visuals">
+          <div class="section-title"><h2>全参数编辑：查看真实形状变化</h2><p>全部 24 个模型 × 8 类任务；原始、目标与两种方法使用同一坐标系。</p></div>
+          <div class="d2-viewer-cards">
+            <article><h3>一次全参数求解</h3><p>查看写入第 1 次更新后的真实输出。</p><div class="d2-viewer-links"><a href="full-parameter-edit-2d.html?method=full_one_step">查看 2D</a><a href="full-parameter-edit-3d.html?method=full_one_step">查看 3D</a></div></article>
+            <article><h3>全参数迭代拟合</h3><p>查看连续更新 20 次后的真实输出。</p><div class="d2-viewer-links"><a href="full-parameter-edit-2d.html?method=full_iterative">查看 2D</a><a href="full-parameter-edit-3d.html?method=full_iterative">查看 3D</a></div></article>
+          </div>
+          <p class="d2-links"><a href="full-parameter-edit-2d.html?method=both">两种方法并排 · 2D</a><a href="full-parameter-edit-3d.html?method=both">两种方法并排 · 3D</a></p>
+          <p class="small-note">2D 提供俯视、侧视和正视；3D 提供同步旋转、缩放、表面与增删位置切换。每个案例附实际指标和未通过条件，未筛选展示实例。</p>
         </section>
 
         <section class="content-section" id="d2-llm-question">
@@ -457,184 +488,39 @@
         </section>
 
         <section class="content-section" id="d2-experiment-records">
-          <div class="section-title"><h2>支撑记录与历史探索</h2><p>保留全部已运行数据，按其研究作用归档。</p></div>
-          <details class="d2-archive"><summary>数值基线与诊断：更新次数、更新方向的 4 行结果</summary><div class="d2-archive-body"><section class="content-section" id="d2-numeric-details">
-          <div class="section-title"><h2>数值方法内部的对照结果</h2><p>这些实验检验给定目标后的数值更新，不直接检验 LLM 的逐实例贡献。</p></div>
-          <article class="comparison-question"><h3>对照 1 · 多次更新是否比一次更好？</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>全部 36,737 个参数可改；不施加低秩限制；同一最小二乘求解器、拟合点、保护权重、步幅和初始模型。24 实例 × 8 任务，独立 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只改变网络参数更新次数。两组第 1 步相同，20 次组每步重新计算当前误差和参数导数。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>网络更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="full_parameter:full_one_step"><td>1 次后停止</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
-<tr data-result-key="full_parameter:full_iterative"><td>连续更新 20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr></tbody></table></div><p class="comparison-finding">增加迭代使目标完成率提高，但误新增也增加；通过全部条件的案例只增加 8 个。</p></article><article class="comparison-question"><h3>对照 2 · 按目标计算更新方向是否有用？</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改最后隐藏层的 16,512 个参数；均更新 1 次；更新矩阵秩均不超过 4（即最多由 4 组向量组合构成）。随机方向与计算方向的更新范数匹配。24 实例 × 8 任务，同一 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只替换更新方向的产生方式，保留参数范围、秩限制和更新幅度。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>更新方向如何产生</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:hidden_jacobian"><td>根据目标与保护区域的参数导数计算</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
-<tr data-result-key="experiment5e_multi_part_direct_edit:random_hidden"><td>随机产生方向，匹配前一行的更新范数</td><td>0/192（0.00%）</td><td>2.04%</td><td>1.07%</td><td>1.01%</td></tr></tbody></table></div><p class="comparison-finding">计算方向比匹配范数的随机方向更有效，但 7/192 的成功数量仍不足以称为可靠编辑。</p><p class="small-note">这一组回答方向是否有用；与上面的全参数实验不是同一个对照，不能据此归因参数范围的效果。</p></article>
-          <details class="d2-evidence"><summary>指标与全参数实验核验</summary><div class="d2-evidence-body">
-            <p>所有百分数为逐实例任务等权均值。目标完成率为所需删除或新增体素中实际完成的比例；保护区实体损伤为原有受保护实体被移除的比例；误新增以原实体体素数为分母。</p>
-            <p>全参数两组均使用目标场数值监督与参数导数，运行时不调用 LLM。每例最多 4,096 个拟合点，共同超参数在 4 个验证实例上选择并在测试前冻结。20 步是固定拟合预算，线性方程内部计算不计为网络参数更新。</p>
-            <p>全参数实验沿用原判据。45/192 个精确目标本身不通过：36 个连通体变化超限、9 个目标过小；未删去这些案例。384 条方法结果重算一致，权重重放无符号差异；两组均成功 25 个，仅一次成功 25 个，仅迭代成功 33 个。</p>
-          </div></details>
-        </section></div></details>
-          <section class="content-section d2-historical-methods" id="all-local-edit-methods">
-          <div class="section-title"><h2>早期数值方案：16 行结果</h2><p>16 行历史结果，按共同任务与参数范围分成四张小表。</p></div>
-          <p class="d2-intro">这些方案有多项设置同时变化。表中分别列出参数选择、更新规则和保护条件，保留结果，但不把它们包装成严格单变量对照。</p>
-          <details class="d2-archive"><summary>展开历史方案的四张结果表</summary><div class="d2-archive-body">
-            <article class="comparison-question"><h3>输出层方案 · 80³ 逆变形任务</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，同一 80³ 评价。输出层把隐藏特征变成实体／空白分数。</dd></div><div><dt>比较什么</dt><dd>这些旧方案同时改变参数选择、更新规则或保护处理；逐列列出差异，不把它们当作单变量对照。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:output_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
+          <div class="section-title"><h2>数值基线与诊断记录</h2><p>按要回答的问题分组；每项独立展开，列出共同条件、变化条件、结果和用途。</p></div>
+          <details class="d2-record"><summary><span>输出层：一次求解与规则更新</span><small>24 模型 × 8 任务 · 80³ · 3 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>记录只改最终输出层时的数值基线；参数选择与更新规则分别列出。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，同一 80³ 评价。输出层把隐藏特征变成实体／空白分数。</dd></div><div><dt>比较什么</dt><dd>这些旧方案同时改变参数选择、更新规则或保护处理；逐列列出差异，不把它们当作单变量对照。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:output_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
 <tr data-result-key="experiment5e_multi_part_direct_edit:activation_scale"><td>按目标相关性选 8 或 16 个权重</td><td>按原权重幅值缩放</td><td>选址分数考虑保护区</td><td>0/192（0.00%）</td><td>21.91%</td><td>1.34%</td><td>4.96%</td></tr>
-<tr data-result-key="experiment5e_multi_part_direct_edit:global_bias"><td>只改输出偏置（1）</td><td>调整偏置以匹配目标体积</td><td>无显式保护项</td><td>0/192（0.00%）</td><td>9.73%</td><td>1.51%</td><td>2.90%</td></tr></tbody></table></div><p class="comparison-finding">这组记录各方案的实际表现；不能只用这些行判断是选址、求解器还是保护条件造成差异。</p></article><article class="comparison-question"><h3>输出层方案 · 40³ 规则删除／新增任务</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，40³ 评价。</dd></div><div><dt>比较什么</dt><dd>把“选多少参数、怎么选、怎么算值”分开列出。各方案步幅分别由验证集选择，拟合抽样也并非完全相同。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5_extensions:sparse_ridge"><td>12 个权重，按目标相关性选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>21/192（10.94%）</td><td>42.98%</td><td>8.16%</td><td>0.98%</td></tr>
+<tr data-result-key="experiment5e_multi_part_direct_edit:global_bias"><td>只改输出偏置（1）</td><td>调整偏置以匹配目标体积</td><td>无显式保护项</td><td>0/192（0.00%）</td><td>9.73%</td><td>1.51%</td><td>2.90%</td></tr></tbody></table></div><p class="comparison-finding">这组记录各方案的实际表现；不能只用这些行判断是选址、求解器还是保护条件造成差异。</p></div></details><details class="d2-record"><summary><span>输出层：少量参数选择与整层求解</span><small>24 模型 × 8 任务 · 40³ · 5 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>比较已有稀疏与稠密方案；这是旧规则目标协议，保留各方法差异。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，40³ 评价。</dd></div><div><dt>比较什么</dt><dd>把“选多少参数、怎么选、怎么算值”分开列出。各方案步幅分别由验证集选择，拟合抽样也并非完全相同。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5_extensions:sparse_ridge"><td>12 个权重，按目标相关性选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>21/192（10.94%）</td><td>42.98%</td><td>8.16%</td><td>0.98%</td></tr>
 <tr data-result-key="experiment5_extensions:random_sparse"><td>12 个权重，随机选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>0/192（0.00%）</td><td>5.87%</td><td>2.30%</td><td>0.41%</td></tr>
 <tr data-result-key="experiment5_extensions:dense_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>39/192（20.31%）</td><td>50.90%</td><td>7.00%</td><td>2.28%</td></tr>
 <tr data-result-key="experiment5_extensions:activation_scale"><td>12 个权重，按激活局部性选择</td><td>按规则减小或增加权重</td><td>选址分数考虑保护区</td><td>3/192（1.56%）</td><td>25.15%</td><td>6.10%</td><td>1.05%</td></tr>
-<tr data-result-key="experiment5_extensions:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>1/192（0.52%）</td><td>9.85%</td><td>3.42%</td><td>8.43%</td></tr></tbody></table></div><p class="comparison-finding">前两行参数数量和求解形式相同，可参考选址方案的表现；因步幅与抽样未完全固定，不能把差异全部归因于选址。</p><p class="small-note">本组新增任务的误新增仅统计预定义邻近禁止区，不能与 80³ 组直接合并排名。</p></article><article class="comparison-question"><h3>输出层保护方案 · 单任务机翼延长</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>24 个实例，机翼延长 1.25×，64³ 评价；均更新 1 次，不额外施加低秩限制。</dd></div><div><dt>比较什么</dt><dd>前三行都允许改输出层 129 个参数，分别不保护、软保护、硬保护；最后一行是只改一个偏置的额外参考。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>保护条件</th><th>如何算更新</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5d_wing_extension:unprotected"><td>输出权重与偏置（129）</td><td>无保护项</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>56.22%</td><td>14.69%</td><td>95.98%</td></tr>
+<tr data-result-key="experiment5_extensions:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>1/192（0.52%）</td><td>9.85%</td><td>3.42%</td><td>8.43%</td></tr></tbody></table></div><p class="comparison-finding">前两行参数数量和求解形式相同，可参考选址方案的表现；因步幅与抽样未完全固定，不能把差异全部归因于选址。</p><p class="small-note">本组新增任务的误新增仅统计预定义邻近禁止区，不能与 80³ 组直接合并排名。</p><p class="d2-links"><a href="hyperdiffusion-part-edit-2d.html">输出层编辑 · 2D</a><a href="hyperdiffusion-part-edit-3d.html">输出层编辑 · 3D</a></p></div></details><details class="d2-record"><summary><span>隐藏层：计算方向是否比随机方向有效</span><small>24 模型 × 8 任务 · 80³ · 同范数、同 rank-4</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>检查更新方向是否包含有效任务信号；不将它视为 LLM 逐实例理解的证据。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改最后隐藏层的 16,512 个参数；均更新 1 次；更新矩阵秩均不超过 4（即最多由 4 组向量组合构成）。随机方向与计算方向的更新范数匹配。24 实例 × 8 任务，同一 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只替换更新方向的产生方式，保留参数范围、秩限制和更新幅度。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>更新方向如何产生</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:hidden_jacobian"><td>根据目标与保护区域的参数导数计算</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
+<tr data-result-key="experiment5e_multi_part_direct_edit:random_hidden"><td>随机产生方向，匹配前一行的更新范数</td><td>0/192（0.00%）</td><td>2.04%</td><td>1.07%</td><td>1.01%</td></tr></tbody></table></div><p class="comparison-finding">计算方向比匹配范数的随机方向更有效，但 7/192 的成功数量仍不足以称为可靠编辑。</p><p class="small-note">这一组回答方向是否有用；与上面的全参数实验不是同一个对照，不能据此归因参数范围的效果。</p><p class="d2-links"><a href="hyperdiffusion-multipart-direct-2d.html">隐藏层编辑 · 2D</a><a href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 3D</a></p></div></details><details class="d2-record"><summary><span>保护约束：完成目标与保留原形状的取舍</span><small>24 模型 · 机翼延长 1.25× · 64³ · 4 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>检查无保护、软保护、硬保护方案的目标效果与副作用。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>24 个实例，机翼延长 1.25×，64³ 评价；均更新 1 次，不额外施加低秩限制。</dd></div><div><dt>比较什么</dt><dd>前三行都允许改输出层 129 个参数，分别不保护、软保护、硬保护；最后一行是只改一个偏置的额外参考。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>保护条件</th><th>如何算更新</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5d_wing_extension:unprotected"><td>输出权重与偏置（129）</td><td>无保护项</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>56.22%</td><td>14.69%</td><td>95.98%</td></tr>
 <tr data-result-key="experiment5d_wing_extension:protected_ridge"><td>输出权重与偏置（129）</td><td>把保护误差加入损失（软保护）</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>16.61%</td><td>0.40%</td><td>3.75%</td></tr>
 <tr data-result-key="experiment5d_wing_extension:hard_constraint"><td>输出权重与偏置（129）</td><td>保护拟合点输出必须不变（硬保护）</td><td>在满足约束的空间内求解</td><td>0/24（0.00%）</td><td>0.27%</td><td>0.00%</td><td>0.02%</td></tr>
-<tr data-result-key="experiment5d_wing_extension:global_bias"><td>只改输出偏置（1）</td><td>无显式保护项</td><td>单一偏置调整</td><td>0/24（0.00%）</td><td>12.61%</td><td>0.00%</td><td>4.97%</td></tr></tbody></table></div><p class="comparison-finding">保护越强的已有方案，目标完成度越低；没有一种方案通过全部条件。</p><p class="small-note">无保护与软保护的超参数分别选择；这是保护方案比较，不是严格固定所有超参数的单变量实验。</p></article><article class="comparison-question"><h3>先导方案 · 局部翼尖删除</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>6 个实例，64³ 评价；只改输出层，均更新 1 次，无额外秩限制。这轮没有定义总成功判据。</dd></div><div><dt>比较什么</dt><dd>按参数选择和写入规则列出四种方案。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5:localized_neurons"><td>8 个权重，按目标贡献与保护区影响选择</td><td>把选中权重置零</td><td>选址分数考虑保护区</td><td>—（未定义）</td><td>75.59%</td><td>18.15%</td><td>0.00%</td></tr>
+<tr data-result-key="experiment5d_wing_extension:global_bias"><td>只改输出偏置（1）</td><td>无显式保护项</td><td>单一偏置调整</td><td>0/24（0.00%）</td><td>12.61%</td><td>0.00%</td><td>4.97%</td></tr></tbody></table></div><p class="comparison-finding">保护越强的已有方案，目标完成度越低；没有一种方案通过全部条件。</p><p class="small-note">无保护与软保护的超参数分别选择；这是保护方案比较，不是严格固定所有超参数的单变量实验。</p><p class="d2-links"><a href="hyperdiffusion-wing-extension-2d.html">机翼延长 · 2D</a><a href="hyperdiffusion-wing-extension-3d.html">机翼延长 · 3D</a></p></div></details><details class="d2-record"><summary><span>先导观察：能否局部删除翼尖</span><small>6 模型 · 64³ · 4 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>保留最初的局部控制信号；该轮没有总成功率定义。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>6 个实例，64³ 评价；只改输出层，均更新 1 次，无额外秩限制。这轮没有定义总成功判据。</dd></div><div><dt>比较什么</dt><dd>按参数选择和写入规则列出四种方案。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5:localized_neurons"><td>8 个权重，按目标贡献与保护区影响选择</td><td>把选中权重置零</td><td>选址分数考虑保护区</td><td>—（未定义）</td><td>75.59%</td><td>18.15%</td><td>0.00%</td></tr>
 <tr data-result-key="experiment5:random_neurons"><td>8 个权重，随机选择</td><td>把选中权重置零</td><td>不根据保护区选址</td><td>—（未定义）</td><td>23.62%</td><td>11.83%</td><td>0.00%</td></tr>
 <tr data-result-key="experiment5:closed_form"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>—（未定义）</td><td>72.42%</td><td>24.80%</td><td>1.12%</td></tr>
-<tr data-result-key="experiment5:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>—（未定义）</td><td>50.48%</td><td>33.19%</td><td>0.00%</td></tr></tbody></table></div><p class="comparison-finding">激活筛选后置零有目标移除效果，但保护区损伤仍达 18.15%；这轮只作为早期观察保留。</p></article>
-            <p class="d2-links"><a href="hyperdiffusion-part-edit-2d.html">40³ 输出层编辑可视化</a><a href="hyperdiffusion-multipart-direct-2d.html">80³ 隐藏层编辑可视化</a></p>
-          </div></details>
+<tr data-result-key="experiment5:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>—（未定义）</td><td>50.48%</td><td>33.19%</td><td>0.00%</td></tr></tbody></table></div><p class="comparison-finding">激活筛选后置零有目标移除效果，但保护区损伤仍达 18.15%；这轮只作为早期观察保留。</p><p class="d2-links"><a href="assets/hyper/experiment5_method_bars.png">目标移除与保护损伤图</a></p></div></details>
         </section>
-          <details class="d2-archive"><summary>正确性检查与分层扰动</summary><div class="d2-archive-body"><section class="content-section">
-          <h2>基础检查与辅助诊断 · 保留，暂不扩大</h2>
-          <p class="d2-intro">检查实现是否可信、了解参数敏感性；这些结果本身不证明局部编辑成功。</p>
-          <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 0 · 表示核对</h3><span class="status status-done">完成，不扩展</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>检查权重加载、网络结构和几何提取流程。</dd></div><div><dt>验证问题</dt><dd>原始 MLP 能否正确还原为形状，原始形状本身是否已有缺陷？</dd></div><div><dt>结论</dt><dd>100/100 能提取表面，部分已有碎片或退化。后续需比较编辑前后新增的损伤。</dd></div><div><dt>是否继续</dt><dd>必要检查已完成；流程或模型改变时再复查。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>0<br><span>表示核对</span></td><td>确认权重、网络结构与几何提取流程正确；从 4,045 个飞机 MLP 中固定检查前 100 个</td><td>100/100 均成功提取零等值面；连通体数为 1–35，部分实例有碎片或退化</td><td>实验管线可用；这是基础核对，不是编辑证据</td></tr></tbody></table></div><article class="experiment-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 0 · 表示核对</span><h3>权重能否稳定还原成几何？</h3></div>
-                <p><strong>100 / 100</strong> 个 MLP 均提取出零等值面；下图先展示前 20 个实例。</p>
-              </header>
-              <figure class="direct-result">
-                <img loading="lazy" src="assets/hyper/experiment0/overview_001_020.png" alt="实验 0 前 20 个飞机 MLP 的真实几何提取结果" data-zoom>
-                <figcaption>同一提取流程下，主体轮廓可恢复，但部分实例出现碎片和退化；因此后续编辑要同时报告连通体。</figcaption>
-              </figure>
-              <details class="visual-details">
-                <summary>展开查看其余 80 个实例</summary>
-                <div class="overview-gallery">
-                  <img loading="lazy" src="assets/hyper/experiment0/overview_021_040.png" alt="实验 0 第 21 到 40 个实例" data-zoom>
-                  <img loading="lazy" src="assets/hyper/experiment0/overview_041_060.png" alt="实验 0 第 41 到 60 个实例" data-zoom>
-                  <img loading="lazy" src="assets/hyper/experiment0/overview_061_080.png" alt="实验 0 第 61 到 80 个实例" data-zoom>
-                  <img loading="lazy" src="assets/hyper/experiment0/overview_081_100.png" alt="实验 0 第 81 到 100 个实例" data-zoom>
-                </div>
-              </details>
-            </article></div></details></article><article class="d2-experiment"><header><h3>实验 1 · 解析基线</h3><span class="status status-done">完成，不扩展</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用已知参数操作改变整体位置和占据体积。</dd></div><div><dt>验证问题</dt><dd>“修改参数 → 几何变化”的实现是否正确？</dd></div><div><dt>结论</dt><dd>整体平移与体积控制准确，但不能证明能定位或修改语义部件。</dd></div><div><dt>是否继续</dt><dd>保留少量正确性检查，不再扩大实例或全局操作种类。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>1<br><span>解析基线</span></td><td>用输出 bias 控制占据体积，用位置编码相位关系实现整体平移；20 个实例</td><td>0.55× / 1.75× 体积的最大误差为 5.18e-4 / 1.89e-4；y 位移均值 +0.1500</td><td>解析操作精确，但体积变化与整体平移不等于局部语义编辑</td></tr></tbody></table></div><article class="experiment-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 1 · 解析基线</span><h3>简单权重操作究竟能控制什么？</h3></div>
-                <p>同一实例、同一视角、同一画布尺度。输出 bias 改变总体积；位置编码相位关系实现整体平移。</p>
-              </header>
-              <div class="comparison-guide-legend" aria-label="坐标参照图例">
-                <span><i class="guide-key-grid" aria-hidden="true"></i>固定屏幕网格</span>
-                <span><i class="guide-key-extent" aria-hidden="true"></i>原始几何范围</span>
-                <span><i class="guide-key-origin" aria-hidden="true"></i>原始中心</span>
-                <span><i class="guide-key-axis" aria-hidden="true">+y</i>世界 y 轴投影</span>
-              </div>
-              <div class="comparison-board" aria-label="实验 1 解析编辑的同视角对比">
-                <div class="comparison-row">
-                  <div class="comparison-label"><b>总体积</b><span>输出 bias</span></div>
-                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/bias_0.65.png" alt="输出 bias 乘 0.65 的几何，相对原始范围明显缩小" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>缩小</b><span>bias × 0.65</span></figcaption></figure>
-                  <figure class="baseline-cell"><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/bias_1.00.png" alt="原始输出 bias 的几何，与虚线原始范围重合" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>原始基准</b><span>bias × 1.00</span></figcaption></figure>
-                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/bias_1.50.png" alt="输出 bias 乘 1.50 的几何，相对原始范围明显放大" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>放大</b><span>bias × 1.50</span></figcaption></figure>
-                </div>
-                <div class="comparison-row">
-                  <div class="comparison-label"><b>整体平移</b><span>目标 y 方向</span></div>
-                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/translate_-0.08.png" alt="沿 y 轴负方向平移 0.08 的几何，中心沿投影箭头反方向移动" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>沿 −y 平移</b><span>y = −0.08</span></figcaption></figure>
-                  <figure class="baseline-cell"><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/translate_+0.00.png" alt="未平移的原始几何，中心位于原始中心标记" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>原始基准</b><span>y = 0</span></figcaption></figure>
-                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/translate_+0.08.png" alt="沿 y 轴正方向平移 0.08 的几何，中心沿投影箭头正方向移动" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>沿 +y 平移</b><span>y = +0.08</span></figcaption></figure>
-                </div>
-              </div>
-              <p class="comparison-guide-note">网格与虚线框在六张图中完全固定；看几何相对虚线框的内缩、外扩或中心偏移，而不是比较图片边缘。</p>
-              <p class="visual-verdict"><b>结论：</b>解析操作精确且可复现，但改变的是全局尺度或位置，不是语义部件。</p>
-            </article></div></details></article><article class="d2-experiment"><header><h3>实验 2 · 分层扰动</h3><span class="status status-hold">辅助诊断，收尾</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>对不同层施加小扰动，观察几何变化。</dd></div><div><dt>验证问题</dt><dd>哪些层更敏感，参数改变量与几何变化是否对应？</dd></div><div><dt>结论</dt><dd>当前设置下输入层、输出层更敏感；敏感不代表能产生正确的局部变化。</dd></div><div><dt>是否继续</dt><dd>保留已有结果。只有主线出现具体层选择问题时，才补针对性诊断。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>2<br><span>分层扰动</span></td><td>6 个 test 实例；4 层、4 种扰动、3 档强度</td><td>L0 bias 在相对 L2=1e-3 时，平均 1-IoU=0.0153；输入层和输出层最敏感</td><td>敏感性集中在两端，但权重距离不等于几何距离</td></tr></tbody></table></div><article class="experiment-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 2 · 分层扰动</span><h3>哪一层的微小改动最先破坏几何？</h3></div>
-                <p>先用红/绿差分放大同一实例的变化位置，再汇总全部 6 个 test MLP；不要靠不同渲染颜色判断敏感性。</p>
-              </header>
-              <figure class="direct-result layer-difference-result">
-                <img loading="lazy" src="assets/hyper/experiment2_geometry_difference.png" alt="实验 2 同一实例四层 bias 扰动的几何差分，灰色为保持、红色为删除、绿色为新增" data-zoom>
-                <figcaption><b>单个清晰实例：</b>同为 bias-only、相对权重 L2 = 0.001。灰色是保持，红色是删除，绿色是新增；L0 的变化最大。这个个例用于看变化发生在哪里，最终判断以下方全体均值为准。</figcaption>
-              </figure>
-              <div class="layer-sensitivity-summary" aria-label="实验 2 四层平均几何变化">
-                <p><b>总体结果：</b>四种扰动方式等权平均的 1−IoU（6 个固定 test MLP × 2 个随机种子）</p>
-                <div class="layer-bars">
-                  <div class="layer-bar edge-layer"><span>L0 输入层</span><i><em style="width:88.5%"></em></i><strong>0.916%</strong></div>
-                  <div class="layer-bar middle-layer"><span>L1 隐藏层</span><i><em style="width:12.3%"></em></i><strong>0.127%</strong></div>
-                  <div class="layer-bar middle-layer"><span>L2 隐藏层</span><i><em style="width:3.7%"></em></i><strong>0.038%</strong></div>
-                  <div class="layer-bar edge-layer"><span>L3 输出层</span><i><em style="width:100%"></em></i><strong>1.035%</strong></div>
-                </div>
-                <small>数值越大，表示相同相对权重改变量造成的几何变化越大。两端层约为中间层的 7–27 倍。</small>
-              </div>
-              <details class="visual-details">
-                <summary>分项结果：每种扰动方式 × 每一层</summary>
-                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom></figure>
-              </details>
-            </article></div></details></article></div>
-        </section></div></details><details class="d2-archive"><summary>跨模型探索：配对、插值与共享方向</summary><div class="d2-archive-body"><section class="content-section">
-          <h2>探索支线 · 暂停，不作为主线门槛</h2>
-          <p class="d2-intro">跨模型插值与共享语义方向是独立问题。它们的失败，不能推出单个模型的局部编辑不可行。</p>
-          <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 3 · 对齐插值</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>先对齐两个模型的神经元，再混合它们的权重。</dd></div><div><dt>验证问题</dt><dd>插值碎裂是否源于神经元排列或尺度不一致？</dd></div><div><dt>结论</dt><dd>4 对实例平均中点连通体由 12 降至 6，仍明显碎裂；当前对齐不足以排除配对错误，不能据此认定权重空间不平滑。</dd></div><div><dt>是否继续</dt><dd>局部编辑不需要先解决跨模型插值；仅在研究插值或跨模型部件迁移时重启。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>3<br><span>对齐插值</span></td><td>检验内部排列或尺度差异是否导致直接插值碎裂：保持端点函数不变，先对齐再插值（4 对实例；Hungarian / 激活匹配）。失败不能单独证明权重空间不平滑。</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr></tbody></table></div><article class="experiment-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 3 · 对齐插值</span><h3>插值碎裂，是坐标没对齐，还是路径本身不对？</h3></div>
-                <p>同一对端点、相同的 5 个插值位置。先看原始权重直线，再看激活匹配后的直线，并用 SDF 几何插值作参考。</p>
-              </header>
-              <div class="matrix-scroll">
-                <div class="shape-matrix" aria-label="实验 3 三种插值方法的同位置几何对比">
-                  <div class="matrix-corner">方法 / α</div><div class="matrix-step">0</div><div class="matrix-step">0.25</div><div class="matrix-step">0.50</div><div class="matrix-step">0.75</div><div class="matrix-step">1</div>
-                  <div class="matrix-label"><b>原始权重</b><span>未对齐</span></div>
-                  <img loading="lazy" src="assets/hyper/experiment3/000.png" alt="原始权重插值 alpha 0" data-zoom><img loading="lazy" src="assets/hyper/experiment3/001.png" alt="原始权重插值 alpha 0.25" data-zoom><img loading="lazy" src="assets/hyper/experiment3/002.png" alt="原始权重插值 alpha 0.5" data-zoom><img loading="lazy" src="assets/hyper/experiment3/003.png" alt="原始权重插值 alpha 0.75" data-zoom><img loading="lazy" src="assets/hyper/experiment3/004.png" alt="原始权重插值 alpha 1" data-zoom>
-                  <div class="matrix-label"><b>激活匹配</b><span>对齐 + 缩放</span></div>
-                  <img loading="lazy" src="assets/hyper/experiment3/020.png" alt="激活匹配插值 alpha 0" data-zoom><img loading="lazy" src="assets/hyper/experiment3/021.png" alt="激活匹配插值 alpha 0.25" data-zoom><img loading="lazy" src="assets/hyper/experiment3/022.png" alt="激活匹配插值 alpha 0.5" data-zoom><img loading="lazy" src="assets/hyper/experiment3/023.png" alt="激活匹配插值 alpha 0.75" data-zoom><img loading="lazy" src="assets/hyper/experiment3/024.png" alt="激活匹配插值 alpha 1" data-zoom>
-                  <div class="matrix-label reference-label"><b>SDF 参考</b><span>几何空间</span></div>
-                  <img loading="lazy" src="assets/hyper/experiment3/025.png" alt="SDF 几何插值 alpha 0" data-zoom><img loading="lazy" src="assets/hyper/experiment3/026.png" alt="SDF 几何插值 alpha 0.25" data-zoom><img loading="lazy" src="assets/hyper/experiment3/027.png" alt="SDF 几何插值 alpha 0.5" data-zoom><img loading="lazy" src="assets/hyper/experiment3/028.png" alt="SDF 几何插值 alpha 0.75" data-zoom><img loading="lazy" src="assets/hyper/experiment3/029.png" alt="SDF 几何插值 alpha 1" data-zoom>
-                </div>
-              </div>
-              <p class="visual-verdict"><b>一眼可见：</b>对齐后中间形状的碎片减少，但仍明显落后于 SDF 几何参考；4 对实例的平均中点连通体从 12 降到 6，问题没有消失。</p>
-              <details class="visual-details">
-                <summary>查看 4 对实例的中点量化结果</summary>
-                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量量化图" data-zoom></figure>
-              </details>
-              <section class="note-box" id="neuron-pairing-audit-entry">
-                <strong>神经元真的配对了吗？</strong>
-                <p>响应相似，不代表作用相同。<a href="neuron-pairing-audit.html">看一组响应与干预对照</a>。</p>
-              </section>
-            </article></div></details></article><article class="d2-experiment"><header><h3>实验 3 · 补充 · 神经元配对诊断</h3><span class="status status-done">诊断已完成</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>比较配对神经元的响应，以及干预它们后对最终输出的影响。</dd></div><div><dt>验证问题</dt><dd>激活相似的神经元，是否真的具有相似功能？</dd></div><div><dt>结论</dt><dd>表面附近响应相关性均值为 0.319，干预带符号余弦均值为 0.067。当前配对不足以建立可靠的单神经元功能对应。</dd></div><div><dt>是否继续</dt><dd>已完成对实验 3 的解释核查；除非重启配对研究，否则不再扩大。</dd></div></dl><p class="d2-links"><a href="neuron-pairing-audit.html">查看响应与干预诊断</a></p></article><article class="d2-experiment"><header><h3>实验 3 · 扩展 · 非线性路径</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用 k-NN、Bézier 路径或 DDIM，尝试绕开权重直线插值。</dd></div><div><dt>验证问题</dt><dd>换一条路径，能否稳定连接两个完整形状？</dd></div><div><dt>结论</dt><dd>Bézier 仅 4/12 对同时改善；DDIM 最差端点重建误差 2.94%，未通过 0.5% 门槛。已试方案未稳定解决问题。</dd></div><div><dt>是否继续</dt><dd>这是跨形状路径问题，不是局部编辑的前置条件；目前暂停。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr class="extension-row"><td>3 · 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr></tbody></table></div><article class="experiment-visual extension-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 3 · 扩展 · 非线性路径</span><h3>绕开权重直线，能否得到更连续的中间形状？</h3></div>
-                <p>完整比较 5 种路径；每行均展示同一端点对从 α = 0 到 1 的 9 个位置。</p>
-              </header>
-              <figure class="direct-result path-result path-result-complete">
-                <div class="path-result-scroll">
-                  <img src="assets/hyper/experiment3_extension_representative_paths.png" alt="原始直线、激活对齐直线、k 近邻、SDF 引导 Bézier 与 SDF 几何参考的完整九步路径对比" loading="lazy" decoding="async" data-zoom>
-                </div>
-                <figcaption><b>完整路径：</b>从上到下依次为原始权重直线、激活对齐直线、k-NN、SDF 引导 Bézier 与 SDF 几何参考；不再省略中间步骤。k-NN 出现跳变和断裂，Bézier 较平滑但中段仍有碎片。</figcaption>
-              </figure>
-              <h4 class="path-evidence-heading">k-NN、Bézier 与 DDIM：对应结果图</h4>
-              <div class="path-summary-grid">
-                <figure class="path-summary-card">
-                  <img src="assets/hyper/experiment3_extension_method_summary.png" alt="k 近邻与 Bézier 非线性路径的碎片数、相邻 Chamfer 距离和成功对数汇总" loading="lazy" decoding="async" data-zoom>
-                  <figcaption><b>k-NN / Bézier · 总体量化</b><span>k-NN 平均额外连通体 5.95，仅 1 / 12 对同时改善；SDF 引导 Bézier 降至 3.82，有 4 / 12 对同时改善。</span></figcaption>
-                </figure>
-                <figure class="path-summary-card">
-                  <img src="assets/hyper/experiment3_extension_pairwise_outcomes.png" alt="k 近邻和 Bézier 相对激活对齐直线在十二对实例上的逐对碎片变化" loading="lazy" decoding="async" data-zoom>
-                  <figcaption><b>k-NN / Bézier · 逐对结果</b><span>蓝色代表碎片减少、红色代表增加。Bézier 多数实例有小幅改善，但最差实例反而增加 4.1 个额外连通体。</span></figcaption>
-                </figure>
-                <figure class="path-summary-card path-summary-wide">
-                  <div class="ddim-evidence">
-                    <img src="assets/hyper/experiment3_ddim_reconstruction_gate.png" alt="DDIM 在四个端点和三个时间步上的占据符号重建误差" loading="lazy" decoding="async" data-zoom>
-                    <img src="assets/hyper/experiment3_ddim_reconstruction_examples.png" alt="四个端点的原始形状、DDIM 重建与差异图" loading="lazy" decoding="async" data-zoom>
-                  </div>
-                  <figcaption><b>DDIM · 端点重建门槛与形状差异</b><span>要求四个端点的符号误差都低于 0.5%；最佳设置 t = 10 的最差端点仍为 2.94%，因此门槛未通过，没有继续把 DDIM 插值当作有效结果。</span></figcaption>
-                </figure>
-              </div>
-              <p class="visual-verdict negative"><b>结论：</b>非线性路径没有稳定解决碎片化：k-NN 明显更差，Bézier 只在部分实例改善，DDIM 连端点重建门槛都未通过。</p>
-            </article></div></details></article><article class="d2-experiment"><header><h3>实验 4 · 共享语义方向</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>从多个模型中提取共同编辑方向，并迁移到新模型。</dd></div><div><dt>验证问题</dt><dd>能否用同一条权重方向，为不同飞机执行同一种属性修改？</dd></div><div><dt>结论</dt><dd>翼展仅 1/12 成功；高度增加 3.43% 时非目标漂移 28.4%。当前共享方向不可靠，但不排除逐实例计算更新可行。</dd></div><div><dt>是否继续</dt><dd>只有目标明确为“通用编辑方向”时再继续；当前优先逐实例局部编辑。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr></tbody></table></div><article class="experiment-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 4 · 语义方向</span><h3>共享方向能否只改变一个语义属性？</h3></div>
-                <p>每行从 α = −1 到 0 再到 +1；中间列始终是未编辑形状。前三行是语义方向与对照，后两行显示随机/单对方向的破坏。</p>
-              </header>
-              <figure class="direct-result semantic-result">
-                <img loading="lazy" src="assets/hyper/experiment4_qualitative_directions.png" alt="对齐语义方向、未对齐方向、打乱标签、随机方向和单对方向的同视角对比" data-zoom>
-                <figcaption>对齐方向几乎看不出稳定目标变化；放大编辑后，非目标结构先发生明显漂移或破坏。</figcaption>
-              </figure>
-              <p class="visual-verdict negative"><b>结论：</b>翼展仅 1 / 12 成功；高度虽增加 3.43%，非目标漂移达到 28.4%。</p>
-              <details class="visual-details">
-                <summary>查看 held-out 数值判定</summary>
-                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom></figure>
-              </details>
-            </article></div></details></article></div>
-        </section></div></details>
+        <section class="content-section" id="d2-supporting-records">
+          <div class="section-title"><h2>工程核验与独立探索</h2><p>工程检查用于确认实现；跨模型问题单独保留，不混入逐模型局部编辑结果。</p></div>
+          <details class="d2-record"><summary><span>工程核验：权重能否正确还原为几何</span><small>表示核对、解析操作、分层扰动</small></summary><div class="d2-record-body">
+            <div class="table-wrap"><table class="data-table d2-record-table"><thead><tr><th>要检查什么</th><th>已有结果</th><th>用途与查看入口</th></tr></thead><tbody>
+              <tr><td>模型加载与表面提取</td><td>100/100 个模型可提取表面；部分原模型已有碎片或退化。</td><td>确认管线可用，并区分原有缺陷与编辑新增损伤。<a href="assets/hyper/experiment0/overview_001_020.png">查看原始形状</a></td></tr>
+              <tr><td>已知全局操作是否正确</td><td>整体平移与总体积控制可通过解析参数操作实现。</td><td>作为实现检查，不据此判断局部语义编辑成功。<a href="hyperdiffusion-3d.html">查看已有 3D 演示</a></td></tr>
+              <tr><td>不同层对扰动的敏感性</td><td>当前设置下输入层、输出层更敏感。</td><td>帮助提出层选择假设；敏感性不等于正确的局部控制。</td></tr>
+            </tbody></table></div>
+          </div></details>
+          <details class="d2-record"><summary><span>跨模型探索：对应关系、插值和共享方向</span><small>与单个模型的局部编辑分开解读</small></summary><div class="d2-record-body">
+            <div class="table-wrap"><table class="data-table d2-record-table"><thead><tr><th>研究问题</th><th>已有结果</th><th>当前含义与证据</th></tr></thead><tbody>
+              <tr><td>对齐后能否可靠插值？</td><td>4 对模型的平均中点连通体从 12 降到 6，仍明显碎裂。</td><td>对齐有改善，尚未得到可靠插值。<a href="assets/hyper/experiment3_midpoint_bars.png">量化结果</a></td></tr>
+              <tr><td>响应相似是否意味着功能对应？</td><td>表面附近响应相关性 0.319；干预带符号余弦 0.067。</td><td>当前神经元配对不足以建立可靠功能对应。<a href="neuron-pairing-audit.html">响应与干预诊断</a></td></tr>
+              <tr><td>非线性路径是否更可靠？</td><td>Bézier 仅 4/12 对同时改善；DDIM 最差端点重建误差 2.94%。</td><td>已试路径没有稳定解决问题。<a href="assets/hyper/experiment3_extension_representative_paths.png">路径对照</a> · <a href="assets/hyper/experiment3_ddim_reconstruction_gate.png">端点重建</a></td></tr>
+              <tr><td>共享方向能否迁移语义修改？</td><td>翼展 1/12 成功；高度增加 3.43% 时非目标漂移 28.4%。</td><td>当前共享方向不可靠。<a href="assets/hyper/experiment4_qualitative_directions.png">修改效果对照</a></td></tr>
+            </tbody></table></div>
+          </div></details>
         </section>
       </div>
     </section>
@@ -1098,3 +984,4 @@
   <script src="app.js?v=5"></script>
 </body>
 </html>
+
