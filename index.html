@@ -70,6 +70,22 @@
     .edit-methods-summary .edit-protocol-heading th { padding: 14px; color: #344054; background: var(--group-head); border-top: 2px solid var(--group-line); border-bottom: 1px solid var(--group-line); font-size: .875rem; }
     .edit-methods-summary .edit-protocol-group tr:last-child td { border-bottom: 2px solid var(--group-line); }
   </style>
+
+  <style id="direction-2-organized-layout">
+    [data-view="direction-2"] .detail-heading { padding-bottom: 32px; }
+    [data-view="direction-2"] .readable { max-width: 100%; }
+    [data-view="direction-2"] .readable > p { max-width: 900px; }
+    .d2-archive { margin-top: 14px; border: 1px solid #dfe3e8; border-radius: 6px; }
+    .d2-archive > summary { padding: 16px 18px; cursor: pointer; color: #344054; font-size: 1rem; font-weight: 650; background: #f7f8fa; }
+    .d2-archive[open] > summary { border-bottom: 1px solid #dfe3e8; }
+    .d2-archive-body { padding: 0 20px 20px; min-width: 0; }
+    .d2-archive-body > .content-section { padding-top: 24px; padding-bottom: 0; border-top: 0; }
+    .d2-current-conclusion { border-left: 3px solid #9bb9e3; padding-left: 22px; }
+    @media (max-width: 700px) {
+      .d2-archive-body { padding-right: 12px; padding-left: 12px; }
+      .d2-current-conclusion { padding-left: 16px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -322,37 +338,79 @@
       <div class="page-width page">
         <a class="back-link" href="#home" data-route="home">返回总览</a>
         <header class="detail-heading">
-          <div class="detail-number">方向 2 · 实验逻辑整理 · 2026-12-04</div>
+          <div class="detail-number">方向 2</div>
           <h1>3D 形状 MLP 的可控权重编辑</h1>
-          <p>给定一个已有形状 MLP 和局部修改要求，一次修改原有权重，让目标部件改变，同时保持其他部分。</p>
-          <span class="status status-active">当前重点：全参数编辑的目标效果与非目标损伤</span>
+          <p><b>研究问题：</b>给定一个已有形状网络和明确的局部修改目标，能否通过编辑权重完成目标，同时保留其他区域？</p>
         </header>
-        <section class="content-section d2-overview">
-          <h2>先分清三个问题</h2>
-          <ol class="d2-questions">
-            <li><b>能否改出来？</b><span>原网络及允许修改的参数，能否表达目标形状。</span></li>
-            <li><b>能否一次算出来？</b><span>不反复优化编辑结果，能否得到有效更新。</span></li>
-            <li><b>LLM 是否有增益？</b><span>相比固定数值方法，是否改善定位或参数更新。</span></li>
-          </ol>
-          <p class="d2-summary"><b>主线：</b>实验 5 系列。<b>基础与辅助：</b>实验 0–2。<b>支线：</b>实验 3、4 及相关扩展，暂不追加投入。</p>
-          <p class="d2-muted">以下保留原实验编号；数值为已有结果，“是否继续”为当前建议。</p>
+
+        <section class="content-section readable d2-current-conclusion">
+          <h2>当前结论</h2>
+          <p><b>全参数编辑已经能产生目标变化，但副作用控制仍不可靠。</b>一次编辑通过 50/192，20 次迭代通过 58/192。迭代把目标完成率从 68.30% 提高到 92.64%，同时将目标外误新增从 2.23% 提高到 12.50%。</p>
+          <p>下一步重点是控制误新增与碎片，而不是单纯增加迭代次数。</p>
         </section>
-        <section class="content-section" id="all-local-edit-methods">
+
+        <section class="content-section" id="d2-core-results">
+          <div class="section-title">
+            <h2>核心对照：编辑范围与迭代次数</h2>
+            <p>24 个实例 × 8 类任务；百分数为逐案例等权均值。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table edit-methods-summary" id="d2-core-table">
+              <thead><tr><th>方法</th><th>编辑范围／更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>目标外误新增／原体积 ↓</th></tr></thead>
+              <tbody class="edit-protocol-group">
+                <tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">此前的受限参数参考 · 80³ 评测</th></tr>
+                <tr><td>输出层 ridge</td><td>输出层 129；1 次</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
+                <tr><td>隐藏层 Jacobian（rank-4）</td><td>最后隐藏层 16,512；1 次</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
+              </tbody>
+              <tbody class="edit-protocol-group">
+                <tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">本轮全参数对照 · 相同目标、拟合点与求解器，比较 1 次和 20 次更新</th></tr>
+                <tr><td>一次全参数编辑</td><td>全参 36,737；1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
+                <tr><td>全参数迭代拟合</td><td>全参 36,737；20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">此前参考与本轮使用相同类型的逆变形目标和 80³ 评价，但拟合采样、求解器不同；两组之间的差异不能只归因于参数范围。一次与 20 次全参数更新构成本轮直接对照。</p>
+          <details class="d2-evidence">
+            <summary>方法、输入与评测设置</summary>
+            <div class="d2-evidence-body">
+              <p><b>怎么编辑：</b>全部 36,737 个权重与偏置可编辑，不冻结层、不限制秩。用全参数 Jacobian 求解加权最小二乘更新；一次组只写入第 1 步，迭代组在更新后的网络上重新线性化，共 20 步。两组第 1 步完全相同。</p>
+              <p><b>使用什么信息：</b>两组均使用目标场数值监督、保护区域和参数导数，运行时不调用 LLM。每例最多 4,096 个拟合点；共同超参数在 4 个验证实例上选择、测试前冻结。最终使用独立 80³ 网格评价。20 步是固定预算，不是最优解保证。</p>
+              <p><b>指标含义：</b>目标完成率衡量所需删除或新增体素中实际完成的比例；保护区实体损伤衡量受保护的原有实体被移除的比例；目标外误新增以原实体体素数为分母。</p>
+              <p><b>判据自检：</b>沿用原成功标准，未删去案例或放宽阈值。45/192 个精确目标自身不通过原判据：36 个连通体变化超限、9 个目标过小。因此总成功率需要结合各项指标解读。</p>
+              <p><b>核验：</b>384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。两组均成功 25 个，仅一次成功 25 个，仅迭代成功 33 个。</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="content-section readable">
+          <h2>下一步要验证什么</h2>
+          <p><b>在相近目标完成度下，能否通过更充分的保护区域采样与约束，降低目标外误新增？</b></p>
+          <ol class="plain-list">
+            <li>先检查目标本身与成功判据是否一致，保留目标效果、误新增和碎片的分项评价。</li>
+            <li>固定全参数求解器，比较保护采样与约束设置，在独立坐标上检验效果。</li>
+          </ol>
+          <p>这一轮先回答局部编辑的可靠性；LLM 的额外作用尚未得到验证。</p>
+        </section>
+
+        <section class="content-section" id="d2-experiment-records">
+          <div class="section-title">
+            <h2>完整实验记录</h2>
+            <p>完整结果与诊断按需展开。</p>
+          </div>
+          <details class="d2-archive"><summary>全部局部编辑方法与结果（20 行）</summary><div class="d2-archive-body"><section class="content-section" id="all-local-edit-methods">
           <div class="section-title">
             <h2>局部编辑方法与结果汇总</h2>
-            <p>汇总全部已运行的局部编辑方法与不编辑对照；按实验协议分组。</p>
+            <p>汇总全部已运行的局部编辑方法；按实验协议分组。</p>
           </div>
           <p class="d2-intro">每行汇总该组全部实例任务，百分数为逐案例等权均值。各组目标、采样、分辨率或成功标准不同；同名方法保留各轮结果，不跨组合并排名。</p>
           <div class="table-wrap">
             <table class="data-table edit-methods-summary">
               <thead><tr><th>方法</th><th>编辑范围／更新次数</th><th>全部成功条件通过<br>（各组原标准）</th><th>平均目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>目标外误新增／原体积 ↓</th></tr></thead>
               <tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">全参数对照 · 24 实例 × 8 任务 · 80³ · 每例最多 4,096 个拟合点</th></tr>
-<tr><td>不编辑</td><td>0 次</td><td>0/192（0.00%）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
 <tr><td>一次全参数编辑</td><td>全参 36,737；1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
 <tr><td>全参数迭代拟合</td><td>全参 36,737；20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
 </tbody>
 <tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">实验 5 · 扩展 2：逆变形目标 · 24 实例 × 8 任务 · 80³</th></tr>
-<tr><td>不编辑</td><td>0 次</td><td>0/192（0.00%）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
 <tr><td>输出层 ridge</td><td>输出层 129；1 次</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
 <tr><td>激活筛选缩放</td><td>输出层 8 或 16 个权重；1 次</td><td>0/192（0.00%）</td><td>21.91%</td><td>1.34%</td><td>4.96%</td></tr>
 <tr><td>隐藏层 Jacobian（rank-4）</td><td>最后隐藏层 16,512；1 次</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
@@ -360,7 +418,6 @@
 <tr><td>全局输出 bias</td><td>输出偏置 1；1 次</td><td>0/192（0.00%）</td><td>9.73%</td><td>1.51%</td><td>2.90%</td></tr>
 </tbody>
 <tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">实验 5D：单任务机翼延长 1.25× · 24 实例 · 64³</th></tr>
-<tr><td>不编辑</td><td>0 次</td><td>0/24（0.00%）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
 <tr><td>无保护约束的输出层拟合</td><td>输出层 129；1 次</td><td>0/24（0.00%）</td><td>56.22%</td><td>14.69%</td><td>95.98%</td></tr>
 <tr><td>带保护项的输出层 ridge</td><td>输出层 129；1 次</td><td>0/24（0.00%）</td><td>16.61%</td><td>0.40%</td><td>3.75%</td></tr>
 <tr><td>保护区域硬约束求解</td><td>输出层 129；1 次</td><td>0/24（0.00%）</td><td>0.27%</td><td>0.00%</td><td>0.02%</td></tr>
@@ -392,10 +449,9 @@
               <p>384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。全参数组与旧隐藏层组的拟合点数、求解器不同，不能把结果差异仅归因于开放了更多参数。</p>
             </div>
           </details>
-        </section>
-
-        <section class="content-section">
-          <h2>主线 · 指定部件能否改好</h2>
+        </section></div></details>
+          <details class="d2-archive"><summary>早期局部编辑：先导、输出层与隐藏层</summary><div class="d2-archive-body"><section class="content-section">
+          <h2>早期局部编辑记录</h2>
           <p class="d2-intro">先给出准确目标和保护区域，检验局部编辑本身；再单独评价 LLM 的作用。</p>
           <div class="note-box d2-protocol"><strong>只在相同协议内比较</strong><p>扩展 1 与扩展 2 的目标、分辨率和成功条件不同，20.31% 与 3.65% 不能直接比较。扩展 2 的有效对照是同轮输出层 2/192 与隐藏层 7/192。</p></div>
           <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 5 · 局部删除</h3><span class="status status-done">先导已完成</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>删除指定翼尖，同时保护机身中央区域。</dd></div><div><dt>验证问题</dt><dd>改动能否集中在目标部件，而不伤及其他区域？</dd></div><div><dt>结论</dt><dd>6 个实例中，激活筛选平均移除目标 75.6%，保护区翻转 18.2%。有局部控制信号，但损伤仍高。</dd></div><div><dt>是否继续</dt><dd>保留为先导证据；后续并入统一评测，不再单独扩大这一小实验。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr></tbody></table></div><article class="experiment-visual">
@@ -432,17 +488,8 @@
                 <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment5e_target_iou_gain_heatmap.png" alt="实验 5 扩展 2 目标 IoU 增益热力图" data-zoom></figure>
               </details>
             </article></div></details></article></div>
-        </section>
-        <section class="content-section d2-next">
-          <h2>全参数结果后的下一步</h2>
-          <ol class="d2-next-list">
-            <li><b>全参数对照已完成。</b>一次更新与 20 次迭代分别通过 50/192 和 58/192；迭代提高目标完成率，也增加目标外误新增。先检查空间约束与独立采样点上的泛化。</li>
-            <li><b>统一目标与评测。</b>先检查精确目标本身是否满足成功条件，再在同一采样、目标和评测设置下比较输出层、隐藏层与全参数方法；继续成对报告目标完成和非目标损伤。</li>
-            <li><b>最后拆出 LLM 增益。</b>固定求解器比较人工、规则和 LLM 定位；或固定目标约束比较数值方法与 LLM 参数选择。提出一个固定算法，不等于证明 LLM 在逐实例编辑中有增益。</li>
-          </ol>
-          <p class="d2-summary">全参数迭代能显著降低拟合点损失，但独立几何结果未一致改善；低拟合损失不等于可靠局部编辑。</p>
-        </section>
-        <section class="content-section">
+        </section></div></details>
+          <details class="d2-archive"><summary>正确性检查与分层扰动</summary><div class="d2-archive-body"><section class="content-section">
           <h2>基础检查与辅助诊断 · 保留，暂不扩大</h2>
           <p class="d2-intro">检查实现是否可信、了解参数敏感性；这些结果本身不证明局部编辑成功。</p>
           <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 0 · 表示核对</h3><span class="status status-done">完成，不扩展</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>检查权重加载、网络结构和几何提取流程。</dd></div><div><dt>验证问题</dt><dd>原始 MLP 能否正确还原为形状，原始形状本身是否已有缺陷？</dd></div><div><dt>结论</dt><dd>100/100 能提取表面，部分已有碎片或退化。后续需比较编辑前后新增的损伤。</dd></div><div><dt>是否继续</dt><dd>必要检查已完成；流程或模型改变时再复查。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>0<br><span>表示核对</span></td><td>确认权重、网络结构与几何提取流程正确；从 4,045 个飞机 MLP 中固定检查前 100 个</td><td>100/100 均成功提取零等值面；连通体数为 1–35，部分实例有碎片或退化</td><td>实验管线可用；这是基础核对，不是编辑证据</td></tr></tbody></table></div><article class="experiment-visual">
@@ -514,8 +561,8 @@
                 <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom></figure>
               </details>
             </article></div></details></article></div>
-        </section>
-        <section class="content-section">
+        </section></div></details>
+          <details class="d2-archive"><summary>跨模型探索：配对、插值与共享方向</summary><div class="d2-archive-body"><section class="content-section">
           <h2>探索支线 · 暂停，不作为主线门槛</h2>
           <p class="d2-intro">跨模型插值与共享语义方向是独立问题。它们的失败，不能推出单个模型的局部编辑不可行。</p>
           <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 3 · 对齐插值</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>先对齐两个模型的神经元，再混合它们的权重。</dd></div><div><dt>验证问题</dt><dd>插值碎裂是否源于神经元排列或尺度不一致？</dd></div><div><dt>结论</dt><dd>4 对实例平均中点连通体由 12 降至 6，仍明显碎裂；当前对齐不足以排除配对错误，不能据此认定权重空间不平滑。</dd></div><div><dt>是否继续</dt><dd>局部编辑不需要先解决跨模型插值；仅在研究插值或跨模型部件迁移时重启。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>3<br><span>对齐插值</span></td><td>检验内部排列或尺度差异是否导致直接插值碎裂：保持端点函数不变，先对齐再插值（4 对实例；Hungarian / 激活匹配）。失败不能单独证明权重空间不平滑。</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr></tbody></table></div><article class="experiment-visual">
@@ -588,11 +635,7 @@
                 <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom></figure>
               </details>
             </article></div></details></article></div>
-        </section>
-        <section class="content-section readable">
-          <h2>方法与范围</h2>
-          <p>编辑对象是单个形状 MLP。允许读取形状、查询网络和内部特征；一次编辑方法提交一次参数更新，新增全参数迭代对照更新 20 次，最终评估独立进行。整体平移和体积变化仅作检查；当前占据场没有 RGB。</p>
-          <p>GENIE 类输出层求解提供数值基线，隐藏层编辑允许改变内部特征。若 LLM 只负责生成目标与保护约束，就单独评价约束质量。局部残差分支会新增结构，留待原有参数的容量诊断后再考虑。</p>
+        </section></div></details>
         </section>
       </div>
     </section>
