@@ -118,6 +118,24 @@
       .comparison-conditions > div { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
+
+  <style id="direction-2-motivation-layout">
+    .d2-motivation-heading { max-width: 980px; }
+    .d2-semantic-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 24px 0 0; padding: 0; }
+    .d2-semantic-flow li { padding: 16px; border: 1px solid #c7d7f1; border-top: 3px solid #7d9fcf; border-radius: 4px; background: #f5f8fd; }
+    .d2-semantic-flow b, .d2-semantic-flow span { display: block; }
+    .d2-semantic-flow span { margin-top: 6px; color: #475467; font-size: .9rem; }
+    .d2-evidence-role-table, .d2-attribution-table { font-size: .9rem; min-width: 780px; }
+    .d2-evidence-role-table th, .d2-attribution-table th, .d2-baseline-results th { white-space: normal; font-size: .85rem; }
+    .d2-evidence-role-table td:first-child { width: 185px; }
+    .d2-evidence-role-table td:nth-child(2) { width: 33%; }
+    .d2-role-core td { background: #eef4ff; }
+    .d2-baseline-results { min-width: 940px; font-size: .9rem; }
+    .d2-baseline-results td:nth-child(n+2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .d2-historical-methods { margin-top: 18px; padding-top: 20px; padding-bottom: 12px; }
+    @media(max-width:800px) { .d2-semantic-flow { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width:480px) { .d2-semantic-flow { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -173,8 +191,8 @@
                 <tr>
                   <td><a class="direction-link" href="#direction-2" data-route="direction-2"><b>2</b> 3D 形状 MLP 的可控权重编辑</a></td>
                   <td>已表示飞机形状的 occupancy MLP；编辑 MLP 参数</td>
-                  <td>修改指定部件，同时保护非目标区域</td>
-                  <td>全参数一次编辑 50/192，20 次迭代 58/192；迭代误新增增加</td>
+                  <td>检验 LLM 能否将语义要求一次落实为形状 MLP 的权重修改</td>
+                  <td>数值基线 50/192，迭代诊断 58/192；LLM 的逐实例增益尚未单独验证</td>
                   <td><span class="status status-active">优先验证</span></td>
                 </tr>
                 <tr>
@@ -201,7 +219,7 @@
             <h2>当前优先级</h2>
             <p class="priority-line"><strong>方向 2 → 方向 3 → 方向 4 → 方向 1</strong></p>
             <ul class="plain-list">
-              <li>方向 2：先验证明确区域目标能否可靠写入参数。</li>
+              <li>方向 2：以语义要求驱动的一次权重编辑为主线，区分 LLM 贡献、数值基线与诊断。</li>
               <li>方向 3：选择解析坐标变换不能充分解决的条件变化。</li>
               <li>方向 4：结合已有结果，区分更新选择、参数定位与稀疏写入。</li>
               <li>方向 1：保留结果，暂不扩大 LLM 搜索预算。</li>
@@ -369,14 +387,79 @@
     <section class="view" data-view="direction-2" hidden>
       <div class="page-width page">
         <a class="back-link" href="#home" data-route="home">返回总览</a>
-        <header class="detail-heading">
-          <div class="detail-number">方向 2</div>
-          <h1>3D 形状 MLP 的可控权重编辑</h1>
-          <p>修改指定部件，同时保留其他区域。每张表单独回答一个问题：共同条件写在表上方，行中只列实际变化的条件和对应结果。</p>
+        <header class="detail-heading d2-motivation-heading">
+          <div class="detail-number">方向 2 · 语义权重编辑</div>
+          <h1>从语义要求到一次权重编辑</h1>
+          <p>给定“延长机翼，保留机身与尾翼”这样的要求，LLM 能否分析已有形状 MLP，一次生成有效的参数修改？</p>
         </header>
 
+        <section class="content-section readable" id="d2-motivation">
+          <h2>研究动机</h2>
+          <p>希望让 LLM 将语义修改要求落实到已有网络的权重中：既改对指定部件，又保持其他区域，并适用于未参与方法调整的新形状。</p>
+          <p>允许读取形状、查询网络和内部特征；一次提交参数修改，不依据编辑后的效果反复搜索。最终评价独立进行。</p>
+          <ol class="d2-semantic-flow">
+            <li><b>语义要求</b><span>要改哪个部件、怎样改</span></li>
+            <li><b>分析形状与网络</b><span>确定目标、保护区域与编辑位置</span></li>
+            <li><b>一次生成参数修改</b><span>把要求落实为权重变化</span></li>
+            <li><b>独立验证</b><span>目标效果、非目标损伤、泛化与成本</span></li>
+          </ol>
+          <p class="small-note">这条链路中的定位、约束构造和参数写入，需要分别检验 LLM 的贡献。</p>
+        </section>
+
+        <section class="content-section" id="d2-evidence-map">
+          <div class="section-title"><h2>现有实验在主线中处于什么位置</h2><p>按研究作用区分核心实验、基线和诊断。</p></div>
+          <div class="table-wrap">
+            <table class="data-table d2-evidence-role-table">
+              <thead><tr><th>实验角色</th><th>要回答的问题</th><th>当前证据</th></tr></thead>
+              <tbody>
+                <tr class="d2-role-core"><td><b>核心实验</b><br>LLM 驱动的一次编辑</td><td>对每个新模型和语义要求，LLM 的分析与决策能否产生有效修改？</td><td><b>尚无可单独归因于这一能力的对照结果。</b>现有正式数值运行用固定几何规则生成目标，再由固定程序求更新。</td></tr>
+                <tr><td><b>数值基线</b><br>明确目标后一次求解</td><td>已经知道目标和保护区域时，固定计算方法能做到多少？</td><td>一次全参数更新通过 <b>50/192</b>。这提供一次编辑的数值参照，不代表 LLM 已理解语义或权重。</td></tr>
+                <tr><td><b>诊断对照</b><br>明确目标后反复拟合</td><td>允许反复优化后能改善多少？一次写入的困难是否得到缓解？</td><td>20 次全参数拟合通过 <b>58/192</b>，目标完成度提高，但误新增增加。它是有限预算的诊断参考。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">Astra 参与设计或编写一个固定算法，与 LLM 针对每个新请求分析网络并产生编辑，是不同的证据。前者的运行结果不能单独证明后者。</p>
+        </section>
+
         <section class="content-section" id="d2-core-results">
-          <div class="section-title"><h2>已有的直接对照</h2><p>分别比较更新次数与更新方向，不把不同问题混成一个排名。</p></div>
+          <div class="section-title"><h2>已完成的基础验证：明确目标能否写入权重</h2><p>以下两组均为数值实验，运行时不调用 LLM。</p></div>
+          <p class="d2-intro"><b>固定条件：</b>相同的 24 个模型 × 8 类任务；全部 36,737 个参数可编辑；同一目标、保护区域、拟合点、最小二乘求解器与步幅设置。<b>只改变：</b>网络参数更新 1 次或 20 次。</p>
+          <div class="table-wrap">
+            <table class="data-table d2-baseline-results" id="d2-motivation-results">
+              <thead><tr><th>方法及研究角色</th><th>更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead>
+              <tbody>
+                <tr><td><b>一次全参数求解</b><br>数值基线</td><td>1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
+                <tr><td><b>全参数迭代拟合</b><br>诊断对照</td><td>20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>对原始研究问题意味着什么</strong><p>给定明确的数值目标后，一次更新能够完成部分编辑，但副作用控制仍不可靠。反复拟合虽提高目标完成度，也扩大了误新增。因此已有实验提供了数值可行性与困难的证据，尚未回答 LLM 能否从语义要求可靠完成这条链路。</p></div>
+          <details class="d2-evidence"><summary>输入、执行步骤、判据与核验</summary><div class="d2-evidence-body">
+            <p><b>目标从哪里来：</b>固定几何规则定义局部逆变形，原模型在变形后坐标上的输出作为目标场数值。目标与保护区域不是由 LLM 对每个测试实例生成。</p>
+            <p><b>参数怎样改：</b>使用当前模型的参数导数，解带阻尼的加权最小二乘更新。两组第 1 步完全相同；一次组写入后停止，迭代组重新计算当前误差与导数，重复到第 20 步。内部线性求解不计为网络更新。</p>
+            <p><b>评价怎样隔离：</b>每例最多 4,096 个拟合点。共同超参数在 4 个验证实例上选择，测试前冻结；24 个测试实例 × 8 类任务使用独立 80³ 网格评价。两组均使用数值目标监督；20 步不代表最优拟合。</p>
+            <p><b>判据与核验：</b>沿用原标准，45/192 个精确目标自身不通过（36 个连通体变化超限、9 个目标过小），未删除案例。384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。</p>
+          </div></details>
+        </section>
+
+        <section class="content-section" id="d2-llm-question">
+          <div class="section-title"><h2>回到核心实验：LLM 贡献了哪一步</h2><p>以下是需要补齐的归因对照，不是已取得的实验结果。</p></div>
+          <div class="table-wrap">
+            <table class="data-table d2-attribution-table">
+              <thead><tr><th>要检验的能力</th><th>固定什么</th><th>只替换什么</th></tr></thead>
+              <tbody>
+                <tr><td><b>把语义要求变成有效约束</b></td><td>相同形状、修改要求、参数编辑求解器及评价。</td><td>目标与保护约束由 LLM 生成，还是由人工／固定规则给出。</td></tr>
+                <tr><td><b>根据网络分析产生更好的参数修改</b></td><td>相同目标与保护约束、可读信息、工具与计算预算、允许修改的参数范围；均一次提交，独立评价。</td><td>由 LLM 分析网络并提出编辑方案／更新，还是由固定数值方法产生更新。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">一次编辑的有效性需要同时满足目标完成与非目标保持；若 LLM 只生成约束、参数由固定求解器计算，应分别报告两部分贡献。</p>
+        </section>
+
+        <section class="content-section" id="d2-experiment-records">
+          <div class="section-title"><h2>支撑记录与历史探索</h2><p>保留全部已运行数据，按其研究作用归档。</p></div>
+          <details class="d2-archive"><summary>数值基线与诊断：更新次数、更新方向的 4 行结果</summary><div class="d2-archive-body"><section class="content-section" id="d2-numeric-details">
+          <div class="section-title"><h2>数值方法内部的对照结果</h2><p>这些实验检验给定目标后的数值更新，不直接检验 LLM 的逐实例贡献。</p></div>
           <article class="comparison-question"><h3>对照 1 · 多次更新是否比一次更好？</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>全部 36,737 个参数可改；不施加低秩限制；同一最小二乘求解器、拟合点、保护权重、步幅和初始模型。24 实例 × 8 任务，独立 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只改变网络参数更新次数。两组第 1 步相同，20 次组每步重新计算当前误差和参数导数。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>网络更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="full_parameter:full_one_step"><td>1 次后停止</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
 <tr data-result-key="full_parameter:full_iterative"><td>连续更新 20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr></tbody></table></div><p class="comparison-finding">增加迭代使目标完成率提高，但误新增也增加；通过全部条件的案例只增加 8 个。</p></article><article class="comparison-question"><h3>对照 2 · 按目标计算更新方向是否有用？</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改最后隐藏层的 16,512 个参数；均更新 1 次；更新矩阵秩均不超过 4（即最多由 4 组向量组合构成）。随机方向与计算方向的更新范数匹配。24 实例 × 8 任务，同一 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只替换更新方向的产生方式，保留参数范围、秩限制和更新幅度。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>更新方向如何产生</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:hidden_jacobian"><td>根据目标与保护区域的参数导数计算</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
 <tr data-result-key="experiment5e_multi_part_direct_edit:random_hidden"><td>随机产生方向，匹配前一行的更新范数</td><td>0/192（0.00%）</td><td>2.04%</td><td>1.07%</td><td>1.01%</td></tr></tbody></table></div><p class="comparison-finding">计算方向比匹配范数的随机方向更有效，但 7/192 的成功数量仍不足以称为可靠编辑。</p><p class="small-note">这一组回答方向是否有用；与上面的全参数实验不是同一个对照，不能据此归因参数范围的效果。</p></article>
@@ -385,10 +468,9 @@
             <p>全参数两组均使用目标场数值监督与参数导数，运行时不调用 LLM。每例最多 4,096 个拟合点，共同超参数在 4 个验证实例上选择并在测试前冻结。20 步是固定拟合预算，线性方程内部计算不计为网络参数更新。</p>
             <p>全参数实验沿用原判据。45/192 个精确目标本身不通过：36 个连通体变化超限、9 个目标过小；未删去这些案例。384 条方法结果重算一致，权重重放无符号差异；两组均成功 25 个，仅一次成功 25 个，仅迭代成功 33 个。</p>
           </div></details>
-        </section>
-
-        <section class="content-section" id="all-local-edit-methods">
-          <div class="section-title"><h2>其余已运行方案</h2><p>16 行历史结果，按共同任务与参数范围分成四张小表。</p></div>
+        </section></div></details>
+          <section class="content-section d2-historical-methods" id="all-local-edit-methods">
+          <div class="section-title"><h2>早期数值方案：16 行结果</h2><p>16 行历史结果，按共同任务与参数范围分成四张小表。</p></div>
           <p class="d2-intro">这些方案有多项设置同时变化。表中分别列出参数选择、更新规则和保护条件，保留结果，但不把它们包装成严格单变量对照。</p>
           <details class="d2-archive"><summary>展开历史方案的四张结果表</summary><div class="d2-archive-body">
             <article class="comparison-question"><h3>输出层方案 · 80³ 逆变形任务</h3><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，同一 80³ 评价。输出层把隐藏特征变成实体／空白分数。</dd></div><div><dt>比较什么</dt><dd>这些旧方案同时改变参数选择、更新规则或保护处理；逐列列出差异，不把它们当作单变量对照。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:output_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
@@ -407,15 +489,6 @@
             <p class="d2-links"><a href="hyperdiffusion-part-edit-2d.html">40³ 输出层编辑可视化</a><a href="hyperdiffusion-multipart-direct-2d.html">80³ 隐藏层编辑可视化</a></p>
           </div></details>
         </section>
-
-        <section class="content-section readable">
-          <h2>还缺哪组对照</h2>
-          <p><b>同一个求解器下，比较只改输出层、只改最后隐藏层和修改全网。</b>需要固定目标、拟合点、保护条件、步幅规则和更新次数，只改变允许修改的参数范围。</p>
-          <p>这组同条件结果尚未运行，不能用上面的历史方案代替，也不能据此断言“全参数一定比隐藏层更好”。</p>
-        </section>
-
-        <section class="content-section" id="d2-experiment-records">
-          <div class="section-title"><h2>辅助记录</h2><p>正确性检查和跨模型探索不参与上面的局部编辑比较。</p></div>
           <details class="d2-archive"><summary>正确性检查与分层扰动</summary><div class="d2-archive-body"><section class="content-section">
           <h2>基础检查与辅助诊断 · 保留，暂不扩大</h2>
           <p class="d2-intro">检查实现是否可信、了解参数敏感性；这些结果本身不证明局部编辑成功。</p>
