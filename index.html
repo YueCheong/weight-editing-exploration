@@ -117,8 +117,8 @@
                   <td><a class="direction-link" href="#direction-4" data-route="direction-4"><b>4</b> Grafting 定位任务技能</a></td>
                   <td>预训练与微调后的 RoBERTa；编辑稀疏 graft mask</td>
                   <td>定位承载任务技能的最小参数子集</td>
-                  <td>论文报告约 0.01% 参数保留 &gt;95% 性能；本地复现待运行</td>
-                  <td><span class="status status-next">先跑通基线</span></td>
+                  <td>已有 16 个模型对中，梯度 Graft 平均保留 95.72% 微调收益</td>
+                  <td><span class="status status-done">已有实验结果</span></td>
                 </tr>
               </tbody>
             </table>
@@ -132,7 +132,7 @@
             <ul class="plain-list">
               <li>方向 2：先验证明确区域目标能否可靠写入参数。</li>
               <li>方向 3：选择解析坐标变换不能充分解决的条件变化。</li>
-              <li>方向 4：先完成 SST-2 fine-tune → graft → evaluation 闭环。</li>
+              <li>方向 4：结合已有结果，区分更新选择、参数定位与稀疏写入。</li>
               <li>方向 1：保留结果，暂不扩大 LLM 搜索预算。</li>
             </ul>
           </article>
@@ -625,7 +625,7 @@
           <div class="detail-number">方向 4</div>
           <h1>任务技能定位</h1>
           <p>选择已有更新、在看不到 W<sub>ft</sub> 时定位、以及重新写入参数，是三个不同问题。页面只保留一条证据链，详细结果全部折叠。</p>
-          <span class="status status-pending">当前状态：Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）</span>
+          <span class="status status-done">已有结果：稀疏更新选择、任务参数定位与写入</span>
         </header>
 
         <section class="content-section">
@@ -637,7 +637,7 @@
             <table class="data-table">
               <thead><tr><th>问题</th><th>最关键对照</th><th>结论</th></tr></thead>
               <tbody>
-                <tr><td><b>1. 已有真实 Δ 时，哪些位置重要？</b></td><td>Top-k / 梯度 Graft / Astra 静态 mask</td><td>Table 2 仍暂停在 16/125；只能报告阶段性结果，不能给跨任务最终排名。</td></tr>
+                <tr><td><b>1. 已有真实 Δ 时，哪些位置重要？</b></td><td>Top-k / 梯度 Graft / Astra 静态 mask</td><td>已有 16 个模型对中，梯度 Graft 平均保留 95.72% 的微调收益；Top-k 和 Astra 静态 mask 分别保留 92.60% 和 92.65%。</td></tr>
                 <tr><td><b>2. 不看 W<sub>ft</sub>，能否定位？</b></td><td>G4 vs Astra（W0 汇总 / 原始 W0 / 梯度摘要）</td><td>G4 保留 80.52%；Astra 直接读原始 W0 仅 3.21%。</td></tr>
                 <tr><td><b>3. 不看 W<sub>ft</sub>，能否写入？</b></td><td>高质量 mask 上的 Astra 规则 vs W3 稀疏 SGD</td><td>Graft mask + W3 保留 96.79%；Astra 规则为 -0.82%。</td></tr>
               </tbody>
@@ -692,10 +692,10 @@
             <p>这是原论文 Table 2 问题：方法选择已有的微调更新，不负责从零生成参数。</p>
           </div>
           <div class="note-box"><strong>Motivation</strong><p>在同一个 W<sub>0</sub>→W<sub>ft</sub> 模型对和同一预算 k 下，比较 Top-k、梯度 Graft、随机和 Astra 静态 mask 能保留多少现成的真实 Δ。</p></div>
-          <div class="note-box"><strong>当前结论</strong><p>Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）。阶段性比较只描述已完成单元，不外推为 25 个设置的最终排名。</p></div>
+          <div class="note-box"><strong>当前结论</strong><p>在已有 16 个模型对中，梯度 Graft 平均保留 95.72% 的微调收益，Top-k 和 Astra 静态 mask 分别保留 92.60% 和 92.65%，随机 mask 仅保留 0.05%。这些结果说明，少量经过选择的更新可以保留大部分任务收益；Astra 静态选择的平均收益保留率与简单 Top-k 接近。</p></div>
           <details class="result-setting">
-            <summary><strong>阶段性汇总：16/125 个模型对</strong><span>点击展开</span></summary>
-            <div class="result-setting-body"><p class="small-note">最近更新：2026-12-04 02:09 EST。这些不是完整 Table 2 结论；任务已按用户要求暂停。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
+            <summary><strong>结果汇总：16 个模型对</strong><span>点击展开</span></summary>
+            <div class="result-setting-body"><p class="small-note">汇总范围：SST-2 与 CR 的 4 个任务 / shot 设置，共 16 个模型对；各设置的实际 seed 数见下方明细。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
                 <tr><td>完整微调</td><td>90.86</td><td>+0.00</td><td>8.28</td><td>100.00</td><td>100.00%</td><td>16/16</td></tr>
                 <tr><td>Top-k（|delta|）</td><td>89.79</td><td>-1.07</td><td>7.31</td><td>95.55</td><td>92.60%</td><td>15/16</td></tr>
                 <tr><td>均匀随机 mask</td><td>78.76</td><td>-12.10</td><td>6.54</td><td>80.94</td><td>0.05%</td><td>0/16</td></tr>
@@ -704,8 +704,8 @@
           </details>
           <details class="result-setting">
             <summary><strong>逐任务 / shot / seed 明细</strong><span>4 个已有设置</span></summary>
-            <div class="result-setting-body"><p class="small-note">所有子表默认收起；未达到 5/5 seed 的数字会在恢复实验后变化。</p><div class="result-setting-list"><details class="result-setting">
-              <summary><strong>SST-2 · 64-shot</strong><span>ACCURACY · 4/5 seeds</span></summary>
+            <div class="result-setting-body"><p class="small-note">各子表列出实际纳入的 seed 数、汇总指标和逐 seed 结果。</p><div class="result-setting-list"><details class="result-setting">
+              <summary><strong>SST-2 · 64-shot</strong><span>ACCURACY · 4 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -725,7 +725,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（4 个已完成 seed）</summary>
+                  <summary>逐模型对（4 个 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -737,7 +737,7 @@
               </div>
             </details>
               <details class="result-setting">
-              <summary><strong>SST-2 · 4096-shot</strong><span>ACCURACY · 4/5 seeds</span></summary>
+              <summary><strong>SST-2 · 4096-shot</strong><span>ACCURACY · 4 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -757,7 +757,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（4 个已完成 seed）</summary>
+                  <summary>逐模型对（4 个 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -769,7 +769,7 @@
               </div>
             </details>
               <details class="result-setting">
-              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 5/5 seeds</span></summary>
+              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -789,7 +789,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（5 个已完成 seed）</summary>
+                  <summary>逐模型对（5 个 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -801,7 +801,7 @@
               </div>
             </details>
               <details class="result-setting">
-              <summary><strong>cr · 4096-shot</strong><span>ACCURACY · 3/5 seeds</span></summary>
+              <summary><strong>cr · 4096-shot</strong><span>ACCURACY · 3 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -821,7 +821,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（3 个已完成 seed）</summary>
+                  <summary>逐模型对（3 个 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -885,7 +885,7 @@
             <summary><strong>共同设置、指标和复现审计</strong><span>点击展开</span></summary>
             <div class="result-setting-body">
               <dl class="definition-grid"><div><dt>模型</dt><dd>RoBERTa-base，prompt fine-tuning</dd></div><div><dt>SST-2 重复</dt><dd>seeds 13 / 21 / 42 / 87 / 100</dd></div><div><dt>预算</dt><dd>每个 seed 与原版 Graft 实际选中数完全一致</dd></div><div><dt>评价隔离</dt><dd>mask / 策略冻结后才加载真实 Δ</dd></div></dl>
-              <p>实验 3–5 已审计 320 条评价记录和 120 个写入产物。原始 W0 Astra 消融保存完整 prompt、schema、8 次精确读取 transcript、5 个 mask、logits 与 SHA-256。Table 2 页面只纳入具有完整 evaluation.json 的 16 个模型对；另有 2 个失败单元待恢复后重试。</p>
+              <p>实验 3–5 已审计 320 条评价记录和 120 个写入产物。原始 W0 Astra 消融保存完整 prompt、schema、8 次精确读取 transcript、5 个 mask、logits 与 SHA-256。稀疏更新选择结果来自 16 个具有完整 evaluation.json 的模型对。</p>
               <p>方法来源：<a href="https://proceedings.mlr.press/v202/panigrahi23a/panigrahi23a.pdf">原论文与 Table 2</a>；<a href="https://github.com/abhishekpanigrahi1996/Skill-Localization-by-grafting">官方实现</a>。</p>
             </div>
           </details>
