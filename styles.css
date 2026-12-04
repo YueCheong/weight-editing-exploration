@@ -150,6 +150,21 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .wide-strip > img { max-height: 360px; }
 .layer-difference-result > img { max-height: 420px; }
 .path-result > img { max-height: 520px; }
+.path-result-complete { overflow: visible; }
+.path-result-scroll { overflow-x: auto; background: #fff; }
+.path-result-scroll img { display: block; width: 100%; min-width: 960px; cursor: zoom-in; }
+.path-result-complete figcaption b { color: var(--text); }
+.path-evidence-heading { margin-top: 18px; font-size: 0.88rem; }
+.path-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 10px; }
+.path-summary-card { overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.path-summary-card > img { display: block; width: 100%; aspect-ratio: 2.2 / 1; object-fit: contain; cursor: zoom-in; }
+.path-summary-card figcaption { padding: 10px 12px; border-top: 1px solid var(--line); }
+.path-summary-card figcaption b, .path-summary-card figcaption span { display: block; }
+.path-summary-card figcaption b { font-size: 0.8rem; }
+.path-summary-card figcaption span { margin-top: 3px; color: var(--muted); font-size: 0.74rem; line-height: 1.55; }
+.path-summary-wide { grid-column: 1 / -1; }
+.ddim-evidence { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1px; background: var(--line); }
+.ddim-evidence img { width: 100%; height: 470px; object-fit: contain; background: #fff; cursor: zoom-in; }
 .semantic-result > img { max-height: 720px; }
 .visual-details { margin-top: 13px; border: 1px solid var(--line); background: var(--surface); }
 .visual-details summary { padding: 9px 12px; cursor: pointer; color: #475467; font-size: 0.78rem; font-weight: 650; }
@@ -247,6 +262,10 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
   .experiment-visual-head { align-items: flex-start; flex-direction: column; gap: 6px; }
   .experiment-visual-head > p { text-align: left; }
   .layer-bars { grid-template-columns: 1fr; }
+  .path-summary-grid { grid-template-columns: 1fr; }
+  .path-summary-wide { grid-column: auto; }
+  .ddim-evidence { grid-template-columns: 1fr; }
+  .ddim-evidence img { height: auto; max-height: 620px; }
   .two-column, .figure-grid { grid-template-columns: 1fr; gap: 18px; }
   .wide-figure { grid-column: auto; }
   .wide-figure img { aspect-ratio: 16 / 10; }

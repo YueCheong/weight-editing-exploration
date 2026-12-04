@@ -441,16 +441,33 @@
             <article class="experiment-visual extension-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 3 · 扩展 · 非线性路径</span><h3>绕开权重直线，能否得到更连续的中间形状？</h3></div>
-                <p>上：激活对齐后的直线路径；下：SDF 引导 Bézier。每一列是同一进度位置。</p>
+                <p>完整比较 5 种路径；每行均展示同一端点对从 α = 0 到 1 的 9 个位置。</p>
               </header>
-              <figure class="direct-result path-result">
-                <img src="assets/hyper/path_aligned_vs_bezier.png" alt="激活对齐直线路径与 SDF 引导 Bézier 路径的逐步几何对比" data-zoom>
-                <figcaption>Bézier 偶尔减少碎片，但 12 对中仅 4 对完整胜出，不能作为可靠修复。</figcaption>
+              <figure class="direct-result path-result path-result-complete">
+                <div class="path-result-scroll">
+                  <img src="assets/hyper/experiment3_extension_representative_paths.png" alt="原始直线、激活对齐直线、k 近邻、SDF 引导 Bézier 与 SDF 几何参考的完整九步路径对比" loading="lazy" decoding="async" data-zoom>
+                </div>
+                <figcaption><b>完整路径：</b>从上到下依次为原始权重直线、激活对齐直线、k-NN、SDF 引导 Bézier 与 SDF 几何参考；不再省略中间步骤。k-NN 出现跳变和断裂，Bézier 较平滑但中段仍有碎片。</figcaption>
               </figure>
-              <details class="visual-details">
-                <summary>查看 k-NN、Bézier 与 DDIM 的汇总</summary>
-                <figure class="details-figure"><img src="assets/hyper/experiment3_extension_method_summary.png" alt="实验 3 扩展的路径方法汇总" data-zoom></figure>
-              </details>
+              <h4 class="path-evidence-heading">k-NN、Bézier 与 DDIM：对应结果图</h4>
+              <div class="path-summary-grid">
+                <figure class="path-summary-card">
+                  <img src="assets/hyper/experiment3_extension_method_summary.png" alt="k 近邻与 Bézier 非线性路径的碎片数、相邻 Chamfer 距离和成功对数汇总" loading="lazy" decoding="async" data-zoom>
+                  <figcaption><b>k-NN / Bézier · 总体量化</b><span>k-NN 平均额外连通体 5.95，仅 1 / 12 对同时改善；SDF 引导 Bézier 降至 3.82，有 4 / 12 对同时改善。</span></figcaption>
+                </figure>
+                <figure class="path-summary-card">
+                  <img src="assets/hyper/experiment3_extension_pairwise_outcomes.png" alt="k 近邻和 Bézier 相对激活对齐直线在十二对实例上的逐对碎片变化" loading="lazy" decoding="async" data-zoom>
+                  <figcaption><b>k-NN / Bézier · 逐对结果</b><span>蓝色代表碎片减少、红色代表增加。Bézier 多数实例有小幅改善，但最差实例反而增加 4.1 个额外连通体。</span></figcaption>
+                </figure>
+                <figure class="path-summary-card path-summary-wide">
+                  <div class="ddim-evidence">
+                    <img src="assets/hyper/experiment3_ddim_reconstruction_gate.png" alt="DDIM 在四个端点和三个时间步上的占据符号重建误差" loading="lazy" decoding="async" data-zoom>
+                    <img src="assets/hyper/experiment3_ddim_reconstruction_examples.png" alt="四个端点的原始形状、DDIM 重建与差异图" loading="lazy" decoding="async" data-zoom>
+                  </div>
+                  <figcaption><b>DDIM · 端点重建门槛与形状差异</b><span>要求四个端点的符号误差都低于 0.5%；最佳设置 t = 10 的最差端点仍为 2.94%，因此门槛未通过，没有继续把 DDIM 插值当作有效结果。</span></figcaption>
+                </figure>
+              </div>
+              <p class="visual-verdict negative"><b>结论：</b>非线性路径没有稳定解决碎片化：k-NN 明显更差，Bézier 只在部分实例改善，DDIM 连端点重建门槛都未通过。</p>
             </article>
 
             <article class="experiment-visual">
