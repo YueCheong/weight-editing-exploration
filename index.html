@@ -7,6 +7,46 @@
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
   <link rel="stylesheet" href="styles.css?v=10">
+
+  <style id="direction-2-layout">
+    [data-view="direction-2"] { font-size: 1rem; }
+    [data-view="direction-2"] .status { font-size: .875rem; }
+    [data-view="direction-2"] .detail-number { font-size: .875rem; }
+    [data-view="direction-2"] .d2-intro { margin: 12px 0 22px; color: #475467; }
+    .d2-questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 22px 0; }
+    .d2-questions li { padding-left: 16px; border-left: 3px solid #9bb9e3; }
+    .d2-questions b, .d2-questions span { display: block; }
+    .d2-questions span { margin-top: 6px; color: #475467; }
+    .d2-summary { margin-top: 20px; }
+    .d2-muted { margin-top: 8px; color: #667085; font-size: .875rem; }
+    .d2-cards { display: grid; gap: 20px; }
+    .d2-experiment { border: 1px solid #dfe3e8; border-radius: 6px; padding: 24px; }
+    .d2-experiment > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .d2-experiment h3 { font-size: 1.1rem; line-height: 1.5; }
+    .d2-facts { display: grid; gap: 10px; margin-top: 18px; }
+    .d2-facts > div { display: grid; grid-template-columns: 5em 1fr; gap: 16px; }
+    .d2-facts dt { color: #667085; }
+    .d2-facts dd { color: #344054; }
+    .d2-evidence { margin-top: 18px; border-top: 1px solid #e5e7eb; }
+    .d2-evidence > summary { cursor: pointer; padding-top: 13px; color: #2457a6; font-size: .875rem; }
+    .d2-evidence-body { margin-top: 16px; display: grid; gap: 16px; min-width: 0; }
+    .d2-evidence .experiment-visual { padding: 16px; }
+    .d2-evidence .data-table { font-size: .875rem; }
+    .d2-protocol { margin: 0 0 22px; }
+    .d2-protocol strong { font-size: 1rem; }
+    .d2-next { background: #f7f9fc; padding: 28px; border: 1px solid #dfe3e8; }
+    .d2-next-list { margin: 18px 0 0; padding-left: 22px; }
+    .d2-next-list li + li { margin-top: 14px; }
+    .d2-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 14px; font-size: .875rem; }
+    @media (max-width: 700px) {
+      .d2-questions { grid-template-columns: 1fr; gap: 18px; }
+      .d2-experiment { padding: 18px; }
+      .d2-experiment > header { flex-direction: column; }
+      .d2-facts > div { grid-template-columns: 1fr; gap: 2px; }
+      .d2-facts dt { font-size: .875rem; }
+      .d2-next { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -63,7 +103,7 @@
                   <td><a class="direction-link" href="#direction-2" data-route="direction-2"><b>2</b> 3D 形状 MLP 的可控权重编辑</a></td>
                   <td>已表示飞机形状的 occupancy MLP；编辑 MLP 参数</td>
                   <td>修改指定部件，同时保护非目标区域</td>
-                  <td>局部删除存在信号，但跨实例成功率最高 45.8%；新增为 0%</td>
+                  <td>隐藏层一次编辑通过 7/192（含新增 4 例）；整体仍不可靠</td>
                   <td><span class="status status-active">优先验证</span></td>
                 </tr>
                 <tr>
@@ -257,118 +297,93 @@
 
     <section class="view" data-view="direction-2" hidden>
       <div class="page-width page">
-        <a class="back-link" href="#home" data-route="home">← 返回总览</a>
+        <a class="back-link" href="#home" data-route="home">返回总览</a>
         <header class="detail-heading">
-          <div class="detail-number">方向 2</div>
+          <div class="detail-number">方向 2 · 实验逻辑整理 · 2026-12-04</div>
           <h1>3D 形状 MLP 的可控权重编辑</h1>
-          <p>把“删除机翼”“延长机鼻”等语义要求写入已有形状 MLP，同时保护机身、另一侧机翼等非目标区域。</p>
-          <span class="status status-active">当前建议：优先做可行性验证</span>
+          <p>给定一个已有形状 MLP 和局部修改要求，一次修改原有权重，让目标部件改变，同时保持其他部分。</p>
+          <span class="status status-active">当前重点：局部编辑可行性</span>
         </header>
-
-        <section class="visual-entry" aria-labelledby="hyper-part-edit-title">
-          <div>
-            <div class="visual-entry-label">Experiment 5 · Extension 1 · Output-layer baseline</div>
-            <h2 id="hyper-part-edit-title">实验 5 · 扩展 1 · 输出层解析编辑基线（24 × 8）</h2>
-            <p>覆盖 24 个固定 test MLP 的 5 类删除与 3 类新增任务，比较 5 种只修改输出层的数值方法；可视化固定展示 12-neuron sparse ridge。它是扩展 2 的输出层基线，不是 Astra 隐藏层方案。</p>
-          </div>
-          <div class="visual-entry-links">
-            <a class="visual-entry-link" href="hyperdiffusion-part-edit-3d.html">输出层基线 · 交互式 3D →</a>
-            <a class="visual-entry-link secondary" href="hyperdiffusion-part-edit-2d.html">目标 vs 真实 · 2D 对比 →</a>
-          </div>
+        <section class="content-section d2-overview">
+          <h2>先分清三个问题</h2>
+          <ol class="d2-questions">
+            <li><b>能否改出来？</b><span>原网络及允许修改的参数，能否表达目标形状。</span></li>
+            <li><b>能否一次算出来？</b><span>不反复优化编辑结果，能否得到有效更新。</span></li>
+            <li><b>LLM 是否有增益？</b><span>相比固定数值方法，是否改善定位或参数更新。</span></li>
+          </ol>
+          <p class="d2-summary"><b>主线：</b>实验 5 系列。<b>基础与辅助：</b>实验 0–2。<b>支线：</b>实验 3、4 及相关扩展，暂不追加投入。</p>
+          <p class="d2-muted">以下保留原实验编号；数值为已有结果，“是否继续”为当前建议。</p>
         </section>
-
-        <section class="visual-entry" aria-labelledby="hyper-multipart-direct-title">
-          <div>
-            <div class="visual-entry-label">Experiment 5 · Extension 2 · Hidden-layer direct update</div>
-            <h2 id="hyper-multipart-direct-title">实验 5 · 扩展 2 · Astra 隐藏层直接编辑（24 × 8）</h2>
-            <p>覆盖 24 个固定 test MLP 的 8 类部件目标。最小二乘只作为输出层基线；固定主方法是 Astra 构造的最后隐藏层一次 rank-4 Jacobian 权重更新。可逐实例、逐任务对齐检查目标与真实结果。</p>
-          </div>
-          <div class="visual-entry-links">
-            <a class="visual-entry-link" href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 交互式 3D →</a>
-            <a class="visual-entry-link secondary" href="hyperdiffusion-multipart-direct-2d.html">目标 vs 真实 · 2D 三视图 →</a>
-          </div>
-        </section>
-
-        <section class="content-section readable">
-          <h2>Motivation</h2>
-          <p>编辑对象是 HyperDiffusion 流程中的单个形状 MLP，而不是默认修改 HyperDiffusion 生成器。希望读取形状、查询网络与内部特征后，一次生成参数修改；不依据最终编辑效果反复搜索。</p>
-          <div class="two-column text-columns">
-            <article>
-              <h3>评价重点</h3>
-              <ul class="plain-list">
-                <li>目标部件是否按要求改变。</li>
-                <li>非目标区域和保护区域是否受损。</li>
-                <li>是否泛化到未参与调参的形状。</li>
-                <li>总计算和调用成本。</li>
-              </ul>
-            </article>
-            <article>
-              <h3>关键边界</h3>
-              <ul class="plain-list">
-                <li>整体平移和总体积变化不等于语义部件编辑。</li>
-                <li>只调用闭式求解器不能证明 LLM 理解权重。</li>
-                <li>当前 occupancy MLP 没有 RGB，不能声称颜色编辑。</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="content-section readable">
-          <h2>GENIE 与 LLM 的位置</h2>
-          <p>GENIE 冻结前面的特征网络，只修改最后一层线性参数；给定特征矩阵与期望输出变化，通过最小二乘或正则化线性求解一次得到更新。这里的最小二乘只是 Astra 直接编辑的一个候选思路，不是框架对 Astra 的限制；Astra 也可根据激活对比、特征局部性、保护区响应或局部 Jacobian 直接构造其他权重更新。</p>
-          <p>LLM 可能提供的增量是：把自然语言转换成部件定位、修改目标与保护约束，或根据内部特征选择更有效的编辑位置。若 LLM 只构造约束，应准确描述为“LLM 引导的约束构造 + 解析权重编辑”。</p>
-        </section>
-
         <section class="content-section">
-          <div class="section-title">
-            <h2>实验与对应结果</h2>
-            <p>按主实验编号排列；每个扩展紧跟对应主实验。扩展 1 与扩展 2 的目标定义、分辨率和成功条件不同，成功率只能在各自协议内解读，不能直接作横向提升比较。</p>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table experiment-map">
-              <thead><tr><th>实验</th><th>问题与设置</th><th>核心结果</th><th>结论</th></tr></thead>
-              <tbody>
-                <tr><td>0<br><span>表示核对</span></td><td>确认权重、网络结构与几何提取流程正确；从 4,045 个飞机 MLP 中固定检查前 100 个</td><td>100/100 均成功提取零等值面；连通体数为 1–35，部分实例有碎片或退化</td><td>实验管线可用；这是基础核对，不是编辑证据</td></tr>
-                <tr><td>1<br><span>解析基线</span></td><td>用输出 bias 控制占据体积，用位置编码相位关系实现整体平移；20 个实例</td><td>0.55× / 1.75× 体积的最大误差为 5.18e-4 / 1.89e-4；y 位移均值 +0.1500</td><td>解析操作精确，但体积变化与整体平移不等于局部语义编辑</td></tr>
-                <tr><td>2<br><span>分层扰动</span></td><td>6 个 test 实例；4 层、4 种扰动、3 档强度</td><td>L0 bias 在相对 L2=1e-3 时，平均 1-IoU=0.0153；输入层和输出层最敏感</td><td>敏感性集中在两端，但权重距离不等于几何距离</td></tr>
-                <tr><td>3<br><span>对齐插值</span></td><td>检验内部排列或尺度差异是否导致直接插值碎裂：保持端点函数不变，先对齐再插值（4 对实例；Hungarian / 激活匹配）。失败不能单独证明权重空间不平滑。</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr>
-                <tr class="extension-row"><td>3 · 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr>
-                <tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr>
-                <tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr>
-                <tr class="extension-row"><td>5 · 扩展 1<br><span>输出层解析编辑基线</span></td><td>24 个固定 test MLP × 8 任务，40³ 评估；5 种只改输出层的数值方法。可视化固定为 12-neuron sparse ridge</td><td><div class="result-lines"><b>sparse ridge：21/192 通过（10.94%）</b><span>删除 21/120（17.50%）；新增 0/72。平均目标完成 42.98%，保护损伤 8.16%，禁止泄漏 0.98%</span><span>分任务：双翼 5/24、左翼 9/24、右翼 5/24、尾部 1/24、垂尾 1/24；三类新增均 0/24</span><span>候选中最佳 dense ridge：39/192（20.31%）；双翼/左翼/右翼分别 11/24、10/24、10/24</span></div></td><td>输出层对“减法”有部分信号；dense 解强于稀疏解，但所有输出层方法都不能可靠完成局部新增</td></tr>
-                <tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 隐藏层直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法，80³ 独立评估；输出层最小二乘只作本轮基线，Astra 主方法一次更新最后隐藏层</td><td><div class="result-lines"><b>隐藏层主方法：7/192 通过（3.65%）</b><span>删除 3/120（2.50%）；新增 4/72（5.56%）。本轮输出层 ridge 对照为 2/192（1.04%）</span><span>分任务：机身增粗 3/24、左翼 2/24、双翼 1/24、机翼延长 1/24；其余四类为 0/24</span><span>平均目标完成 35.35%、精度 53.82%、保护损伤 0.646%、禁止泄漏 2.03%；目标 IoU 增益 −0.033 个百分点</span></div></td><td>Astra 隐藏层更新优于本轮输出层基线与随机更新，并首次在新增任务上通过 4 例，但 3.65% 总成功率仍不可靠</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <h2>主线 · 指定部件能否改好</h2>
+          <p class="d2-intro">先给出准确目标和保护区域，检验局部编辑本身；再单独评价 LLM 的作用。</p>
+          <div class="note-box d2-protocol"><strong>只在相同协议内比较</strong><p>扩展 1 与扩展 2 的目标、分辨率和成功条件不同，20.31% 与 3.65% 不能直接比较。扩展 2 的有效对照是同轮输出层 2/192 与隐藏层 7/192。</p></div>
+          <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 5 · 局部删除</h3><span class="status status-done">先导已完成</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>删除指定翼尖，同时保护机身中央区域。</dd></div><div><dt>验证问题</dt><dd>改动能否集中在目标部件，而不伤及其他区域？</dd></div><div><dt>结论</dt><dd>6 个实例中，激活筛选平均移除目标 75.6%，保护区翻转 18.2%。有局部控制信号，但损伤仍高。</dd></div><div><dt>是否继续</dt><dd>保留为先导证据；后续并入统一评测，不再单独扩大这一小实验。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr></tbody></table></div><article class="experiment-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5 · 局部删除</span><h3>目标翼尖移除与保护区损伤</h3></div>
+                <p>目标效果和非目标损伤成对显示；扩展实验的逐实例结果见各自可视化入口。</p>
+              </header>
+              <figure class="result-figure">
+                <img loading="lazy" src="assets/hyper/experiment5_method_bars.png" alt="实验 5 局部编辑方法对比" data-zoom>
+                <figcaption><b>实验 5 · 局部翼尖移除</b><span>目标移除与保护损伤必须成对判断，当前损伤仍高。</span></figcaption>
+              </figure>
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 5 · 扩展 1 · 输出层编辑</h3><span class="status status-active">保留核心基线</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>固定隐藏层，只求解输出层参数；覆盖 24 个实例 × 8 类删除或新增任务。</dd></div><div><dt>验证问题</dt><dd>已有隐藏特征能否支撑局部编辑，简单求解器能做到多少？</dd></div><div><dt>结论</dt><dd>dense ridge 通过 39/192（20.31%）；稀疏版本通过 21/192，新增均未成功。只说明已测方法不可靠，尚不能证明输出层表达不了目标。</dd></div><div><dt>是否继续</dt><dd>继续保留 dense ridge 作基线；只有研究稀疏性时，才重点扩展稀疏版本。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><p class="d2-links"><a href="hyperdiffusion-part-edit-3d.html">输出层编辑 · 交互式 3D</a><a href="hyperdiffusion-part-edit-2d.html">目标与真实结果 · 2D</a></p><p>可视化固定展示 12-neuron sparse ridge。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr class="extension-row"><td>5 · 扩展 1<br><span>输出层解析编辑基线</span></td><td>24 个固定 test MLP × 8 任务，40³ 评估；5 种只改输出层的数值方法。可视化固定为 12-neuron sparse ridge</td><td><div class="result-lines"><b>sparse ridge：21/192 通过（10.94%）</b><span>删除 21/120（17.50%）；新增 0/72。平均目标完成 42.98%，保护损伤 8.16%，禁止泄漏 0.98%</span><span>分任务：双翼 5/24、左翼 9/24、右翼 5/24、尾部 1/24、垂尾 1/24；三类新增均 0/24</span><span>候选中最佳 dense ridge：39/192（20.31%）；双翼/左翼/右翼分别 11/24、10/24、10/24</span></div></td><td>输出层对“减法”有部分信号；dense 解强于稀疏解，但所有输出层方法都不能可靠完成局部新增</td></tr></tbody></table></div><article class="experiment-visual extension-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5 · 扩展 1 · 输出层解析编辑基线</span><h3>24 个实例 × 8 类部件任务</h3></div>
+                <p>保留现有成功率热力图；删除有部分信号，三类新增任务均未成功。</p>
+              </header>
+              <figure class="result-figure">
+                <img loading="lazy" src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
+                <figcaption><b>实验 5 · 扩展 1 · 输出层解析编辑基线</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
+              </figure>
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 5 · 扩展 2 · 隐藏层一次更新</h3><span class="status status-active">继续诊断</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用 Astra 构造的 rank-4 Jacobian 方法，一次修改最后隐藏层。</dd></div><div><dt>验证问题</dt><dd>放开隐藏特征后，能否比输出层编辑更可靠地完成局部修改？</dd></div><div><dt>结论</dt><dd>通过 7/192（3.65%），其中新增 4/72；同协议输出层对照为 2/192。保护损伤较低，但平均目标完成仅 35.35%，整体仍不可靠。</dd></div><div><dt>是否继续</dt><dd>继续主线。先与相同参数范围内的迭代拟合比较，区分容量限制与一次更新算法的问题；暂不扩展大量方法。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><p class="d2-links"><a href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 交互式 3D</a><a href="hyperdiffusion-multipart-direct-2d.html">目标与真实结果 · 2D</a></p><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 隐藏层直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法，80³ 独立评估；输出层最小二乘只作本轮基线，Astra 主方法一次更新最后隐藏层</td><td><div class="result-lines"><b>隐藏层主方法：7/192 通过（3.65%）</b><span>删除 3/120（2.50%）；新增 4/72（5.56%）。本轮输出层 ridge 对照为 2/192（1.04%）</span><span>分任务：机身增粗 3/24、左翼 2/24、双翼 1/24、机翼延长 1/24；其余四类为 0/24</span><span>平均目标完成 35.35%、精度 53.82%、保护损伤 0.646%、禁止泄漏 2.03%；目标 IoU 增益 −0.033 个百分点</span></div></td><td>Astra 隐藏层更新优于本轮输出层基线与随机更新，并首次在新增任务上通过 4 例，但 3.65% 总成功率仍不可靠</td></tr></tbody></table></div><article class="experiment-visual extension-visual">
+              <header class="experiment-visual-head">
+                <div><span class="experiment-kicker">实验 5 · 扩展 2 · Astra 隐藏层直接编辑</span><h3>一次修改隐藏层，能否更可靠地完成局部编辑？</h3></div>
+                <p>4 个 validation 预先固定每任务超参；24 个 test 上统一评价不编辑、输出层 ridge、激活对比、rank-4 隐藏层 Jacobian、随机隐藏更新和全局 bias。</p>
+              </header>
+              <figure class="direct-result">
+                <img loading="lazy" src="assets/hyper/experiment5e_success_heatmap.png" alt="实验 5 扩展 2 八类任务和六种方法的固定 test 成功率热力图" data-zoom>
+                <figcaption><b>全条件成功率：</b>主方法在 192 个实例任务中通过 7 个；机身增粗 3/24、左翼缩短 2/24、双翼缩短和机翼延长各 1/24，其余为 0。</figcaption>
+              </figure>
+              <p class="visual-verdict negative"><b>结论：</b>主方法平均目标完成 35.35%、精度 53.82%，保护损伤 0.646%、禁止泄漏 2.03%；明显优于匹配范数随机更新，但总体目标 IoU 增益仅 −0.033 个百分点，不能称为可靠编辑。</p>
+              <details class="visual-details">
+                <summary>查看目标完成率与目标 IoU 增益</summary>
+                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment5e_achievement_heatmap.png" alt="实验 5 扩展 2 目标完成率热力图" data-zoom></figure>
+                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment5e_target_iou_gain_heatmap.png" alt="实验 5 扩展 2 目标 IoU 增益热力图" data-zoom></figure>
+              </details>
+            </article></div></details></article></div>
         </section>
-
+        <section class="content-section d2-next">
+          <h2>下一步 · 建议补充，尚未运行</h2>
+          <ol class="d2-next-list">
+            <li><b>先补可实现性诊断。</b>选一个局部删除、一个局部新增目标，在相同可编辑参数范围和低秩限制下，比较一次更新与迭代拟合；必要时再解除低秩限制或放开更多层。拟合与评估使用独立采样点。迭代拟合只作诊断参考。</li>
+            <li><b>再统一一次编辑评测。</b>保留不编辑、输出层 dense ridge、隐藏层一次更新和迭代拟合参考。目标完成与保护损伤成对报告，比较相近完成程度下的损伤。</li>
+            <li><b>最后拆出 LLM 增益。</b>固定求解器比较人工、规则和 LLM 定位；或固定目标约束比较数值方法与 LLM 参数选择。提出一个固定算法，不等于证明 LLM 在逐实例编辑中有增益。</li>
+          </ol>
+          <p class="d2-summary">迭代能做好、一次更新做不好：优先改更新算法。若迭代也失败：继续排查目标、采样和参数容量，不能直接判定任务不可能。</p>
+        </section>
         <section class="content-section">
-          <div class="section-title">
-            <h2>逐实验可视化结果</h2>
-            <p>先看同视角的几何变化，再看量化结论。以下全部来自对应实验的真实输出，不用示意图替代结果。</p>
-          </div>
-          <div class="experiment-visuals">
-            <article class="experiment-visual">
+          <h2>基础检查与辅助诊断 · 保留，暂不扩大</h2>
+          <p class="d2-intro">检查实现是否可信、了解参数敏感性；这些结果本身不证明局部编辑成功。</p>
+          <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 0 · 表示核对</h3><span class="status status-done">完成，不扩展</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>检查权重加载、网络结构和几何提取流程。</dd></div><div><dt>验证问题</dt><dd>原始 MLP 能否正确还原为形状，原始形状本身是否已有缺陷？</dd></div><div><dt>结论</dt><dd>100/100 能提取表面，部分已有碎片或退化。后续需比较编辑前后新增的损伤。</dd></div><div><dt>是否继续</dt><dd>必要检查已完成；流程或模型改变时再复查。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>0<br><span>表示核对</span></td><td>确认权重、网络结构与几何提取流程正确；从 4,045 个飞机 MLP 中固定检查前 100 个</td><td>100/100 均成功提取零等值面；连通体数为 1–35，部分实例有碎片或退化</td><td>实验管线可用；这是基础核对，不是编辑证据</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 0 · 表示核对</span><h3>权重能否稳定还原成几何？</h3></div>
                 <p><strong>100 / 100</strong> 个 MLP 均提取出零等值面；下图先展示前 20 个实例。</p>
               </header>
               <figure class="direct-result">
-                <img src="assets/hyper/experiment0/overview_001_020.png" alt="实验 0 前 20 个飞机 MLP 的真实几何提取结果" data-zoom>
+                <img loading="lazy" src="assets/hyper/experiment0/overview_001_020.png" alt="实验 0 前 20 个飞机 MLP 的真实几何提取结果" data-zoom>
                 <figcaption>同一提取流程下，主体轮廓可恢复，但部分实例出现碎片和退化；因此后续编辑要同时报告连通体。</figcaption>
               </figure>
               <details class="visual-details">
                 <summary>展开查看其余 80 个实例</summary>
                 <div class="overview-gallery">
-                  <img src="assets/hyper/experiment0/overview_021_040.png" alt="实验 0 第 21 到 40 个实例" data-zoom>
-                  <img src="assets/hyper/experiment0/overview_041_060.png" alt="实验 0 第 41 到 60 个实例" data-zoom>
-                  <img src="assets/hyper/experiment0/overview_061_080.png" alt="实验 0 第 61 到 80 个实例" data-zoom>
-                  <img src="assets/hyper/experiment0/overview_081_100.png" alt="实验 0 第 81 到 100 个实例" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment0/overview_021_040.png" alt="实验 0 第 21 到 40 个实例" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment0/overview_041_060.png" alt="实验 0 第 41 到 60 个实例" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment0/overview_061_080.png" alt="实验 0 第 61 到 80 个实例" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment0/overview_081_100.png" alt="实验 0 第 81 到 100 个实例" data-zoom>
                 </div>
               </details>
-            </article>
-
-            <article class="experiment-visual">
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 1 · 解析基线</h3><span class="status status-done">完成，不扩展</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用已知参数操作改变整体位置和占据体积。</dd></div><div><dt>验证问题</dt><dd>“修改参数 → 几何变化”的实现是否正确？</dd></div><div><dt>结论</dt><dd>整体平移与体积控制准确，但不能证明能定位或修改语义部件。</dd></div><div><dt>是否继续</dt><dd>保留少量正确性检查，不再扩大实例或全局操作种类。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>1<br><span>解析基线</span></td><td>用输出 bias 控制占据体积，用位置编码相位关系实现整体平移；20 个实例</td><td>0.55× / 1.75× 体积的最大误差为 5.18e-4 / 1.89e-4；y 位移均值 +0.1500</td><td>解析操作精确，但体积变化与整体平移不等于局部语义编辑</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 1 · 解析基线</span><h3>简单权重操作究竟能控制什么？</h3></div>
                 <p>同一实例、同一视角。输出 bias 改变总体积；位置编码相位关系实现整体平移。</p>
@@ -376,27 +391,25 @@
               <div class="comparison-board" aria-label="实验 1 解析编辑的同视角对比">
                 <div class="comparison-row">
                   <div class="comparison-label"><b>总体积</b><span>输出 bias</span></div>
-                  <figure><img src="assets/hyper/experiment1/bias_0.65.png" alt="输出 bias 乘 0.65 的几何" data-zoom><figcaption>bias × 0.65</figcaption></figure>
-                  <figure class="baseline-cell"><img src="assets/hyper/experiment1/bias_1.00.png" alt="原始输出 bias 的几何" data-zoom><figcaption>原始 · × 1.00</figcaption></figure>
-                  <figure><img src="assets/hyper/experiment1/bias_1.50.png" alt="输出 bias 乘 1.50 的几何" data-zoom><figcaption>bias × 1.50</figcaption></figure>
+                  <figure><img loading="lazy" src="assets/hyper/experiment1/bias_0.65.png" alt="输出 bias 乘 0.65 的几何" data-zoom><figcaption>bias × 0.65</figcaption></figure>
+                  <figure class="baseline-cell"><img loading="lazy" src="assets/hyper/experiment1/bias_1.00.png" alt="原始输出 bias 的几何" data-zoom><figcaption>原始 · × 1.00</figcaption></figure>
+                  <figure><img loading="lazy" src="assets/hyper/experiment1/bias_1.50.png" alt="输出 bias 乘 1.50 的几何" data-zoom><figcaption>bias × 1.50</figcaption></figure>
                 </div>
                 <div class="comparison-row">
                   <div class="comparison-label"><b>整体平移</b><span>目标 y 方向</span></div>
-                  <figure><img src="assets/hyper/experiment1/translate_-0.08.png" alt="沿 y 轴负方向平移 0.08 的几何" data-zoom><figcaption>y = −0.08</figcaption></figure>
-                  <figure class="baseline-cell"><img src="assets/hyper/experiment1/translate_+0.00.png" alt="未平移的原始几何" data-zoom><figcaption>原始 · y = 0</figcaption></figure>
-                  <figure><img src="assets/hyper/experiment1/translate_+0.08.png" alt="沿 y 轴正方向平移 0.08 的几何" data-zoom><figcaption>y = +0.08</figcaption></figure>
+                  <figure><img loading="lazy" src="assets/hyper/experiment1/translate_-0.08.png" alt="沿 y 轴负方向平移 0.08 的几何" data-zoom><figcaption>y = −0.08</figcaption></figure>
+                  <figure class="baseline-cell"><img loading="lazy" src="assets/hyper/experiment1/translate_+0.00.png" alt="未平移的原始几何" data-zoom><figcaption>原始 · y = 0</figcaption></figure>
+                  <figure><img loading="lazy" src="assets/hyper/experiment1/translate_+0.08.png" alt="沿 y 轴正方向平移 0.08 的几何" data-zoom><figcaption>y = +0.08</figcaption></figure>
                 </div>
               </div>
               <p class="visual-verdict"><b>结论：</b>解析操作精确且可复现，但改变的是全局尺度或位置，不是语义部件。</p>
-            </article>
-
-            <article class="experiment-visual">
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 2 · 分层扰动</h3><span class="status status-hold">辅助诊断，收尾</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>对不同层施加小扰动，观察几何变化。</dd></div><div><dt>验证问题</dt><dd>哪些层更敏感，参数改变量与几何变化是否对应？</dd></div><div><dt>结论</dt><dd>当前设置下输入层、输出层更敏感；敏感不代表能产生正确的局部变化。</dd></div><div><dt>是否继续</dt><dd>保留已有结果。只有主线出现具体层选择问题时，才补针对性诊断。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>2<br><span>分层扰动</span></td><td>6 个 test 实例；4 层、4 种扰动、3 档强度</td><td>L0 bias 在相对 L2=1e-3 时，平均 1-IoU=0.0153；输入层和输出层最敏感</td><td>敏感性集中在两端，但权重距离不等于几何距离</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 2 · 分层扰动</span><h3>哪一层的微小改动最先破坏几何？</h3></div>
                 <p>先用红/绿差分放大同一实例的变化位置，再汇总全部 6 个 test MLP；不要靠不同渲染颜色判断敏感性。</p>
               </header>
               <figure class="direct-result layer-difference-result">
-                <img src="assets/hyper/experiment2_geometry_difference.png" alt="实验 2 同一实例四层 bias 扰动的几何差分，灰色为保持、红色为删除、绿色为新增" data-zoom>
+                <img loading="lazy" src="assets/hyper/experiment2_geometry_difference.png" alt="实验 2 同一实例四层 bias 扰动的几何差分，灰色为保持、红色为删除、绿色为新增" data-zoom>
                 <figcaption><b>单个清晰实例：</b>同为 bias-only、相对权重 L2 = 0.001。灰色是保持，红色是删除，绿色是新增；L0 的变化最大。这个个例用于看变化发生在哪里，最终判断以下方全体均值为准。</figcaption>
               </figure>
               <div class="layer-sensitivity-summary" aria-label="实验 2 四层平均几何变化">
@@ -409,13 +422,16 @@
                 </div>
                 <small>数值越大，表示相同相对权重改变量造成的几何变化越大。两端层约为中间层的 7–27 倍。</small>
               </div>
-              <details class="visual-details" open>
+              <details class="visual-details">
                 <summary>分项结果：每种扰动方式 × 每一层</summary>
-                <figure class="details-figure"><img src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom></figure>
+                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment2_layer_heatmap.png" alt="实验 2 分层敏感性热力图" data-zoom></figure>
               </details>
-            </article>
-
-            <article class="experiment-visual">
+            </article></div></details></article></div>
+        </section>
+        <section class="content-section">
+          <h2>探索支线 · 暂停，不作为主线门槛</h2>
+          <p class="d2-intro">跨模型插值与共享语义方向是独立问题。它们的失败，不能推出单个模型的局部编辑不可行。</p>
+          <div class="d2-cards"><article class="d2-experiment"><header><h3>实验 3 · 对齐插值</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>先对齐两个模型的神经元，再混合它们的权重。</dd></div><div><dt>验证问题</dt><dd>插值碎裂是否源于神经元排列或尺度不一致？</dd></div><div><dt>结论</dt><dd>4 对实例平均中点连通体由 12 降至 6，仍明显碎裂；当前对齐不足以排除配对错误，不能据此认定权重空间不平滑。</dd></div><div><dt>是否继续</dt><dd>局部编辑不需要先解决跨模型插值；仅在研究插值或跨模型部件迁移时重启。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>3<br><span>对齐插值</span></td><td>检验内部排列或尺度差异是否导致直接插值碎裂：保持端点函数不变，先对齐再插值（4 对实例；Hungarian / 激活匹配）。失败不能单独证明权重空间不平滑。</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 3 · 对齐插值</span><h3>插值碎裂，是坐标没对齐，还是路径本身不对？</h3></div>
                 <p>同一对端点、相同的 5 个插值位置。先看原始权重直线，再看激活匹配后的直线，并用 SDF 几何插值作参考。</p>
@@ -424,25 +440,23 @@
                 <div class="shape-matrix" aria-label="实验 3 三种插值方法的同位置几何对比">
                   <div class="matrix-corner">方法 / α</div><div class="matrix-step">0</div><div class="matrix-step">0.25</div><div class="matrix-step">0.50</div><div class="matrix-step">0.75</div><div class="matrix-step">1</div>
                   <div class="matrix-label"><b>原始权重</b><span>未对齐</span></div>
-                  <img src="assets/hyper/experiment3/000.png" alt="原始权重插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/001.png" alt="原始权重插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/002.png" alt="原始权重插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/003.png" alt="原始权重插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/004.png" alt="原始权重插值 alpha 1" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment3/000.png" alt="原始权重插值 alpha 0" data-zoom><img loading="lazy" src="assets/hyper/experiment3/001.png" alt="原始权重插值 alpha 0.25" data-zoom><img loading="lazy" src="assets/hyper/experiment3/002.png" alt="原始权重插值 alpha 0.5" data-zoom><img loading="lazy" src="assets/hyper/experiment3/003.png" alt="原始权重插值 alpha 0.75" data-zoom><img loading="lazy" src="assets/hyper/experiment3/004.png" alt="原始权重插值 alpha 1" data-zoom>
                   <div class="matrix-label"><b>激活匹配</b><span>对齐 + 缩放</span></div>
-                  <img src="assets/hyper/experiment3/020.png" alt="激活匹配插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/021.png" alt="激活匹配插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/022.png" alt="激活匹配插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/023.png" alt="激活匹配插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/024.png" alt="激活匹配插值 alpha 1" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment3/020.png" alt="激活匹配插值 alpha 0" data-zoom><img loading="lazy" src="assets/hyper/experiment3/021.png" alt="激活匹配插值 alpha 0.25" data-zoom><img loading="lazy" src="assets/hyper/experiment3/022.png" alt="激活匹配插值 alpha 0.5" data-zoom><img loading="lazy" src="assets/hyper/experiment3/023.png" alt="激活匹配插值 alpha 0.75" data-zoom><img loading="lazy" src="assets/hyper/experiment3/024.png" alt="激活匹配插值 alpha 1" data-zoom>
                   <div class="matrix-label reference-label"><b>SDF 参考</b><span>几何空间</span></div>
-                  <img src="assets/hyper/experiment3/025.png" alt="SDF 几何插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/026.png" alt="SDF 几何插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/027.png" alt="SDF 几何插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/028.png" alt="SDF 几何插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/029.png" alt="SDF 几何插值 alpha 1" data-zoom>
+                  <img loading="lazy" src="assets/hyper/experiment3/025.png" alt="SDF 几何插值 alpha 0" data-zoom><img loading="lazy" src="assets/hyper/experiment3/026.png" alt="SDF 几何插值 alpha 0.25" data-zoom><img loading="lazy" src="assets/hyper/experiment3/027.png" alt="SDF 几何插值 alpha 0.5" data-zoom><img loading="lazy" src="assets/hyper/experiment3/028.png" alt="SDF 几何插值 alpha 0.75" data-zoom><img loading="lazy" src="assets/hyper/experiment3/029.png" alt="SDF 几何插值 alpha 1" data-zoom>
                 </div>
               </div>
               <p class="visual-verdict"><b>一眼可见：</b>对齐后中间形状的碎片减少，但仍明显落后于 SDF 几何参考；4 对实例的平均中点连通体从 12 降到 6，问题没有消失。</p>
               <details class="visual-details">
                 <summary>查看 4 对实例的中点量化结果</summary>
-                <figure class="details-figure"><img src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量量化图" data-zoom></figure>
+                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量量化图" data-zoom></figure>
               </details>
               <section class="note-box" id="neuron-pairing-audit-entry">
                 <strong>神经元真的配对了吗？</strong>
                 <p>响应相似，不代表作用相同。<a href="neuron-pairing-audit.html">看一组响应与干预对照</a>。</p>
               </section>
-            </article>
-
-            <article class="experiment-visual extension-visual">
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 3 · 补充 · 神经元配对诊断</h3><span class="status status-done">诊断已完成</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>比较配对神经元的响应，以及干预它们后对最终输出的影响。</dd></div><div><dt>验证问题</dt><dd>激活相似的神经元，是否真的具有相似功能？</dd></div><div><dt>结论</dt><dd>表面附近响应相关性均值为 0.319，干预带符号余弦均值为 0.067。当前配对不足以建立可靠的单神经元功能对应。</dd></div><div><dt>是否继续</dt><dd>已完成对实验 3 的解释核查；除非重启配对研究，否则不再扩大。</dd></div></dl><p class="d2-links"><a href="neuron-pairing-audit.html">查看响应与干预诊断</a></p></article><article class="d2-experiment"><header><h3>实验 3 · 扩展 · 非线性路径</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用 k-NN、Bézier 路径或 DDIM，尝试绕开权重直线插值。</dd></div><div><dt>验证问题</dt><dd>换一条路径，能否稳定连接两个完整形状？</dd></div><div><dt>结论</dt><dd>Bézier 仅 4/12 对同时改善；DDIM 最差端点重建误差 2.94%，未通过 0.5% 门槛。已试方案未稳定解决问题。</dd></div><div><dt>是否继续</dt><dd>这是跨形状路径问题，不是局部编辑的前置条件；目前暂停。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr class="extension-row"><td>3 · 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr></tbody></table></div><article class="experiment-visual extension-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 3 · 扩展 · 非线性路径</span><h3>绕开权重直线，能否得到更连续的中间形状？</h3></div>
                 <p>完整比较 5 种路径；每行均展示同一端点对从 α = 0 到 1 的 9 个位置。</p>
@@ -472,69 +486,26 @@
                 </figure>
               </div>
               <p class="visual-verdict negative"><b>结论：</b>非线性路径没有稳定解决碎片化：k-NN 明显更差，Bézier 只在部分实例改善，DDIM 连端点重建门槛都未通过。</p>
-            </article>
-
-            <article class="experiment-visual">
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 4 · 共享语义方向</h3><span class="status status-hold">暂停</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>从多个模型中提取共同编辑方向，并迁移到新模型。</dd></div><div><dt>验证问题</dt><dd>能否用同一条权重方向，为不同飞机执行同一种属性修改？</dd></div><div><dt>结论</dt><dd>翼展仅 1/12 成功；高度增加 3.43% 时非目标漂移 28.4%。当前共享方向不可靠，但不排除逐实例计算更新可行。</dd></div><div><dt>是否继续</dt><dd>只有目标明确为“通用编辑方向”时再继续；当前优先逐实例局部编辑。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 4 · 语义方向</span><h3>共享方向能否只改变一个语义属性？</h3></div>
                 <p>每行从 α = −1 到 0 再到 +1；中间列始终是未编辑形状。前三行是语义方向与对照，后两行显示随机/单对方向的破坏。</p>
               </header>
               <figure class="direct-result semantic-result">
-                <img src="assets/hyper/experiment4_qualitative_directions.png" alt="对齐语义方向、未对齐方向、打乱标签、随机方向和单对方向的同视角对比" data-zoom>
+                <img loading="lazy" src="assets/hyper/experiment4_qualitative_directions.png" alt="对齐语义方向、未对齐方向、打乱标签、随机方向和单对方向的同视角对比" data-zoom>
                 <figcaption>对齐方向几乎看不出稳定目标变化；放大编辑后，非目标结构先发生明显漂移或破坏。</figcaption>
               </figure>
               <p class="visual-verdict negative"><b>结论：</b>翼展仅 1 / 12 成功；高度虽增加 3.43%，非目标漂移达到 28.4%。</p>
               <details class="visual-details">
                 <summary>查看 held-out 数值判定</summary>
-                <figure class="details-figure"><img src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom></figure>
+                <figure class="details-figure"><img loading="lazy" src="assets/hyper/experiment4_verdict.png" alt="实验 4 语义方向结果" data-zoom></figure>
               </details>
-            </article>
-
-            <article class="experiment-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 5 · 局部删除</span><h3>目标翼尖移除与保护区损伤</h3></div>
-                <p>目标效果和非目标损伤成对显示；完整逐实例 3D / 2D 结果见页面顶部入口。</p>
-              </header>
-              <figure class="result-figure">
-                <img src="assets/hyper/experiment5_method_bars.png" alt="实验 5 局部编辑方法对比" data-zoom>
-                <figcaption><b>实验 5 · 局部翼尖移除</b><span>目标移除与保护损伤必须成对判断，当前损伤仍高。</span></figcaption>
-              </figure>
-            </article>
-
-            <article class="experiment-visual extension-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 5 · 扩展 1 · 输出层解析编辑基线</span><h3>24 个实例 × 8 类部件任务</h3></div>
-                <p>保留现有成功率热力图；删除有部分信号，三类新增任务均未成功。</p>
-              </header>
-              <figure class="result-figure">
-                <img src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
-                <figcaption><b>实验 5 · 扩展 1 · 输出层解析编辑基线</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
-              </figure>
-            </article>
-
-            <article class="experiment-visual extension-visual">
-              <header class="experiment-visual-head">
-                <div><span class="experiment-kicker">实验 5 · 扩展 2 · Astra 隐藏层直接编辑</span><h3>不把 Astra 限定在最小二乘后，直接隐藏层更新能否更可靠？</h3></div>
-                <p>4 个 validation 预先固定每任务超参；24 个 test 上统一评价不编辑、输出层 ridge、激活对比、rank-4 隐藏层 Jacobian、随机隐藏更新和全局 bias。</p>
-              </header>
-              <figure class="direct-result">
-                <img src="assets/hyper/experiment5e_success_heatmap.png" alt="实验 5 扩展 2 八类任务和六种方法的固定 test 成功率热力图" data-zoom>
-                <figcaption><b>全条件成功率：</b>主方法在 192 个实例任务中通过 7 个；机身增粗 3/24、左翼缩短 2/24、双翼缩短和机翼延长各 1/24，其余为 0。</figcaption>
-              </figure>
-              <p class="visual-verdict negative"><b>结论：</b>主方法平均目标完成 35.35%、精度 53.82%，保护损伤 0.646%、禁止泄漏 2.03%；明显优于匹配范数随机更新，但总体目标 IoU 增益仅 −0.033 个百分点，不能称为可靠编辑。</p>
-              <details class="visual-details" open>
-                <summary>查看目标完成率与目标 IoU 增益</summary>
-                <figure class="details-figure"><img src="assets/hyper/experiment5e_achievement_heatmap.png" alt="实验 5 扩展 2 目标完成率热力图" data-zoom></figure>
-                <figure class="details-figure"><img src="assets/hyper/experiment5e_target_iou_gain_heatmap.png" alt="实验 5 扩展 2 目标 IoU 增益热力图" data-zoom></figure>
-              </details>
-            </article>
-
-          </div>
+            </article></div></details></article></div>
         </section>
-
-        <section class="content-section conclusion">
-          <h2>当前判断与下一步</h2>
-          <p>最小二乘并非 Astra 的固定框架。实验 5 · 扩展 2 已让 Astra 直接构造激活对比更新和最后隐藏层的一次低秩 Jacobian 更新。主方法相比输出层 ridge 将平均保护损伤从 2.60% 降到 0.646%、禁止泄漏从 21.43% 降到 2.03%，且通过数从 2/192 提高到 7/192；但 3.65% 总成功率仍远不能支持“可靠多部件编辑”。下一步应测试具有明确空间支持的局部残差分支，或在更多隐藏层上做严格受保护的容量实验；对 Astra/LLM 的贡献应继续与纯数值基线分开报告。</p>
+        <section class="content-section readable">
+          <h2>方法与范围</h2>
+          <p>编辑对象是单个形状 MLP。允许读取形状、查询网络和内部特征；主方法一次提交参数更新，最终评估独立进行。整体平移和体积变化仅作检查；当前占据场没有 RGB。</p>
+          <p>GENIE 类输出层求解提供数值基线，隐藏层编辑允许改变内部特征。若 LLM 只负责生成目标与保护约束，就单独评价约束质量。局部残差分支会新增结构，留待原有参数的容量诊断后再考虑。</p>
         </section>
       </div>
     </section>
