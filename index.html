@@ -86,6 +86,19 @@
       .d2-current-conclusion { padding-left: 16px; }
     }
   </style>
+
+  <style id="direction-2-controlled-comparison">
+    #d2-editing-basics .data-table { min-width: 700px; font-size: .9rem; }
+    #d2-editing-basics .data-table th, .d2-conditions-table th { white-space: normal; }
+    #d2-editing-basics .data-table td:first-child { width: 140px; white-space: nowrap; }
+    #d2-editing-basics .data-table td:nth-child(2) { min-width: 180px; }
+    .d2-conditions-table { min-width: 600px; font-size: .9rem; }
+    .d2-conditions-table td:first-child { width: 190px; }
+    .d2-only-variable td { background: #eef4ff; color: #244f87; }
+    #d2-core-table { min-width: 570px; font-size: .95rem; }
+    #d2-core-table th { font-size: .875rem; white-space: normal; }
+    #d2-core-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -340,56 +353,86 @@
         <header class="detail-heading">
           <div class="detail-number">方向 2</div>
           <h1>3D 形状 MLP 的可控权重编辑</h1>
-          <p><b>研究问题：</b>给定一个已有形状网络和明确的局部修改目标，能否通过编辑权重完成目标，同时保留其他区域？</p>
+          <p>修改指定部件，同时保留其他区域。按“改哪里、怎么算、改几次”分别组织实验，每个直接对照只改变一个因素。</p>
         </header>
 
-        <section class="content-section readable d2-current-conclusion">
-          <h2>当前结论</h2>
-          <p><b>全参数编辑已经能产生目标变化，但副作用控制仍不可靠。</b>一次编辑通过 50/192，20 次迭代通过 58/192。迭代把目标完成率从 68.30% 提高到 92.64%，同时将目标外误新增从 2.23% 提高到 12.50%。</p>
-          <p>下一步重点是控制误新增与碎片，而不是单纯增加迭代次数。</p>
+        <section class="content-section readable" id="d2-editing-basics">
+          <h2>先分清编辑范围、求解方法和更新限制</h2>
+          <p>这个网络接收空间坐标，经三个隐藏层计算中间特征，再由输出层生成一个占据分数，用它判断该位置属于实体还是空白。隐藏层不是“机翼层”或“尾翼层”。</p>
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table class="data-table">
+              <thead><tr><th>描述哪个维度</th><th>术语</th><th>具体含义</th></tr></thead>
+              <tbody>
+                <tr><td>改哪里</td><td>只改输出层</td><td>只调整最后一层的 128 个权重和 1 个偏置，共 129 个参数；三个隐藏层保持原值。</td></tr>
+                <tr><td>改哪里</td><td>只改最后隐藏层</td><td>只调整第三个隐藏层的 16,512 个参数；其他层保持原值。旧实验中的“隐藏层编辑”特指这一层。</td></tr>
+                <tr><td>改哪里</td><td>全参数编辑</td><td>三个隐藏层和输出层的全部 36,737 个权重与偏置都允许调整；它没有规定怎样计算更新。</td></tr>
+                <tr><td>怎么算</td><td>ridge（岭回归）</td><td>用带正则项的最小二乘求解更新：既让输出接近目标，也惩罚过大的参数更新。它是求解方法，可以与不同编辑范围组合。</td></tr>
+                <tr><td>更新受什么限制</td><td>rank-4（秩不超过 4）</td><td>把某层的更新矩阵限制为最多 4 组向量外积之和。它限制更新的自由度，不代表只改 4 个权重或 4 个神经元。</td></tr>
+                <tr><td>改几次</td><td>1 次／20 次更新</td><td>1 次是算出更新并写入后停止；20 次是每次写入后重新计算误差与参数影响，再继续更新。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">这些维度可以组合，例如“只改最后隐藏层＋最小二乘求解＋rank-4 限制＋更新 1 次”。不能把“ridge、rank-4、全参数”当成同一层次的三个选项。</p>
         </section>
 
         <section class="content-section" id="d2-core-results">
           <div class="section-title">
-            <h2>核心对照：编辑范围与迭代次数</h2>
-            <p>24 个实例 × 8 类任务；百分数为逐案例等权均值。</p>
+            <h2>当前同条件对照：1 次更新还是 20 次？</h2>
+            <p>问题：开放全部参数后，继续迭代能否改善局部编辑？</p>
           </div>
           <div class="table-wrap">
-            <table class="data-table edit-methods-summary" id="d2-core-table">
-              <thead><tr><th>方法</th><th>编辑范围／更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>目标外误新增／原体积 ↓</th></tr></thead>
-              <tbody class="edit-protocol-group">
-                <tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">此前的受限参数参考 · 80³ 评测</th></tr>
-                <tr><td>输出层 ridge</td><td>输出层 129；1 次</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
-                <tr><td>隐藏层 Jacobian（rank-4）</td><td>最后隐藏层 16,512；1 次</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
-              </tbody>
-              <tbody class="edit-protocol-group">
-                <tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">本轮全参数对照 · 相同目标、拟合点与求解器，比较 1 次和 20 次更新</th></tr>
-                <tr><td>一次全参数编辑</td><td>全参 36,737；1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
-                <tr><td>全参数迭代拟合</td><td>全参 36,737；20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
+            <table class="data-table d2-conditions-table">
+              <thead><tr><th>条件</th><th>两组共同设置</th></tr></thead>
+              <tbody>
+                <tr><td>初始模型与编辑任务</td><td>相同的 24 个形状 MLP × 8 类任务，共 192 个实例任务。</td></tr>
+                <tr><td>允许修改的参数</td><td>全部 36,737 个权重与偏置；不冻结层，不限制更新矩阵的秩。</td></tr>
+                <tr><td>目标与拟合输入</td><td>相同目标场、保护区域及每例最多 4,096 个拟合点；两组均使用目标数值监督。</td></tr>
+                <tr><td>每一步怎么算</td><td>根据当前网络的参数导数，估计参数变化对输出的影响，再解同一个带阻尼的加权最小二乘问题。运行时均不调用 LLM。</td></tr>
+                <tr><td>保护权重与步幅</td><td>同一任务使用同一设置，在 4 个验证实例上共同选择，测试前冻结。</td></tr>
+                <tr><td>最终评价</td><td>相同独立 80³ 网格、相同目标与成功判据。</td></tr>
+                <tr class="d2-only-variable"><td><b>唯一改变</b></td><td><b>网络参数更新次数：1 次或 20 次。</b></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="small-note">此前参考与本轮使用相同类型的逆变形目标和 80³ 评价，但拟合采样、求解器不同；两组之间的差异不能只归因于参数范围。一次与 20 次全参数更新构成本轮直接对照。</p>
+          <h3 style="margin-top: 24px;">两组具体怎样执行</h3>
+          <ol class="plain-list">
+            <li>从同一个原始网络出发，计算并写入第一次全参数更新；这一步两组完全相同。</li>
+            <li><b>一次编辑组：</b>到此停止，评价第一次更新后的网络。</li>
+            <li><b>迭代拟合组：</b>用更新后的网络重新计算误差与参数导数，继续求解和写入，直到第 20 次，再评价最终网络。</li>
+          </ol>
+          <p class="small-note">求解线性方程内部的数值计算不计为网络更新。20 次是固定拟合预算，不代表已达到最优解。</p>
+          <div class="table-wrap" style="margin-top: 22px;">
+            <table class="data-table" id="d2-core-table">
+              <thead><tr><th>指标</th><th>全参数 · 1 次更新</th><th>全参数 · 20 次更新</th></tr></thead>
+              <tbody>
+                <tr><td>全部成功条件通过</td><td><b>50/192（26.04%）</b></td><td><b>58/192（30.21%）</b></td></tr>
+                <tr><td>平均目标完成率 ↑</td><td>68.30%</td><td>92.64%</td></tr>
+                <tr><td>保护区实体损伤 ↓</td><td>1.32%</td><td>1.42%</td></tr>
+                <tr><td>目标外误新增／原体积 ↓</td><td>2.23%</td><td>12.50%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>这组对照回答了什么</strong><p>增加迭代次数提高了目标完成度，同时明显增加目标外误新增，全部条件通过数只增加 8 个。它支持“继续拟合有收益也有副作用”，不能据此证明全参数一定优于只改某层。</p></div>
           <details class="d2-evidence">
-            <summary>方法、输入与评测设置</summary>
+            <summary>指标定义、判据自检与结果核验</summary>
             <div class="d2-evidence-body">
-              <p><b>怎么编辑：</b>全部 36,737 个权重与偏置可编辑，不冻结层、不限制秩。用全参数 Jacobian 求解加权最小二乘更新；一次组只写入第 1 步，迭代组在更新后的网络上重新线性化，共 20 步。两组第 1 步完全相同。</p>
-              <p><b>使用什么信息：</b>两组均使用目标场数值监督、保护区域和参数导数，运行时不调用 LLM。每例最多 4,096 个拟合点；共同超参数在 4 个验证实例上选择、测试前冻结。最终使用独立 80³ 网格评价。20 步是固定预算，不是最优解保证。</p>
-              <p><b>指标含义：</b>目标完成率衡量所需删除或新增体素中实际完成的比例；保护区实体损伤衡量受保护的原有实体被移除的比例；目标外误新增以原实体体素数为分母。</p>
-              <p><b>判据自检：</b>沿用原成功标准，未删去案例或放宽阈值。45/192 个精确目标自身不通过原判据：36 个连通体变化超限、9 个目标过小。因此总成功率需要结合各项指标解读。</p>
-              <p><b>核验：</b>384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。两组均成功 25 个，仅一次成功 25 个，仅迭代成功 33 个。</p>
+              <p>目标完成率衡量所需删除或新增体素中实际完成的比例；保护区实体损伤衡量受保护原有实体被移除的比例；目标外误新增以原实体体素数为分母。</p>
+              <p>沿用原成功标准，未删去案例或放宽阈值。45/192 个精确目标自身不通过原判据：36 个连通体变化超限、9 个目标过小。因此总成功率需要结合分项指标解读。</p>
+              <p>384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。两组均成功 25 个，仅一次成功 25 个，仅迭代成功 33 个。</p>
             </div>
           </details>
         </section>
 
         <section class="content-section readable">
-          <h2>下一步要验证什么</h2>
-          <p><b>在相近目标完成度下，能否通过更充分的保护区域采样与约束，降低目标外误新增？</b></p>
+          <h2>下一步对照：只改变编辑范围</h2>
+          <p>固定同一个求解器、目标、拟合点、保护条件、步幅规则和评价方法，先在 <b>1 次更新</b>下比较三个同层次选项：</p>
           <ol class="plain-list">
-            <li>先检查目标本身与成功判据是否一致，保留目标效果、误新增和碎片的分项评价。</li>
-            <li>固定全参数求解器，比较保护采样与约束设置，在独立坐标上检验效果。</li>
+            <li>只允许修改输出层。</li>
+            <li>只允许修改最后隐藏层。</li>
+            <li>允许修改全部参数。</li>
           </ol>
-          <p>这一轮先回答局部编辑的可靠性；LLM 的额外作用尚未得到验证。</p>
+          <p>这样才能回答“改哪里更有效”。随后在每个固定范围内分别比较 1 次与 20 次，回答“迭代是否有帮助”。同条件的输出层、隐藏层结果尚未运行，旧结果不能填入这组对照。</p>
+          <p class="small-note">旧输出层与隐藏层实验还改变了求解器、采样或低秩限制，因此移入下方历史记录，不再作为当前的直接对照。</p>
         </section>
 
         <section class="content-section" id="d2-experiment-records">
@@ -637,6 +680,7 @@
             </article></div></details></article></div>
         </section></div></details>
         </section>
+
       </div>
     </section>
 
