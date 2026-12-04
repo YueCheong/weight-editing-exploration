@@ -331,7 +331,7 @@
                 <tr><td>0<br><span>表示核对</span></td><td>确认权重、网络结构与几何提取流程正确；从 4,045 个飞机 MLP 中固定检查前 100 个</td><td>100/100 均成功提取零等值面；连通体数为 1–35，部分实例有碎片或退化</td><td>实验管线可用；这是基础核对，不是编辑证据</td></tr>
                 <tr><td>1<br><span>解析基线</span></td><td>用输出 bias 控制占据体积，用位置编码相位关系实现整体平移；20 个实例</td><td>0.55× / 1.75× 体积的最大误差为 5.18e-4 / 1.89e-4；y 位移均值 +0.1500</td><td>解析操作精确，但体积变化与整体平移不等于局部语义编辑</td></tr>
                 <tr><td>2<br><span>分层扰动</span></td><td>6 个 test 实例；4 层、4 种扰动、3 档强度</td><td>L0 bias 在相对 L2=1e-3 时，平均 1-IoU=0.0153；输入层和输出层最敏感</td><td>敏感性集中在两端，但权重距离不等于几何距离</td></tr>
-                <tr><td>3<br><span>对齐插值</span></td><td>直接插值碎裂，可能只是两网的神经元排列或尺度不同。先对齐再插值，以区分“坐标错位”与“权重空间本身不平滑”（4 对实例；Hungarian / 激活匹配）</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr>
+                <tr><td>3<br><span>对齐插值</span></td><td>检验内部排列或尺度差异是否导致直接插值碎裂：保持端点函数不变，先对齐再插值（4 对实例；Hungarian / 激活匹配）。失败不能单独证明权重空间不平滑。</td><td>中点连通体 12→9；激活匹配为 6，但中间形状仍明显碎裂</td><td>对齐有小幅改善，未得到可靠语义插值</td></tr>
                 <tr class="extension-row"><td>3 · 扩展<br><span>非线性路径</span></td><td>k-NN 图路径、SDF 引导 Bézier、DDIM 审计</td><td>Bézier 减碎片 10.8%，仅 4/12 对完整胜出；DDIM 最坏重建误差 2.94%</td><td>非线性路径和 diffusion 端点重建均未过门槛</td></tr>
                 <tr><td>4<br><span>语义方向</span></td><td>64 train 构造方向，12 test 留出评估</td><td>翼展仅 1/12 成功；高度放大后 +3.43%，非目标漂移 28.4%</td><td>稳定性、幅度和保持性无法同时满足</td></tr>
                 <tr><td>5<br><span>局部删除</span></td><td>目标翼尖删除 + 中央保护；6 个 test 实例</td><td>激活筛选目标移除 75.6%，保护区翻转 18.2%</td><td>存在部分局部化，但不支持“精确局部编辑”</td></tr>
@@ -431,11 +431,17 @@
                   <img src="assets/hyper/experiment3/025.png" alt="SDF 几何插值 alpha 0" data-zoom><img src="assets/hyper/experiment3/026.png" alt="SDF 几何插值 alpha 0.25" data-zoom><img src="assets/hyper/experiment3/027.png" alt="SDF 几何插值 alpha 0.5" data-zoom><img src="assets/hyper/experiment3/028.png" alt="SDF 几何插值 alpha 0.75" data-zoom><img src="assets/hyper/experiment3/029.png" alt="SDF 几何插值 alpha 1" data-zoom>
                 </div>
               </div>
-              <p class="visual-verdict"><b>一眼可见：</b>对齐后中间形状的碎片减少，但仍明显落后于 SDF 几何参考；中点连通体从 12 降到 6，问题没有消失。</p>
+              <p class="visual-verdict"><b>一眼可见：</b>对齐后中间形状的碎片减少，但仍明显落后于 SDF 几何参考；4 对实例的平均中点连通体从 12 降到 6，问题没有消失。</p>
               <details class="visual-details">
                 <summary>查看 4 对实例的中点量化结果</summary>
                 <figure class="details-figure"><img src="assets/hyper/experiment3_midpoint_bars.png" alt="实验 3 插值中点质量量化图" data-zoom></figure>
               </details>
+              <section class="note-box" id="neuron-pairing-audit-entry">
+                <strong>新增实测：神经元真的配对了吗？ · 2026-12-04</strong>
+                <p>检查原 4 对网络的全部 1,536 对隐藏神经元。未参与配对的表面附近坐标上，响应相关性均值为 <b>0.319</b>（随机配对 0.022），但减弱神经元后的带符号影响相似度仅 <b>0.067</b>（随机 0.004）。响应相似不代表作用相同。</p>
+                <p>可切换 4 对网络 × 3 层，查看响应热力图、减弱 50% 后的影响图和随机配对对照。1,536 对中 649 对在该采样域同时具有可测响应与影响；其余无法据此判断。</p>
+                <p><a href="neuron-pairing-audit.html"><b>查看神经元响应与干预对照</b></a></p>
+              </section>
             </article>
 
             <article class="experiment-visual extension-visual">

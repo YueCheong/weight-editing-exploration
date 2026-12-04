@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-04",
+  "pairs": [
+    {
+      "a": "c271badfb6842c882fd5ed7e39258c7",
+      "b": "645cccbc057c79cdcc57882dfaef8a57"
+    },
+    {
+      "a": "a90230831ba263e5f7fe0727acb55c39",
+      "b": "351c9235749e398162147e00e97e28b5"
+    },
+    {
+      "a": "f0b22be59432dc8bca8607f540cc62ba",
+      "b": "bddc2c1a4fae008947a1dbf5fd48a4dd"
+    },
+    {
+      "a": "641af2da275049936cc53f9d72e7fec3",
+      "b": "b1696ffd98c753ccea88a0a7eb1222bb"
+    }
+  ],
+  "inputs": [
+    {
+      "pair": 1,
+      "endpoint": "a",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_c271badfb6842c882fd5ed7e39258c7_jitter_0_model_final.pth",
+      "sha256": "71aeb3b8b504bb94aa08a8695f8ca129a22d65f22f27cb5447b963042eb61627"
+    },
+    {
+      "pair": 1,
+      "endpoint": "b",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_645cccbc057c79cdcc57882dfaef8a57_jitter_0_model_final.pth",
+      "sha256": "7285f5aacf93496779c47bd69d4ddea7720b629853453e2dc083af98bc71d145"
+    },
+    {
+      "pair": 2,
+      "endpoint": "a",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_a90230831ba263e5f7fe0727acb55c39_jitter_0_model_final.pth",
+      "sha256": "ba0a5b2791377ec27ceae49e95595e5c77b3f80575043076515f31b0939e8039"
+    },
+    {
+      "pair": 2,
+      "endpoint": "b",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_351c9235749e398162147e00e97e28b5_jitter_0_model_final.pth",
+      "sha256": "1a040ec4149dc2ab4b3011694725d81fcd5086f43fa56fe23ca9659d74bccdf9"
+    },
+    {
+      "pair": 3,
+      "endpoint": "a",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_f0b22be59432dc8bca8607f540cc62ba_jitter_0_model_final.pth",
+      "sha256": "ca303b0fdc9399cf148c491b0e14e19c498e1bb3ae5d0654399a38c5bd52dae0"
+    },
+    {
+      "pair": 3,
+      "endpoint": "b",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_bddc2c1a4fae008947a1dbf5fd48a4dd_jitter_0_model_final.pth",
+      "sha256": "1cd48fa1739f7f758b5edc95c32b4aaa35652c89a5987ffacb501400f418b037"
+    },
+    {
+      "pair": 4,
+      "endpoint": "a",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_641af2da275049936cc53f9d72e7fec3_jitter_0_model_final.pth",
+      "sha256": "de0262eb8345521e372eea93776e5b4faa2dce963c892b089d72c8261fb517ef"
+    },
+    {
+      "pair": 4,
+      "endpoint": "b",
+      "path": "mlp_weights/3d_128_plane_multires_4_manifoldplus_slower_no_clipgrad/occ_b1696ffd98c753ccea88a0a7eb1222bb_jitter_0_model_final.pth",
+      "sha256": "571a8e1b062d61977ed2e4a2daa72a7edcfb81dffef765e43ca77de5d1d38fc5"
+    }
+  ],
+  "fit_seed": 20261130,
+  "fit_points": 2048,
+  "audit_seed": 20261204,
+  "uniform_points": 4096,
+  "surface_points": 4096,
+  "surface_definition": "2048 points per endpoint on 40^3 mesh, Gaussian sigma=.01, clipped to [-.5,.5]",
+  "attenuation_factor": 0.5,
+  "hidden_layers": [
+    0,
+    1,
+    2
+  ],
+  "neurons_per_layer": 128,
+  "random_permutations": 100,
+  "intervention_precision": "float64; original matching reproduced in float32",
+  "informative_response_std_min": 1e-06,
+  "informative_effect_rms_min": 1e-07,
+  "descriptive_threshold": 0.8,
+  "threshold_is_not_semantic_ground_truth": true,
+  "visual_selection": "min/median/max near-surface response correlation among pairs with measurable response and intervention",
+  "original_manifest_sha256": "c07972d38b0c24e272b2395cea0d8ac080c11d9d607bb02f7cc3b087af83a8ec",
+  "script_sha256": "9277442bbcbea3ee5e53c570432a6d0641f49243921d332f920e7b728a3d63ff",
+  "common_sha256": "efcb5e25646040c80042e5980702dcabc762ab5eccccac0df83a49bb24554e7f",
+  "python_version": "3.7.16 (default, Jan 17 2023, 22:20:44) \n[GCC 11.2.0]",
+  "torch_version": "1.13.0",
+  "numpy_version": "1.21.6",
+  "device": "cuda:3",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "training_steps": 0,
+  "backward_calls": 0
+}
