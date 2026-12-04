@@ -47,6 +47,18 @@
       .d2-next { padding: 20px; }
     }
   </style>
+
+  <style id="input-category-colors">
+    .input-section .existing-update { --category-bg: #eef4ff; --category-header: #dde9fc; --category-line: #9bb9e3; --category-text: #244f87; }
+    .input-section .task-location { --category-bg: #f4f0fc; --category-header: #e9e0f8; --category-line: #b6a0d5; --category-text: #59417d; }
+    .input-section .sparse-writing { --category-bg: #edf8f5; --category-header: #d9eee7; --category-line: #8ebead; --category-text: #265f4e; }
+    .input-section .input-category td { background: var(--category-bg); border-bottom-color: var(--category-line); }
+    .input-section .input-category td:first-child { background: var(--category-bg); border-left: 2px solid var(--category-line); }
+    .input-section .input-category td:last-child { border-right: 2px solid var(--category-line); }
+    .input-section .input-category tr:last-child td { border-bottom: 2px solid var(--category-line); }
+    .input-section .input-category-heading th { position: static; padding: 12px 14px; border: 2px solid var(--category-line); background: var(--category-header); color: var(--category-text); font-size: .875rem; white-space: normal; }
+    .input-section .input-category + .input-category .input-category-heading th { border-top-width: 4px; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -657,15 +669,22 @@
           <div class="table-wrap input-table-wrap">
             <table class="data-table input-matrix-table">
               <thead><tr><th>方法</th><th>W<sub>0</sub></th><th>W<sub>ft</sub> / Δ</th><th>Train + y</th><th>Val + y</th><th>任务梯度</th><th>直接产物</th></tr></thead>
-              <tbody>
+              <tbody class="input-category existing-update">
+                <tr class="input-category-heading"><th colspan="7" scope="rowgroup">已有微调更新：选择保留位置</th></tr>
                 <tr><td><b>Top-k（|Δ|）</b></td><td>✓ 参数布局</td><td>✓ 选址并填值</td><td>—</td><td>—</td><td>—</td><td>mask + 稀疏真实 Δ</td></tr>
                 <tr><td><b>梯度 Graft</b></td><td>✓</td><td>✓ 候选真实 Δ</td><td>✓</td><td>—</td><td>✓ 优化 mask</td><td>mask</td></tr>
+                <tr><td><b>Astra 静态 mask</b></td><td>✓ 原始值 / 统计</td><td>✓ 静态读取</td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+              </tbody>
+              <tbody class="input-category task-location">
+                <tr class="input-category-heading"><th colspan="7" scope="rowgroup">不读取微调权重：定位任务参数</th></tr>
                 <tr><td><b>G4 梯度敏感度</b></td><td>✓ 起点</td><td><b>评价后</b></td><td>✓</td><td>—</td><td>✓ G1–G3 + 稳定性</td><td>mask</td></tr>
+                <tr><td><b>Astra：W0 汇总</b></td><td>✓ 仅汇总统计</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+                <tr><td><b>Astra：直接读原始 W0</b></td><td>✓ 完整 checkpoint，只读工具</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+                <tr><td><b>Astra + G1–G4 摘要</b></td><td>✓ 汇总统计</td><td><b>评价后</b></td><td>✓ 仅本地算摘要</td><td>—</td><td>✓ 摘要发给 Astra</td><td>加权后 mask</td></tr>
+              </tbody>
+              <tbody class="input-category sparse-writing">
+                <tr class="input-category-heading"><th colspan="7" scope="rowgroup">不读取微调权重：写入任务更新</th></tr>
                 <tr><td><b>W3 mask 内稀疏 SGD</b></td><td>✓ 起点</td><td><b>评价后</b></td><td>✓</td><td>✓ 选超参 / checkpoint</td><td>✓ 多步反传</td><td>稀疏 Δ</td></tr>
-                <tr class="result-negative"><td><b>Astra 静态 mask</b></td><td>✓ 原始值 / 统计</td><td>✓ 静态读取</td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
-                <tr class="result-negative"><td><b>Astra：W0 汇总</b></td><td>✓ 仅汇总统计</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
-                <tr class="result-negative"><td><b>Astra：直接读原始 W0</b></td><td>✓ 完整 checkpoint，只读工具</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
-                <tr class="result-negative"><td><b>Astra + G1–G4 摘要</b></td><td>✓ 汇总统计</td><td><b>评价后</b></td><td>✓ 仅本地算摘要</td><td>—</td><td>✓ 摘要发给 Astra</td><td>加权后 mask</td></tr>
               </tbody>
             </table>
           </div>
@@ -673,13 +692,13 @@
           <details class="result-subdetails">
             <summary>Astra 四种设置究竟收到什么？</summary>
             <div class="table-wrap">
-              <table class="data-table">
+              <table class="data-table input-detail-table">
                 <thead><tr><th>设置</th><th>发送 / 开放给 Astra</th><th>明确不提供</th></tr></thead>
                 <tbody>
-                  <tr class="result-negative"><td><b>静态 mask</b></td><td>任务与结构、W<sub>0</sub>、W<sub>ft</sub>、Δ 的静态值/统计、预算 k</td><td>训练样本与标签、任务梯度、Graft mask、评价反馈</td></tr>
-                  <tr class="result-negative"><td><b>W0 汇总</b></td><td>任务、prompt、label words、结构、W<sub>0</sub> 汇总统计、预算 k</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
-                  <tr class="result-negative"><td><b>直接读原始 W0</b></td><td>与上一行相同，但用只读工具直接检查完整 W<sub>0</sub> checkpoint；已审计 8 次精确张量/组读取</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
-                  <tr class="result-negative"><td><b>Astra + G1–G4</b></td><td>W0 汇总条件 + 本地计算的逐层/模块/张量梯度摘要</td><td>原始样本、单样本预测、W<sub>ft</sub>/Δ、精确 Graft 区域、验证/测试结果</td></tr>
+                  <tr class="input-category existing-update"><td><b>静态 mask</b></td><td>任务与结构、W<sub>0</sub>、W<sub>ft</sub>、Δ 的静态值/统计、预算 k</td><td>训练样本与标签、任务梯度、Graft mask、评价反馈</td></tr>
+                  <tr class="input-category task-location"><td><b>W0 汇总</b></td><td>任务、prompt、label words、结构、W<sub>0</sub> 汇总统计、预算 k</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
+                  <tr class="input-category task-location"><td><b>直接读原始 W0</b></td><td>与上一行相同，但用只读工具直接检查完整 W<sub>0</sub> checkpoint；已审计 8 次精确张量/组读取</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
+                  <tr class="input-category task-location"><td><b>Astra + G1–G4</b></td><td>W0 汇总条件 + 本地计算的逐层/模块/张量梯度摘要</td><td>原始样本、单样本预测、W<sub>ft</sub>/Δ、精确 Graft 区域、验证/测试结果</td></tr>
                 </tbody>
               </table>
             </div>
