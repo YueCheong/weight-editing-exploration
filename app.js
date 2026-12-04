@@ -41,12 +41,14 @@ showRoute(currentRoute());
 
 const dialog = document.getElementById("image-dialog");
 const dialogImage = document.getElementById("dialog-image");
+const dialogImageStage = document.getElementById("dialog-image-stage");
 const dialogCaption = document.getElementById("dialog-caption");
 
 document.querySelectorAll("[data-zoom]").forEach((image) => {
   image.addEventListener("click", () => {
     dialogImage.src = image.src;
     dialogImage.alt = image.alt;
+    dialogImageStage.classList.toggle("has-coordinate-guides", Boolean(image.closest(".coordinate-frame")));
     const caption = image.closest("figure")?.querySelector("figcaption")?.innerText || image.alt;
     dialogCaption.textContent = caption;
     dialog.showModal();

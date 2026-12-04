@@ -184,6 +184,17 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .layer-bar > strong { font-variant-numeric: tabular-nums; text-align: right; }
 .edge-layer > span, .edge-layer > strong { color: var(--blue); font-weight: 750; }
 .edge-layer > i > em { background: var(--blue); }
+.comparison-guide-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; padding: 9px 12px; border: 1px solid var(--line); background: var(--surface); color: #475467; font-size: 0.75rem; }
+.comparison-guide-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.comparison-guide-legend i { position: relative; display: inline-block; flex: 0 0 auto; width: 20px; height: 14px; font-style: normal; }
+.guide-key-grid { border: 1px solid #c7d1df; background-image: linear-gradient(rgba(36, 87, 166, 0.24) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 87, 166, 0.24) 1px, transparent 1px); background-size: 6px 6px; }
+.guide-key-extent { border: 2px dashed #9a6012; }
+.guide-key-origin::before, .guide-key-origin::after { content: ""; position: absolute; background: #9a6012; }
+.guide-key-origin::before { top: 6px; left: 2px; width: 16px; height: 2px; }
+.guide-key-origin::after { top: 0; left: 9px; width: 2px; height: 14px; }
+.guide-key-axis { width: 25px !important; color: var(--blue); font-size: 0.7rem; font-weight: 750; line-height: 14px; text-align: right; }
+.guide-key-axis::before { content: ""; position: absolute; top: 6px; left: 0; width: 13px; border-top: 2px solid var(--blue); transform: rotate(-48deg); }
+.guide-key-axis::after { content: ""; position: absolute; top: 0; left: 10px; width: 5px; height: 5px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); }
 .comparison-board { overflow-x: auto; border: 1px solid var(--line); }
 .comparison-row { min-width: 700px; display: grid; grid-template-columns: 118px repeat(3, 1fr); background: #fff; }
 .comparison-row + .comparison-row { border-top: 1px solid var(--line); }
@@ -193,9 +204,25 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .comparison-label span { color: var(--muted); font-size: 0.72rem; }
 .comparison-row figure { padding: 8px; border-left: 1px solid var(--line); }
 .comparison-row figure.baseline-cell { background: var(--blue-soft); }
-.comparison-row figure img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; cursor: zoom-in; }
-.comparison-row figcaption { margin-top: 4px; color: var(--muted); font-size: 0.72rem; text-align: center; }
-.baseline-cell figcaption { color: var(--blue); font-weight: 700; }
+.coordinate-frame, .dialog-image-stage { position: relative; overflow: hidden; }
+.coordinate-frame { aspect-ratio: 1 / 1; background: #f6f9fc; }
+.coordinate-frame img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.coordinate-guides { position: absolute; z-index: 2; inset: 0; display: none; pointer-events: none; background-image: linear-gradient(rgba(36, 87, 166, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 87, 166, 0.16) 1px, transparent 1px); background-position: -1px -1px; background-size: 20% 20%; }
+.coordinate-frame .coordinate-guides, .dialog-image-stage.has-coordinate-guides .coordinate-guides { display: block; }
+.reference-extent { position: absolute; top: 38.81%; left: 30.71%; width: 35.72%; height: 20%; border: 2px dashed rgba(154, 96, 18, 0.82); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.72); }
+.reference-origin { position: absolute; top: calc(48.81% - 5px); left: calc(48.57% - 5px); width: 10px; height: 10px; border: 2px solid #9a6012; border-radius: 50%; background: rgba(255, 255, 255, 0.82); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8); }
+.reference-origin::before, .reference-origin::after { content: ""; position: absolute; background: #9a6012; }
+.reference-origin::before { top: 3px; left: -7px; width: 20px; height: 1px; }
+.reference-origin::after { top: -7px; left: 3px; width: 1px; height: 20px; }
+.projected-y-axis { position: absolute; top: 21%; left: calc(48.57% - 1px); width: 2px; height: 58%; background: rgba(36, 87, 166, 0.76); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.58); transform: rotate(3deg); transform-origin: 50% 50%; }
+.projected-y-axis::before { content: ""; position: absolute; top: -6px; left: -4px; border-right: 5px solid transparent; border-bottom: 8px solid rgba(36, 87, 166, 0.9); border-left: 5px solid transparent; }
+.projected-y-axis b, .projected-y-axis em { position: absolute; left: 7px; color: #174986; font-size: 0.75rem; font-style: normal; line-height: 1; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff; }
+.projected-y-axis b { top: -8px; }
+.projected-y-axis em { bottom: -4px; }
+.comparison-row figcaption { display: flex; justify-content: center; gap: 6px; margin-top: 6px; color: var(--muted); font-size: 0.75rem; text-align: center; }
+.comparison-row figcaption b { color: #344054; }
+.baseline-cell figcaption b { color: var(--blue); }
+.comparison-guide-note { margin-top: 8px; color: var(--muted); font-size: 0.75rem; }
 .visual-verdict { margin-top: 12px; padding: 10px 12px; border-left: 3px solid #8eb39f; background: var(--green-soft); color: #3f5d4c; font-size: 0.8rem; }
 .visual-verdict.negative { border-left-color: #d88e88; background: var(--red-soft); color: #7c312b; }
 .matrix-scroll { overflow-x: auto; border: 1px solid var(--line); }
@@ -256,7 +283,8 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .image-dialog { width: min(1100px, calc(100% - 32px)); max-height: 92vh; padding: 14px; border: 1px solid var(--line-dark); background: #fff; }
 .image-dialog::backdrop { background: rgba(16, 24, 40, 0.72); }
 .image-dialog button { display: block; margin-left: auto; margin-bottom: 10px; padding: 5px 9px; border: 1px solid var(--line-dark); background: #fff; cursor: pointer; }
-.image-dialog img { width: 100%; max-height: 78vh; object-fit: contain; }
+.dialog-image-stage { width: fit-content; max-width: 100%; margin-inline: auto; }
+.image-dialog img { width: auto; max-width: 100%; max-height: 78vh; object-fit: contain; }
 .image-dialog p { margin-top: 8px; color: var(--muted); text-align: center; font-size: 0.8rem; }
 
 @media (max-width: 840px) {

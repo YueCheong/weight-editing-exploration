@@ -6,7 +6,7 @@
   <meta name="description" content="Weight Editing 四个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 
   <style id="direction-2-layout">
     [data-view="direction-2"] { font-size: 1rem; }
@@ -398,22 +398,29 @@
             </article></div></details></article><article class="d2-experiment"><header><h3>实验 1 · 解析基线</h3><span class="status status-done">完成，不扩展</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用已知参数操作改变整体位置和占据体积。</dd></div><div><dt>验证问题</dt><dd>“修改参数 → 几何变化”的实现是否正确？</dd></div><div><dt>结论</dt><dd>整体平移与体积控制准确，但不能证明能定位或修改语义部件。</dd></div><div><dt>是否继续</dt><dd>保留少量正确性检查，不再扩大实例或全局操作种类。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>1<br><span>解析基线</span></td><td>用输出 bias 控制占据体积，用位置编码相位关系实现整体平移；20 个实例</td><td>0.55× / 1.75× 体积的最大误差为 5.18e-4 / 1.89e-4；y 位移均值 +0.1500</td><td>解析操作精确，但体积变化与整体平移不等于局部语义编辑</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 1 · 解析基线</span><h3>简单权重操作究竟能控制什么？</h3></div>
-                <p>同一实例、同一视角。输出 bias 改变总体积；位置编码相位关系实现整体平移。</p>
+                <p>同一实例、同一视角、同一画布尺度。输出 bias 改变总体积；位置编码相位关系实现整体平移。</p>
               </header>
+              <div class="comparison-guide-legend" aria-label="坐标参照图例">
+                <span><i class="guide-key-grid" aria-hidden="true"></i>固定屏幕网格</span>
+                <span><i class="guide-key-extent" aria-hidden="true"></i>原始几何范围</span>
+                <span><i class="guide-key-origin" aria-hidden="true"></i>原始中心</span>
+                <span><i class="guide-key-axis" aria-hidden="true">+y</i>世界 y 轴投影</span>
+              </div>
               <div class="comparison-board" aria-label="实验 1 解析编辑的同视角对比">
                 <div class="comparison-row">
                   <div class="comparison-label"><b>总体积</b><span>输出 bias</span></div>
-                  <figure><img loading="lazy" src="assets/hyper/experiment1/bias_0.65.png" alt="输出 bias 乘 0.65 的几何" data-zoom><figcaption>bias × 0.65</figcaption></figure>
-                  <figure class="baseline-cell"><img loading="lazy" src="assets/hyper/experiment1/bias_1.00.png" alt="原始输出 bias 的几何" data-zoom><figcaption>原始 · × 1.00</figcaption></figure>
-                  <figure><img loading="lazy" src="assets/hyper/experiment1/bias_1.50.png" alt="输出 bias 乘 1.50 的几何" data-zoom><figcaption>bias × 1.50</figcaption></figure>
+                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/bias_0.65.png" alt="输出 bias 乘 0.65 的几何，相对原始范围明显缩小" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>缩小</b><span>bias × 0.65</span></figcaption></figure>
+                  <figure class="baseline-cell"><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/bias_1.00.png" alt="原始输出 bias 的几何，与虚线原始范围重合" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>原始基准</b><span>bias × 1.00</span></figcaption></figure>
+                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/bias_1.50.png" alt="输出 bias 乘 1.50 的几何，相对原始范围明显放大" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>放大</b><span>bias × 1.50</span></figcaption></figure>
                 </div>
                 <div class="comparison-row">
                   <div class="comparison-label"><b>整体平移</b><span>目标 y 方向</span></div>
-                  <figure><img loading="lazy" src="assets/hyper/experiment1/translate_-0.08.png" alt="沿 y 轴负方向平移 0.08 的几何" data-zoom><figcaption>y = −0.08</figcaption></figure>
-                  <figure class="baseline-cell"><img loading="lazy" src="assets/hyper/experiment1/translate_+0.00.png" alt="未平移的原始几何" data-zoom><figcaption>原始 · y = 0</figcaption></figure>
-                  <figure><img loading="lazy" src="assets/hyper/experiment1/translate_+0.08.png" alt="沿 y 轴正方向平移 0.08 的几何" data-zoom><figcaption>y = +0.08</figcaption></figure>
+                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/translate_-0.08.png" alt="沿 y 轴负方向平移 0.08 的几何，中心沿投影箭头反方向移动" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>沿 −y 平移</b><span>y = −0.08</span></figcaption></figure>
+                  <figure class="baseline-cell"><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/translate_+0.00.png" alt="未平移的原始几何，中心位于原始中心标记" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>原始基准</b><span>y = 0</span></figcaption></figure>
+                  <figure><div class="coordinate-frame"><img loading="lazy" src="assets/hyper/experiment1/translate_+0.08.png" alt="沿 y 轴正方向平移 0.08 的几何，中心沿投影箭头正方向移动" data-zoom><span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span></div><figcaption><b>沿 +y 平移</b><span>y = +0.08</span></figcaption></figure>
                 </div>
               </div>
+              <p class="comparison-guide-note">网格与虚线框在六张图中完全固定；看几何相对虚线框的内缩、外扩或中心偏移，而不是比较图片边缘。</p>
               <p class="visual-verdict"><b>结论：</b>解析操作精确且可复现，但改变的是全局尺度或位置，不是语义部件。</p>
             </article></div></details></article><article class="d2-experiment"><header><h3>实验 2 · 分层扰动</h3><span class="status status-hold">辅助诊断，收尾</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>对不同层施加小扰动，观察几何变化。</dd></div><div><dt>验证问题</dt><dd>哪些层更敏感，参数改变量与几何变化是否对应？</dd></div><div><dt>结论</dt><dd>当前设置下输入层、输出层更敏感；敏感不代表能产生正确的局部变化。</dd></div><div><dt>是否继续</dt><dd>保留已有结果。只有主线出现具体层选择问题时，才补针对性诊断。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr><td>2<br><span>分层扰动</span></td><td>6 个 test 实例；4 层、4 种扰动、3 档强度</td><td>L0 bias 在相对 L2=1e-3 时，平均 1-IoU=0.0153；输入层和输出层最敏感</td><td>敏感性集中在两端，但权重距离不等于几何距离</td></tr></tbody></table></div><article class="experiment-visual">
               <header class="experiment-visual-head">
@@ -939,10 +946,13 @@
 
   <dialog class="image-dialog" id="image-dialog" aria-label="放大查看实验图">
     <button type="button" id="dialog-close">关闭</button>
-    <img id="dialog-image" alt="放大的实验结果图">
+    <div class="dialog-image-stage" id="dialog-image-stage">
+      <img id="dialog-image" alt="放大的实验结果图">
+      <span class="coordinate-guides" aria-hidden="true"><i class="reference-extent"></i><i class="reference-origin"></i><i class="projected-y-axis"><b>+y</b><em>−y</em></i></span>
+    </div>
     <p id="dialog-caption"></p>
   </dialog>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
