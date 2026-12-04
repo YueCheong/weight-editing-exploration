@@ -635,9 +635,9 @@
         <a class="back-link" href="#home" data-route="home">← 返回总览</a>
         <header class="detail-heading">
           <div class="detail-number">方向 4</div>
-          <h1>任务技能定位</h1>
+          <h1>任务技能定位：先把三个问题分开</h1>
           <p>选择已有更新、在看不到 W<sub>ft</sub> 时定位、以及重新写入参数，是三个不同问题。页面只保留一条证据链，详细结果全部折叠。</p>
-          <span class="status status-done">已有结果：稀疏更新选择、任务参数定位与写入</span>
+          <span class="status status-pending">当前状态：Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）</span>
         </header>
 
         <section class="content-section">
@@ -649,56 +649,53 @@
             <table class="data-table">
               <thead><tr><th>问题</th><th>最关键对照</th><th>结论</th></tr></thead>
               <tbody>
-                <tr><td><b>1. 已有真实 Δ 时，哪些位置重要？</b></td><td>Top-k / 梯度 Graft / Astra 静态 mask</td><td>已有 16 个模型对中，梯度 Graft 平均保留 95.72% 的微调收益；Top-k 和 Astra 静态 mask 分别保留 92.60% 和 92.65%。</td></tr>
-                <tr><td><b>2. 不看 W<sub>ft</sub>，能否定位？</b></td><td>G4 vs Astra（W0 汇总 / 原始 W0 / 梯度摘要）</td><td>G4 保留 80.52%；Astra 直接读原始 W0 仅 3.21%。</td></tr>
-                <tr><td><b>3. 不看 W<sub>ft</sub>，能否写入？</b></td><td>高质量 mask 上的 Astra 规则 vs W3 稀疏 SGD</td><td>Graft mask + W3 保留 96.79%；Astra 规则为 -0.82%。</td></tr>
+                <tr><td><b>1. 已有真实 Δ 时，哪些位置重要？</b></td><td>Top-k / 梯度 Graft / Astra 静态 mask</td><td>Table 2 仍暂停在 16/125；只能报告阶段性结果，不能给跨任务最终排名。</td></tr>
+                <tr><td><b>2. 不看 W<sub>ft</sub>，能否定位？</b></td><td>zero-shot W0 先验 vs 使用 Train+y 的 G1–G4</td><td>zero-shot W0 条件最高仅保留 3.21%；监督式纯 G4 为 80.52%。</td></tr>
+                <tr><td><b>3. 固定 mask 后，能否写入？</b></td><td>zero-shot Astra 规则 vs 监督式 W3 稀疏 SGD</td><td>Astra 规则失败；W3 保留 96.79%，但它使用 Train+y/Val+y，属于监督式稀疏微调。</td></tr>
               </tbody>
             </table>
           </div>
           <div class="note-box">
             <strong>一句话判断</strong>
-            <p>任务相关参数可以被梯度定位，也可以在固定 mask 内重新学出；直接给 Astra 原始 W0 比只给统计值略好，但没有任务监督时仍几乎无法定位，规则式写值也失败。</p>
+            <p>zero-shot Astra 只看任务语义与 W0 时几乎不能定位或写值；G1–G4 和 W3 有效，但它们使用带标签训练数据，应归为监督式稀疏定位/微调，而不是 training-free model editing。</p>
           </div>
         </section>
 
         <section class="content-section input-section">
           <div class="section-title">
             <h2>先把输入边界说清楚</h2>
-            <p>下表只记录方法在生成 mask 或稀疏更新之前真正使用的信息。“评价后”表示结果冻结后才加载，不是方法输入。</p>
+            <p>“不读取 Wft”不等于“没有训练”。下表同时列出 Wft/Δ 与监督数据两条边界；“评价后”表示结果冻结后才加载，不是方法输入。</p>
           </div>
           <div class="table-wrap input-table-wrap">
             <table class="data-table input-matrix-table">
-              <thead><tr><th>方法</th><th>W<sub>0</sub></th><th>W<sub>ft</sub> / Δ</th><th>Train + y</th><th>Val + y</th><th>任务梯度</th><th>直接产物</th></tr></thead>
-              <tbody class="input-category existing-update">
-                <tr class="input-category-heading"><th colspan="7" scope="rowgroup">已有微调更新：选择保留位置</th></tr>
-                <tr><td><b>Top-k（|Δ|）</b></td><td>✓ 参数布局</td><td>✓ 选址并填值</td><td>—</td><td>—</td><td>—</td><td>mask + 稀疏真实 Δ</td></tr>
-                <tr><td><b>梯度 Graft</b></td><td>✓</td><td>✓ 候选真实 Δ</td><td>✓</td><td>—</td><td>✓ 优化 mask</td><td>mask</td></tr>
-                <tr><td><b>Astra 静态 mask</b></td><td>✓ 原始值 / 统计</td><td>✓ 静态读取</td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
-              </tbody>
-              <tbody class="input-category task-location">
-                <tr class="input-category-heading"><th colspan="7" scope="rowgroup">不读取微调权重：定位任务参数</th></tr>
-                <tr><td><b>G4 梯度敏感度</b></td><td>✓ 起点</td><td><b>评价后</b></td><td>✓</td><td>—</td><td>✓ G1–G3 + 稳定性</td><td>mask</td></tr>
-                <tr><td><b>Astra：W0 汇总</b></td><td>✓ 仅汇总统计</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
-                <tr><td><b>Astra：直接读原始 W0</b></td><td>✓ 完整 checkpoint，只读工具</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
-                <tr><td><b>Astra + G1–G4 摘要</b></td><td>✓ 汇总统计</td><td><b>评价后</b></td><td>✓ 仅本地算摘要</td><td>—</td><td>✓ 摘要发给 Astra</td><td>加权后 mask</td></tr>
-              </tbody>
-              <tbody class="input-category sparse-writing">
-                <tr class="input-category-heading"><th colspan="7" scope="rowgroup">不读取微调权重：写入任务更新</th></tr>
-                <tr><td><b>W3 mask 内稀疏 SGD</b></td><td>✓ 起点</td><td><b>评价后</b></td><td>✓</td><td>✓ 选超参 / checkpoint</td><td>✓ 多步反传</td><td>稀疏 Δ</td></tr>
+              <thead><tr><th>方法</th><th>范式</th><th>W<sub>0</sub></th><th>W<sub>ft</sub> / Δ</th><th>Train + y</th><th>Val + y</th><th>任务梯度</th><th>直接产物</th></tr></thead>
+              <tbody>
+                <tr><td><b>Top-k（|Δ|）</b></td><td>已有更新的稀疏选择</td><td>✓ 参数布局</td><td>✓ 选址并填值</td><td>—</td><td>—</td><td>—</td><td>mask + 稀疏真实 Δ</td></tr>
+                <tr><td><b>梯度 Graft</b></td><td>监督式 mask 优化</td><td>✓</td><td>✓ 候选真实 Δ</td><td>✓</td><td>—</td><td>✓ 优化 mask</td><td>mask</td></tr>
+                <tr><td><b>G4 梯度敏感度</b></td><td>监督式稀疏定位</td><td>✓ 起点</td><td><b>评价后</b></td><td>✓</td><td>—</td><td>✓ G1–G3 + 稳定性</td><td>mask</td></tr>
+                <tr><td><b>W3 mask 内稀疏 SGD</b></td><td>监督式稀疏微调</td><td>✓ 起点</td><td><b>评价后</b></td><td>✓</td><td>✓ 选超参 / checkpoint</td><td>✓ 多步反传</td><td>稀疏 Δ</td></tr>
+                <tr class="result-negative"><td><b>Astra 静态 mask</b></td><td>静态选择已有 Δ</td><td>✓ 原始值 / 统计</td><td>✓ 静态读取</td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+                <tr class="result-negative"><td><b>Astra：W0 汇总</b></td><td>zero-shot 任务先验</td><td>✓ 仅汇总统计</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+                <tr class="result-negative"><td><b>Astra：直接读原始 W0</b></td><td>zero-shot 任务先验</td><td>✓ 完整 checkpoint</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+                <tr class="result-negative"><td><b>Astra：原始 W0 + 完整汇总</b></td><td>zero-shot 任务先验</td><td>✓ 完整值 + 完整汇总</td><td><b>评价后</b></td><td>—</td><td>—</td><td>—</td><td>mask</td></tr>
+                <tr class="result-negative"><td><b>Astra 梯度混合（旧 E）</b></td><td>监督式稀疏定位</td><td>—（G2 间接含 W0×g）</td><td><b>评价后</b></td><td>✓ 本地算梯度</td><td>—</td><td>✓ 摘要发给 Astra</td><td>加权后 mask</td></tr>
+                <tr class="result-negative"><td><b>Astra：原始 W0 + 汇总 + G1–G4</b></td><td>监督式稀疏定位</td><td>✓ 完整值 + 完整汇总</td><td><b>评价后</b></td><td>✓ 本地算梯度</td><td>—</td><td>✓ 摘要给 Astra；完整分数本地物化</td><td>五路融合 mask</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="small-note"><b>Train + y / Val + y</b> 表示原始样本及真值标签。任务说明、prompt 和 label words 不等于带标签样本。B/C/E 中的真实 Δ 都是在 mask 冻结后才由本地评测器加载。</p>
+          <p class="small-note"><b>Train + y / Val + y</b> 表示原始样本及真值标签。任务说明、prompt 和 label words 不等于带标签样本。G1–G4 即使不读 Wft，也需要 Train + y 计算任务梯度，所以属于监督式方法。</p>
           <details class="result-subdetails">
-            <summary>Astra 四种设置究竟收到什么？</summary>
+            <summary>Astra 各设置究竟收到什么？</summary>
             <div class="table-wrap">
-              <table class="data-table input-detail-table">
+              <table class="data-table">
                 <thead><tr><th>设置</th><th>发送 / 开放给 Astra</th><th>明确不提供</th></tr></thead>
                 <tbody>
-                  <tr class="input-category existing-update"><td><b>静态 mask</b></td><td>任务与结构、W<sub>0</sub>、W<sub>ft</sub>、Δ 的静态值/统计、预算 k</td><td>训练样本与标签、任务梯度、Graft mask、评价反馈</td></tr>
-                  <tr class="input-category task-location"><td><b>W0 汇总</b></td><td>任务、prompt、label words、结构、W<sub>0</sub> 汇总统计、预算 k</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
-                  <tr class="input-category task-location"><td><b>直接读原始 W0</b></td><td>与上一行相同，但用只读工具直接检查完整 W<sub>0</sub> checkpoint；已审计 8 次精确张量/组读取</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
-                  <tr class="input-category task-location"><td><b>Astra + G1–G4</b></td><td>W0 汇总条件 + 本地计算的逐层/模块/张量梯度摘要</td><td>原始样本、单样本预测、W<sub>ft</sub>/Δ、精确 Graft 区域、验证/测试结果</td></tr>
+                  <tr class="result-negative"><td><b>静态 mask</b></td><td>任务与结构、W<sub>0</sub>、W<sub>ft</sub>、Δ 的静态值/统计、预算 k</td><td>训练样本与标签、任务梯度、Graft mask、评价反馈</td></tr>
+                  <tr class="result-negative"><td><b>W0 汇总</b></td><td>任务、prompt、label words、结构、W<sub>0</sub> 汇总统计、预算 k</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
+                  <tr class="result-negative"><td><b>直接读原始 W0</b></td><td>与上一行相同，但用只读工具直接检查完整 W<sub>0</sub> checkpoint；已审计 8 次精确张量/组读取</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
+                  <tr class="result-negative"><td><b>原始 W0 + 完整汇总</b></td><td>任务语义、完整 W<sub>0</sub> 只读工具、完整 W<sub>0</sub> 汇总、预算 k</td><td>W<sub>ft</sub>/Δ、样本与标签、梯度、mask、评价反馈</td></tr>
+                  <tr class="result-negative"><td><b>梯度混合（旧 E）</b></td><td>任务元数据、G1/G2/G3/稳定度的逐层/模块/张量摘要</td><td>原始 W<sub>0</sub>、独立 W<sub>0</sub> 汇总、W<sub>ft</sub>/Δ、精确 mask、评价结果</td></tr>
+                  <tr class="result-negative"><td><b>原始 W0 + 汇总 + G1–G4</b></td><td>上一条 W0 完整条件 + G1–G4 定义和五 seed 梯度摘要；本地按固定权重物化完整标量分数</td><td>W<sub>ft</sub>/Δ、原始样本文本、精确梯度 mask、验证/测试结果</td></tr>
                 </tbody>
               </table>
             </div>
@@ -711,10 +708,10 @@
             <p>这是原论文 Table 2 问题：方法选择已有的微调更新，不负责从零生成参数。</p>
           </div>
           <div class="note-box"><strong>Motivation</strong><p>在同一个 W<sub>0</sub>→W<sub>ft</sub> 模型对和同一预算 k 下，比较 Top-k、梯度 Graft、随机和 Astra 静态 mask 能保留多少现成的真实 Δ。</p></div>
-          <div class="note-box"><strong>当前结论</strong><p>在已有 16 个模型对中，梯度 Graft 平均保留 95.72% 的微调收益，Top-k 和 Astra 静态 mask 分别保留 92.60% 和 92.65%，随机 mask 仅保留 0.05%。这些结果说明，少量经过选择的更新可以保留大部分任务收益；Astra 静态选择的平均收益保留率与简单 Top-k 接近。</p></div>
+          <div class="note-box"><strong>当前结论</strong><p>Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）。阶段性比较只描述已完成单元，不外推为 25 个设置的最终排名。</p></div>
           <details class="result-setting">
-            <summary><strong>结果汇总：16 个模型对</strong><span>点击展开</span></summary>
-            <div class="result-setting-body"><p class="small-note">汇总范围：SST-2 与 CR 的 4 个任务 / shot 设置，共 16 个模型对；各设置的实际 seed 数见下方明细。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
+            <summary><strong>阶段性汇总：16/125 个模型对</strong><span>点击展开</span></summary>
+            <div class="result-setting-body"><p class="small-note">最近更新：2026-12-04 03:08 EST。这些不是完整 Table 2 结论；任务已按用户要求暂停。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
                 <tr><td>完整微调</td><td>90.86</td><td>+0.00</td><td>8.28</td><td>100.00</td><td>100.00%</td><td>16/16</td></tr>
                 <tr><td>Top-k（|delta|）</td><td>89.79</td><td>-1.07</td><td>7.31</td><td>95.55</td><td>92.60%</td><td>15/16</td></tr>
                 <tr><td>均匀随机 mask</td><td>78.76</td><td>-12.10</td><td>6.54</td><td>80.94</td><td>0.05%</td><td>0/16</td></tr>
@@ -723,8 +720,8 @@
           </details>
           <details class="result-setting">
             <summary><strong>逐任务 / shot / seed 明细</strong><span>4 个已有设置</span></summary>
-            <div class="result-setting-body"><p class="small-note">各子表列出实际纳入的 seed 数、汇总指标和逐 seed 结果。</p><div class="result-setting-list"><details class="result-setting">
-              <summary><strong>SST-2 · 64-shot</strong><span>ACCURACY · 4 seeds</span></summary>
+            <div class="result-setting-body"><p class="small-note">所有子表默认收起；未达到 5/5 seed 的数字会在恢复实验后变化。</p><div class="result-setting-list"><details class="result-setting">
+              <summary><strong>SST-2 · 64-shot</strong><span>ACCURACY · 4/5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -744,7 +741,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（4 个 seed）</summary>
+                  <summary>逐模型对（4 个已完成 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -756,7 +753,7 @@
               </div>
             </details>
               <details class="result-setting">
-              <summary><strong>SST-2 · 4096-shot</strong><span>ACCURACY · 4 seeds</span></summary>
+              <summary><strong>SST-2 · 4096-shot</strong><span>ACCURACY · 4/5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -776,7 +773,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（4 个 seed）</summary>
+                  <summary>逐模型对（4 个已完成 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -788,7 +785,7 @@
               </div>
             </details>
               <details class="result-setting">
-              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 5 seeds</span></summary>
+              <summary><strong>cr · 64-shot</strong><span>ACCURACY · 5/5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -808,7 +805,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（5 个 seed）</summary>
+                  <summary>逐模型对（5 个已完成 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -820,7 +817,7 @@
               </div>
             </details>
               <details class="result-setting">
-              <summary><strong>cr · 4096-shot</strong><span>ACCURACY · 3 seeds</span></summary>
+              <summary><strong>cr · 4096-shot</strong><span>ACCURACY · 3/5 seeds</span></summary>
               <div class="result-setting-body">
                 <p class="small-note">主分数、ECE、Agreement 与收益保留率均为百分数。↑ 越高越好；↓ 越低越好。随机方法先在每个模型对的 10 个固定随机 mask 上求均值。</p>
                 <div class="table-wrap">
@@ -840,7 +837,7 @@
                   </div>
                 </details>
                 <details class="result-subdetails">
-                  <summary>逐模型对（3 个 seed）</summary>
+                  <summary>逐模型对（3 个已完成 seed）</summary>
                   <p class="small-note">单元格依次为“主分数 / ECE / Agreement”；随机列为该模型对 10 个随机 mask 的均值。</p>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -857,54 +854,38 @@
         <section class="content-section">
           <div class="section-title">
             <h2>问题 2：不看 W<sub>ft</sub>，能否定位任务参数？</h2>
-            <p>SST-2 · 64-shot，5 seeds；所有 mask 与梯度 Graft 精确同预算，冻结后才填入真实 Δ 评价定位上界。</p>
+            <p>SST-2 · 64-shot，5 seeds；所有 mask 与梯度 Graft 精确同预算，冻结后才填入真实 Δ。这里进一步区分 zero-shot W0 先验与使用 Train+y 的监督式梯度定位。</p>
           </div>
           <div class="note-box"><strong>Motivation</strong><p>把“位置选得准不准”与“值写得对不对”分开。这里先统一使用真实 Δ 填值，因此表中差异只来自 mask。</p></div>
-          <div class="note-box"><strong>结果与结论</strong><p>直接读取完整 W0 把 Astra 的收益保留率从 0.37% 提高到 3.21%，证明原始权重比汇总值多一点信息；但仍远低于 G4 的 80.52%。W0 没有告诉方法“为了 SST-2 应该改变哪些坐标”，任务梯度才提供决定性的监督。</p></div>
+          <div class="note-box"><strong>结果与结论</strong><p>zero-shot 条件中，W0 汇总、直接读原始 W0、原始 W0 + 完整汇总分别保留 0.37% / 3.21% / 0.95%。在最后一组再加入明示且可执行的 G1–G4 后提高到 5.29%，但该组已使用 Train+y，属于监督式定位，且仍远低于纯 G4 的 80.52%。梯度有用，Astra 的多路融合没有保留其有效排序。</p></div>
           <details class="result-setting">
             <summary><strong>核心定位对照</strong><span>Accuracy / 收益保留率</span></summary>
-            <div class="result-setting-body"><p class="small-note">红底为 Astra 参与定位。Graft 与 Top-k 读取 Wft/Δ，只作为参考上界；G4 与三种 Astra 设置在定位阶段不读 Wft/Δ。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>mask 产生前使用</th><th>Accuracy ↑</th><th>收益保留率 ↑</th><th>角色</th></tr></thead><tbody><tr><td>预训练模型</td><td>无 mask</td><td>77.75 ± 0.00</td><td>—</td><td>起点</td></tr><tr><td>完整微调</td><td>Train + y；全部参数</td><td>89.89 ± 0.66</td><td>100.00%</td><td>目标上界</td></tr><tr><td>均匀随机</td><td>W0 布局 + k</td><td>77.77 ± 0.02</td><td>0.17 ± 0.15%</td><td>无任务信号对照</td></tr><tr><td>W0 幅度 Top-k</td><td>原始 W0 + k</td><td>77.89 ± 0.05</td><td>1.13 ± 0.37%</td><td>无任务信号对照</td></tr><tr><td>G4 梯度敏感度</td><td>W0 + Train + y + 梯度</td><td>87.50 ± 0.23</td><td>80.52 ± 4.45%</td><td>不读 Wft 的最好纯定位方法</td></tr><tr><td>梯度 Graft</td><td>W0 + Wft/Δ + Train + y</td><td>89.22 ± 0.40</td><td>94.72 ± 5.63%</td><td>原论文参考</td></tr><tr><td>Top-k（|Δ|）</td><td>W0 + Wft/Δ</td><td>89.77 ± 0.19</td><td>99.30 ± 5.79%</td><td>读取真实 Δ 的 oracle 参考</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>任务语义 + W0 汇总</td><td>77.80 ± 0.06</td><td>0.37 ± 0.50%</td><td>旧 B 组</td></tr><tr class="result-negative"><td>Astra：直接读原始 W0</td><td>任务语义 + 完整 W0</td><td>78.14 ± 0.06</td><td>3.21 ± 0.45%</td><td>本次新增输入消融</td></tr><tr class="result-negative"><td>Astra + G1–G4 摘要</td><td>任务语义 + 梯度摘要</td><td>77.87 ± 0.00</td><td>0.95 ± 0.05%</td><td>Astra 重排梯度</td></tr></tbody></table></div></div>
+            <div class="result-setting-body"><p class="small-note">红底为 Astra 参与定位。表中“不读 Wft”与“是否使用 Train+y”分别写明；G4 和两种 Astra 梯度混合均是监督式方法。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>mask 产生前使用 / 监督边界</th><th>Accuracy ↑</th><th>收益保留率 ↑</th><th>角色</th></tr></thead><tbody><tr><td>预训练模型</td><td>无 mask</td><td>77.75 ± 0.00</td><td>—</td><td>起点</td></tr><tr><td>完整微调</td><td>Train + y；全部参数</td><td>89.89 ± 0.66</td><td>100.00%</td><td>目标上界</td></tr><tr><td>均匀随机</td><td>W0 布局 + k</td><td>77.77 ± 0.02</td><td>0.17 ± 0.15%</td><td>无任务信号对照</td></tr><tr><td>W0 幅度 Top-k</td><td>原始 W0 + k</td><td>77.89 ± 0.05</td><td>1.13 ± 0.37%</td><td>无任务信号对照</td></tr><tr><td>G4 梯度敏感度</td><td>W0 + Train + y + 梯度</td><td>87.50 ± 0.23</td><td>80.52 ± 4.45%</td><td>不读 Wft 的最好纯定位方法</td></tr><tr><td>梯度 Graft</td><td>W0 + Wft/Δ + Train + y</td><td>89.22 ± 0.40</td><td>94.72 ± 5.63%</td><td>原论文参考</td></tr><tr><td>Top-k（|Δ|）</td><td>W0 + Wft/Δ</td><td>89.77 ± 0.19</td><td>99.30 ± 5.79%</td><td>读取真实 Δ 的 oracle 参考</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>zero-shot；任务语义 + W0 汇总</td><td>77.80 ± 0.06</td><td>0.37 ± 0.50%</td><td>旧 B 组</td></tr><tr class="result-negative"><td>Astra：直接读原始 W0</td><td>zero-shot；任务语义 + 完整 W0</td><td>78.14 ± 0.06</td><td>3.21 ± 0.45%</td><td>原始 W0 输入消融</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 完整汇总</td><td>zero-shot；任务语义 + 完整 W0 + 汇总</td><td>77.87 ± 0.00</td><td>0.95 ± 0.05%</td><td>本次新增 7A</td></tr><tr class="result-negative"><td>Astra 梯度混合（旧 E；无原始 W0）</td><td>监督式；任务语义 + 梯度摘要</td><td>77.87 ± 0.00</td><td>0.95 ± 0.05%</td><td>旧 E：Astra 重排梯度</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 汇总 + G1–G4</td><td>监督式；7A + 明示 G1–G4</td><td>78.39 ± 0.10</td><td>5.29 ± 0.78%</td><td>本次新增 7B</td></tr></tbody></table></div></div>
           </details>
           <details class="result-subdetails">
             <summary>与梯度 Graft 选区的重合度</summary>
-            <p class="small-note">精确坐标要求命中同一个标量；分布重合只比较预算落在相同张量、层或模块的比例。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>精确坐标</th><th>张量分布</th><th>层分布</th><th>模块分布</th></tr></thead><tbody><tr><td>G4 梯度敏感度</td><td>12.28 ± 1.68%</td><td>43.26 ± 2.35%</td><td>64.80 ± 4.82%</td><td>49.47 ± 2.43%</td></tr><tr><td>梯度 Graft（参考自身）</td><td>100.00 ± 0.00%</td><td>100.00 ± 0.00%</td><td>100.00 ± 0.00%</td><td>100.00 ± 0.00%</td></tr><tr><td>Top-k（|Δ|）</td><td>68.36 ± 3.99%</td><td>92.15 ± 3.09%</td><td>93.36 ± 3.91%</td><td>97.12 ± 1.26%</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>0.00 ± 0.00%</td><td>0.74 ± 0.33%</td><td>10.95 ± 1.14%</td><td>1.84 ± 0.13%</td></tr><tr class="result-negative"><td>Astra：直接读原始 W0</td><td>0.14 ± 0.09%</td><td>13.20 ± 2.21%</td><td>36.45 ± 3.21%</td><td>24.13 ± 4.04%</td></tr><tr class="result-negative"><td>Astra + G1–G4 摘要</td><td>0.00 ± 0.00%</td><td>0.00 ± 0.00%</td><td>2.00 ± 0.91%</td><td>0.00 ± 0.00%</td></tr></tbody></table></div>
+            <p class="small-note">精确坐标要求命中同一个标量；分布重合只比较预算落在相同张量、层或模块的比例。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>精确坐标</th><th>张量分布</th><th>层分布</th><th>模块分布</th></tr></thead><tbody><tr><td>G4 梯度敏感度</td><td>12.28 ± 1.68%</td><td>43.26 ± 2.35%</td><td>64.80 ± 4.82%</td><td>49.47 ± 2.43%</td></tr><tr><td>梯度 Graft（参考自身）</td><td>100.00 ± 0.00%</td><td>100.00 ± 0.00%</td><td>100.00 ± 0.00%</td><td>100.00 ± 0.00%</td></tr><tr><td>Top-k（|Δ|）</td><td>68.36 ± 3.99%</td><td>92.15 ± 3.09%</td><td>93.36 ± 3.91%</td><td>97.12 ± 1.26%</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>0.00 ± 0.00%</td><td>0.74 ± 0.33%</td><td>10.95 ± 1.14%</td><td>1.84 ± 0.13%</td></tr><tr class="result-negative"><td>Astra：直接读原始 W0</td><td>0.14 ± 0.09%</td><td>13.20 ± 2.21%</td><td>36.45 ± 3.21%</td><td>24.13 ± 4.04%</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 完整汇总</td><td>0.00 ± 0.00%</td><td>1.88 ± 0.51%</td><td>20.34 ± 1.99%</td><td>13.53 ± 0.38%</td></tr><tr class="result-negative"><td>Astra 梯度混合（旧 E；无原始 W0）</td><td>0.00 ± 0.00%</td><td>0.00 ± 0.00%</td><td>2.00 ± 0.91%</td><td>0.00 ± 0.00%</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 汇总 + G1–G4</td><td>0.40 ± 0.11%</td><td>14.91 ± 2.01%</td><td>49.80 ± 3.91%</td><td>27.28 ± 3.54%</td></tr></tbody></table></div>
           </details>
           <details class="result-subdetails">
-            <summary>G1–G4 及 Astra 混合的完整定位指标</summary>
-            <div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>Accuracy ↑</th><th>ECE ↓</th><th>与 FT 一致率 ↑</th><th>收益保留率 ↑</th></tr></thead><tbody><tr><td>G1：|平均梯度|</td><td>85.32 ± 2.75</td><td>8.34 ± 2.28</td><td>90.85 ± 4.05</td><td>62.53 ± 22.80%</td></tr><tr><td>G2：SNIP |w×g|</td><td>81.56 ± 0.50</td><td>3.68 ± 0.39</td><td>83.69 ± 1.16</td><td>31.42 ± 3.98%</td></tr><tr><td>G3：Fisher g²</td><td>85.76 ± 2.70</td><td>8.39 ± 2.22</td><td>91.65 ± 4.10</td><td>66.32 ± 23.33%</td></tr><tr><td>G4：G1–G3 + 稳定性</td><td>87.50 ± 0.23</td><td>3.11 ± 1.01</td><td>92.06 ± 0.70</td><td>80.52 ± 4.45%</td></tr><tr><td>梯度 Graft</td><td>89.22 ± 0.40</td><td>7.49 ± 0.78</td><td>96.22 ± 0.93</td><td>94.72 ± 5.63%</td></tr><tr><td>Top-k（|Δ|）</td><td>89.77 ± 0.19</td><td>8.24 ± 0.71</td><td>96.95 ± 0.58</td><td>99.30 ± 5.79%</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>77.80 ± 0.06</td><td>5.42 ± 0.06</td><td>79.47 ± 0.97</td><td>0.37 ± 0.50%</td></tr><tr class="result-negative"><td>Astra + G1–G4 摘要</td><td>77.87 ± 0.00</td><td>5.48 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05%</td></tr></tbody></table></div>
+            <summary>G1–G4 及 Astra 各条件的完整定位指标</summary>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>Accuracy ↑</th><th>ECE ↓</th><th>与 FT 一致率 ↑</th><th>收益保留率 ↑</th></tr></thead><tbody><tr><td>G1：|平均梯度|</td><td>85.32 ± 2.75</td><td>8.34 ± 2.28</td><td>90.85 ± 4.05</td><td>62.53 ± 22.80%</td></tr><tr><td>G2：SNIP |w×g|</td><td>81.56 ± 0.50</td><td>3.68 ± 0.39</td><td>83.69 ± 1.16</td><td>31.42 ± 3.98%</td></tr><tr><td>G3：Fisher g²</td><td>85.76 ± 2.70</td><td>8.39 ± 2.22</td><td>91.65 ± 4.10</td><td>66.32 ± 23.33%</td></tr><tr><td>G4：G1–G3 + 稳定性</td><td>87.50 ± 0.23</td><td>3.11 ± 1.01</td><td>92.06 ± 0.70</td><td>80.52 ± 4.45%</td></tr><tr><td>梯度 Graft</td><td>89.22 ± 0.40</td><td>7.49 ± 0.78</td><td>96.22 ± 0.93</td><td>94.72 ± 5.63%</td></tr><tr><td>Top-k（|Δ|）</td><td>89.77 ± 0.19</td><td>8.24 ± 0.71</td><td>96.95 ± 0.58</td><td>99.30 ± 5.79%</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>77.80 ± 0.06</td><td>5.42 ± 0.06</td><td>79.47 ± 0.97</td><td>0.37 ± 0.50%</td></tr><tr class="result-negative"><td>Astra 梯度混合（旧 E；无原始 W0）</td><td>77.87 ± 0.00</td><td>5.48 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05%</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 完整汇总</td><td>77.87 ± 0.00</td><td>5.49 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05%</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 汇总 + G1–G4</td><td>78.39 ± 0.10</td><td>5.07 ± 0.18</td><td>80.34 ± 0.92</td><td>5.29 ± 0.78%</td></tr></tbody></table></div>
           </details>
         </section>
 
         <section class="content-section">
           <div class="section-title">
-            <h2>问题 3：不看 W<sub>ft</sub>，能否写出任务更新？</h2>
-            <p>SST-2 · 64-shot，5 seeds；固定 mask 后比较写入方法。下表的标签、梯度和迭代均指写入阶段。</p>
+            <h2>问题 3：固定 mask 后，zero-shot 规则能否替代监督式稀疏微调？</h2>
+            <p>SST-2 · 64-shot，5 seeds；Astra 规则不使用训练数据，W1/W2/W3 使用 Train+y，W3 还用 Val+y 选超参/checkpoint。两者不能统称为同一类 model editing。</p>
           </div>
           <div class="note-box"><strong>Motivation</strong><p>即使 mask 正确，写入的方向和幅度仍可能错误。用梯度 Graft/Top-k 这类高质量 mask 固定位置，就能把“定位失败”排除，只测写值。</p></div>
-          <div class="section-title" style="margin-top: 24px;">
-            <h3>各个 writer 怎样写值？</h3>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table writer-protocol-table">
-              <thead><tr><th>写入方法</th><th>怎样产生更新值</th><th>使用训练样本及真实 label？</th><th>计算任务损失梯度？</th><th>迭代更新权重？</th><th>使用梯度下降？</th></tr></thead>
-              <tbody>
-                <tr><td><b>W1：一步平均梯度</b></td><td>在 W<sub>0</sub> 上计算平均梯度，只对 mask 内参数做一次更新。</td><td>是，带标签监督</td><td>是，反向传播</td><td>否，只更新 1 步</td><td>是，单步梯度下降</td></tr>
-                <tr><td><b>W2：Fisher 预条件</b></td><td>用 Fisher 统计缩放各参数的梯度步幅，在 mask 内写入一次更新。</td><td>是，带标签监督</td><td>是，反向传播</td><td>否，只更新 1 步</td><td>是，单步预条件梯度下降</td></tr>
-                <tr><td><b>W3：mask 内稀疏 SGD</b></td><td>从 W<sub>0</sub> 开始，反复计算当前损失与梯度，每步只更新 mask 内参数。</td><td>是，带标签监督</td><td>是，每步反向传播</td><td>是，多步更新</td><td>是，迭代 SGD；属于稀疏微调</td></tr>
-                <tr><td><b>Astra 规则写入</b></td><td>根据任务说明与允许读取的权重信息生成规则，由程序在固定 mask 内生成并写入更新值。</td><td>否，不使用带标签训练样本</td><td>否</td><td>否，按规则一次写入</td><td>否</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="small-note">“迭代”指更新权重后重新计算梯度并继续更新；遍历多个 batch 来统计初始梯度不算迭代更新。W1/W2 虽只更新一步，仍使用训练标签和梯度下降，不是无监督或免训练方法。任务说明中的类别名称、label words 不等于训练样本的真实标签。</p>
-          <p class="small-note">以上只描述 writer：即使 mask 由 Astra 生成，配合 W1/W2/W3 写值时仍使用训练标签和梯度。Graft / Top-k mask 的定位依赖 W<sub>ft</sub>；它们只在写入阶段不读 W<sub>ft</sub>。G1–G4 的定位与写入均不读 W<sub>ft</sub>，本实验的参数数量预算沿用 Graft。</p>
-          <div class="note-box"><strong>结果与结论</strong><p>高质量 Graft mask 上，不使用训练标签和梯度的 Astra 规则写入保留 -0.82% 的微调收益；使用训练标签、多步梯度下降的 W3 保留 96.79%。本设置中，多步稀疏微调能学出有效更新，当前 Astra 一次规则写入未成功；两者使用的监督信息与优化过程不同。</p></div>
+          <div class="note-box"><strong>结果与结论</strong><p>高质量 Graft mask 上，zero-shot Astra 规则写入只保留 -0.82%；监督式 W3 稀疏 SGD 保留 96.79%。因此当前证据只支持“监督式稀疏微调可以写回任务能力”，不支持“无需训练的 Astra model editing 已成功”。</p></div>
           <details class="result-setting">
             <summary><strong>核心写值对照</strong><span>固定 mask 后比较 writer</span></summary>
-            <div class="result-setting-body"><p class="small-note">下列监督与优化列均按 writer 标注，与 mask 是否由 Astra 生成无关。红底沿用结果表的 Astra 参与标记。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>固定 mask</th><th>写入方法</th><th>使用训练 label？</th><th>迭代更新？</th><th>梯度下降？</th><th>Accuracy ↑</th><th>收益保留率 ↑</th><th>解释</th></tr></thead><tbody><tr><td>梯度 Graft</td><td>W1 一步梯度</td><td>是</td><td>否，1 步</td><td>是，单步</td><td>86.67 ± 0.53</td><td>73.67 ± 5.26%</td><td>一次写入</td></tr><tr><td>梯度 Graft</td><td>W2 Fisher 预条件</td><td>是</td><td>否，1 步</td><td>是，预条件单步</td><td>86.31 ± 1.13</td><td>70.46 ± 8.05%</td><td>一次写入</td></tr><tr><td>梯度 Graft</td><td>W3 mask 内稀疏 SGD</td><td>是</td><td>是，多步</td><td>是，SGD</td><td>89.50 ± 0.78</td><td>96.79 ± 4.24%</td><td>多步优化</td></tr><tr><td>G4</td><td>W3 mask 内稀疏 SGD</td><td>是</td><td>是，多步</td><td>是，SGD</td><td>89.17 ± 0.41</td><td>94.47 ± 8.04%</td><td>定位和写值都不读 Wft</td></tr><tr><td>Top-k</td><td>W3 mask 内稀疏 SGD</td><td>是</td><td>是，多步</td><td>是，SGD</td><td>89.33 ± 0.45</td><td>95.61 ± 4.60%</td><td>高质量 mask 参考</td></tr><tr class="result-negative"><td>梯度 Graft</td><td>Astra 规则写入</td><td>否</td><td>否，一次写入</td><td>否</td><td>77.66 ± 0.41</td><td>-0.82 ± 3.43%</td><td>只替换写入值</td></tr><tr class="result-negative"><td>Top-k</td><td>Astra 规则写入</td><td>否</td><td>否，一次写入</td><td>否</td><td>77.41 ± 0.41</td><td>-2.85 ± 3.32%</td><td>只替换写入值</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>W3 mask 内稀疏 SGD</td><td>是</td><td>是，多步</td><td>是，SGD</td><td>78.12 ± 0.17</td><td>3.06 ± 1.53%</td><td>失败 mask 上优化</td></tr><tr class="result-negative"><td>Astra + G1–G4</td><td>W3 mask 内稀疏 SGD</td><td>是</td><td>是，多步</td><td>是，SGD</td><td>85.73 ± 0.81</td><td>65.99 ± 8.25%</td><td>混合 mask 上优化</td></tr></tbody></table></div></div>
+            <div class="result-setting-body"><p class="small-note">红底表示 Astra 生成 mask 或写入值。监督输入单列展示，避免把 W3 误写成 zero-shot editing。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>固定 mask</th><th>写入方法</th><th>监督输入</th><th>Accuracy ↑</th><th>收益保留率 ↑</th><th>解释</th></tr></thead><tbody><tr><td>梯度 Graft</td><td>W1 一步梯度</td><td>是：Train + y</td><td>86.67 ± 0.53</td><td>73.67 ± 5.26%</td><td>监督式一次更新</td></tr><tr><td>梯度 Graft</td><td>W2 Fisher 预条件</td><td>是：Train + y</td><td>86.31 ± 1.13</td><td>70.46 ± 8.05%</td><td>监督式一次更新</td></tr><tr><td>梯度 Graft</td><td>W3 mask 内稀疏 SGD</td><td>是：Train + y / Val + y</td><td>89.50 ± 0.78</td><td>96.79 ± 4.24%</td><td>监督式多步稀疏微调</td></tr><tr><td>G4</td><td>W3 mask 内稀疏 SGD</td><td>是：Train + y / Val + y</td><td>89.17 ± 0.41</td><td>94.47 ± 8.04%</td><td>监督式稀疏适配；不读 Wft</td></tr><tr><td>Top-k</td><td>W3 mask 内稀疏 SGD</td><td>是：Train + y / Val + y</td><td>89.33 ± 0.45</td><td>95.61 ± 4.60%</td><td>高质量 mask 上的监督式适配</td></tr><tr class="result-negative"><td>梯度 Graft</td><td>Astra 规则写入</td><td>否：zero-shot 写值</td><td>77.66 ± 0.41</td><td>-0.82 ± 3.43%</td><td>只替换写入值</td></tr><tr class="result-negative"><td>Top-k</td><td>Astra 规则写入</td><td>否：zero-shot 写值</td><td>77.41 ± 0.41</td><td>-2.85 ± 3.32%</td><td>只替换写入值</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>W3 mask 内稀疏 SGD</td><td>是：Train + y / Val + y</td><td>78.12 ± 0.17</td><td>3.06 ± 1.53%</td><td>失败 mask 上的监督式适配</td></tr><tr class="result-negative"><td>Astra 梯度混合（旧 E）</td><td>W3 mask 内稀疏 SGD</td><td>是：Train + y / Val + y</td><td>85.73 ± 0.81</td><td>65.99 ± 8.25%</td><td>混合 mask 上的监督式适配</td></tr></tbody></table></div></div>
           </details>
           <details class="result-subdetails">
             <summary>完整 8 种 mask × W1/W2/W3</summary>
-            <p class="small-note">每格上方为 Accuracy，下方为收益保留率；所有 W3 的 mask 外参数变化为 0。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>固定 mask</th><th>W1 一步梯度<br>有 label · 单步梯度下降</th><th>W2 Fisher 预条件<br>有 label · 单步预条件下降</th><th>W3 稀疏 SGD<br>有 label · 多步梯度下降</th></tr></thead><tbody><tr><td>Top-k</td><td>86.10 ± 0.90<br><span class="small-note">保留 68.96 ± 8.21%</span></td><td>85.55 ± 1.23<br><span class="small-note">保留 64.29 ± 9.59%</span></td><td>89.33 ± 0.45<br><span class="small-note">保留 95.61 ± 4.60%</span></td></tr><tr><td>G1</td><td>81.81 ± 2.36<br><span class="small-note">保留 34.05 ± 20.09%</span></td><td>83.33 ± 0.36<br><span class="small-note">保留 46.13 ± 5.02%</span></td><td>89.77 ± 0.48<br><span class="small-note">保留 99.29 ± 6.90%</span></td></tr><tr><td>G2</td><td>84.13 ± 1.63<br><span class="small-note">保留 52.11 ± 10.73%</span></td><td>84.47 ± 1.25<br><span class="small-note">保留 55.35 ± 9.46%</span></td><td>88.33 ± 0.53<br><span class="small-note">保留 87.42 ± 7.59%</span></td></tr><tr><td>G3</td><td>81.83 ± 2.31<br><span class="small-note">保留 34.24 ± 19.73%</span></td><td>83.33 ± 0.39<br><span class="small-note">保留 46.13 ± 5.16%</span></td><td>89.59 ± 0.75<br><span class="small-note">保留 97.72 ± 7.40%</span></td></tr><tr><td>G4</td><td>85.14 ± 1.32<br><span class="small-note">保留 60.59 ± 8.43%</span></td><td>83.99 ± 2.41<br><span class="small-note">保留 50.75 ± 17.77%</span></td><td>89.17 ± 0.41<br><span class="small-note">保留 94.47 ± 8.04%</span></td></tr><tr><td>梯度 Graft</td><td>86.67 ± 0.53<br><span class="small-note">保留 73.67 ± 5.26%</span></td><td>86.31 ± 1.13<br><span class="small-note">保留 70.46 ± 8.05%</span></td><td>89.50 ± 0.78<br><span class="small-note">保留 96.79 ± 4.24%</span></td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>77.87 ± 0.00<br><span class="small-note">保留 0.95 ± 0.05%</span></td><td>77.89 ± 0.05<br><span class="small-note">保留 1.15 ± 0.48%</span></td><td>78.12 ± 0.17<br><span class="small-note">保留 3.06 ± 1.53%</span></td></tr><tr class="result-negative"><td>Astra + G1–G4</td><td>82.43 ± 1.18<br><span class="small-note">保留 38.94 ± 11.05%</span></td><td>82.04 ± 1.38<br><span class="small-note">保留 35.87 ± 13.06%</span></td><td>85.73 ± 0.81<br><span class="small-note">保留 65.99 ± 8.25%</span></td></tr></tbody></table></div>
+            <p class="small-note">每格上方为 Accuracy，下方为收益保留率；所有 W3 的 mask 外参数变化为 0。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>固定 mask</th><th>W1 一步梯度</th><th>W2 Fisher 预条件</th><th>W3 稀疏 SGD</th></tr></thead><tbody><tr><td>Top-k</td><td>86.10 ± 0.90<br><span class="small-note">保留 68.96 ± 8.21%</span></td><td>85.55 ± 1.23<br><span class="small-note">保留 64.29 ± 9.59%</span></td><td>89.33 ± 0.45<br><span class="small-note">保留 95.61 ± 4.60%</span></td></tr><tr><td>G1</td><td>81.81 ± 2.36<br><span class="small-note">保留 34.05 ± 20.09%</span></td><td>83.33 ± 0.36<br><span class="small-note">保留 46.13 ± 5.02%</span></td><td>89.77 ± 0.48<br><span class="small-note">保留 99.29 ± 6.90%</span></td></tr><tr><td>G2</td><td>84.13 ± 1.63<br><span class="small-note">保留 52.11 ± 10.73%</span></td><td>84.47 ± 1.25<br><span class="small-note">保留 55.35 ± 9.46%</span></td><td>88.33 ± 0.53<br><span class="small-note">保留 87.42 ± 7.59%</span></td></tr><tr><td>G3</td><td>81.83 ± 2.31<br><span class="small-note">保留 34.24 ± 19.73%</span></td><td>83.33 ± 0.39<br><span class="small-note">保留 46.13 ± 5.16%</span></td><td>89.59 ± 0.75<br><span class="small-note">保留 97.72 ± 7.40%</span></td></tr><tr><td>G4</td><td>85.14 ± 1.32<br><span class="small-note">保留 60.59 ± 8.43%</span></td><td>83.99 ± 2.41<br><span class="small-note">保留 50.75 ± 17.77%</span></td><td>89.17 ± 0.41<br><span class="small-note">保留 94.47 ± 8.04%</span></td></tr><tr><td>梯度 Graft</td><td>86.67 ± 0.53<br><span class="small-note">保留 73.67 ± 5.26%</span></td><td>86.31 ± 1.13<br><span class="small-note">保留 70.46 ± 8.05%</span></td><td>89.50 ± 0.78<br><span class="small-note">保留 96.79 ± 4.24%</span></td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>77.87 ± 0.00<br><span class="small-note">保留 0.95 ± 0.05%</span></td><td>77.89 ± 0.05<br><span class="small-note">保留 1.15 ± 0.48%</span></td><td>78.12 ± 0.17<br><span class="small-note">保留 3.06 ± 1.53%</span></td></tr><tr class="result-negative"><td>Astra 梯度混合（旧 E；无原始 W0）</td><td>82.43 ± 1.18<br><span class="small-note">保留 38.94 ± 11.05%</span></td><td>82.04 ± 1.38<br><span class="small-note">保留 35.87 ± 13.06%</span></td><td>85.73 ± 0.81<br><span class="small-note">保留 65.99 ± 8.25%</span></td></tr></tbody></table></div>
           </details>
           <details class="result-subdetails">
             <summary>Astra 规则写值的方向与幅度诊断</summary>
@@ -920,7 +901,7 @@
             <summary><strong>共同设置、指标和复现审计</strong><span>点击展开</span></summary>
             <div class="result-setting-body">
               <dl class="definition-grid"><div><dt>模型</dt><dd>RoBERTa-base，prompt fine-tuning</dd></div><div><dt>SST-2 重复</dt><dd>seeds 13 / 21 / 42 / 87 / 100</dd></div><div><dt>预算</dt><dd>每个 seed 与原版 Graft 实际选中数完全一致</dd></div><div><dt>评价隔离</dt><dd>mask / 策略冻结后才加载真实 Δ</dd></div></dl>
-              <p>实验 3–5 已审计 320 条评价记录和 120 个写入产物。原始 W0 Astra 消融保存完整 prompt、schema、8 次精确读取 transcript、5 个 mask、logits 与 SHA-256。稀疏更新选择结果来自 16 个具有完整 evaluation.json 的模型对。</p>
+              <p>实验 3–5 已审计 320 条评价记录和 120 个写入产物。原始 W0 三组消融均保存完整 prompt、schema、只读检查 transcript、5 个精确预算 mask、logits 与 SHA-256；新增两组共 10 个 mask 已逐项核对预算。Table 2 页面只纳入具有完整 evaluation.json 的 16 个模型对；另有 2 个失败单元待恢复后重试。</p>
               <p>方法来源：<a href="https://proceedings.mlr.press/v202/panigrahi23a/panigrahi23a.pdf">原论文与 Table 2</a>；<a href="https://github.com/abhishekpanigrahi1996/Skill-Localization-by-grafting">官方实现</a>。</p>
             </div>
           </details>
