@@ -234,6 +234,16 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 .result-setting-body { padding: 8px 18px 18px; }
 .result-setting-body > .table-wrap { margin-top: 12px; }
 .result-method-table td:not(:first-child), .result-method-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.input-section > h3 { margin-top: 26px; margin-bottom: 10px; font-size: 0.96rem; }
+.input-section .input-table-wrap + h3 { margin-top: 30px; }
+.input-matrix-table { min-width: 840px; }
+.input-matrix-table th:first-child,
+.input-matrix-table td:first-child { position: sticky; left: 0; z-index: 1; min-width: 210px; }
+.input-matrix-table th:first-child { z-index: 2; background: var(--surface); }
+.input-matrix-table td:first-child { background: #fff; }
+.input-matrix-table .result-negative td:first-child { background: var(--red-soft); }
+.input-matrix-table th:not(:first-child),
+.input-matrix-table td:not(:first-child) { min-width: 145px; }
 .result-subdetails { margin-top: 16px; border: 1px solid var(--line); }
 .result-subdetails > summary { padding: 10px 12px; cursor: pointer; color: #344054; font-size: 0.84rem; font-weight: 650; }
 .result-subdetails[open] > summary { border-bottom: 1px solid var(--line); background: #fbfcfd; }
