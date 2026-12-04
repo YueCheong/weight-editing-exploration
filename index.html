@@ -726,6 +726,7 @@
               <tbody>
                 <tr><td><b>1. 已有真实 Δ 时，哪些位置重要？</b></td><td>Top-k / 梯度 Graft / Astra 静态 mask</td><td>Table 2 仍暂停在 16/125；只能报告阶段性结果，不能给跨任务最终排名。</td></tr>
                 <tr><td><b>2. 不看 W<sub>ft</sub>，能否定位？</b></td><td>zero-shot W0 先验 vs 使用 Train+y 的 G1–G4</td><td>zero-shot W0 条件最高仅保留 3.21%；监督式纯 G4 为 80.52%。</td></tr>
+                <tr><td><b>2 补充. 不同任务的区域相同吗？</b></td><td>SST-2 vs CR；同任务跨 seed 作基线</td><td>粗粒度层/模块高度共享，但精确稀疏坐标呈任务偏好；目前只覆盖两个相近的情感任务。</td></tr>
                 <tr><td><b>3. 固定 mask 后，能否写入？</b></td><td>zero-shot Astra 规则 vs 监督式 W3 稀疏 SGD</td><td>Astra 规则失败；W3 保留 96.79%，但它使用 Train+y/Val+y，属于监督式稀疏微调。</td></tr>
               </tbody>
             </table>
@@ -793,7 +794,7 @@
           <div class="note-box"><strong>当前结论</strong><p>Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）。阶段性比较只描述已完成单元，不外推为 25 个设置的最终排名。</p></div>
           <details class="result-setting">
             <summary><strong>阶段性汇总：16/125 个模型对</strong><span>点击展开</span></summary>
-            <div class="result-setting-body"><p class="small-note">最近更新：2026-12-04 03:20 EST。这些不是完整 Table 2 结论；任务已按用户要求暂停。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
+            <div class="result-setting-body"><p class="small-note">最近更新：2026-12-04 03:53 EST。这些不是完整 Table 2 结论；任务已按用户要求暂停。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
                 <tr><td>完整微调</td><td>90.86</td><td>+0.00</td><td>8.28</td><td>100.00</td><td>100.00%</td><td>16/16</td></tr>
                 <tr><td>Top-k（|delta|）</td><td>89.79</td><td>-1.07</td><td>7.31</td><td>95.55</td><td>92.60%</td><td>15/16</td></tr>
                 <tr><td>均匀随机 mask</td><td>78.76</td><td>-12.10</td><td>6.54</td><td>80.94</td><td>0.05%</td><td>0/16</td></tr>
@@ -952,6 +953,37 @@
             <summary>G1–G4 及 Astra 各条件的完整定位指标</summary>
             <div class="table-wrap"><table class="data-table"><thead><tr><th>定位方法</th><th>Accuracy ↑</th><th>ECE ↓</th><th>与 FT 一致率 ↑</th><th>收益保留率 ↑</th></tr></thead><tbody><tr><td>G1：|平均梯度|</td><td>85.32 ± 2.75</td><td>8.34 ± 2.28</td><td>90.85 ± 4.05</td><td>62.53 ± 22.80%</td></tr><tr><td>G2：SNIP |w×g|</td><td>81.56 ± 0.50</td><td>3.68 ± 0.39</td><td>83.69 ± 1.16</td><td>31.42 ± 3.98%</td></tr><tr><td>G3：Fisher g²</td><td>85.76 ± 2.70</td><td>8.39 ± 2.22</td><td>91.65 ± 4.10</td><td>66.32 ± 23.33%</td></tr><tr><td>G4：G1–G3 + 稳定性</td><td>87.50 ± 0.23</td><td>3.11 ± 1.01</td><td>92.06 ± 0.70</td><td>80.52 ± 4.45%</td></tr><tr><td>梯度 Graft</td><td>89.22 ± 0.40</td><td>7.49 ± 0.78</td><td>96.22 ± 0.93</td><td>94.72 ± 5.63%</td></tr><tr><td>Top-k（|Δ|）</td><td>89.77 ± 0.19</td><td>8.24 ± 0.71</td><td>96.95 ± 0.58</td><td>99.30 ± 5.79%</td></tr><tr class="result-negative"><td>Astra：W0 汇总</td><td>77.80 ± 0.06</td><td>5.42 ± 0.06</td><td>79.47 ± 0.97</td><td>0.37 ± 0.50%</td></tr><tr class="result-negative"><td>Astra：梯度摘要重排（不读原始 W0）</td><td>77.87 ± 0.00</td><td>5.48 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05%</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 完整汇总</td><td>77.87 ± 0.00</td><td>5.49 ± 0.00</td><td>79.54 ± 0.92</td><td>0.95 ± 0.05%</td></tr><tr class="result-negative"><td>Astra：原始 W0 + 汇总 + G1–G4</td><td>78.39 ± 0.10</td><td>5.07 ± 0.18</td><td>80.34 ± 0.92</td><td>5.29 ± 0.78%</td></tr></tbody></table></div>
           </details>
+        </section>
+
+        <section class="content-section cross-task-section">
+          <div class="section-title">
+            <h2>问题 2 补充：不同任务的 mask 是不同区域吗？</h2>
+            <p>只读已有 Gradient Graft mask；比较 SST-2 与 CR。64-shot 各 5 seeds，4096-shot 为 SST-2 5 seeds / CR 3 seeds，共 18 个 mask、73 个同 shot 配对。</p>
+          </div>
+          <div class="note-box"><strong>Motivation</strong><p>跨任务重合低并不一定代表任务特异性，因为同一任务换 few-shot seed 也会改变 mask。因此先用“同任务、不同 seed”建立稳定性基线，再比较 SST-2 与 CR。</p></div>
+          <div class="note-box"><strong>结果与结论</strong><p><b>不是完全分离，也不是完全相同。</b>跨任务精确坐标 Jaccard 为 15.96%（64-shot）和 13.36%（4096-shot），远高于均匀随机的 0.00121% / 0.00140%；但 4096-shot 跨任务 Jaccard 明显低于同任务的 29.01%。与此同时，跨任务层分布仍重合 81.57% / 89.77%，模块分布重合 94.68% / 89.28%。最准确的概括是：<b>共享粗粒度层与模块，但具体稀疏坐标具有任务偏好。</b></p></div>
+          <details class="result-setting">
+            <summary><strong>核心指标与多粒度可视化</strong><span>同任务基线 vs 跨任务</span></summary>
+            <div class="result-setting-body">
+              <p class="small-note">较小 mask 覆盖率 = 交集 / 较小预算；Jaccard = 交集 / 并集；分布重合是在各自预算归一化后计算直方图交集。标准差描述配对分布，不作为独立样本显著性检验。</p>
+              <figure class="details-figure"><img loading="lazy" src="assets/direction4/overlap_by_granularity.svg" alt="同任务与跨任务 mask 在精确坐标、张量、层和模块粒度的重合柱状图" data-zoom></figure>
+              <div class="table-wrap"><table class="data-table"><thead><tr><th>Shot</th><th>比较关系</th><th>配对数</th><th>较小 mask 覆盖率</th><th>坐标 Jaccard</th><th>张量分布</th><th>层分布</th><th>模块分布</th></tr></thead><tbody><tr><td>64</td><td>同任务、不同 seed</td><td>20</td><td>39.81 ± 10.04%</td><td>18.07 ± 3.60%</td><td>84.00 ± 11.03%</td><td>86.31 ± 11.45%</td><td>94.36 ± 3.68%</td></tr><tr><td>64</td><td><b>SST-2 vs CR</b></td><td>25</td><td>34.57 ± 6.05%</td><td>15.96 ± 2.61%</td><td>79.57 ± 13.68%</td><td>81.57 ± 14.49%</td><td>94.68 ± 3.51%</td></tr><tr><td>4096</td><td>同任务、不同 seed</td><td>13</td><td>51.09 ± 4.66%</td><td>29.01 ± 3.89%</td><td>86.48 ± 5.75%</td><td>95.36 ± 1.84%</td><td>88.63 ± 5.83%</td></tr><tr><td>4096</td><td><b>SST-2 vs CR</b></td><td>15</td><td>27.18 ± 2.97%</td><td>13.36 ± 1.08%</td><td>84.14 ± 5.89%</td><td>89.77 ± 3.17%</td><td>89.28 ± 6.40%</td></tr></tbody></table></div>
+              <p class="small-note">相同 seed 的跨任务 Jaccard 为 15.60 ± 3.22%（64-shot，5 对）和 13.58 ± 1.33%（4096-shot，3 对），与全部跨任务组合一致。18 个 mask 中有 16/18 个最高 Jaccard 最近邻来自同一任务。</p>
+            </div>
+          </details>
+          <details class="result-subdetails">
+            <summary>逐 seed 精确坐标 Jaccard 热力图</summary>
+            <p class="small-note">对角块是同任务，非对角块是 SST-2 对 CR；颜色越深，选择的完全相同标量坐标越多。</p>
+            <figure class="details-figure"><img loading="lazy" src="assets/direction4/pairwise_jaccard_64.svg" alt="64-shot SST-2 与 CR Gradient Graft mask 逐 seed Jaccard 热力图" data-zoom></figure>
+            <figure class="details-figure"><img loading="lazy" src="assets/direction4/pairwise_jaccard_4096.svg" alt="4096-shot SST-2 与 CR Gradient Graft mask 逐 seed Jaccard 热力图" data-zoom></figure>
+          </details>
+          <details class="result-subdetails">
+            <summary>两个任务分别把预算放在哪些层与模块？</summary>
+            <p class="small-note">每格为该任务跨 seed 的平均 mask 预算比例；两幅任务图共用颜色尺度。可以直接看出粗粒度区域大体共享，但预算密度并不完全相同。</p>
+            <figure class="details-figure"><img loading="lazy" src="assets/direction4/layer_module_distribution_64.svg" alt="64-shot SST-2 与 CR 的层乘模块 mask 预算热力图" data-zoom></figure>
+            <figure class="details-figure"><img loading="lazy" src="assets/direction4/layer_module_distribution_4096.svg" alt="4096-shot SST-2 与 CR 的层乘模块 mask 预算热力图" data-zoom></figure>
+          </details>
+          <p class="small-note"><b>范围限制：</b>SST-2 与 CR 都是二分类情感任务，并共享 prompt 与 label words。这一结果不能代表 NLI、复述、主题分类等任务；Table 2 其他任务的 Graft mask 完成后，应由同一脚本自动扩展矩阵。</p>
         </section>
 
         <section class="content-section">

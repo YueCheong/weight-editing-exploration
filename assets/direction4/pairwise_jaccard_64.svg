@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 775" role="img" aria-labelledby="title desc">
+<title id="title">64-shot Gradient Graft mask 坐标 Jaccard</title>
+<desc id="desc">同任务与跨任务 mask 的逐 seed 两两精确坐标 Jaccard 热力图。</desc>
+<rect width="730" height="775" fill="#ffffff" rx="16"/>
+<text x="24" y="34" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#172033">64-shot：精确坐标 Jaccard</text>
+<text x="24" y="59" font-family="Inter, Arial, sans-serif" font-size="13" fill="#596579">颜色越深，两个 mask 选择的完全相同参数坐标越多</text>
+<text x="172.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 172.0 138)">SST-2·13</text>
+<text x="135" y="183" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">SST-2·13</text>
+<text x="226.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 226.0 138)">SST-2·21</text>
+<text x="135" y="237" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">SST-2·21</text>
+<text x="280.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 280.0 138)">SST-2·42</text>
+<text x="135" y="291" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">SST-2·42</text>
+<text x="334.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 334.0 138)">SST-2·87</text>
+<text x="135" y="345" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">SST-2·87</text>
+<text x="388.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 388.0 138)">SST-2·100</text>
+<text x="135" y="399" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">SST-2·100</text>
+<text x="442.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 442.0 138)">cr·13</text>
+<text x="135" y="453" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">cr·13</text>
+<text x="496.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 496.0 138)">cr·21</text>
+<text x="135" y="507" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">cr·21</text>
+<text x="550.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 550.0 138)">cr·42</text>
+<text x="135" y="561" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">cr·42</text>
+<text x="604.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 604.0 138)">cr·87</text>
+<text x="135" y="615" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">cr·87</text>
+<text x="658.0" y="138" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end" transform="rotate(-45 658.0 138)">cr·100</text>
+<text x="135" y="669" font-family="Inter, Arial, sans-serif" font-size="11" fill="#344054" text-anchor="end">cr·100</text>
+<rect x="145" y="150" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="172.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="199" y="150" width="54" height="54" fill="#819bbc" stroke="#d8e0ec"/>
+<text x="226.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.5</text>
+<rect x="253" y="150" width="54" height="54" fill="#6886ae" stroke="#d8e0ec"/>
+<text x="280.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">23.7</text>
+<rect x="307" y="150" width="54" height="54" fill="#5e7ea8" stroke="#d8e0ec"/>
+<text x="334.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">25.4</text>
+<rect x="361" y="150" width="54" height="54" fill="#849dbe" stroke="#d8e0ec"/>
+<text x="388.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.1</text>
+<rect x="415" y="150" width="54" height="54" fill="#7c96b9" stroke="#d8e0ec"/>
+<text x="442.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.5</text>
+<rect x="469" y="150" width="54" height="54" fill="#829cbd" stroke="#d8e0ec"/>
+<text x="496.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.3</text>
+<rect x="523" y="150" width="54" height="54" fill="#a9bbd2" stroke="#d8e0ec"/>
+<text x="550.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">13.0</text>
+<rect x="577" y="150" width="54" height="54" fill="#91a8c5" stroke="#d8e0ec"/>
+<text x="604.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.9</text>
+<rect x="631" y="150" width="54" height="54" fill="#8ba2c1" stroke="#d8e0ec"/>
+<text x="658.0" y="182" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">18.0</text>
+<rect x="145" y="204" width="54" height="54" fill="#819bbc" stroke="#d8e0ec"/>
+<text x="172.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.5</text>
+<rect x="199" y="204" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="226.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="253" y="204" width="54" height="54" fill="#869ebe" stroke="#d8e0ec"/>
+<text x="280.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">18.8</text>
+<rect x="307" y="204" width="54" height="54" fill="#839cbd" stroke="#d8e0ec"/>
+<text x="334.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.2</text>
+<rect x="361" y="204" width="54" height="54" fill="#90a7c5" stroke="#d8e0ec"/>
+<text x="388.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.0</text>
+<rect x="415" y="204" width="54" height="54" fill="#97acc8" stroke="#d8e0ec"/>
+<text x="442.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.9</text>
+<rect x="469" y="204" width="54" height="54" fill="#94aac7" stroke="#d8e0ec"/>
+<text x="496.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.4</text>
+<rect x="523" y="204" width="54" height="54" fill="#b6c5da" stroke="#d8e0ec"/>
+<text x="550.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">10.8</text>
+<rect x="577" y="204" width="54" height="54" fill="#9aaeca" stroke="#d8e0ec"/>
+<text x="604.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.5</text>
+<rect x="631" y="204" width="54" height="54" fill="#a1b5ce" stroke="#d8e0ec"/>
+<text x="658.0" y="236" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">14.2</text>
+<rect x="145" y="258" width="54" height="54" fill="#6886ae" stroke="#d8e0ec"/>
+<text x="172.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">23.7</text>
+<rect x="199" y="258" width="54" height="54" fill="#869ebe" stroke="#d8e0ec"/>
+<text x="226.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">18.8</text>
+<rect x="253" y="258" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="280.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="307" y="258" width="54" height="54" fill="#7a95b8" stroke="#d8e0ec"/>
+<text x="334.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.7</text>
+<rect x="361" y="258" width="54" height="54" fill="#88a0c0" stroke="#d8e0ec"/>
+<text x="388.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">18.4</text>
+<rect x="415" y="258" width="54" height="54" fill="#90a6c4" stroke="#d8e0ec"/>
+<text x="442.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.1</text>
+<rect x="469" y="258" width="54" height="54" fill="#93a9c6" stroke="#d8e0ec"/>
+<text x="496.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.7</text>
+<rect x="523" y="258" width="54" height="54" fill="#afc0d6" stroke="#d8e0ec"/>
+<text x="550.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">11.9</text>
+<rect x="577" y="258" width="54" height="54" fill="#93a9c6" stroke="#d8e0ec"/>
+<text x="604.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.5</text>
+<rect x="631" y="258" width="54" height="54" fill="#95aac7" stroke="#d8e0ec"/>
+<text x="658.0" y="290" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.3</text>
+<rect x="145" y="312" width="54" height="54" fill="#5e7ea8" stroke="#d8e0ec"/>
+<text x="172.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">25.4</text>
+<rect x="199" y="312" width="54" height="54" fill="#839cbd" stroke="#d8e0ec"/>
+<text x="226.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.2</text>
+<rect x="253" y="312" width="54" height="54" fill="#7a95b8" stroke="#d8e0ec"/>
+<text x="280.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.7</text>
+<rect x="307" y="312" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="334.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="361" y="312" width="54" height="54" fill="#7c97b9" stroke="#d8e0ec"/>
+<text x="388.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.3</text>
+<rect x="415" y="312" width="54" height="54" fill="#7c96b9" stroke="#d8e0ec"/>
+<text x="442.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.4</text>
+<rect x="469" y="312" width="54" height="54" fill="#819bbc" stroke="#d8e0ec"/>
+<text x="496.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.5</text>
+<rect x="523" y="312" width="54" height="54" fill="#a6b9d1" stroke="#d8e0ec"/>
+<text x="550.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">13.4</text>
+<rect x="577" y="312" width="54" height="54" fill="#99aec9" stroke="#d8e0ec"/>
+<text x="604.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.6</text>
+<rect x="631" y="312" width="54" height="54" fill="#88a0c0" stroke="#d8e0ec"/>
+<text x="658.0" y="344" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">18.4</text>
+<rect x="145" y="366" width="54" height="54" fill="#849dbe" stroke="#d8e0ec"/>
+<text x="172.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.1</text>
+<rect x="199" y="366" width="54" height="54" fill="#90a7c5" stroke="#d8e0ec"/>
+<text x="226.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.0</text>
+<rect x="253" y="366" width="54" height="54" fill="#88a0c0" stroke="#d8e0ec"/>
+<text x="280.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">18.4</text>
+<rect x="307" y="366" width="54" height="54" fill="#7c97b9" stroke="#d8e0ec"/>
+<text x="334.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.3</text>
+<rect x="361" y="366" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="388.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="415" y="366" width="54" height="54" fill="#91a7c5" stroke="#d8e0ec"/>
+<text x="442.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.0</text>
+<rect x="469" y="366" width="54" height="54" fill="#99aeca" stroke="#d8e0ec"/>
+<text x="496.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.6</text>
+<rect x="523" y="366" width="54" height="54" fill="#aebfd5" stroke="#d8e0ec"/>
+<text x="550.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">12.1</text>
+<rect x="577" y="366" width="54" height="54" fill="#a1b4ce" stroke="#d8e0ec"/>
+<text x="604.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">14.3</text>
+<rect x="631" y="366" width="54" height="54" fill="#a5b7d0" stroke="#d8e0ec"/>
+<text x="658.0" y="398" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">13.7</text>
+<rect x="145" y="420" width="54" height="54" fill="#7c96b9" stroke="#d8e0ec"/>
+<text x="172.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.5</text>
+<rect x="199" y="420" width="54" height="54" fill="#97acc8" stroke="#d8e0ec"/>
+<text x="226.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.9</text>
+<rect x="253" y="420" width="54" height="54" fill="#90a6c4" stroke="#d8e0ec"/>
+<text x="280.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.1</text>
+<rect x="307" y="420" width="54" height="54" fill="#7c96b9" stroke="#d8e0ec"/>
+<text x="334.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">20.4</text>
+<rect x="361" y="420" width="54" height="54" fill="#91a7c5" stroke="#d8e0ec"/>
+<text x="388.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.0</text>
+<rect x="415" y="420" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="442.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="469" y="420" width="54" height="54" fill="#839cbd" stroke="#d8e0ec"/>
+<text x="496.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.3</text>
+<rect x="523" y="420" width="54" height="54" fill="#b6c5da" stroke="#d8e0ec"/>
+<text x="550.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">10.9</text>
+<rect x="577" y="420" width="54" height="54" fill="#97acc8" stroke="#d8e0ec"/>
+<text x="604.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.9</text>
+<rect x="631" y="420" width="54" height="54" fill="#92a8c5" stroke="#d8e0ec"/>
+<text x="658.0" y="452" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.8</text>
+<rect x="145" y="474" width="54" height="54" fill="#829cbd" stroke="#d8e0ec"/>
+<text x="172.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.3</text>
+<rect x="199" y="474" width="54" height="54" fill="#94aac7" stroke="#d8e0ec"/>
+<text x="226.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.4</text>
+<rect x="253" y="474" width="54" height="54" fill="#93a9c6" stroke="#d8e0ec"/>
+<text x="280.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.7</text>
+<rect x="307" y="474" width="54" height="54" fill="#819bbc" stroke="#d8e0ec"/>
+<text x="334.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.5</text>
+<rect x="361" y="474" width="54" height="54" fill="#99aeca" stroke="#d8e0ec"/>
+<text x="388.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.6</text>
+<rect x="415" y="474" width="54" height="54" fill="#839cbd" stroke="#d8e0ec"/>
+<text x="442.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">19.3</text>
+<rect x="469" y="474" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="496.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="523" y="474" width="54" height="54" fill="#a2b5cf" stroke="#d8e0ec"/>
+<text x="550.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">14.0</text>
+<rect x="577" y="474" width="54" height="54" fill="#8fa6c4" stroke="#d8e0ec"/>
+<text x="604.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.2</text>
+<rect x="631" y="474" width="54" height="54" fill="#8fa6c4" stroke="#d8e0ec"/>
+<text x="658.0" y="506" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.2</text>
+<rect x="145" y="528" width="54" height="54" fill="#a9bbd2" stroke="#d8e0ec"/>
+<text x="172.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">13.0</text>
+<rect x="199" y="528" width="54" height="54" fill="#b6c5da" stroke="#d8e0ec"/>
+<text x="226.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">10.8</text>
+<rect x="253" y="528" width="54" height="54" fill="#afc0d6" stroke="#d8e0ec"/>
+<text x="280.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">11.9</text>
+<rect x="307" y="528" width="54" height="54" fill="#a6b9d1" stroke="#d8e0ec"/>
+<text x="334.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">13.4</text>
+<rect x="361" y="528" width="54" height="54" fill="#aebfd5" stroke="#d8e0ec"/>
+<text x="388.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">12.1</text>
+<rect x="415" y="528" width="54" height="54" fill="#b6c5da" stroke="#d8e0ec"/>
+<text x="442.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">10.9</text>
+<rect x="469" y="528" width="54" height="54" fill="#a2b5cf" stroke="#d8e0ec"/>
+<text x="496.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">14.0</text>
+<rect x="523" y="528" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="550.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="577" y="528" width="54" height="54" fill="#b2c2d8" stroke="#d8e0ec"/>
+<text x="604.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">11.4</text>
+<rect x="631" y="528" width="54" height="54" fill="#7691b5" stroke="#d8e0ec"/>
+<text x="658.0" y="560" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">21.5</text>
+<rect x="145" y="582" width="54" height="54" fill="#91a8c5" stroke="#d8e0ec"/>
+<text x="172.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.9</text>
+<rect x="199" y="582" width="54" height="54" fill="#9aaeca" stroke="#d8e0ec"/>
+<text x="226.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.5</text>
+<rect x="253" y="582" width="54" height="54" fill="#93a9c6" stroke="#d8e0ec"/>
+<text x="280.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.5</text>
+<rect x="307" y="582" width="54" height="54" fill="#99aec9" stroke="#d8e0ec"/>
+<text x="334.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.6</text>
+<rect x="361" y="582" width="54" height="54" fill="#a1b4ce" stroke="#d8e0ec"/>
+<text x="388.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">14.3</text>
+<rect x="415" y="582" width="54" height="54" fill="#97acc8" stroke="#d8e0ec"/>
+<text x="442.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.9</text>
+<rect x="469" y="582" width="54" height="54" fill="#8fa6c4" stroke="#d8e0ec"/>
+<text x="496.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.2</text>
+<rect x="523" y="582" width="54" height="54" fill="#b2c2d8" stroke="#d8e0ec"/>
+<text x="550.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">11.4</text>
+<rect x="577" y="582" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="604.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="631" y="582" width="54" height="54" fill="#9cb0cb" stroke="#d8e0ec"/>
+<text x="658.0" y="614" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.1</text>
+<rect x="145" y="636" width="54" height="54" fill="#8ba2c1" stroke="#d8e0ec"/>
+<text x="172.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">18.0</text>
+<rect x="199" y="636" width="54" height="54" fill="#a1b5ce" stroke="#d8e0ec"/>
+<text x="226.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">14.2</text>
+<rect x="253" y="636" width="54" height="54" fill="#95aac7" stroke="#d8e0ec"/>
+<text x="280.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.3</text>
+<rect x="307" y="636" width="54" height="54" fill="#88a0c0" stroke="#d8e0ec"/>
+<text x="334.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">18.4</text>
+<rect x="361" y="636" width="54" height="54" fill="#a5b7d0" stroke="#d8e0ec"/>
+<text x="388.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">13.7</text>
+<rect x="415" y="636" width="54" height="54" fill="#92a8c5" stroke="#d8e0ec"/>
+<text x="442.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">16.8</text>
+<rect x="469" y="636" width="54" height="54" fill="#8fa6c4" stroke="#d8e0ec"/>
+<text x="496.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">17.2</text>
+<rect x="523" y="636" width="54" height="54" fill="#7691b5" stroke="#d8e0ec"/>
+<text x="550.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">21.5</text>
+<rect x="577" y="636" width="54" height="54" fill="#9cb0cb" stroke="#d8e0ec"/>
+<text x="604.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#26364d" text-anchor="middle">15.1</text>
+<rect x="631" y="636" width="54" height="54" fill="#244f87" stroke="#d8e0ec"/>
+<text x="658.0" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">100.0</text>
+<line x1="415" y1="150" x2="415" y2="690" stroke="#dc6b55" stroke-width="4"/>
+<line x1="145" y1="420" x2="685" y2="420" stroke="#dc6b55" stroke-width="4"/>
+<text x="145" y="749" font-family="Inter, Arial, sans-serif" font-size="13" fill="#596579">对角块 = 同任务；非对角块 = 跨任务</text>
+</svg>

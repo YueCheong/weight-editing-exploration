@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" role="img" aria-labelledby="title desc">
+<title id="title">同任务与跨任务 mask 在不同粒度下的重合</title>
+<desc id="desc">分别比较 64-shot 和 4096-shot 的同任务跨 seed 与 SST-2 对 CR 跨任务重合。</desc>
+<rect width="1040" height="520" fill="#ffffff" rx="16"/>
+<text x="26" y="36" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#172033">同任务 vs 跨任务：从精确坐标到结构分布</text>
+<text x="26" y="62" font-family="Inter, Arial, sans-serif" font-size="13" fill="#596579">柱越高表示区域越一致；同任务也用不同 seed，作为稳定性基线</text>
+<text x="70" y="78" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#253858">64-shot</text>
+<line x1="70" y1="422.0" x2="510" y2="422.0" stroke="#e7ebf2"/>
+<text x="62" y="426.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">0</text>
+<line x1="70" y1="356.0" x2="510" y2="356.0" stroke="#e7ebf2"/>
+<text x="62" y="360.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">20</text>
+<line x1="70" y1="290.0" x2="510" y2="290.0" stroke="#e7ebf2"/>
+<text x="62" y="294.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">40</text>
+<line x1="70" y1="224.0" x2="510" y2="224.0" stroke="#e7ebf2"/>
+<text x="62" y="228.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">60</text>
+<line x1="70" y1="158.0" x2="510" y2="158.0" stroke="#e7ebf2"/>
+<text x="62" y="162.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">80</text>
+<line x1="70" y1="92.0" x2="510" y2="92.0" stroke="#e7ebf2"/>
+<text x="62" y="96.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">100</text>
+<rect x="91.0" y="362.3666822224234" width="30" height="59.63331777757659" rx="4" fill="#3468a8"/>
+<text x="106.0" y="356.3666822224234" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">18.1</text>
+<rect x="129.0" y="369.3383199057048" width="30" height="52.66168009429518" rx="4" fill="#db765f"/>
+<text x="144.0" y="363.3383199057048" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">16.0</text>
+<text x="125.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">精确坐标</text>
+<text x="125.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">Jaccard</text>
+<rect x="201.0" y="144.79723665704847" width="30" height="277.2027633429515" rx="4" fill="#3468a8"/>
+<text x="216.0" y="138.79723665704847" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">84.0</text>
+<rect x="239.0" y="159.4252790171892" width="30" height="262.5747209828108" rx="4" fill="#db765f"/>
+<text x="254.0" y="153.4252790171892" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">79.6</text>
+<text x="235.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">张量分布</text>
+<text x="235.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">重合</text>
+<rect x="311.0" y="137.18148254883283" width="30" height="284.81851745116717" rx="4" fill="#3468a8"/>
+<text x="326.0" y="131.18148254883283" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">86.3</text>
+<rect x="349.0" y="152.8123901004751" width="30" height="269.1876098995249" rx="4" fill="#db765f"/>
+<text x="364.0" y="146.8123901004751" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">81.6</text>
+<text x="345.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">层分布</text>
+<text x="345.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">重合</text>
+<rect x="421.0" y="110.60331116266116" width="30" height="311.39668883733884" rx="4" fill="#3468a8"/>
+<text x="436.0" y="104.60331116266116" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">94.4</text>
+<rect x="459.0" y="109.56437587862285" width="30" height="312.43562412137715" rx="4" fill="#db765f"/>
+<text x="474.0" y="103.56437587862285" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">94.7</text>
+<text x="455.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">模块分布</text>
+<text x="455.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">重合</text>
+<text x="575" y="78" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#253858">4096-shot</text>
+<line x1="575" y1="422.0" x2="1015" y2="422.0" stroke="#e7ebf2"/>
+<text x="567" y="426.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">0</text>
+<line x1="575" y1="356.0" x2="1015" y2="356.0" stroke="#e7ebf2"/>
+<text x="567" y="360.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">20</text>
+<line x1="575" y1="290.0" x2="1015" y2="290.0" stroke="#e7ebf2"/>
+<text x="567" y="294.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">40</text>
+<line x1="575" y1="224.0" x2="1015" y2="224.0" stroke="#e7ebf2"/>
+<text x="567" y="228.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">60</text>
+<line x1="575" y1="158.0" x2="1015" y2="158.0" stroke="#e7ebf2"/>
+<text x="567" y="162.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">80</text>
+<line x1="575" y1="92.0" x2="1015" y2="92.0" stroke="#e7ebf2"/>
+<text x="567" y="96.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#667085" text-anchor="end">100</text>
+<rect x="596.0" y="326.2707074643022" width="30" height="95.72929253569784" rx="4" fill="#3468a8"/>
+<text x="611.0" y="320.2707074643022" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">29.0</text>
+<rect x="634.0" y="377.90352262092784" width="30" height="44.096477379072155" rx="4" fill="#db765f"/>
+<text x="649.0" y="371.90352262092784" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">13.4</text>
+<text x="630.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">精确坐标</text>
+<text x="630.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">Jaccard</text>
+<rect x="706.0" y="136.61953276628128" width="30" height="285.3804672337187" rx="4" fill="#3468a8"/>
+<text x="721.0" y="130.61953276628128" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">86.5</text>
+<rect x="744.0" y="144.35251318416653" width="30" height="277.6474868158335" rx="4" fill="#db765f"/>
+<text x="759.0" y="138.35251318416653" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">84.1</text>
+<text x="740.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">张量分布</text>
+<text x="740.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">重合</text>
+<rect x="816.0" y="107.31600083749612" width="30" height="314.6839991625039" rx="4" fill="#3468a8"/>
+<text x="831.0" y="101.31600083749612" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">95.4</text>
+<rect x="854.0" y="125.774866624237" width="30" height="296.225133375763" rx="4" fill="#db765f"/>
+<text x="869.0" y="119.774866624237" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">89.8</text>
+<text x="850.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">层分布</text>
+<text x="850.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">重合</text>
+<rect x="926.0" y="129.53028788106548" width="30" height="292.4697121189345" rx="4" fill="#3468a8"/>
+<text x="941.0" y="123.53028788106548" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">88.6</text>
+<rect x="964.0" y="127.3876850499596" width="30" height="294.6123149500404" rx="4" fill="#db765f"/>
+<text x="979.0" y="121.3876850499596" font-family="Inter, Arial, sans-serif" font-size="9" fill="#344054" text-anchor="middle">89.3</text>
+<text x="960.0" y="446" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">模块分布</text>
+<text x="960.0" y="460" font-family="Inter, Arial, sans-serif" font-size="10" fill="#475467" text-anchor="middle">重合</text>
+<rect x="360" y="480" width="16" height="16" rx="3" fill="#3468a8"/>
+<text x="384" y="492" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475467">同任务、不同 seed</text>
+<rect x="535" y="480" width="16" height="16" rx="3" fill="#db765f"/>
+<text x="559" y="492" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475467">SST-2 vs CR</text>
+</svg>
