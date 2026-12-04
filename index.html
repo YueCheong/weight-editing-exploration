@@ -722,7 +722,7 @@
           <div class="note-box"><strong>当前结论</strong><p>Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）。阶段性比较只描述已完成单元，不外推为 25 个设置的最终排名。</p></div>
           <details class="result-setting">
             <summary><strong>阶段性汇总：16/125 个模型对</strong><span>点击展开</span></summary>
-            <div class="result-setting-body"><p class="small-note">最近更新：2026-12-04 03:53 EST。这些不是完整 Table 2 结论；任务已按用户要求暂停。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
+            <div class="result-setting-body"><p class="small-note">最近更新：2026-12-04 05:41 EST。这些不是完整 Table 2 结论；任务已按用户要求暂停。</p><div class="table-wrap"><table class="data-table"><thead><tr><th>方法</th><th>平均主分数</th><th>相对 FT</th><th>平均 ECE</th><th>与 FT 一致率</th><th>收益保留率</th><th>达到 95% FT</th></tr></thead><tbody><tr><td>预训练模型</td><td>78.75</td><td>-12.11</td><td>6.53</td><td>80.93</td><td>—</td><td>0/16</td></tr>
                 <tr><td>完整微调</td><td>90.86</td><td>+0.00</td><td>8.28</td><td>100.00</td><td>100.00%</td><td>16/16</td></tr>
                 <tr><td>Top-k（|delta|）</td><td>89.79</td><td>-1.07</td><td>7.31</td><td>95.55</td><td>92.60%</td><td>15/16</td></tr>
                 <tr><td>均匀随机 mask</td><td>78.76</td><td>-12.10</td><td>6.54</td><td>80.94</td><td>0.05%</td><td>0/16</td></tr>
@@ -890,6 +890,24 @@
           </div>
           <div class="note-box"><strong>Motivation</strong><p>跨任务重合低并不一定代表任务特异性，因为同一任务换 few-shot seed 也会改变 mask。因此先用“同任务、不同 seed”建立稳定性基线，再比较 SST-2 与 CR。</p></div>
           <div class="note-box"><strong>结果与结论</strong><p><b>不是完全分离，也不是完全相同。</b>跨任务精确坐标 Jaccard 为 15.96%（64-shot）和 13.36%（4096-shot），远高于均匀随机的 0.00121% / 0.00140%；但 4096-shot 跨任务 Jaccard 明显低于同任务的 29.01%。与此同时，跨任务层分布仍重合 81.57% / 89.77%，模块分布重合 94.68% / 89.28%。最准确的概括是：<b>共享粗粒度层与模块，但具体稀疏坐标具有任务偏好。</b></p></div>
+          <div class="note-box"><strong>不要把“模块重合”读成“参数相同”</strong><p>约 90% 的模块重合表示两个 mask 把相近比例的预算放在 Query、Key、Value、FFN 等模块，不表示约 90% 的具体权重相同。按较小 mask 计算，两个任务真正共同选择的标量参数只有 34.57%（64-shot）和 27.18%（4096-shot）。</p></div>
+          <details class="result-subdetails">
+            <summary>“粗粒度”和“细粒度”具体指什么？</summary>
+            <p class="small-note">层与模块是两个互补的粗粒度视角；把两者组合后，再细分到完整张量和张量内单个标量坐标。</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>观察单位</th><th>本实验的定义</th><th>例子</th><th>重合意味着什么</th></tr></thead>
+                <tbody>
+                  <tr><td><b>模块</b><br><span class="small-note">粗粒度</span></td><td>跨层汇总功能模块</td><td>Query、Key、Value、Attention output、FFN intermediate/output、LayerNorm</td><td>两个任务投向各类模块的预算比例相似</td></tr>
+                  <tr><td><b>层</b><br><span class="small-note">粗粒度</span></td><td>只按 Transformer encoder 层号汇总</td><td>encoder layer 8</td><td>两个任务投向各层的预算比例相似</td></tr>
+                  <tr><td><b>层 × 模块</b></td><td>同时固定层号和模块类型</td><td>第 8 层的 Query</td><td>两个任务在相同层的相同功能区投入相似预算</td></tr>
+                  <tr><td><b>参数张量</b></td><td>完整参数名称；区分层、模块以及 weight / bias</td><td><code>encoder.layer.8.attention.self.query.weight</code></td><td>两个任务对同一整个矩阵或向量的预算比例相似</td></tr>
+                  <tr><td><b>标量坐标</b><br><span class="small-note">最细粒度</span></td><td>完整张量名称 + 张量内展平索引</td><td><code>layer.8.query.weight[12345]</code></td><td>两个 mask 选中了完全相同的单个参数</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small-note"><b>直观例子：</b>两个任务都可能把 30% 左右的预算放进 Query，因此模块分布高度重合；但 SST-2 在 Query 矩阵里选索引 3、18、97，CR 选 5、18、64，只有索引 18 是精确坐标重合。</p>
+          </details>
           <details class="result-setting">
             <summary><strong>核心指标与多粒度可视化</strong><span>同任务基线 vs 跨任务</span></summary>
             <div class="result-setting-body">
