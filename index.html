@@ -59,6 +59,17 @@
     .input-section .input-category-heading th { position: static; padding: 12px 14px; border: 2px solid var(--category-line); background: var(--category-header); color: var(--category-text); font-size: .875rem; white-space: normal; }
     .input-section .input-category + .input-category .input-category-heading th { border-top-width: 4px; }
   </style>
+
+  <style id="all-edit-methods-layout">
+    .edit-methods-summary { min-width: 1060px; font-size: .875rem; }
+    .edit-methods-summary th { white-space: normal; }
+    .edit-methods-summary td:nth-child(n+3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .edit-methods-summary .edit-protocol-group { --group-bg: #f5f8fd; --group-head: #e7effa; --group-line: #b8cbe5; }
+    .edit-methods-summary .edit-protocol-group:nth-of-type(even) { --group-bg: #f8f5fc; --group-head: #eee6f8; --group-line: #cbb9df; }
+    .edit-methods-summary .edit-protocol-group td { background: var(--group-bg); }
+    .edit-methods-summary .edit-protocol-heading th { padding: 14px; color: #344054; background: var(--group-head); border-top: 2px solid var(--group-line); border-bottom: 1px solid var(--group-line); font-size: .875rem; }
+    .edit-methods-summary .edit-protocol-group tr:last-child td { border-bottom: 2px solid var(--group-line); }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -115,7 +126,7 @@
                   <td><a class="direction-link" href="#direction-2" data-route="direction-2"><b>2</b> 3D 形状 MLP 的可控权重编辑</a></td>
                   <td>已表示飞机形状的 occupancy MLP；编辑 MLP 参数</td>
                   <td>修改指定部件，同时保护非目标区域</td>
-                  <td>隐藏层一次编辑通过 7/192（含新增 4 例）；整体仍不可靠</td>
+                  <td>全参数一次编辑 50/192，20 次迭代 58/192；迭代误新增增加</td>
                   <td><span class="status status-active">优先验证</span></td>
                 </tr>
                 <tr>
@@ -314,7 +325,7 @@
           <div class="detail-number">方向 2 · 实验逻辑整理 · 2026-12-04</div>
           <h1>3D 形状 MLP 的可控权重编辑</h1>
           <p>给定一个已有形状 MLP 和局部修改要求，一次修改原有权重，让目标部件改变，同时保持其他部分。</p>
-          <span class="status status-active">当前重点：局部编辑可行性</span>
+          <span class="status status-active">当前重点：全参数编辑的目标效果与非目标损伤</span>
         </header>
         <section class="content-section d2-overview">
           <h2>先分清三个问题</h2>
@@ -326,6 +337,63 @@
           <p class="d2-summary"><b>主线：</b>实验 5 系列。<b>基础与辅助：</b>实验 0–2。<b>支线：</b>实验 3、4 及相关扩展，暂不追加投入。</p>
           <p class="d2-muted">以下保留原实验编号；数值为已有结果，“是否继续”为当前建议。</p>
         </section>
+        <section class="content-section" id="all-local-edit-methods">
+          <div class="section-title">
+            <h2>局部编辑方法与结果汇总</h2>
+            <p>汇总全部已运行的局部编辑方法与不编辑对照；按实验协议分组。</p>
+          </div>
+          <p class="d2-intro">每行汇总该组全部实例任务，百分数为逐案例等权均值。各组目标、采样、分辨率或成功标准不同；同名方法保留各轮结果，不跨组合并排名。</p>
+          <div class="table-wrap">
+            <table class="data-table edit-methods-summary">
+              <thead><tr><th>方法</th><th>编辑范围／更新次数</th><th>全部成功条件通过<br>（各组原标准）</th><th>平均目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>目标外误新增／原体积 ↓</th></tr></thead>
+              <tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">全参数对照 · 24 实例 × 8 任务 · 80³ · 每例最多 4,096 个拟合点</th></tr>
+<tr><td>不编辑</td><td>0 次</td><td>0/192（0.00%）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>一次全参数编辑</td><td>全参 36,737；1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
+<tr><td>全参数迭代拟合</td><td>全参 36,737；20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
+</tbody>
+<tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">实验 5 · 扩展 2：逆变形目标 · 24 实例 × 8 任务 · 80³</th></tr>
+<tr><td>不编辑</td><td>0 次</td><td>0/192（0.00%）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>输出层 ridge</td><td>输出层 129；1 次</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
+<tr><td>激活筛选缩放</td><td>输出层 8 或 16 个权重；1 次</td><td>0/192（0.00%）</td><td>21.91%</td><td>1.34%</td><td>4.96%</td></tr>
+<tr><td>隐藏层 Jacobian（rank-4）</td><td>最后隐藏层 16,512；1 次</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
+<tr><td>匹配范数的随机隐藏层更新</td><td>最后隐藏层，rank-4；1 次</td><td>0/192（0.00%）</td><td>2.04%</td><td>1.07%</td><td>1.01%</td></tr>
+<tr><td>全局输出 bias</td><td>输出偏置 1；1 次</td><td>0/192（0.00%）</td><td>9.73%</td><td>1.51%</td><td>2.90%</td></tr>
+</tbody>
+<tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">实验 5D：单任务机翼延长 1.25× · 24 实例 · 64³</th></tr>
+<tr><td>不编辑</td><td>0 次</td><td>0/24（0.00%）</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>无保护约束的输出层拟合</td><td>输出层 129；1 次</td><td>0/24（0.00%）</td><td>56.22%</td><td>14.69%</td><td>95.98%</td></tr>
+<tr><td>带保护项的输出层 ridge</td><td>输出层 129；1 次</td><td>0/24（0.00%）</td><td>16.61%</td><td>0.40%</td><td>3.75%</td></tr>
+<tr><td>保护区域硬约束求解</td><td>输出层 129；1 次</td><td>0/24（0.00%）</td><td>0.27%</td><td>0.00%</td><td>0.02%</td></tr>
+<tr><td>全局输出 bias</td><td>输出偏置 1；1 次</td><td>0/24（0.00%）</td><td>12.61%</td><td>0.00%</td><td>4.97%</td></tr>
+</tbody>
+<tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">实验 5 · 扩展 1：规则删除／新增目标 · 24 实例 × 8 任务 · 40³</th></tr>
+<tr><td>激活筛选缩放</td><td>输出层选中权重；1 次</td><td>3/192（1.56%）</td><td>25.15%</td><td>6.10%</td><td>1.05%</td></tr>
+<tr><td>稀疏 ridge</td><td>输出层 12 个权重；1 次</td><td>21/192（10.94%）</td><td>42.98%</td><td>8.16%</td><td>0.98%</td></tr>
+<tr><td>稠密 ridge</td><td>输出层权重与偏置；1 次</td><td>39/192（20.31%）</td><td>50.90%</td><td>7.00%</td><td>2.28%</td></tr>
+<tr><td>随机选址稀疏 ridge</td><td>输出层 12 个权重；1 次</td><td>0/192（0.00%）</td><td>5.87%</td><td>2.30%</td><td>0.41%</td></tr>
+<tr><td>全局输出 bias</td><td>输出偏置 1；1 次</td><td>1/192（0.52%）</td><td>9.85%</td><td>3.42%</td><td>8.43%</td></tr>
+</tbody>
+<tbody class="edit-protocol-group"><tr class="edit-protocol-heading"><th colspan="6" scope="rowgroup">实验 5 先导：局部翼尖删除 · 6 实例 · 64³ · 未定义总成功判据</th></tr>
+<tr><td>输出层闭式编辑</td><td>输出层权重与偏置；1 次</td><td>—（未定义）</td><td>72.42%</td><td>24.80%</td><td>1.12%</td></tr>
+<tr><td>激活筛选后置零</td><td>输出层 8 个权重；1 次</td><td>—（未定义）</td><td>75.59%</td><td>18.15%</td><td>0.00%</td></tr>
+<tr><td>随机筛选后置零</td><td>输出层 8 个权重；1 次</td><td>—（未定义）</td><td>23.62%</td><td>11.83%</td><td>0.00%</td></tr>
+<tr><td>全局输出 bias</td><td>输出偏置 1；1 次</td><td>—（未定义）</td><td>50.48%</td><td>33.19%</td><td>0.00%</td></tr>
+</tbody>
+            </table>
+          </div>
+          <p class="small-note"><b>指标：</b>目标完成率为所需删除或新增体素中实际完成的比例；保护区实体损伤为原有受保护实体被移除的比例；误新增以原实体体素数为分母，可超过 100%。扩展 1 的新增任务只统计预定义邻近禁止区内的误新增，其余按各自原评测域统计。</p>
+          <p class="small-note"><b>判据：</b>先导实验未定义总成功率，故标为“未定义”。40³ 规则目标与 80³ 逆变形目标的成功规则不同。全参数组沿用 80³ 原判据；精确目标自身有 45/192 个不通过（36 个连通体变化超限、9 个目标过小），本表没有删去这些案例或放宽标准。</p>
+          <div class="note-box"><strong>全参数对照的结论</strong><p>一次编辑通过 50/192，20 次迭代通过 58/192。迭代把平均目标完成率从 68.30% 提高到 92.64%，同时把目标外误新增从 2.23% 提高到 12.50%；继续拟合并未一致改善独立几何结果。两组均成功 25 个，仅一次成功 25 个，仅迭代成功 33 个。</p></div>
+          <details class="d2-evidence">
+            <summary>全参数实验设置与核验</summary>
+            <div class="d2-evidence-body">
+              <p>全部 36,737 个权重与偏置可编辑，不冻结层、不限制秩。两组共享起点、目标和最多 4,096 个拟合点，使用同一个全参数 Jacobian 加权最小二乘更新；一次组只写入第 1 步，迭代组在更新后的网络上重新线性化，共 20 步。线性方程内部残差校正不计为网络更新。</p>
+              <p>两组均使用目标场数值监督与参数导数，不调用运行时 LLM。保护权重与步幅在 4 个验证实例上选择，两组使用共同设置，测试前冻结；在 24 个测试实例 × 8 类任务的独立 80³ 网格上评价。20 步是固定预算，不代表最优拟合。</p>
+              <p>384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。全参数组与旧隐藏层组的拟合点数、求解器不同，不能把结果差异仅归因于开放了更多参数。</p>
+            </div>
+          </details>
+        </section>
+
         <section class="content-section">
           <h2>主线 · 指定部件能否改好</h2>
           <p class="d2-intro">先给出准确目标和保护区域，检验局部编辑本身；再单独评价 LLM 的作用。</p>
@@ -348,7 +416,7 @@
                 <img loading="lazy" src="assets/hyper/experiment5_extension_heatmap.png" alt="实验 5 扩展的任务方法成功率热力图" data-zoom>
                 <figcaption><b>实验 5 · 扩展 1 · 输出层解析编辑基线</b><span>删除只覆盖部分实例；新增任务全部失败。</span></figcaption>
               </figure>
-            </article></div></details></article><article class="d2-experiment"><header><h3>实验 5 · 扩展 2 · 隐藏层一次更新</h3><span class="status status-active">继续诊断</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用 Astra 构造的 rank-4 Jacobian 方法，一次修改最后隐藏层。</dd></div><div><dt>验证问题</dt><dd>放开隐藏特征后，能否比输出层编辑更可靠地完成局部修改？</dd></div><div><dt>结论</dt><dd>通过 7/192（3.65%），其中新增 4/72；同协议输出层对照为 2/192。保护损伤较低，但平均目标完成仅 35.35%，整体仍不可靠。</dd></div><div><dt>是否继续</dt><dd>继续主线。先与相同参数范围内的迭代拟合比较，区分容量限制与一次更新算法的问题；暂不扩展大量方法。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><p class="d2-links"><a href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 交互式 3D</a><a href="hyperdiffusion-multipart-direct-2d.html">目标与真实结果 · 2D</a></p><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 隐藏层直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法，80³ 独立评估；输出层最小二乘只作本轮基线，Astra 主方法一次更新最后隐藏层</td><td><div class="result-lines"><b>隐藏层主方法：7/192 通过（3.65%）</b><span>删除 3/120（2.50%）；新增 4/72（5.56%）。本轮输出层 ridge 对照为 2/192（1.04%）</span><span>分任务：机身增粗 3/24、左翼 2/24、双翼 1/24、机翼延长 1/24；其余四类为 0/24</span><span>平均目标完成 35.35%、精度 53.82%、保护损伤 0.646%、禁止泄漏 2.03%；目标 IoU 增益 −0.033 个百分点</span></div></td><td>Astra 隐藏层更新优于本轮输出层基线与随机更新，并首次在新增任务上通过 4 例，但 3.65% 总成功率仍不可靠</td></tr></tbody></table></div><article class="experiment-visual extension-visual">
+            </article></div></details></article><article class="d2-experiment"><header><h3>实验 5 · 扩展 2 · 隐藏层一次更新</h3><span class="status status-active">继续诊断</span></header><dl class="d2-facts"><div><dt>目的</dt><dd>用 Astra 构造的 rank-4 Jacobian 方法，一次修改最后隐藏层。</dd></div><div><dt>验证问题</dt><dd>放开隐藏特征后，能否比输出层编辑更可靠地完成局部修改？</dd></div><div><dt>结论</dt><dd>通过 7/192（3.65%），其中新增 4/72；同协议输出层对照为 2/192。保护损伤较低，但平均目标完成仅 35.35%，整体仍不可靠。</dd></div><div><dt>是否继续</dt><dd>保留为受限参数基线，与上方新增全参数结果共同分析；拟合点和求解器不同，暂不把差异单独归因于参数范围。</dd></div></dl><details class="d2-evidence"><summary>查看已有设置、结果与图表</summary><div class="d2-evidence-body"><p class="d2-links"><a href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 交互式 3D</a><a href="hyperdiffusion-multipart-direct-2d.html">目标与真实结果 · 2D</a></p><div class="table-wrap"><table class="data-table"><thead><tr><th>实验</th><th>设置</th><th>已有结果</th><th>原结果解读</th></tr></thead><tbody><tr class="extension-row"><td>5 · 扩展 2<br><span>Astra 隐藏层直接编辑</span></td><td>24 个固定 test × 8 任务 × 6 方法，80³ 独立评估；输出层最小二乘只作本轮基线，Astra 主方法一次更新最后隐藏层</td><td><div class="result-lines"><b>隐藏层主方法：7/192 通过（3.65%）</b><span>删除 3/120（2.50%）；新增 4/72（5.56%）。本轮输出层 ridge 对照为 2/192（1.04%）</span><span>分任务：机身增粗 3/24、左翼 2/24、双翼 1/24、机翼延长 1/24；其余四类为 0/24</span><span>平均目标完成 35.35%、精度 53.82%、保护损伤 0.646%、禁止泄漏 2.03%；目标 IoU 增益 −0.033 个百分点</span></div></td><td>Astra 隐藏层更新优于本轮输出层基线与随机更新，并首次在新增任务上通过 4 例，但 3.65% 总成功率仍不可靠</td></tr></tbody></table></div><article class="experiment-visual extension-visual">
               <header class="experiment-visual-head">
                 <div><span class="experiment-kicker">实验 5 · 扩展 2 · Astra 隐藏层直接编辑</span><h3>一次修改隐藏层，能否更可靠地完成局部编辑？</h3></div>
                 <p>4 个 validation 预先固定每任务超参；24 个 test 上统一评价不编辑、输出层 ridge、激活对比、rank-4 隐藏层 Jacobian、随机隐藏更新和全局 bias。</p>
@@ -366,13 +434,13 @@
             </article></div></details></article></div>
         </section>
         <section class="content-section d2-next">
-          <h2>下一步 · 建议补充，尚未运行</h2>
+          <h2>全参数结果后的下一步</h2>
           <ol class="d2-next-list">
-            <li><b>先补可实现性诊断。</b>选一个局部删除、一个局部新增目标，在相同可编辑参数范围和低秩限制下，比较一次更新与迭代拟合；必要时再解除低秩限制或放开更多层。拟合与评估使用独立采样点。迭代拟合只作诊断参考。</li>
-            <li><b>再统一一次编辑评测。</b>保留不编辑、输出层 dense ridge、隐藏层一次更新和迭代拟合参考。目标完成与保护损伤成对报告，比较相近完成程度下的损伤。</li>
+            <li><b>全参数对照已完成。</b>一次更新与 20 次迭代分别通过 50/192 和 58/192；迭代提高目标完成率，也增加目标外误新增。先检查空间约束与独立采样点上的泛化。</li>
+            <li><b>统一目标与评测。</b>先检查精确目标本身是否满足成功条件，再在同一采样、目标和评测设置下比较输出层、隐藏层与全参数方法；继续成对报告目标完成和非目标损伤。</li>
             <li><b>最后拆出 LLM 增益。</b>固定求解器比较人工、规则和 LLM 定位；或固定目标约束比较数值方法与 LLM 参数选择。提出一个固定算法，不等于证明 LLM 在逐实例编辑中有增益。</li>
           </ol>
-          <p class="d2-summary">迭代能做好、一次更新做不好：优先改更新算法。若迭代也失败：继续排查目标、采样和参数容量，不能直接判定任务不可能。</p>
+          <p class="d2-summary">全参数迭代能显著降低拟合点损失，但独立几何结果未一致改善；低拟合损失不等于可靠局部编辑。</p>
         </section>
         <section class="content-section">
           <h2>基础检查与辅助诊断 · 保留，暂不扩大</h2>
@@ -523,7 +591,7 @@
         </section>
         <section class="content-section readable">
           <h2>方法与范围</h2>
-          <p>编辑对象是单个形状 MLP。允许读取形状、查询网络和内部特征；主方法一次提交参数更新，最终评估独立进行。整体平移和体积变化仅作检查；当前占据场没有 RGB。</p>
+          <p>编辑对象是单个形状 MLP。允许读取形状、查询网络和内部特征；一次编辑方法提交一次参数更新，新增全参数迭代对照更新 20 次，最终评估独立进行。整体平移和体积变化仅作检查；当前占据场没有 RGB。</p>
           <p>GENIE 类输出层求解提供数值基线，隐藏层编辑允许改变内部特征。若 LLM 只负责生成目标与保护约束，就单独评价约束质量。局部残差分支会新增结构，留待原有参数的容量诊断后再考虑。</p>
         </section>
       </div>
