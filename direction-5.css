@@ -1,0 +1,36 @@
+
+/* Direction 5: a staged research document, with only the first step expanded. */
+.d5-document { max-width: 1000px; }
+.d5-document .detail-heading { max-width: 900px; padding-bottom: 28px; }
+.d5-document .detail-heading h1 { font-size: clamp(1.9rem, 3.7vw, 2.8rem); }
+.d5-document .detail-heading .d5-meta { font-size: .85rem; }
+.d5-toplinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .85rem; margin-bottom: 28px; }
+.d5-toplinks .back-link { margin-bottom: 0; }
+.d5-now { margin-bottom: 30px; padding: 20px 24px; border-left: 3px solid #2457a6; background: #eef4ff; }
+.d5-now > strong { color: #2457a6; }
+.d5-now p { margin-top: 6px; }
+.d5-document .content-section > p, .d5-later-body > p { margin-top: 15px; color: #475467; }
+.d5-document .content-section > h2 { font-size: 1.25rem; }
+.d5-document .table-wrap { margin-top: 20px; }
+.d5-document .data-table { min-width: 630px; font-size: .9rem; }
+.d5-document .data-table th { font-size: .84rem; white-space: normal; }
+.d5-document li { color: #475467; margin-top: 9px; }
+.d5-document ol, .d5-document ul { padding-left: 24px; margin-top: 18px; }
+.d5-first { border-top: 3px solid #9bb9e3; }
+.d5-later { margin: 18px 0; border: 1px solid #dfe3e8; border-radius: 6px; }
+.d5-later summary { cursor: pointer; padding: 18px 20px; background: #f7f8fa; }
+.d5-later summary span { font-weight: 650; }
+.d5-later summary small { display: block; margin-top: 4px; color: #667085; }
+.d5-later[open] summary { border-bottom: 1px solid #dfe3e8; }
+.d5-later-body { padding: 0 20px 20px; }
+.d5-document .content-section:last-child { padding-bottom: 0; }
+@media(max-width: 520px) { .d5-now { padding: 16px; } .d5-document .content-section > h2 { font-size: 1.15rem; } }
+@media print {
+  .d5-toplinks, .site-footer { display: none; }
+  .d5-document { width: 100%; padding: 0; }
+  .d5-document .table-wrap { overflow: visible; }
+  .d5-document .data-table { min-width: 0; }
+  .d5-document .content-section { padding: 22px 0; }
+  .d5-document h2 { break-after: avoid; }
+  .d5-document tr { break-inside: avoid; }
+}

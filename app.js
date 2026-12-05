@@ -1,4 +1,4 @@
-const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3", "direction-4"]);
+const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3", "direction-4", "direction-5"]);
 const views = [...document.querySelectorAll("[data-view]")];
 const routeLinks = [...document.querySelectorAll("[data-route]")];
 
@@ -59,3 +59,4 @@ document.getElementById("dialog-close").addEventListener("click", () => dialog.c
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
+

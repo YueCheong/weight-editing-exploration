@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Weight Editing 四个探索方向的研究问题、实验设置与结果汇总。">
+  <meta name="description" content="Weight Editing 五个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
   <link rel="stylesheet" href="styles.css?v=11">
@@ -157,6 +157,7 @@
     .d2-viewer-links a { padding: 8px 16px; border: 1px solid #b2c8e7; border-radius: 4px; background: #fff; font-weight: 650; }
     @media(max-width:700px) { .d2-viewer-cards { grid-template-columns: 1fr; } .d2-record > summary { align-items: flex-start; flex-direction: column; gap: 5px; } .d2-record > summary small { text-align: left; } .d2-record-body { padding: 14px; } }
   </style>
+  <link rel="stylesheet" href="direction-5.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -173,6 +174,7 @@
         <a href="#direction-2" data-route="direction-2">方向 2</a>
         <a href="#direction-3" data-route="direction-3">方向 3</a>
         <a href="#direction-4" data-route="direction-4">方向 4</a>
+        <a href="#direction-5" data-route="direction-5">方向 5</a>
       </nav>
     </div>
   </header>
@@ -181,8 +183,8 @@
     <section class="view" data-view="home">
       <div class="page-width page">
         <header class="page-heading">
-          <p class="meta">更新日期：2026-12-04</p>
-          <h1>Weight Editing：四个探索方向</h1>
+          <p class="meta">更新日期：2026-12-05</p>
+          <h1>Weight Editing：五个探索方向</h1>
         </header>
 
         <section class="content-section">
@@ -230,6 +232,13 @@
                   <td>已有 16 个模型对中，梯度 Graft 平均保留 95.72% 微调收益</td>
                   <td><span class="status status-done">已有实验结果</span></td>
                 </tr>
+                <tr>
+                  <td><a class="direction-link" href="#direction-5" data-route="direction-5"><b>5</b> Geometry understanding</a></td>
+                  <td>GET3D 生成器与 VGGT 几何重建网络；编辑模型共享参数</td>
+                  <td>Astra 通过自己设计的参数干预，验证对内部计算与几何联系的理解</td>
+                  <td>探索计划已整理；尚未运行，无实验结果</td>
+                  <td><span class="status status-next">先做第一步</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -237,10 +246,11 @@
 
         <section class="content-section two-column">
           <article>
-            <h2>当前优先级</h2>
-            <p class="priority-line"><strong>方向 2 → 方向 3 → 方向 4 → 方向 1</strong></p>
+            <h2>当前探索重点</h2>
+            <p class="priority-line"><strong>方向 5：先做 GET3D 基础检查</strong></p>
             <ul class="plain-list">
-              <li>方向 2：以语义要求驱动的一次权重编辑为主线，区分 LLM 贡献、数值基线与诊断。</li>
+              <li>方向 5：基础分工 → 局部几何作用 → 跨视图机制；按前一步证据逐步推进。</li>
+              <li>方向 2：保留形状 MLP 编辑的已有结果；与方向 5 的模型机制研究分开解释。</li>
               <li>方向 3：选择解析坐标变换不能充分解决的条件变化。</li>
               <li>方向 4：结合已有结果，区分更新选择、参数定位与稀疏写入。</li>
               <li>方向 1：保留结果，暂不扩大 LLM 搜索预算。</li>
@@ -251,14 +261,14 @@
             <ul class="plain-list">
               <li>区分语义理解、约束构造和数值求解各自的贡献。</li>
               <li>固定规则或解析方法能完成时，不把“使用 LLM”本身当作创新。</li>
-              <li>结果同时报告目标完成、非目标损伤、泛化与成本。</li>
+              <li>编辑任务报告目标完成、非目标损伤、泛化与成本；方向 5 另检查机制预测与实际干预是否一致。</li>
             </ul>
           </article>
         </section>
 
         <section class="content-section source-note">
           <h2>内容口径</h2>
-          <p>研究问题与当前建议来自 <code>exploration_summary.md</code> 及各项目记录；数值结果分别来自 Random Mask 的 <code>results.md</code>、HyperDiffusion 的正式实验报告、Push-T 的 Astra reproduction / planning 汇总，以及 Grafting 原论文。尚未形成本地正式汇总的实验只标记状态，不提前给出本地结论。</p>
+          <p>研究问题与当前建议来自 <code>exploration_summary.md</code> 及各项目记录；数值结果分别来自 Random Mask 的 <code>results.md</code>、HyperDiffusion 的正式实验报告、Push-T 的 Astra reproduction / planning 汇总，以及 Grafting 原论文。尚未形成本地正式汇总的实验只标记状态，不提前给出本地结论。方向 5 为待验证研究路线，尚无运行结果。</p>
         </section>
 
         <section class="content-section references">
@@ -984,6 +994,43 @@
         </section>
       </div>
     </section>
+    <section class="view" data-view="direction-5" hidden>
+      <div class="page-width page d5-document">
+        <div class="d5-toplinks"><a class="back-link" href="#home" data-route="home">← 返回总览</a><a href="geometry-understanding.html">阅读独立文档 ↗</a></div>
+        <header class="detail-heading">
+  <div class="detail-number">方向 5 · Geometry understanding</div>
+  <h1>通过模型编辑，检验几何机制理解</h1>
+  <p>Astra 能否理解内部计算与三维几何的联系，并通过自己设计的参数干预验证这种认识？</p>
+  <span class="status status-next">探索计划 · 尚未运行</span>
+  <p class="d5-meta">更新：2026-12-05 · GET3D → VGGT · 当前只准备第一步</p>
+</header>
+        <aside class="d5-now"><strong>现在只做一件事</strong><p>在 GET3D 上区分几何与外观计算：2 个展示种子、4 个隐藏种子，比较原模型与 Astra 提交的两个独立参数补丁。先检验预测，再决定下一步。</p></aside>
+        <section class="content-section" id="d5-section-1"><h2>Motivation：通过自己编辑模型，验证对几何机制的理解</h2><p>核心问题是：Astra 能否理解模型内部计算与三维几何之间的联系——哪些计算影响形状，哪些影响外观，哪些参与跨视图几何推断；并通过自己设计和执行参数修改，验证这种认识？</p>
+<p>编辑是检验机制假设的实验手段。Astra 需要说明“为什么改这里、预计影响什么、哪些部分应保持”，再用实际变化核验。输出变好或变差都可能提供证据；生成质量提升、重建分数提升和完成指定形状修改，不作为本方向的主要目标。</p>
+<p>与方向 2 的区别：方向 2 编辑单个形状 MLP，并评价语义修改是否完成；方向 5 编辑 GET3D 或 VGGT 的共享模型参数，研究 Astra 对内部机制的认识。单纯看图问答、事后解释和调用工具获得好结果，都不足以单独证明这种理解。</p></section>
+<section class="content-section" id="d5-section-2"><h2>模型与实验边界</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">模型</th><th scope="col">作用</th><th scope="col">Astra 实际编辑的对象</th></tr></thead><tbody><tr><td>GET3D</td><td>从噪声生成三维形状，先检查几何与外观计算，再研究局部几何作用</td><td>预训练生成器的共享权重和偏置；不直接修改生成的 mesh、相机或输入种子</td></tr><tr><td>VGGT</td><td>从多视图推断相机、深度与三维结构，后续检查跨视图几何机制</td><td>共享重建网络参数；不直接改输出点云、深度图或预测相机</td></tr></tbody></table></div>
+<p>先用 GET3D。VGGT 在前两步建立可靠证据后再进入。HyperDiffusion、更多生成器和动态场景暂不展开。</p></section>
+<section class="content-section" id="d5-section-3"><h2>递进路线：每次只增加一个问题</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">阶段</th><th scope="col">只回答一个问题</th><th scope="col">进入下一步的条件</th></tr></thead><tbody><tr><td>第一步 · GET3D 基础分工</td><td>Astra 能否区分影响真实形状与影响外观的计算，并通过参数修改验证？</td><td>干预有效、没有整体崩坏，事先预测在隐藏样本上成立；完成基础检查后再细化</td></tr><tr><td>第二步 · GET3D 局部作用</td><td>在几何计算内部，能否预判参数修改影响哪个三维区域？</td><td>空间影响预测在新样本上重复出现，并有匹配对照支持</td></tr><tr><td>第三步 · VGGT 跨视图机制</td><td>能否找到并选择性削弱利用其他视角推断几何的计算？</td><td>单独报告对具体机制的支持或反驳，不以重建分数提升作为成功条件</td></tr></tbody></table></div>
+<p>每步完成后先检查结果和失败原因，再确定下一步设置。后两步目前只保留问题与验证方式，不同时启动。</p></section>
+<section class="content-section d5-first" id="d5-section-4"><h2>第一步：GET3D 的几何／外观分工（当前唯一准备项）</h2><p><strong>问题。</strong> Astra 能否选择两组参数，分别产生它事先预测的几何影响和外观影响？本轮不要求把汽车改成某个目标形状。</p>
+<p><strong>Astra 看什么。</strong> 固定一个 GET3D 汽车 checkpoint，提供代码、权重，以及 2 个固定种子生成的 mesh 和多视图；允许查询原网络的中间结果。另留 4 个未展示种子用于独立核验。模型版本、全部随机性和相机设置固定。</p>
+<p><strong>Astra 编辑什么。</strong> 自己选择参数并提交两个独立补丁：一个预计影响真实三维形状；另一个预计主要影响颜色或纹理、保持几何。每个补丁明确张量、位置和更新值，均从原 checkpoint 开始，互不叠加。不得改渲染代码、相机、输入种子或生成产物。</p>
+<p><strong>怎样执行。</strong> 先查看原模型，再提交“机制假设＋参数补丁＋预期影响”。预测只需讲清：为什么改这里、形状会不会变、外观会不会变、哪些输出预计保持。冻结预测和补丁后，运行原模型与两个修改版本；先看 2 个展示种子的结果，再用同样补丁核验 4 个隐藏种子。首次提交前不运行候选补丁搜索结果；本轮揭晓后不继续调参冒充首次预测。</p>
+<p><strong>怎样评价。</strong> 本轮只有原模型、几何干预、外观干预三个版本。形状变化直接从三维表面测量；固定相机渲染仅作辅助。外观变化尽量在相同空间位置或固定原始几何上比较纹理场，不能把形状变化造成的投影差异全部算成纹理变化。先测原模型重复运行的数值波动，设定可测变化与近似不变的容差，再查看干预结果；不按结果事后调阈值。</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">实际观察</th><th scope="col">本轮允许的结论</th><th scope="col">下一步</th></tr></thead><tbody><tr><td>两次编辑的影响符合事先预测，并在隐藏种子上成立</td><td>支持最基础的几何／外观计算分工理解；仍可能主要来自代码中的显式结构</td><td>进入第二步，检验更细的空间机制</td></tr><tr><td>预测主要影响外观，实际几何也明显变化，或反之</td><td>反驳或限制这次计算依赖关系假设</td><td>检查耦合路径，修改假设后另开一轮验证</td></tr><tr><td>输出整体崩坏</td><td>只能说明干预破坏了模型，尚不能定位具体几何机制</td><td>先检查幅度与实现，不推进后续阶段</td></tr><tr><td>改了参数但输出几乎不变</td><td>干预可能无效、被归一化抵消或低于测量分辨率，暂不能判断</td><td>检查是否真正写入及是否产生可测影响</td></tr><tr><td>只在展示样本上符合预测</td><td>支持范围限于这些样本，尚无泛化证据</td><td>检查样本依赖，不扩大结论</td></tr></tbody></table></div>
+<p><strong>本步的结论上限。</strong> 这是基础检查，不是深层 geometry understanding 的最终证据。能读懂显式几何／纹理分支，也可能通过；需要后续实验区分。</p></section>
+<details class="d5-later" id="d5-section-5"><summary><span>第二步：GET3D 内部计算的局部几何作用（条件满足后）</span><small>后续阶段 · 尚未启动</small></summary><div class="d5-later-body"><p>只增加一个问题：某些特征在车顶响应较强，它们是否真的参与决定车顶几何？Astra 自己选择一组参数，预测“哪些三维区域变化大、哪些小”，再提交轻、重两档补丁，并在隐藏种子上核验。</p>
+<p>比较事先预测的空间影响与实际表面变化，必要时检查中间 SDF／顶点变形。加入同层、同参数数量和相近更新幅度的随机干预，以及按激活局部性或敏感度选择参数的固定规则。对照获得相同信息与预算。</p>
+<p>实际变化集中于预测区域、幅度关系符合预测且在新样本上重复出现，支持相应局部机制。响应集中于车顶但干预主要影响别处，反驳这次假设。全局崩坏不能算局部机制证据。不预设存在单个“车顶神经元”，允许分布式机制。</p></div></details>
+<details class="d5-later" id="d5-section-6"><summary><span>第三步：VGGT 的跨视图几何计算（前两步之后）</span><small>后续阶段 · 尚未启动</small></summary><div class="d5-later-body"><p>只增加一个问题：Astra 能否找到主要参与利用其他视角信息的具体计算，并通过自己编辑参数验证？提供模型代码、权重、少量多视图场景及原始相机／深度预测，允许查询原网络内部信息。</p>
+<p>Astra 选择少数层或注意力头，说明机制假设，自己提交对应参数的减弱补丁，并提前预测对不同输入条件的影响。独立评价使用同一场景的单图、重复同图和真正不同视角；重复图与真实多视图保持相同图像数量。先确认原模型在开发场景中确有多视图收益，再冻结设置。</p>
+<p>若真正多视角带来的几何收益被明显削弱，而单图与重复图受影响较小，并在新场景复现，则支持所选计算参与跨视图信息利用。若所有条件同样退化，更像一般计算能力受损，不能支持选择性机制。加入同层其他注意力头的匹配干预与固定选择规则；用已知相机和几何的场景独立评价，统一坐标与尺度规范。</p></div></details>
+<section class="content-section" id="d5-section-7"><h2>怎样区分 Astra 的判断与工具的贡献</h2><ul><li>Astra 负责提出机制假设、选择具体参数、构造补丁并提前说明预期影响；工具负责读取、计算、写入与独立测量。保存完整调用记录。</li><li>工具若直接给出推荐编辑位置、目标变形或候选干预结果，相应能力归给工具；不得将复述工具答案算成 Astra 的机制理解。</li><li>第一步只做基础检查。进入第二步后，再用相同信息、工具与预算的随机／固定规则对照，判断 Astra 是否提供额外的机制分析；不一开始铺开大量消融。</li><li>预测必须在干预结果揭晓前记录；测试样本不得用于选择补丁或调参。事后解释可以帮助提出下一轮假设，但不能改写本轮预测。</li><li>失败首先否定具体假设，成功只支持相应机制范围；无效干预、数值误差和整体崩坏应标记为暂不能判断。</li></ul></section>
+<section class="content-section" id="d5-section-8"><h2>每一步只留下五项记录</h2><ol><li>Astra 提出了什么机制假设。</li><li>具体修改了哪些参数，以及为什么选择它们。</li><li>执行前预测了哪些变化和保持项。</li><li>独立核验实际发生了什么，包含失败与隐藏样本。</li><li>哪部分假设被支持、反驳或暂不能判断，是否进入下一步。</li></ol>
+<p>当前行动：只准备第一步。后续阶段的样本量、干预预算与阈值在进入该阶段前，根据前一步结果确定并冻结。本节是探索路线，未产生实验结果。</p></section>
+<section class="content-section" id="d5-section-9"><h2>方向 5 参考</h2><ul><li><a href="https://nv-tlabs.github.io/GET3D/" target="_blank" rel="noreferrer">GET3D 官方项目</a></li><li><a href="https://github.com/nv-tlabs/GET3D/blob/master/training/networks_get3d.py" target="_blank" rel="noreferrer">GET3D 生成器实现</a></li><li><a href="https://vgg-t.github.io/" target="_blank" rel="noreferrer">VGGT 官方项目</a></li><li><a href="https://github.com/facebookresearch/vggt/blob/main/vggt/models/aggregator.py" target="_blank" rel="noreferrer">VGGT 交替注意力实现</a></li></ul></section>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -999,7 +1046,8 @@
     <p id="dialog-caption"></p>
   </dialog>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
+
 
