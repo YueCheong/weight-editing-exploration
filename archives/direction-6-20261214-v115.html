@@ -445,9 +445,9 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 [data-view="direction-6"] .d6-requirements>summary::marker{color:var(--muted)}
 [data-view="direction-6"] .d6-requirements>summary:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
 
-[data-view="direction-6"]{display:block!important}.archive-note{max-width:1000px;margin:24px auto;padding:16px;background:#eef4fb;border:1px solid #d5e2f1;font-size:1rem}</style></head><body><aside class="archive-note"><strong>旧版存档 · 2026-12-14</strong><p>原 3 个实验、6 个设置，保留备查，不作为当前实验安排。</p><a href="/#direction-6">查看当前两个设置</a></aside><main>    <section class="view" data-view="direction-6">
+[data-view="direction-6"]{display:block!important}.archive-note{max-width:1000px;margin:24px auto;padding:16px;background:#eef4fb;border:1px solid #d5e2f1;font-size:1rem}</style></head><body><aside class="archive-note"><strong>旧版存档 · 2026-12-14</strong><p>原 3 个实验、6 个设置，保留备查，不作为当前实验安排。</p><a href="../index.html#direction-6">查看当前两个设置</a></aside><main>    <section class="view" data-view="direction-6">
       <div class="page-width page d5-document">
-        <a class="back-link" href="/#direction-6">返回当前方向 6</a>
+        <a class="back-link" href="../index.html#direction-6">返回当前方向 6</a>
         <header class="detail-heading"><div class="detail-number">方向 6</div><h1>3D 运动的权重表示与编辑</h1><span class="status status-next">3 个实验 · 6 个设置 · 尚未运行</span><p class="meta">更新：2026-12-14</p></header>
 <p><strong>目标：</strong> 探索 LLM 能否从动态点云直接给出表示运动的网络参数，并根据指令修改动作。首轮只做三个实验：简单运动构造 → 原生动作构造 → 动作编辑。</p>
 <section class="content-section" id="direction-6-section-1"><details class="d6-requirements"><summary>共同要求</summary>
@@ -458,7 +458,7 @@ code { padding: 1px 4px; border-radius: 3px; background: #f2f4f7; color: #344054
 <li><strong>数据处理：</strong> 允许独立的数据生成、固定采样与坐标换算；生成程序、运动参数、网格和顶点对应不提供给 LLM。网络前向、提面和指标只用于提交后的独立评价，不参与答案求解。</li>
 <li><strong>时间：</strong> 每段取 16 个原始时刻，归一化到 <code>[0,1]</code>；常规输入 9 帧（索引 0、2、4、6、8、10、12、14、15），留出其余 7 帧。各输入帧独立采样 512 个 XYZ 点，随机排列，不编码对应。</li>
 <li><strong>评价：</strong> 输入帧、留出帧分别报告 Chamfer L1、F-score（距离容差 0.01）及有效网络比例；固定 128³ 提面、每帧 8,192 个表面评价点。无表面计失败，不剔除。另看部位轨迹和动作相位，不以“播放流畅”代替准确。首轮不做新增拟合或解析求解对照。</li>
-<li><strong>平台：</strong> <code>alisa@10.130.138.44</code>，<code>/data/data_alisa/project/weight-editing/geometry-understanding/</code>，4090 48GB。</li>
+<li><strong>平台：</strong> <code>geometry-understanding/</code>，4090 48GB。</li>
 </ul>
 </details></section>
 <section class="content-section" id="direction-6-section-2"><h2>实验 1：简单运动点云 → 动态 MLP</h2>

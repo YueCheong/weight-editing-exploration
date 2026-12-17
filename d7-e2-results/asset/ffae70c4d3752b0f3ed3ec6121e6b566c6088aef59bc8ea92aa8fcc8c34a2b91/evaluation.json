@@ -1,0 +1,86 @@
+{
+  "case_id": "pair_006",
+  "setting": 2,
+  "source_quality": {
+    "A": {
+      "source_weights_sha256": "19f4d2d522c191a3cfadc1a24f3a147f2d5d8a8a0a55904d8f0ce2f60b6f020b",
+      "original_points_sha256": "1450b5f7fc5f1b632e9edd26a7c00b6e62086168a5565c22f3fbe4e8d410d38e",
+      "vs_original_heldout": {
+        "chamfer_l1": 0.007093938324008987,
+        "fscore": 0.8440130555733709,
+        "precision": 0.919189453125,
+        "recall": 0.7802036830357143
+      },
+      "boundary_contact": false
+    },
+    "B": {
+      "source_weights_sha256": "43ec2031de2e534579cce0eea73e41b553e40092669217d01ba4b2d543f49fc0",
+      "original_points_sha256": "64067707566461238063d739fc989eeea2ed8be34d271b4ed20358f5eeb53739",
+      "vs_original_heldout": {
+        "chamfer_l1": 0.005138707692565625,
+        "fscore": 0.973343931751149,
+        "precision": 0.9722900390625,
+        "recall": 0.9744001116071429
+      },
+      "boundary_contact": false
+    }
+  },
+  "surface_exists": true,
+  "overall": {
+    "chamfer_l1": 0.006899624886360264,
+    "fscore": 0.8422688006405034,
+    "precision": 0.86273193359375,
+    "recall": 0.82275390625
+  },
+  "per_object": {
+    "A": {
+      "chamfer_l1": 0.00825089109293604,
+      "fscore": 0.7409617825815803,
+      "precision": 0.7429201912467819,
+      "recall": 0.739013671875
+    },
+    "B": {
+      "chamfer_l1": 0.005554839869094823,
+      "fscore": 0.9425183416359841,
+      "precision": 0.9815242494226328,
+      "recall": 0.906494140625
+    }
+  },
+  "object_errors": {
+    "A": {
+      "bbox_max_abs_error": 0.012763792276382468,
+      "center_l2_error": 0.010055292864557098,
+      "extent_l2_error": 0.025938890178374842
+    },
+    "B": {
+      "bbox_max_abs_error": 0.016275912523269653,
+      "center_l2_error": 0.012382850198062463,
+      "extent_l2_error": 0.022814382116593996
+    }
+  },
+  "spatial_relation": {
+    "kind": "small_right",
+    "estimator": "Predicted surface partitioned by nearest reference object; valid only with sufficient shape coverage. Above uses vertical bbox contact, not physical support.",
+    "gap_error": 0.009897643327713007,
+    "transverse_center_error": 0.011529945768415928,
+    "passed": false
+  },
+  "boundary_occupied_fraction": 0.0,
+  "connected_components": 2,
+  "analytic_control": {
+    "geometry": {
+      "chamfer_l1": 0.006166135107370192,
+      "fscore": 0.9329595349781419,
+      "precision": 0.959716796875,
+      "recall": 0.90765380859375
+    },
+    "boundary_occupied_fraction": 0.0
+  },
+  "task_success": false,
+  "failure_definition": "missing/invalid weights or no surface, either per-object F-score <0.8, bbox error >=0.03, or positive boundary occupancy",
+  "caveats": [
+    "Source MLP error reported separately from composition error.",
+    "Per-object assignment uses target nearest-neighbor regions; it is not recovered semantic segmentation.",
+    "All metrics use frozen grids and sampling; no mesh smoothing or repair."
+  ]
+}

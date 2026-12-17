@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方向 6 · 实验 2 设置 2 · 局部运动结果</title><link rel="stylesheet" href="results.css?v=rows-20261215"></head>
-<body><header><div class="wrap"><a href="/#direction-6-e2-s2">返回方向 6</a><p class="eyebrow">实验 2 · 设置 2</p><h1>恢复局部运动</h1><p>DeformingThings4D 的 20 段动态：12 例动物、8 例人形。Astra 6.3 / xhigh 仅根据首尾两帧完整点云，一次直接写入固定时空 MLP 的数值权重。</p></div></header>
+<body><header><div class="wrap"><a href="../index.html#direction-6-e2-s2">返回方向 6</a><p class="eyebrow">实验 2 · 设置 2</p><h1>恢复局部运动</h1><p>DeformingThings4D 的 20 段动态：12 例动物、8 例人形。Astra 6.3 / xhigh 仅根据首尾两帧完整点云，一次直接写入固定时空 MLP 的数值权重。</p></div></header>
 <main class="wrap">
 <p class="note">每例仅提供首尾各 512 点，一次直接提交固定的 4→32→32→1 ReLU MLP，共 1,249 个参数。首尾吻合不代表恢复了真实中间动作。</p>
 <section aria-labelledby="comparison-title"><h2 id="comparison-title">首尾与隐藏帧结果</h2><div class="scroll"><table><thead><tr><th>输入与对照</th><th>首尾 F-score ↑</th><th>隐藏中间帧 F-score ↑</th><th>隐藏帧 Chamfer L1 ↓</th></tr></thead><tbody><tr><td>仅首尾输入 · 本实验</td><td>0.7278</td><td>0.3197</td><td>0.03802</td></tr><tr><td>16 帧输入 · 实验 1 设置 2</td><td>0.5565</td><td>0.5406</td><td>0.01460</td></tr><tr><td>最近端点点云保持</td><td>0.6579</td><td>0.2340</td><td>0.05142</td></tr></tbody></table></div><p class="note">当前展示 20 例、相同坐标与评价时刻。40 个端点、552 个隐藏中间时刻；先逐例平均，再对案例等权平均。实验 1 使用 16 帧输入，此处只取本页同一批样本，并按本实验的首尾／隐藏时刻重新分组。点云保持基线只含 512 个已观测点，采样密度与预测表面不同。</p></section>

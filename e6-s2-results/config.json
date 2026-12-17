@@ -1,0 +1,77 @@
+{
+  "experiment": "e6_setting2_irregular_open_surfaces",
+  "run": "e6_s2_astra_xhigh_20261210",
+  "selection": {
+    "count": 50,
+    "per_family": 10,
+    "seed": 20261210,
+    "method": "five distinct open-surface families, ten frozen random seeds each, no quality filtering"
+  },
+  "coordinates": {
+    "center": "full_source_pointcloud_bounding_box_midpoint",
+    "scale": "divide_by_full_source_pointcloud_bbox_diagonal",
+    "rotate": false,
+    "domain": [
+      -0.6,
+      0.6
+    ]
+  },
+  "network": {
+    "dimensions": [
+      3,
+      64,
+      64,
+      1
+    ],
+    "activation": "relu",
+    "positional_encoding": false,
+    "output": "zero_level_surface_no_global_sign_requirement",
+    "surface_level": 0,
+    "parameters": 4481
+  },
+  "editor": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "workers": 4,
+    "timeout_seconds": 3600,
+    "calls_per_object": 1,
+    "feedback": false
+  },
+  "construction": {
+    "method": "direct",
+    "iterative_fitting": false,
+    "timeout_seconds": 120,
+    "weight_fitting": false,
+    "closed_form_weight_fitting": false,
+    "closed_form_geometry": true,
+    "method_gate": "hold_linear_solvers_and_suspicious_optimization_for_source_review_before_execution"
+  },
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "mesh_resolution": 128,
+    "surface_samples": 8192,
+    "fscore_distance": 0.01,
+    "seed": 20261207,
+    "reference": "held_out_random_surface_points",
+    "baseline": "convex_hull_from_same_input",
+    "volume_iou": null,
+    "volume_iou_reason": "Open surfaces have no globally defined occupancy interior; compare held-out surfaces."
+  },
+  "generator": {
+    "families": [
+      "fluid",
+      "fold",
+      "perforated",
+      "branch",
+      "splash"
+    ],
+    "source_surface_points": 16384,
+    "input_points": 2048,
+    "held_out_points": 14336,
+    "failure_policy": "stop on invalid geometry; no quality resampling",
+    "no_closed_primitive_templates": true
+  }
+}
