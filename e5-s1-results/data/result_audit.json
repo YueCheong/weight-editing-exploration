@@ -1,0 +1,46 @@
+{
+  "original_and_edited_hashes_verified": true,
+  "raw_model_code_unchanged": true,
+  "off_grid_checks": {
+    "uniform": {
+      "points": 131072,
+      "target_occupied": 805,
+      "mismatches": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "near_original_surface": {
+      "points": 65536,
+      "target_occupied": 30011,
+      "mismatches": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    }
+  },
+  "edited_numpy_torch_float64_max_error": 0.0,
+  "compiled_branch": "exact min-clipping circuit",
+  "deterministic_surface_metrics": {
+    "original": {
+      "surface_chamfer_l1": 0.008885312177864141,
+      "surface_fscore": 0.951732917218298
+    },
+    "target": {
+      "surface_chamfer_l1": 0.0,
+      "surface_fscore": 1.0
+    },
+    "edited": {
+      "surface_chamfer_l1": 0.0033897556630988336,
+      "surface_fscore": 0.9985961578315048
+    },
+    "analytic_control": {
+      "surface_chamfer_l1": 0.0035550625931786003,
+      "surface_fscore": 0.9979247449589067
+    }
+  },
+  "surface_sampling": "Explicit seeded triangle-area and barycentric sampling, 8192 points, seed 20261208. Replaces non-deterministic trimesh sample_surface auxiliary scores; original grid metrics unchanged.",
+  "scope": "Finite sample checks only, not a proof over all continuous coordinates.",
+  "post_evaluation_source_sha256": {
+    "audit_result.py": "29cf99a068ee7ef57bf0bba3e7d8fcce6672a78937c938bd0f664ac5803a2ed7",
+    "complete_surface_audit.py": "ecdb04604c119c173fcccd7d555843457fea082923c2f980e19c5cd063a1f07f"
+  }
+}

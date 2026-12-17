@@ -18,9 +18,16 @@
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 20000);
       try {
-        const response = await fetch(path + '?v=20261204a', {signal:controller.signal});
+        const compressed = path.startsWith('assets/full-parameter-edit/instance-') && path.endsWith('.json');
+        const response = await fetch(path + (compressed ? '.gz' : '') + '?v=20261208-lossless', {signal:controller.signal});
         if (!response.ok) throw new Error('HTTP ' + response.status);
-        return await response.json();
+        if (!compressed) return await response.json();
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+          return JSON.parse(await new Response(stream).text());
+        }
+        return JSON.parse(new TextDecoder().decode(bytes));
       } finally { clearTimeout(timeout); }
     })();
     cache.set(path, promise);

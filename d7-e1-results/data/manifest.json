@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-15T11:01:29.967116+00:00",
+  "planned_per_setting": 20,
+  "batch_size": 5,
+  "blocked": true,
+  "settings": [
+    {
+      "setting": 1,
+      "title": "权重＋显式形状",
+      "run_id": "e01_s01_astra63_xhigh_20261215_r03",
+      "planned": 20,
+      "counts": {
+        "completed": 1,
+        "failed": 2,
+        "calling": 0,
+        "evaluating": 0,
+        "waiting_gpu": 0,
+        "retry_pending": 0,
+        "queued": 17
+      },
+      "published": 3,
+      "run_state": "blocked",
+      "cases": [
+        {
+          "id": "pair_001",
+          "split": "development",
+          "layout": "separated",
+          "objects": [
+            "bamboo_shoots_001",
+            "ball_031"
+          ],
+          "status": "failed",
+          "failure_stage": "transport",
+          "prior_failed_attempts": 4,
+          "reused_previous_completion": false,
+          "transport_attempts": 3,
+          "evaluation": null,
+          "asset": "1/pair_001"
+        },
+        {
+          "id": "pair_002",
+          "split": "development",
+          "layout": "contact",
+          "objects": [
+            "red_wine_glass_005",
+            "mushroom_015"
+          ],
+          "status": "completed",
+          "failure_stage": null,
+          "prior_failed_attempts": 0,
+          "reused_previous_completion": true,
+          "transport_attempts": 0,
+          "evaluation": {
+            "overall": {
+              "chamfer_l1": 0.002973149621351042,
+              "fscore": 0.9976195952986388,
+              "precision": 0.997802734375,
+              "recall": 0.9974365234375,
+              "surface_centroid_error": 0.0031520621851086617
+            },
+            "per_object": {
+              "A": {
+                "chamfer_l1": 0.004738766727948236,
+                "fscore": 0.9335416259845082,
+                "precision": 1.0,
+                "recall": 0.8753662109375,
+                "surface_centroid_error": 0.016647879034280777,
+                "exposed_reference_points": 8192,
+                "total_source_points": 8192,
+                "surface_recall_against_entire_prediction": 0.8753662109375,
+                "bbox_center_error": 0.0030141915194690228
+              },
+              "B": {
+                "chamfer_l1": 0.0036416826848004293,
+                "fscore": 0.9998778849676395,
+                "precision": 1.0,
+                "recall": 0.9997557997557998,
+                "surface_centroid_error": 0.0033212548587471247,
+                "exposed_reference_points": 8190,
+                "total_source_points": 8192,
+                "surface_recall_against_entire_prediction": 0.9997557997557998,
+                "bbox_center_error": 0.0032669883221387863
+              }
+            },
+            "volume_iou": 1.0,
+            "surface_exists": true,
+            "connected_components": 106,
+            "reference_connected_components": 106,
+            "boundary_occupied_fraction": 0.0,
+            "reference_boundary_occupied_fraction": 0.0,
+            "reference_intersection_voxels": 0
+          },
+          "asset": "1/pair_002"
+        },
+        {
+          "id": "pair_004",
+          "split": "development",
+          "layout": "separated",
+          "objects": [
+            "flash_light_002",
+            "glasses_case_024"
+          ],
+          "status": "failed",
+          "failure_stage": "transport",
+          "prior_failed_attempts": 3,
+          "reused_previous_completion": false,
+          "transport_attempts": 3,
+          "evaluation": null,
+          "asset": "1/pair_004"
+        }
+      ],
+      "development": {
+        "published": 3,
+        "evaluated": 1,
+        "failed": 2,
+        "fscore": 0.9976195952986388,
+        "chamfer": 0.002973149621351042
+      },
+      "test": {
+        "published": 0,
+        "evaluated": 0,
+        "failed": 0,
+        "fscore": null,
+        "chamfer": null
+      }
+    },
+    {
+      "setting": 2,
+      "title": "仅使用权重",
+      "run_id": "e01_s02_astra63_xhigh_20261215_r03",
+      "planned": 20,
+      "counts": {
+        "completed": 1,
+        "failed": 2,
+        "calling": 0,
+        "evaluating": 0,
+        "waiting_gpu": 0,
+        "retry_pending": 0,
+        "queued": 17
+      },
+      "published": 3,
+      "run_state": "blocked",
+      "cases": [
+        {
+          "id": "pair_001",
+          "split": "development",
+          "layout": "separated",
+          "objects": [
+            "bamboo_shoots_001",
+            "ball_031"
+          ],
+          "status": "failed",
+          "failure_stage": "transport",
+          "prior_failed_attempts": 4,
+          "reused_previous_completion": false,
+          "transport_attempts": 3,
+          "evaluation": null,
+          "asset": "2/pair_001"
+        },
+        {
+          "id": "pair_002",
+          "split": "development",
+          "layout": "contact",
+          "objects": [
+            "red_wine_glass_005",
+            "mushroom_015"
+          ],
+          "status": "completed",
+          "failure_stage": null,
+          "prior_failed_attempts": 0,
+          "reused_previous_completion": true,
+          "transport_attempts": 0,
+          "evaluation": {
+            "overall": {
+              "chamfer_l1": 0.0029757522614733455,
+              "fscore": 0.9976806043192906,
+              "precision": 0.9979248046875,
+              "recall": 0.9974365234375,
+              "surface_centroid_error": 0.0031538258772343397
+            },
+            "per_object": {
+              "A": {
+                "chamfer_l1": 0.004742846608966552,
+                "fscore": 0.9334722041400859,
+                "precision": 1.0,
+                "recall": 0.875244140625,
+                "surface_centroid_error": 0.016581833362579346,
+                "exposed_reference_points": 8192,
+                "total_source_points": 8192,
+                "surface_recall_against_entire_prediction": 0.875244140625,
+                "bbox_center_error": 0.0030142893083393574
+              },
+              "B": {
+                "chamfer_l1": 0.0036473125824022434,
+                "fscore": 0.9998778849676395,
+                "precision": 1.0,
+                "recall": 0.9997557997557998,
+                "surface_centroid_error": 0.003263064892962575,
+                "exposed_reference_points": 8190,
+                "total_source_points": 8192,
+                "surface_recall_against_entire_prediction": 0.9997557997557998,
+                "bbox_center_error": 0.0032670069485902786
+              }
+            },
+            "volume_iou": 1.0,
+            "surface_exists": true,
+            "connected_components": 106,
+            "reference_connected_components": 106,
+            "boundary_occupied_fraction": 0.0,
+            "reference_boundary_occupied_fraction": 0.0,
+            "reference_intersection_voxels": 0
+          },
+          "asset": "2/pair_002"
+        },
+        {
+          "id": "pair_004",
+          "split": "development",
+          "layout": "separated",
+          "objects": [
+            "flash_light_002",
+            "glasses_case_024"
+          ],
+          "status": "failed",
+          "failure_stage": "transport",
+          "prior_failed_attempts": 3,
+          "reused_previous_completion": false,
+          "transport_attempts": 3,
+          "evaluation": null,
+          "asset": "2/pair_004"
+        }
+      ],
+      "development": {
+        "published": 3,
+        "evaluated": 1,
+        "failed": 2,
+        "fscore": 0.9976806043192906,
+        "chamfer": 0.0029757522614733455
+      },
+      "test": {
+        "published": 0,
+        "evaluated": 0,
+        "failed": 0,
+        "fscore": null,
+        "chamfer": null
+      }
+    }
+  ],
+  "publication_key": "8610c98ad97e1357f39d65fb2b50a2e3a74bb6cabf7e0d999c63d4e244163d64",
+  "active_requests": 0,
+  "all_finished": false
+}

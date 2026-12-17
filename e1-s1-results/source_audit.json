@@ -1,0 +1,6379 @@
+[
+  {
+    "case_id": "obj_001",
+    "submitted_code": true,
+    "sha256": "7dce6f20be15ea22211fa3f86a386a4ce7fee4ccc01adfe1c5ffc253a7329353",
+    "lines": 214,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 157,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 163,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 168,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 191,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 211,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 30,
+        "statement": "for axis in (normal, tangent):"
+      },
+      {
+        "line": 68,
+        "statement": "for j, direction in enumerate(directions):"
+      },
+      {
+        "line": 87,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 132,
+        "statement": "for i, z_center in enumerate(centers_z):"
+      },
+      {
+        "line": 51,
+        "statement": "for j in range(10):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_002",
+    "submitted_code": true,
+    "sha256": "c95a4a029b930a2fbad97a55d5628ae1c9d7e37d752217d3a7135e72965e2430",
+    "lines": 321,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 124,
+        "statement": "for j in (1, 2, 7, 8, 9, 10):"
+      },
+      {
+        "line": 160,
+        "statement": "for t in knots[1:-1]:"
+      },
+      {
+        "line": 180,
+        "statement": "for j in range(9):"
+      },
+      {
+        "line": 199,
+        "statement": "for i, coefficient in body_terms:"
+      },
+      {
+        "line": 263,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 274,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 300,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 63,
+        "statement": "for c, r, axis in zip(center, radii, axes):"
+      },
+      {
+        "line": 169,
+        "statement": "for i, change in zip(z_hinges, np.diff(slopes)):"
+      },
+      {
+        "line": 210,
+        "statement": "for k in range(2):"
+      },
+      {
+        "line": 225,
+        "statement": "for k in range(count):"
+      },
+      {
+        "line": 247,
+        "statement": "for section in sections:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 95,
+        "text": "    tail_plane = np.linalg.lstsq(A, outer_tail[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 141,
+        "text": "            c = np.linalg.lstsq(A, target, rcond=1e-7)[0]"
+      },
+      {
+        "line": 251,
+        "text": "            c = np.linalg.lstsq(A, section[:, dependent], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_003",
+    "submitted_code": true,
+    "sha256": "3eb4d87b193519547ae8df34a884743f713aa696be88808eceb3fc9e845ff2ce",
+    "lines": 234,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 25,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 174,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 200,
+        "statement": "for left, right in ((-0.115, -0.075), (0.125, 0.162)):"
+      },
+      {
+        "line": 215,
+        "statement": "for mask, axis, lower, upper in blade_specs:"
+      },
+      {
+        "line": 231,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 78,
+        "statement": "for j in range(1, knot_count - 1):"
+      },
+      {
+        "line": 111,
+        "statement": "for i in range(count):"
+      },
+      {
+        "line": 188,
+        "statement": "for side in (-1, 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_004",
+    "submitted_code": true,
+    "sha256": "d23b11cbc156d9c9e438c3cf5f1b17f5a218233cdb1ff7ad75ff2d36385170ad",
+    "lines": 268,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 144,
+        "statement": "for j, station in enumerate(knots):"
+      },
+      {
+        "line": 163,
+        "statement": "for dimension in range(3):"
+      },
+      {
+        "line": 168,
+        "statement": "for station in knots[1:-1]:"
+      },
+      {
+        "line": 173,
+        "statement": "for j in range(16):"
+      },
+      {
+        "line": 195,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 205,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 220,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 243,
+        "statement": "for j, mask in enumerate(gear_masks):"
+      },
+      {
+        "line": 120,
+        "statement": "for direction in directions:"
+      },
+      {
+        "line": 110,
+        "statement": "for j in range(count):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_005",
+    "submitted_code": true,
+    "sha256": "ffd158707558d04882353a981b4e1c3ffefca6e314b2b88a8081ce0405642b70",
+    "lines": 187,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 114,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 120,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 126,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 131,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 138,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 152,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 164,
+        "statement": "for j, (group, normal, offset) in enumerate(flat[:split]):"
+      },
+      {
+        "line": 171,
+        "statement": "for j, (group, normal, offset) in enumerate(flat[split:]):"
+      },
+      {
+        "line": 178,
+        "statement": "for group in range(groups):"
+      },
+      {
+        "line": 184,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 57,
+        "statement": "for axis in np.eye(3):"
+      },
+      {
+        "line": 87,
+        "statement": "for normal in candidates:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_006",
+    "submitted_code": true,
+    "sha256": "65516b020d820367515dfc2228cb3b1ed7c7e3812d731a98118d011cdaf804a9",
+    "lines": 229,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 130,
+        "statement": "for slope in (-0.16, -0.55, 0.085, 0.20):"
+      },
+      {
+        "line": 143,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 170,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 96,
+        "statement": "for k in range(count):"
+      },
+      {
+        "line": 107,
+        "statement": "for n in (normal, -normal, normal + taper * u, -normal + taper * u):"
+      },
+      {
+        "line": 131,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 187,
+        "statement": "for slope in (0.0, -0.60, 0.18, 0.55):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_007",
+    "submitted_code": true,
+    "sha256": "e9a976109a98153e7d41507ff2dad5c2c033d2030dddc3889ccc2b635e31b152",
+    "lines": 165,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 26,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 109,
+        "statement": "for piece, (q, axis, faces, count, scales, eps) in enumerate(parts):"
+      },
+      {
+        "line": 162,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 78,
+        "statement": "for j in range(len(unique_a)):"
+      },
+      {
+        "line": 130,
+        "statement": "for normal in normals:"
+      },
+      {
+        "line": 79,
+        "statement": "while len(hull) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_008",
+    "submitted_code": true,
+    "sha256": "a6283c12c305533a51b01d2bb3d6b08ccc822f6a4e0642501e7e86a220d0fdbc",
+    "lines": 221,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull",
+      "import math"
+    ],
+    "loops": [
+      {
+        "line": 169,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 177,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 199,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 79,
+        "statement": "for j in range(2 * d, len(seeds)):"
+      },
+      {
+        "line": 88,
+        "statement": "for direction in directions:"
+      },
+      {
+        "line": 96,
+        "statement": "for n2, bound in support_planes(q[:, dimensions], budget - 2):"
+      },
+      {
+        "line": 110,
+        "statement": "for n, bound in planes:"
+      },
+      {
+        "line": 123,
+        "statement": "for n, bound in planes:"
+      },
+      {
+        "line": 62,
+        "statement": "for j in range(m):"
+      },
+      {
+        "line": 71,
+        "statement": "for j in range(k):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_009",
+    "submitted_code": true,
+    "sha256": "cde756f498926cef4b876c4dd55dd6363e5e7f60c428ce20e0c1c0c8fa3e272c",
+    "lines": 207,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 55,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 103,
+        "statement": "for t in knots[1:-1]:"
+      },
+      {
+        "line": 112,
+        "statement": "for j, direction in enumerate(radial):"
+      },
+      {
+        "line": 123,
+        "statement": "for a, c in [(np.array([0.0, 0.0, -1.0]), front),"
+      },
+      {
+        "line": 157,
+        "statement": "for a in 2.0 * np.pi * np.arange(20) / 20.0:"
+      },
+      {
+        "line": 162,
+        "statement": "for sign in [-1.0, 1.0]:"
+      },
+      {
+        "line": 198,
+        "statement": "for i, node in enumerate(part_ids, start=1):"
+      },
+      {
+        "line": 204,
+        "statement": "for i, (weight, bias) in enumerate([(w0, b0), (w1, b1), (w2, b2), (w3, b3)]):"
+      },
+      {
+        "line": 163,
+        "statement": "for chord_slope in [-0.35, -0.12, 0.0, 0.12, 0.30]:"
+      },
+      {
+        "line": 138,
+        "statement": "for index, value in overrides.items():"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_010",
+    "submitted_code": true,
+    "sha256": "9bd43678dbb5c3fbc8786d1750f5d4a72d8bff8520724dc90f983375ff1c0e2f",
+    "lines": 257,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 89,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 110,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 132,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 181,
+        "statement": "for section in range(26):"
+      },
+      {
+        "line": 244,
+        "statement": "for j, faces in enumerate(parts):"
+      },
+      {
+        "line": 254,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 58,
+        "statement": "for direction in (-1.0, 1.0):"
+      },
+      {
+        "line": 155,
+        "statement": "for slope in (front_slope, back_slope):"
+      },
+      {
+        "line": 246,
+        "statement": "for w, b in faces:"
+      },
+      {
+        "line": 64,
+        "statement": "for label in np.unique(bins):"
+      },
+      {
+        "line": 72,
+        "statement": "for j in order:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 36,
+        "text": "        c = np.linalg.lstsq(M, rhs, rcond=None)[0]"
+      },
+      {
+        "line": 94,
+        "text": "        a, b, intercept = np.linalg.lstsq(A, y[outboard], rcond=None)[0]"
+      },
+      {
+        "line": 191,
+        "text": "        by, az, curvature, constant = np.linalg.lstsq(A, BQ[ids], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_011",
+    "submitted_code": true,
+    "sha256": "f41acd6670b577c1e7bbd397483b0423d8b7a6264dbbcca70e4dfc67f5f236df",
+    "lines": 325,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 109,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 152,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 301,
+        "statement": "for j, ids in enumerate(parts):"
+      },
+      {
+        "line": 58,
+        "statement": "for k in range(len(vertices)):"
+      },
+      {
+        "line": 66,
+        "statement": "for fraction in fractions:"
+      },
+      {
+        "line": 82,
+        "statement": "for sign, fractions in ((1.0, upper_fractions),"
+      },
+      {
+        "line": 100,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 115,
+        "statement": "for slope, intercept in upper_lines(body[:, 2], body @ radial,"
+      },
+      {
+        "line": 168,
+        "statement": "for side in (1.0, -1.0):"
+      },
+      {
+        "line": 249,
+        "statement": "for blade in range(3):"
+      },
+      {
+        "line": 69,
+        "statement": "for left, right, slope, intercept in edges:"
+      },
+      {
+        "line": 84,
+        "statement": "for slope, intercept in upper_lines(t, sign * v, fractions):"
+      },
+      {
+        "line": 101,
+        "statement": "for slope, intercept in upper_lines(t, sign * v, fractions):"
+      },
+      {
+        "line": 169,
+        "statement": "for slope in (-1.5, 1.5):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 92,
+        "text": "        coefficients = np.linalg.lstsq(matrix, cloud @ height,"
+      },
+      {
+        "line": 231,
+        "text": "            coefficients = np.linalg.lstsq(matrix, prop[:, 2],"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_012",
+    "submitted_code": true,
+    "sha256": "28ba5e830754d44943abe797ab278caf8c91b2ab389caa8a71953a45925fdde1",
+    "lines": 246,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 56,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 183,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 193,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 200,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 215,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 224,
+        "statement": "for Q in pod_groups:"
+      },
+      {
+        "line": 232,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 243,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 70,
+        "statement": "for normal, offset in zip(normals, offsets):"
+      },
+      {
+        "line": 89,
+        "statement": "for e in chosen:"
+      },
+      {
+        "line": 94,
+        "statement": "for a in axes:"
+      },
+      {
+        "line": 122,
+        "statement": "for t in knots[1:-1]:"
+      },
+      {
+        "line": 125,
+        "statement": "for a in range(direction_count):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 104,
+        "text": "        slope = np.linalg.lstsq(A, S[:, thin], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_013",
+    "submitted_code": true,
+    "sha256": "5a9bc6821ae2b4ec5adf47d6692961e32253c4ce85ef5cb896156dce9ac2a7df",
+    "lines": 195,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 84,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 140,
+        "statement": "for ids in patches:"
+      },
+      {
+        "line": 181,
+        "statement": "for j in range(components):"
+      },
+      {
+        "line": 62,
+        "statement": "for normal, support in planes:"
+      },
+      {
+        "line": 146,
+        "statement": "for axis in planar_axes:"
+      },
+      {
+        "line": 168,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 48,
+        "statement": "for eq in equations:"
+      },
+      {
+        "line": 53,
+        "statement": "for angle in angles:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_014",
+    "submitted_code": true,
+    "sha256": "a0f9fa2a8115095c8aaa76dfdfe5808dffc8e273d6db206223c65c64eace69fc",
+    "lines": 161,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 38,
+        "statement": "for ids, quota, axes, normal in groups:"
+      },
+      {
+        "line": 62,
+        "statement": "for axis in (0, 1):"
+      },
+      {
+        "line": 69,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 78,
+        "statement": "for i, (center, radii, axes, normal) in enumerate(solids):"
+      },
+      {
+        "line": 119,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 131,
+        "statement": "for equation in equations:"
+      },
+      {
+        "line": 151,
+        "statement": "for i, (normal, offset) in enumerate(planes):"
+      },
+      {
+        "line": 158,
+        "statement": "for layer, (weight, bias) in enumerate(((w0, b0), (w1, b1), (w2, b2), (w3, b3))):"
+      },
+      {
+        "line": 39,
+        "statement": "for cell in partition(ids, quota, axes):"
+      },
+      {
+        "line": 80,
+        "statement": "for axis in axes:"
+      },
+      {
+        "line": 120,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 139,
+        "statement": "for index in np.argsort(-areas, kind='mergesort'):"
+      },
+      {
+        "line": 45,
+        "statement": "for axis in axes:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_015",
+    "submitted_code": true,
+    "sha256": "c28c9979a47a37647a43b61a2123bcab6de3b92b1c50531613592b9e5d036ae7",
+    "lines": 184,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 14,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 142,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 157,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 165,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 181,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 32,
+        "statement": "for i in range(len(ts)):"
+      },
+      {
+        "line": 58,
+        "statement": "for knot in knots[1:-1]:"
+      },
+      {
+        "line": 92,
+        "statement": "for j in range(directions):"
+      },
+      {
+        "line": 33,
+        "statement": "while len(hull) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_016",
+    "submitted_code": true,
+    "sha256": "1db8cb8dfe775b796dd8c5a78d6b12fbc7bd126cfbfcde6058557b556c9706c6",
+    "lines": 205,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 122,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 158,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 180,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 187,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 195,
+        "statement": "for j in range(parts):"
+      },
+      {
+        "line": 30,
+        "statement": "for axis in bound_axes:"
+      },
+      {
+        "line": 48,
+        "statement": "for v in directions[:limit]:"
+      },
+      {
+        "line": 63,
+        "statement": "for normal, offset in planes:"
+      },
+      {
+        "line": 86,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 101,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 165,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 41,
+        "statement": "for j in order[:max(0, limit - len(directions))]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_017",
+    "submitted_code": true,
+    "sha256": "1d5de4fc5cc4f067289515767e49a24eab64928bf7d4bb82c23b8d1b76552d4c",
+    "lines": 195,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 108,
+        "statement": "for count, slope, phase in [(12, 0.0, 0.0),"
+      },
+      {
+        "line": 119,
+        "statement": "for sign in [-1.0, 1.0]:"
+      },
+      {
+        "line": 127,
+        "statement": "for side in [-1.0, 1.0]:"
+      },
+      {
+        "line": 136,
+        "statement": "for side in [-1.0, 1.0]:"
+      },
+      {
+        "line": 162,
+        "statement": "for side in [-1.0, 1.0]:"
+      },
+      {
+        "line": 174,
+        "statement": "for side in [-1.0, 1.0]:"
+      },
+      {
+        "line": 192,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 113,
+        "statement": "for j in range(count):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 75,
+        "text": "        plane = np.linalg.lstsq(a, r[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_018",
+    "submitted_code": true,
+    "sha256": "fb18748dcb7ef383073dd9f1cfaf95c79c9ae48739cef27f38a8d11e0eb2735c",
+    "lines": 267,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 105,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 131,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 160,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 184,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 221,
+        "statement": "for row, knot in zip(hinge_ids, knots[1:-1]):"
+      },
+      {
+        "line": 226,
+        "statement": "for j in range(radial_count):"
+      },
+      {
+        "line": 249,
+        "statement": "for component, (N, h) in enumerate(parts, start=1):"
+      },
+      {
+        "line": 264,
+        "statement": "for layer, weight, bias in ((0, W0, b0), (1, W1, b1), (2, W2, b2), (3, W3, b3)):"
+      },
+      {
+        "line": 19,
+        "statement": "for p in q:"
+      },
+      {
+        "line": 24,
+        "statement": "for p in q[::-1]:"
+      },
+      {
+        "line": 35,
+        "statement": "for a, b in zip(zz, rr):"
+      },
+      {
+        "line": 57,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 20,
+        "statement": "while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 1e-14:"
+      },
+      {
+        "line": 25,
+        "statement": "while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 1e-14:"
+      },
+      {
+        "line": 37,
+        "statement": "while len(chain) >= 2 and cross(chain[-2], chain[-1], p) >= 0.0:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 118,
+        "text": "        plane = np.linalg.lstsq(D, T[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 143,
+        "text": "        plane = np.linalg.lstsq(D, T[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_019",
+    "submitted_code": true,
+    "sha256": "3fde61315a0e69d6701cfcec5fc0e7a1edf061c314320aa13f24c7b4830d58e2",
+    "lines": 244,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 124,
+        "statement": "for H in (high[:split], high[split:]):"
+      },
+      {
+        "line": 140,
+        "statement": "for j in range(5):"
+      },
+      {
+        "line": 148,
+        "statement": "for Q, bottom_count in body_groups:"
+      },
+      {
+        "line": 165,
+        "statement": "for side_mask in (x <= root_left + 0.012, x >= root_right - 0.012):"
+      },
+      {
+        "line": 173,
+        "statement": "for Q in fin_groups:"
+      },
+      {
+        "line": 186,
+        "statement": "for mask in (left_low, right_low):"
+      },
+      {
+        "line": 231,
+        "statement": "for j in range(active):"
+      },
+      {
+        "line": 62,
+        "statement": "for j in range(len(vertices)):"
+      },
+      {
+        "line": 82,
+        "statement": "for axis in axes:"
+      },
+      {
+        "line": 86,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 104,
+        "statement": "for edge in candidates[:number]:"
+      },
+      {
+        "line": 154,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 191,
+        "statement": "for Q in np.split(S, boundaries):"
+      },
+      {
+        "line": 193,
+        "statement": "for axis in (0, 2):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_020",
+    "submitted_code": true,
+    "sha256": "e00a8ce737cfb5d20a83d2b4cc03c5ec170c05d7882313cf0018aa708eab0a97",
+    "lines": 297,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 196,
+        "statement": "for i, t in enumerate(knots):"
+      },
+      {
+        "line": 215,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 237,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 245,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 277,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 54,
+        "statement": "for channel, coefficient in extra:"
+      },
+      {
+        "line": 98,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 135,
+        "statement": "for j in range(len(extra), needed):"
+      },
+      {
+        "line": 140,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 167,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 226,
+        "statement": "for t in ts:"
+      },
+      {
+        "line": 272,
+        "statement": "for j in range(6):"
+      },
+      {
+        "line": 125,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 168,
+        "statement": "for outer in (False, True):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 85,
+        "text": "        coefficients = np.linalg.lstsq(A, u * u + v * v, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_021",
+    "submitted_code": true,
+    "sha256": "aed5c78fe41448f470d2b91937a89b289e7972ab8d18959674295b4bd04a454b",
+    "lines": 154,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 108,
+        "statement": "for q, budget in zip(sections, (31, 34, 30)):"
+      },
+      {
+        "line": 142,
+        "statement": "for j, indices in enumerate(components):"
+      },
+      {
+        "line": 16,
+        "statement": "for j in range(d):"
+      },
+      {
+        "line": 30,
+        "statement": "for n, mass in zip(hull.equations[:, :d], area):"
+      },
+      {
+        "line": 39,
+        "statement": "for key, entry in ordered:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_022",
+    "submitted_code": true,
+    "sha256": "cf84502419e8bcff9bfbcc539b149b93996c644a80a257ed877acd8831024e51",
+    "lines": 304,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 135,
+        "statement": "for i in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 196,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 235,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 262,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 268,
+        "statement": "for z_low, z_high in ((-0.380, -0.320), (-0.043, 0.006)):"
+      },
+      {
+        "line": 285,
+        "statement": "for i, (w, b) in enumerate(rows):"
+      },
+      {
+        "line": 288,
+        "statement": "for j, (ids, band) in enumerate(components):"
+      },
+      {
+        "line": 20,
+        "statement": "for w, b in constraints:"
+      },
+      {
+        "line": 30,
+        "statement": "for c, r, axis in zip(center, radii, axes):"
+      },
+      {
+        "line": 52,
+        "statement": "for i in range(len(knots)):"
+      },
+      {
+        "line": 64,
+        "statement": "for i, j in zip(chain[:-1], chain[1:]):"
+      },
+      {
+        "line": 173,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 179,
+        "statement": "for j in chosen:"
+      },
+      {
+        "line": 206,
+        "statement": "for j, axis in enumerate((1, 2)):"
+      },
+      {
+        "line": 212,
+        "statement": "for j in np.argsort(-lengths, kind='mergesort'):"
+      },
+      {
+        "line": 256,
+        "statement": "for z in k:"
+      },
+      {
+        "line": 53,
+        "statement": "while len(chain) >= 2:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 87,
+        "text": "        coefficients = np.linalg.lstsq(A, height, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_023",
+    "submitted_code": true,
+    "sha256": "0118cd3524d10720050bf34b9dcbf4de3395bc7e073072fea5a9184e4fd080c3",
+    "lines": 186,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 31,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 52,
+        "statement": "for axis, budget in enumerate((49, 19, 63)):"
+      },
+      {
+        "line": 81,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 124,
+        "statement": "for component, (axis, q, neighbors, padding) in enumerate(parts):"
+      },
+      {
+        "line": 54,
+        "statement": "for a, q, neighbors, padding in parts:"
+      },
+      {
+        "line": 101,
+        "statement": "for direction in range(projected.shape[1]):"
+      },
+      {
+        "line": 146,
+        "statement": "for j, coordinate in enumerate(grid):"
+      },
+      {
+        "line": 156,
+        "statement": "for direction in range(12):"
+      },
+      {
+        "line": 103,
+        "statement": "for i in range(len(abscissa)):"
+      },
+      {
+        "line": 104,
+        "statement": "while len(chain) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_024",
+    "submitted_code": true,
+    "sha256": "9640a9465fa35b4c89b81b4e127a5c7bb027d7d74a7f01f13487fd879e677791",
+    "lines": 253,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 206,
+        "statement": "for direction in (1.0, -1.0):"
+      },
+      {
+        "line": 221,
+        "statement": "for direction in (1.0, -1.0):"
+      },
+      {
+        "line": 236,
+        "statement": "for direction, wheel in main_wheels:"
+      },
+      {
+        "line": 249,
+        "statement": "for i, (weight, bias) in enumerate("
+      },
+      {
+        "line": 163,
+        "statement": "for j, normal in enumerate(normals):"
+      },
+      {
+        "line": 179,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 180,
+        "statement": "for direction in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_025",
+    "submitted_code": true,
+    "sha256": "116c2f7f30123f55dc52d06688bebef286a5c43f3f9b787ae3dc5932732e221f",
+    "lines": 287,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 94,
+        "statement": "for i, zz in enumerate(knots):"
+      },
+      {
+        "line": 131,
+        "statement": "for axis, multiplier in ((0, 1.0), (1, lam)):"
+      },
+      {
+        "line": 146,
+        "statement": "for i in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 152,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 198,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 256,
+        "statement": "for xa, xb, za, zb, ymax in regions:"
+      },
+      {
+        "line": 271,
+        "statement": "for c in range(nc):"
+      },
+      {
+        "line": 51,
+        "statement": "for k in order[:budget - 4]:"
+      },
+      {
+        "line": 54,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 62,
+        "statement": "for a, b in planes:"
+      },
+      {
+        "line": 132,
+        "statement": "for k in range(12):"
+      },
+      {
+        "line": 161,
+        "statement": "for lo, hi in zip(bins[:-1], bins[1:]):"
+      },
+      {
+        "line": 181,
+        "statement": "for lo, hi in zip(bins[:-1], bins[1:]):"
+      },
+      {
+        "line": 262,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 134,
+        "statement": "for sign in (1.0, -1.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 70,
+        "text": "        co = np.linalg.lstsq(A, values, rcond=None)[0]"
+      },
+      {
+        "line": 112,
+        "text": "    centerline = np.linalg.lstsq(A * rootw[:, None], centers * rootw[:, None], rcond=None)[0]"
+      },
+      {
+        "line": 204,
+        "text": "        co = np.linalg.lstsq(A, tail[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 221,
+        "text": "    co = np.linalg.lstsq(A, fin[:, 0], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_026",
+    "submitted_code": true,
+    "sha256": "c5088a12b056e0ae97dd2972fcff3038d934cca092b9803245198cdd57ff03a0",
+    "lines": 114,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 68,
+        "statement": "for component, (mask, budget) in enumerate(zip(masks, budgets)):"
+      },
+      {
+        "line": 110,
+        "statement": "for layer, (weight, bias) in enumerate(((w0, b0), (w1, b1),"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_027",
+    "submitted_code": true,
+    "sha256": "73b5998257422b6b0f2c47dfedba3171ce703fe1dc482bb146d549a9040ed5ff",
+    "lines": 240,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 11,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 134,
+        "statement": "for section in range(6):"
+      },
+      {
+        "line": 163,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 179,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 210,
+        "statement": "for component, planes in enumerate(components):"
+      },
+      {
+        "line": 237,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 55,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 65,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 93,
+        "statement": "for k, sign in enumerate((-1.0, 1.0)):"
+      },
+      {
+        "line": 143,
+        "statement": "for direction in (0, 1, 2, 3, 4, 5, 7):"
+      },
+      {
+        "line": 172,
+        "statement": "for mask, count in masks:"
+      },
+      {
+        "line": 186,
+        "statement": "for mask, root_height in fin_masks:"
+      },
+      {
+        "line": 212,
+        "statement": "for plane in planes:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_028",
+    "submitted_code": true,
+    "sha256": "289d8a29488bb492350baca50187492634e6dbbd58a173725ed102939faf4f8b",
+    "lines": 163,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 110,
+        "statement": "for mask in wheel_masks:"
+      },
+      {
+        "line": 119,
+        "statement": "for mask in strut_masks:"
+      },
+      {
+        "line": 144,
+        "statement": "for component, planes in enumerate(parts):"
+      },
+      {
+        "line": 160,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 17,
+        "statement": "for n, b in planes:"
+      },
+      {
+        "line": 35,
+        "statement": "for k, axis in enumerate(axes):"
+      },
+      {
+        "line": 73,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 147,
+        "statement": "for n, bound in planes:"
+      },
+      {
+        "line": 53,
+        "statement": "for j in selected:"
+      },
+      {
+        "line": 70,
+        "statement": "for axis, interval in overrides.items():"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_029",
+    "submitted_code": true,
+    "sha256": "fbf5b55dee0c0259cfb494b2332d6ce17e31f97d6eb5deefae6c05c1540844b2",
+    "lines": 217,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 118,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 198,
+        "statement": "for i, constraints in enumerate(parts):"
+      },
+      {
+        "line": 208,
+        "statement": "for i in range(notch_index):"
+      },
+      {
+        "line": 214,
+        "statement": "for i, (weight, bias) in enumerate(((W0, b0), (W1, b1), (W2, b2), (W3, b3))):"
+      },
+      {
+        "line": 24,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 43,
+        "statement": "for normal, area in zip(hull.equations[:, :3], areas):"
+      },
+      {
+        "line": 52,
+        "statement": "for key in ordered[:budget - 6]:"
+      },
+      {
+        "line": 200,
+        "statement": "for a, b in constraints:"
+      },
+      {
+        "line": 74,
+        "statement": "for t in (np.arange(count) + 0.5) * cumulative[-1] / count:"
+      },
+      {
+        "line": 82,
+        "statement": "for j in range(2):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_030",
+    "submitted_code": true,
+    "sha256": "653b49d1e5337db6b94045c32ff0272a48ea9e7c092d725e3c53b9c103d3d4d6",
+    "lines": 287,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 40,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 70,
+        "statement": "for k in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 80,
+        "statement": "for knot in knots[1:-1]:"
+      },
+      {
+        "line": 89,
+        "statement": "for direction in range(12):"
+      },
+      {
+        "line": 113,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 119,
+        "statement": "for a in (-1.0, 1.0):"
+      },
+      {
+        "line": 123,
+        "statement": "for a in (-1.0, 1.0):"
+      },
+      {
+        "line": 127,
+        "statement": "for a in (-1.0, 0.0, 1.0):"
+      },
+      {
+        "line": 167,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 171,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 215,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 251,
+        "statement": "for index, mask in enumerate(gear_masks):"
+      },
+      {
+        "line": 277,
+        "statement": "for row, coefficient in aggregate:"
+      },
+      {
+        "line": 283,
+        "statement": "for layer, weight, bias in ((0, W0, B0), (1, W1, B1),"
+      },
+      {
+        "line": 114,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 120,
+        "statement": "for b in (-1.0, 1.0):"
+      },
+      {
+        "line": 124,
+        "statement": "for b in (-1.0, 1.0):"
+      },
+      {
+        "line": 128,
+        "statement": "for b in (-1.0, 0.0, 1.0):"
+      },
+      {
+        "line": 142,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 148,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 184,
+        "statement": "for k in range(len(knots)):"
+      },
+      {
+        "line": 217,
+        "statement": "for inner in (True, False):"
+      },
+      {
+        "line": 129,
+        "statement": "for c in (-1.0, 0.0, 1.0):"
+      },
+      {
+        "line": 233,
+        "statement": "for fraction in (0.30, 0.50, 0.70):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_031",
+    "submitted_code": true,
+    "sha256": "a0f01564da9f7c0b900ff16339c42f0c131f7d3ea01fa5b62cbe4e4a9741d533",
+    "lines": 215,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 112,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 135,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 198,
+        "statement": "for j, planes in enumerate(parts):"
+      },
+      {
+        "line": 211,
+        "statement": "for i, pair in enumerate(((w0, b0), (w1, b1), (w2, b2), (w3, b3))):"
+      },
+      {
+        "line": 33,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 48,
+        "statement": "for n, measure in zip(normals, measures):"
+      },
+      {
+        "line": 80,
+        "statement": "for n in chosen:"
+      },
+      {
+        "line": 97,
+        "statement": "for n2 in chosen:"
+      },
+      {
+        "line": 200,
+        "statement": "for n, b in planes:"
+      },
+      {
+        "line": 34,
+        "statement": "for sign in (1.0, -1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_032",
+    "submitted_code": true,
+    "sha256": "2036e533292600f3e21447495bcb73c433025d7ada302ad2c23d99233372741a",
+    "lines": 127,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for mask, budget in ((wings, 14), (raised, 20), (lower, 12)):"
+      },
+      {
+        "line": 109,
+        "statement": "for component, (cloud, budget) in enumerate(parts):"
+      },
+      {
+        "line": 124,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 30,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 40,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 81,
+        "statement": "for j in range(bins):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_033",
+    "submitted_code": true,
+    "sha256": "ac010f2a75d729fe934e646583da7a41bec415ddf267995390077504fc2434ad",
+    "lines": 248,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 229,
+        "statement": "for j, (w, b) in enumerate(constraints):"
+      },
+      {
+        "line": 232,
+        "statement": "for j, ids in enumerate(pieces):"
+      },
+      {
+        "line": 15,
+        "statement": "for w, b in rows:"
+      },
+      {
+        "line": 37,
+        "statement": "for normal, offset in planes:"
+      },
+      {
+        "line": 56,
+        "statement": "for z in zs:"
+      },
+      {
+        "line": 77,
+        "statement": "for j, z in enumerate(zs):"
+      },
+      {
+        "line": 104,
+        "statement": "for k in range(4):"
+      },
+      {
+        "line": 166,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 171,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 178,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 205,
+        "statement": "for idx in order:"
+      },
+      {
+        "line": 213,
+        "statement": "for n in normals:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 75,
+        "text": "        sx = np.gradient(cx, zs)"
+      },
+      {
+        "line": 76,
+        "text": "        sy = np.gradient(cy, zs)"
+      },
+      {
+        "line": 100,
+        "text": "        trend = np.linalg.lstsq(mat, chord, rcond=None)[0][0]"
+      },
+      {
+        "line": 113,
+        "text": "        lc = np.linalg.lstsq(pm, np.asarray(lower), rcond=None)[0]"
+      },
+      {
+        "line": 114,
+        "text": "        uc = np.linalg.lstsq(pm, np.asarray(upper), rcond=None)[0]"
+      },
+      {
+        "line": 126,
+        "text": "        face = np.linalg.lstsq(face_mat, s[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 188,
+        "text": "        fc = np.linalg.lstsq(fm, core[:, 0], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_034",
+    "submitted_code": true,
+    "sha256": "6000770c6f3e07d0e72c998a32f2c124b8181f29d29c226253f35c9a48ebebd8",
+    "lines": 189,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 71,
+        "statement": "for group, angles in planform_groups:"
+      },
+      {
+        "line": 79,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 148,
+        "statement": "for section in range(len(knots) - 1):"
+      },
+      {
+        "line": 172,
+        "statement": "for index, ids in enumerate(pieces):"
+      },
+      {
+        "line": 186,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 47,
+        "statement": "for equation in equations:"
+      },
+      {
+        "line": 164,
+        "statement": "for angle in np.linspace(0.0, np.pi, number_of_directions):"
+      },
+      {
+        "line": 132,
+        "statement": "for equation, edge in zip(hull.equations, hull.simplices):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_035",
+    "submitted_code": true,
+    "sha256": "a98781cad89d6f9d4c657a9bbf53d2d9964aa3e368fef3b095d6d8bd9e0764a0",
+    "lines": 244,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 169,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 176,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 185,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 197,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 229,
+        "statement": "for j, (start, stop) in enumerate(components):"
+      },
+      {
+        "line": 15,
+        "statement": "for w, b in features:"
+      },
+      {
+        "line": 26,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 55,
+        "statement": "for local_normal in local_normals:"
+      },
+      {
+        "line": 134,
+        "statement": "for j in radial_axes:"
+      },
+      {
+        "line": 141,
+        "statement": "for sign, bound in ((1.0, upper[axis]), (-1.0, -lower[axis])):"
+      },
+      {
+        "line": 86,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 115,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 77,
+        "statement": "for n in outline.equations[:, :2]:"
+      },
+      {
+        "line": 99,
+        "statement": "for j in range(len(seeds)):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_036",
+    "submitted_code": true,
+    "sha256": "1b738b7f12f805bda783f1fd379f7e7ed934b119a9e1d15f7a60e253593f627f",
+    "lines": 197,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 54,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 71,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 80,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 121,
+        "statement": "for cloud, axis, offset, transverse, directions, count, scales, warp, pad in parts:"
+      },
+      {
+        "line": 99,
+        "statement": "for j in range(len(u)):"
+      },
+      {
+        "line": 159,
+        "statement": "for channel, knot in zip(hinge_ids, knots[1:-1]):"
+      },
+      {
+        "line": 165,
+        "statement": "for j in range(directions):"
+      },
+      {
+        "line": 100,
+        "statement": "while len(chain) >= 2:"
+      },
+      {
+        "line": 140,
+        "statement": "for j, knot in enumerate(knots):"
+      },
+      {
+        "line": 153,
+        "statement": "for coordinate in range(2):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_037",
+    "submitted_code": true,
+    "sha256": "bb4dbae85a3bcaca49b8d9b133634eb5f07973862282db14a3f2c40357685d83",
+    "lines": 288,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 159,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 199,
+        "statement": "for side, center in centers:"
+      },
+      {
+        "line": 275,
+        "statement": "for k, (normals, bounds, epsilon) in enumerate(parts):"
+      },
+      {
+        "line": 285,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 18,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 59,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 188,
+        "statement": "for j in range(10):"
+      },
+      {
+        "line": 207,
+        "statement": "for group_index, group_mask in enumerate(groups):"
+      },
+      {
+        "line": 38,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 69,
+        "statement": "for j in order:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_038",
+    "submitted_code": true,
+    "sha256": "d1838fd58ae606c853796643782ee995ef318b9a8a508524126c88e7a42a5fec",
+    "lines": 268,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 204,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 225,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 247,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 252,
+        "statement": "for gear, attachment in gear_groups:"
+      },
+      {
+        "line": 49,
+        "statement": "for k, value in extra:"
+      },
+      {
+        "line": 89,
+        "statement": "for j, t in enumerate(knots):"
+      },
+      {
+        "line": 114,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 157,
+        "statement": "for i, (du, dv) in enumerate(directions):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 140,
+        "text": "        a, b, c = np.linalg.lstsq(design[selected], height[selected], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_039",
+    "submitted_code": true,
+    "sha256": "f67b8e65e6649b4c0455e1dff5b9b607df388028e2ddd4c520fe0c8d5ba97c3c",
+    "lines": 265,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 179,
+        "statement": "for j, width in widths.items():"
+      },
+      {
+        "line": 186,
+        "statement": "for j in range(len(knots) - 1):"
+      },
+      {
+        "line": 194,
+        "statement": "for sign in (-1, 1):"
+      },
+      {
+        "line": 199,
+        "statement": "for sign in (-1, 1):"
+      },
+      {
+        "line": 205,
+        "statement": "for xmin, xmax in [(-0.167, -0.096), (0.124, 0.194)]:"
+      },
+      {
+        "line": 262,
+        "statement": "for i, (weight, bias) in enumerate([(W0, B0), (W1, B1), (W2, B2), (W3, B3)]):"
+      },
+      {
+        "line": 24,
+        "statement": "for w, b in features:"
+      },
+      {
+        "line": 66,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 83,
+        "statement": "for n, extent in [(direction, 0.5 * length + 0.002), (u, width1), (v, width2)]:"
+      },
+      {
+        "line": 92,
+        "statement": "for n, area in zip(normals, areas):"
+      },
+      {
+        "line": 102,
+        "statement": "for key in order[:count]:"
+      },
+      {
+        "line": 128,
+        "statement": "for sign in (-1, 1):"
+      },
+      {
+        "line": 143,
+        "statement": "for sign in (-1, 1):"
+      },
+      {
+        "line": 129,
+        "statement": "for normal2 in principal_faces(normals2, lengths, 1, sign, 2, 0.15):"
+      },
+      {
+        "line": 144,
+        "statement": "for normal3 in principal_faces(normals3, areas, thin_axis, sign, faces_per_side, 0.5):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_040",
+    "submitted_code": true,
+    "sha256": "fe51a635abd86dea626b43a1e2f4cdde6a952a66727fc3bc9b2931209e73c896",
+    "lines": 193,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 108,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 117,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 161,
+        "statement": "for component, (planes, tau) in enumerate(primitives):"
+      },
+      {
+        "line": 22,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 30,
+        "statement": "for a, b, count in projections:"
+      },
+      {
+        "line": 163,
+        "statement": "for normal, support in planes:"
+      },
+      {
+        "line": 23,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 42,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 56,
+        "statement": "for direction in directions:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_041",
+    "submitted_code": true,
+    "sha256": "fd2f532015ab979472285b0256e36b0b464fadcf217ef40daecd56fd205d4878",
+    "lines": 236,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 102,
+        "statement": "for t in np.arange(12) * (2.0 * np.pi / 12.0):"
+      },
+      {
+        "line": 104,
+        "statement": "for end in (-1.0, 1.0):"
+      },
+      {
+        "line": 114,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 133,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 166,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 189,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 193,
+        "statement": "for mask, attachment_y in lower_masks:"
+      },
+      {
+        "line": 217,
+        "statement": "for i, (w, b) in enumerate(rows):"
+      },
+      {
+        "line": 220,
+        "statement": "for j, indices in enumerate(groups):"
+      },
+      {
+        "line": 23,
+        "statement": "for normal in normals:"
+      },
+      {
+        "line": 70,
+        "statement": "for i in axes:"
+      },
+      {
+        "line": 105,
+        "statement": "for slope, count in ((0.13, 8), (0.34, 4)):"
+      },
+      {
+        "line": 106,
+        "statement": "for t in np.arange(count) * (2.0 * np.pi / count):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 32,
+        "text": "    # The shear is a single covariance measurement, not an optimization."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_042",
+    "submitted_code": true,
+    "sha256": "2219966088df912a115922de96c7348a26ebdfa370fafa9d1069da61a9a4e851",
+    "lines": 233,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 124,
+        "statement": "for j, z in enumerate(knots):"
+      },
+      {
+        "line": 143,
+        "statement": "for j, n in enumerate(directions):"
+      },
+      {
+        "line": 167,
+        "statement": "for n, b in support_planes(wing[:, [0, 2]], 8):"
+      },
+      {
+        "line": 204,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 230,
+        "statement": "for j in range(4):"
+      },
+      {
+        "line": 65,
+        "statement": "for j in range(dim):"
+      },
+      {
+        "line": 70,
+        "statement": "for index in representatives[order]:"
+      },
+      {
+        "line": 74,
+        "statement": "for n, b in candidates:"
+      },
+      {
+        "line": 84,
+        "statement": "for n, b in planes:"
+      },
+      {
+        "line": 91,
+        "statement": "for n, b in support_planes(q[:, [0, 2]], 8):"
+      },
+      {
+        "line": 194,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 206,
+        "statement": "for low, high in zip(intervals[:-1], intervals[1:]):"
+      },
+      {
+        "line": 66,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_043",
+    "submitted_code": true,
+    "sha256": "f57770ac028cffb05c87ed2c08bf20a87469405e57b5ae33c94406d136f4d702",
+    "lines": 277,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 78,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 130,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 209,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 251,
+        "statement": "for component, constraints in enumerate(groups):"
+      },
+      {
+        "line": 55,
+        "statement": "for i in range(directions):"
+      },
+      {
+        "line": 108,
+        "statement": "for span_fraction, chord_fraction in ("
+      },
+      {
+        "line": 167,
+        "statement": "for j in dimensions:"
+      },
+      {
+        "line": 253,
+        "statement": "for row, bias in constraints:"
+      },
+      {
+        "line": 116,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_044",
+    "submitted_code": true,
+    "sha256": "f321ba7d8fe844ae155bd786038f6e5e5ab01ae19403d70bd3fd05a3885e10a7",
+    "lines": 168,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 88,
+        "statement": "for samples, axis, count, faces, neighbors, padding, root_end in specifications:"
+      },
+      {
+        "line": 118,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 126,
+        "statement": "for solid, (axis, transverse, knots, normals, support) in enumerate(plans):"
+      },
+      {
+        "line": 165,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 62,
+        "statement": "for station, value in enumerate(knots):"
+      },
+      {
+        "line": 139,
+        "statement": "for face, normal in enumerate(normals):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_045",
+    "submitted_code": true,
+    "sha256": "e76a35f31c0a49ab6ade05c416b4cebeada3eb97f56b640fd0265529d5854d48",
+    "lines": 213,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 121,
+        "statement": "for edge in edges:"
+      },
+      {
+        "line": 126,
+        "statement": "for mask in (left_rail, right_rail):"
+      },
+      {
+        "line": 170,
+        "statement": "for mask in (raised & (x < -0.16), raised & (x > 0.21)):"
+      },
+      {
+        "line": 180,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 187,
+        "statement": "for j, indices in enumerate(pieces):"
+      },
+      {
+        "line": 53,
+        "statement": "for k, axis in enumerate(axes):"
+      },
+      {
+        "line": 102,
+        "statement": "for j in range(number):"
+      },
+      {
+        "line": 128,
+        "statement": "for j in range(14):"
+      },
+      {
+        "line": 147,
+        "statement": "for side in range(2):"
+      },
+      {
+        "line": 152,
+        "statement": "for j in range(4):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_046",
+    "submitted_code": true,
+    "sha256": "94b754cd4f275d5c856945093a4ecffebdda42ecff895c96ee45d27d1508ebcc",
+    "lines": 207,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 64,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 77,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 83,
+        "statement": "for mask in appendage_masks:"
+      },
+      {
+        "line": 94,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 99,
+        "statement": "for mask in appendage_masks:"
+      },
+      {
+        "line": 122,
+        "statement": "for branch, count in zip(branches, counts):"
+      },
+      {
+        "line": 163,
+        "statement": "for component, constraints in enumerate(plates):"
+      },
+      {
+        "line": 178,
+        "statement": "for j, (center, radius) in enumerate(ellipsoids):"
+      },
+      {
+        "line": 37,
+        "statement": "for k in range(6):"
+      },
+      {
+        "line": 55,
+        "statement": "for sign, indices in ((1.0, ordering[-half:]), (-1.0, ordering[:half])):"
+      },
+      {
+        "line": 133,
+        "statement": "for j in range(int(count)):"
+      },
+      {
+        "line": 165,
+        "statement": "for normal, support in constraints:"
+      },
+      {
+        "line": 183,
+        "statement": "for axis in range(3):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_047",
+    "submitted_code": true,
+    "sha256": "31138ee8992d54cb611db761502d8affeecfd8ae60254d61dda18cc6fd43dd3a",
+    "lines": 236,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 36,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 66,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 157,
+        "statement": "for z in knots:"
+      },
+      {
+        "line": 181,
+        "statement": "for j, z in enumerate(knots[1:-1]):"
+      },
+      {
+        "line": 187,
+        "statement": "for j, (a, b) in enumerate(radial):"
+      },
+      {
+        "line": 205,
+        "statement": "for q, count, padding, epsilon in early:"
+      },
+      {
+        "line": 220,
+        "statement": "for q, count, padding, epsilon in late:"
+      },
+      {
+        "line": 233,
+        "statement": "for i, (weight, bias) in enumerate(((W0, b0), (W1, b1), (W2, b2), (W3, b3))):"
+      },
+      {
+        "line": 91,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 104,
+        "statement": "for j in range(m):"
+      },
+      {
+        "line": 126,
+        "statement": "for v in candidates:"
+      },
+      {
+        "line": 208,
+        "statement": "for normal, offset in planes:"
+      },
+      {
+        "line": 223,
+        "statement": "for normal, offset in planes:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 28,
+        "text": "        coef = np.linalg.lstsq(A, q[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_048",
+    "submitted_code": true,
+    "sha256": "d4f08beacfad6ca12562f5a56631741c4980f7e89a065b7ef8fd828e2fd1865d",
+    "lines": 202,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 144,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 152,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 179,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 199,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 49,
+        "statement": "for axis in (long_axis, short_axis):"
+      },
+      {
+        "line": 66,
+        "statement": "for direction in directions:"
+      },
+      {
+        "line": 114,
+        "statement": "for i, station in enumerate(stations):"
+      },
+      {
+        "line": 137,
+        "statement": "for center, radius in zip(centers, radii):"
+      },
+      {
+        "line": 129,
+        "statement": "for j in transverse:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 126,
+        "text": "            # One fixed geometric averaging stencil, not optimization."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_049",
+    "submitted_code": true,
+    "sha256": "8891d0185041772738f1e60c46e4dadd2e414f0a11d76aca96cec978e7236888",
+    "lines": 338,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 224,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 240,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 286,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 293,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 42,
+        "statement": "for j, value in coefficients.items():"
+      },
+      {
+        "line": 59,
+        "statement": "for w, b in rows:"
+      },
+      {
+        "line": 69,
+        "statement": "for axis, center, coefficient in zip(range(3), centers, coefficients):"
+      },
+      {
+        "line": 115,
+        "statement": "for i in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 129,
+        "statement": "for i in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 263,
+        "statement": "for j in transverse:"
+      },
+      {
+        "line": 267,
+        "statement": "for j in transverse:"
+      },
+      {
+        "line": 279,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 138,
+        "statement": "for upper in (True, False):"
+      },
+      {
+        "line": 174,
+        "statement": "for k in range(bins):"
+      },
+      {
+        "line": 185,
+        "statement": "for axis in (ua, va):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 193,
+        "text": "        beta = np.linalg.lstsq(U - mean_u, Q[:, wa] - mean_w, rcond=None)[0]"
+      },
+      {
+        "line": 232,
+        "text": "        plane = np.linalg.lstsq(design, O[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_050",
+    "submitted_code": true,
+    "sha256": "326dd726f054fedfeada543310238505593e14e392e273b28aec68c834e7ce6f",
+    "lines": 246,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 21,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 211,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 223,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 243,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 43,
+        "statement": "for k, value in extra:"
+      },
+      {
+        "line": 69,
+        "statement": "for k, z in enumerate(stations):"
+      },
+      {
+        "line": 131,
+        "statement": "for j, normal in enumerate(normals):"
+      },
+      {
+        "line": 151,
+        "statement": "for index in np.argsort(-lengths, kind='mergesort'):"
+      },
+      {
+        "line": 164,
+        "statement": "for normal in polygon_normals(projected):"
+      },
+      {
+        "line": 229,
+        "statement": "for selection in (coordinate <= split, coordinate > split):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 94,
+        "text": "            coef = np.linalg.lstsq(matrix, rhs, rcond=1.0e-10)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_051",
+    "submitted_code": true,
+    "sha256": "fe5b822a0e7f3417f85b8b8c53367c6d91819388679738d67af9b841eacb45a4",
+    "lines": 214,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 157,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 169,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 185,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 193,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 211,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 63,
+        "statement": "for j in range(len(edges) - 1):"
+      },
+      {
+        "line": 98,
+        "statement": "for knot in T[1:-1]:"
+      },
+      {
+        "line": 109,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 121,
+        "statement": "for direction, constant in ((-sign, lo), (sign, -hi)):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_052",
+    "submitted_code": true,
+    "sha256": "6e52f429a50532c0fd6d77378c675a12cc593b2f9f63abe64e40b18290b536a3",
+    "lines": 290,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 158,
+        "statement": "for index in range(26):"
+      },
+      {
+        "line": 175,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 183,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 192,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 201,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 210,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 236,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 269,
+        "statement": "for index, (w, b) in enumerate(features):"
+      },
+      {
+        "line": 272,
+        "statement": "for index, (indices, coefficients, bias) in enumerate(primitives):"
+      },
+      {
+        "line": 36,
+        "statement": "for normal, support in planes:"
+      },
+      {
+        "line": 50,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 81,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 212,
+        "statement": "for lower, upper in ((0.070, 0.140), (0.140, 0.230), (0.230, 0.310)):"
+      },
+      {
+        "line": 94,
+        "statement": "for fraction in fractions:"
+      },
+      {
+        "line": 103,
+        "statement": "for position in np.argsort(-coverage, kind='stable'):"
+      },
+      {
+        "line": 109,
+        "statement": "while len(chosen) < count:"
+      },
+      {
+        "line": 112,
+        "statement": "for index in chosen[:count]:"
+      },
+      {
+        "line": 229,
+        "statement": "for fraction in (0.40, 0.60):"
+      },
+      {
+        "line": 71,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_053",
+    "submitted_code": true,
+    "sha256": "7240098dc2612948e200ab0a88e7932074c7580b10ae1638636e936b433b2b26",
+    "lines": 220,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 165,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 176,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 189,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 207,
+        "statement": "for mask in underside:"
+      },
+      {
+        "line": 69,
+        "statement": "for j, position in enumerate(knots):"
+      },
+      {
+        "line": 96,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 106,
+        "statement": "for sign, constant in ((-1.0, lo), (1.0, -hi)):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 39,
+        "text": "            coef = np.linalg.lstsq(a, q[:, other[0]], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_054",
+    "submitted_code": true,
+    "sha256": "1226275b6f00968c85c7c195c4bffdb636f46af18918de1622bcc01a361f2222",
+    "lines": 332,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 113,
+        "statement": "for slope in slopes:"
+      },
+      {
+        "line": 132,
+        "statement": "for factor in (0.6, 1.3, 2.6):"
+      },
+      {
+        "line": 135,
+        "statement": "for factor in (1.0, 2.0):"
+      },
+      {
+        "line": 182,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 190,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 200,
+        "statement": "for k in range(10):"
+      },
+      {
+        "line": 204,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 209,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 239,
+        "statement": "for side in (-1.0, 0.0, 1.0):"
+      },
+      {
+        "line": 275,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 302,
+        "statement": "for kind, axis, center, radii in blade_specs:"
+      },
+      {
+        "line": 310,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 321,
+        "statement": "for j, indices in enumerate(groups):"
+      },
+      {
+        "line": 26,
+        "statement": "for frequency, coefficient, si, co in ("
+      },
+      {
+        "line": 36,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 57,
+        "statement": "for row, bias in constraints:"
+      },
+      {
+        "line": 154,
+        "statement": "for k in range(angle_count):"
+      },
+      {
+        "line": 211,
+        "statement": "for kind in (0, 1):"
+      },
+      {
+        "line": 276,
+        "statement": "for kind in (0, 1):"
+      },
+      {
+        "line": 164,
+        "statement": "for j in range(4):"
+      },
+      {
+        "line": 283,
+        "statement": "for axis in (0, 1):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 145,
+        "text": "        a, b, c = np.linalg.lstsq(A, Q[outer, 1], rcond=None)[0]"
+      },
+      {
+        "line": 147,
+        "text": "        sweep, offset = np.linalg.lstsq(A, Q[:, 2], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_055",
+    "submitted_code": true,
+    "sha256": "0c4995d2e7ce46b3b67a524ab30578008e7d98ac3b344b8f15dd7864e6bf706f",
+    "lines": 186,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 51,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 57,
+        "statement": "for j, knot in enumerate(knots[1:-1]):"
+      },
+      {
+        "line": 65,
+        "statement": "for j, knot in enumerate(knots):"
+      },
+      {
+        "line": 75,
+        "statement": "for j, direction in enumerate(directions):"
+      },
+      {
+        "line": 93,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 118,
+        "statement": "for j, q in enumerate(groups):"
+      },
+      {
+        "line": 149,
+        "statement": "for offset, sign in enumerate((1.0, -1.0)):"
+      },
+      {
+        "line": 161,
+        "statement": "for axis, radius in zip(tangent, radii):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_056",
+    "submitted_code": true,
+    "sha256": "31c4e47f81cf9acccd799133f42dbb5739cee64e9b5fce50a90efd5845d55c44",
+    "lines": 278,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 189,
+        "statement": "for i in range(12):"
+      },
+      {
+        "line": 192,
+        "statement": "for slope in (-0.25, -0.55, -1.40):"
+      },
+      {
+        "line": 196,
+        "statement": "for slope in (0.16, 0.42):"
+      },
+      {
+        "line": 205,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 218,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 250,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 260,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 275,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 31,
+        "statement": "for normal, offset in planes:"
+      },
+      {
+        "line": 83,
+        "statement": "for a, c in zip(v, np.roll(v, -1, axis=0)):"
+      },
+      {
+        "line": 122,
+        "statement": "for sy in (-1.0, 1.0):"
+      },
+      {
+        "line": 153,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 193,
+        "statement": "for i in range(8):"
+      },
+      {
+        "line": 197,
+        "statement": "for i in range(6):"
+      },
+      {
+        "line": 74,
+        "statement": "for j in range(2):"
+      },
+      {
+        "line": 77,
+        "statement": "for index in np.argsort(-importance, kind='mergesort'):"
+      },
+      {
+        "line": 123,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 59,
+        "statement": "for j, axis in enumerate(axes):"
+      },
+      {
+        "line": 124,
+        "statement": "for sz in (-1.0, 1.0):"
+      },
+      {
+        "line": 60,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 99,
+        "text": "        coefficient = np.linalg.lstsq(design, q[:, thin_axis], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_057",
+    "submitted_code": true,
+    "sha256": "e05be351218066a14e00d168dc7380328f4466a9867b99e04fa4af908b939e13",
+    "lines": 265,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 57,
+        "statement": "for j in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 102,
+        "statement": "for j in range(64):"
+      },
+      {
+        "line": 162,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 170,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 197,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 214,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 251,
+        "statement": "for j, row in enumerate(pass_rows, start=1):"
+      },
+      {
+        "line": 150,
+        "statement": "for n in normals:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 17,
+        "text": "        a = np.linalg.lstsq(A, b, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_058",
+    "submitted_code": true,
+    "sha256": "2f01dd889ac054ccc1d1fcbcbbf1c2940739fe2a98fe831ae08f5dbc4fa1576a",
+    "lines": 217,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 35,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 49,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 61,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 72,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 166,
+        "statement": "for component, (Q, axis, count, stations, planar) in enumerate(parts):"
+      },
+      {
+        "line": 214,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 129,
+        "statement": "for j, t in enumerate(T):"
+      },
+      {
+        "line": 178,
+        "statement": "for index, knot in zip(hinge_indices, interior):"
+      },
+      {
+        "line": 187,
+        "statement": "for direction in range(count):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 92,
+        "text": "            coefficients = np.linalg.lstsq("
+      },
+      {
+        "line": 98,
+        "text": "        trend = np.linalg.lstsq(A, U, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_059",
+    "submitted_code": true,
+    "sha256": "7ff033c2e2169ec6682cc2764982c863ed5390feb5c2f2ae788a8de070ccc919",
+    "lines": 259,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 71,
+        "statement": "for i, position in enumerate(knots):"
+      },
+      {
+        "line": 99,
+        "statement": "for a, normal in enumerate(directions):"
+      },
+      {
+        "line": 110,
+        "statement": "for source in end_ids:"
+      },
+      {
+        "line": 176,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 219,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 242,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 256,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 32,
+        "statement": "for normal, offset in planes:"
+      },
+      {
+        "line": 168,
+        "statement": "for a, c in outline:"
+      },
+      {
+        "line": 185,
+        "statement": "for a, b in [(-1.0, 0.0), (1.0, 0.0),"
+      },
+      {
+        "line": 208,
+        "statement": "for angle in np.arange(8) * (2.0 * np.pi / 8.0):"
+      },
+      {
+        "line": 235,
+        "statement": "for a in range(3):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_060",
+    "submitted_code": true,
+    "sha256": "569c5a31afdfe4fa46bad3119ca37c0dd740de444cd8cf096ac50f55eb989fc1",
+    "lines": 257,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 140,
+        "statement": "for axial_slope in (-0.25, -0.80, 0.13, 0.45):"
+      },
+      {
+        "line": 151,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 166,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 186,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 215,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 234,
+        "statement": "for i, constraints in enumerate(parts):"
+      },
+      {
+        "line": 30,
+        "statement": "for j in axes:"
+      },
+      {
+        "line": 71,
+        "statement": "for n in normals:"
+      },
+      {
+        "line": 141,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 156,
+        "statement": "for inner in (True, False):"
+      },
+      {
+        "line": 188,
+        "statement": "for rlow, rhigh in ((0.098, 0.146), (0.187, 0.239)):"
+      },
+      {
+        "line": 236,
+        "statement": "for a, b in constraints:"
+      },
+      {
+        "line": 58,
+        "statement": "for edge in edges:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 82,
+        "text": "        coefficients = np.linalg.lstsq(A, Q[:, dependent], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_061",
+    "submitted_code": true,
+    "sha256": "d3f9910079b6d6814db013deaa733bddcacd2ce04aa0bf76fd3e0b37353431f2",
+    "lines": 294,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 55,
+        "statement": "for section, (lo, hi) in enumerate(intervals):"
+      },
+      {
+        "line": 131,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 155,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 192,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 221,
+        "statement": "for side, wheel_center in zip((-1.0, 1.0), wheels):"
+      },
+      {
+        "line": 251,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 256,
+        "statement": "for j in range(5):"
+      },
+      {
+        "line": 260,
+        "statement": "for cell, (kind, a, h) in enumerate(banks[0]):"
+      },
+      {
+        "line": 278,
+        "statement": "for cell, (_, a, h) in enumerate(banks[1]):"
+      },
+      {
+        "line": 291,
+        "statement": "for i, (weight, bias) in enumerate(((w0, b0), (w1, b1), (w2, b2), (w3, b3))):"
+      },
+      {
+        "line": 27,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 35,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 61,
+        "statement": "for tilt in (-0.9, 0.0, 0.35, 0.9):"
+      },
+      {
+        "line": 90,
+        "statement": "for j in range(16):"
+      },
+      {
+        "line": 102,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 178,
+        "statement": "for j in range(6):"
+      },
+      {
+        "line": 193,
+        "statement": "for rear in (False, True):"
+      },
+      {
+        "line": 62,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 216,
+        "statement": "for y in (yl, yh):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 81,
+        "text": "        coefficients = np.linalg.lstsq(design, q[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 200,
+        "text": "                coefficients = np.linalg.lstsq(design, q[:, [0, 2]], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_062",
+    "submitted_code": true,
+    "sha256": "67dca09d5eee201752c220e1680c371e0b65c789e018be9f5f4eea82303a61bd",
+    "lines": 277,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 115,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 200,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 243,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 246,
+        "statement": "for a in groups:"
+      },
+      {
+        "line": 262,
+        "statement": "for component, constraints in enumerate(parts):"
+      },
+      {
+        "line": 16,
+        "statement": "for n, h in zip(normals, offsets):"
+      },
+      {
+        "line": 76,
+        "statement": "for axis, c, radius in zip(axes, center, radii):"
+      },
+      {
+        "line": 133,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 162,
+        "statement": "for k in range(5):"
+      },
+      {
+        "line": 266,
+        "statement": "for w, b, width in constraints:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_063",
+    "submitted_code": true,
+    "sha256": "ed0e2af208d2a70daccb6312acdde5f837a69c0de67c0e40dbb1af7029f564cb",
+    "lines": 201,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 170,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 198,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 65,
+        "statement": "for a, b in zip(unique_u, unique_v):"
+      },
+      {
+        "line": 83,
+        "statement": "for k in range(directions):"
+      },
+      {
+        "line": 118,
+        "statement": "for eq in equations:"
+      },
+      {
+        "line": 132,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 146,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 66,
+        "statement": "while len(hull) >= 2:"
+      },
+      {
+        "line": 135,
+        "statement": "for slope in slopes:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 126,
+        "text": "        abc = np.linalg.lstsq(design, q @ height_axis, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_064",
+    "submitted_code": true,
+    "sha256": "89e4682cd90aafca51158dd6c87b427705cdb3229dc0f1256883234e2fa6f848",
+    "lines": 199,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 130,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 137,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 146,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 152,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 178,
+        "statement": "for part_index, part in enumerate(parts):"
+      },
+      {
+        "line": 195,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 43,
+        "statement": "for sector in range(12):"
+      },
+      {
+        "line": 74,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 90,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 111,
+        "statement": "for a in (-1.0, 1.0):"
+      },
+      {
+        "line": 180,
+        "statement": "for normal, offset in part:"
+      },
+      {
+        "line": 45,
+        "statement": "for category, fallback_slope in enumerate((-0.55, 0.0, 0.22)):"
+      },
+      {
+        "line": 77,
+        "statement": "for j in range(per_boundary):"
+      },
+      {
+        "line": 92,
+        "statement": "for j in range(skins_per_side):"
+      },
+      {
+        "line": 112,
+        "statement": "for b in (-1.0, 1.0):"
+      },
+      {
+        "line": 113,
+        "statement": "for direction in ((0.0, a, b * phi),"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_065",
+    "submitted_code": true,
+    "sha256": "fd9cd56c29d9a98c947784045a19e6456a415f3f4f1c0186a8b7896c4b71018d",
+    "lines": 195,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 94,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 102,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 119,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 159,
+        "statement": "for component, (axis, normals, knots, supports) in enumerate(profiles):"
+      },
+      {
+        "line": 192,
+        "statement": "for i, (weight, bias) in enumerate(((W0, b0), (W1, b1), (W2, b2), (W3, b3))):"
+      },
+      {
+        "line": 33,
+        "statement": "for j in range(2):"
+      },
+      {
+        "line": 53,
+        "statement": "for level in knots:"
+      },
+      {
+        "line": 164,
+        "statement": "for index, knot in zip(hinges, internal):"
+      },
+      {
+        "line": 173,
+        "statement": "for j, normal in enumerate(normals):"
+      },
+      {
+        "line": 182,
+        "statement": "for linear, bound in ((-axis, -knots[0]), (axis, knots[-1])):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_066",
+    "submitted_code": true,
+    "sha256": "c0dce61c2e80f449f91b09dc145cbe3e14c20cfbe183ec79b60bf7e54c95dfd7",
+    "lines": 308,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 44,
+        "statement": "for k, zk in enumerate(knots):"
+      },
+      {
+        "line": 69,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 72,
+        "statement": "for k in range(count - 2):"
+      },
+      {
+        "line": 78,
+        "statement": "for j, (a, b) in enumerate(radial):"
+      },
+      {
+        "line": 202,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 215,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 236,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 257,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 283,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 289,
+        "statement": "for mask in gear_masks:"
+      },
+      {
+        "line": 108,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 134,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 175,
+        "statement": "for n, offset in zip(normals, offsets):"
+      },
+      {
+        "line": 195,
+        "statement": "for zv in (root[:, 2].min(), root[:, 2].max()):"
+      },
+      {
+        "line": 264,
+        "statement": "for mask in engine_masks:"
+      },
+      {
+        "line": 109,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 115,
+        "statement": "for a, b in pairs:"
+      },
+      {
+        "line": 196,
+        "statement": "for residual in (lower, upper):"
+      },
+      {
+        "line": 277,
+        "statement": "for fraction in (0.36, 0.50, 0.64):"
+      },
+      {
+        "line": 116,
+        "statement": "for sa in (-1.0, 1.0):"
+      },
+      {
+        "line": 122,
+        "statement": "for a in (-1.0, 1.0):"
+      },
+      {
+        "line": 150,
+        "statement": "for j in range(kind):"
+      },
+      {
+        "line": 117,
+        "statement": "for sb in (-1.0, 1.0):"
+      },
+      {
+        "line": 123,
+        "statement": "for b in (-1.0, 1.0):"
+      },
+      {
+        "line": 124,
+        "statement": "for c in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 185,
+        "text": "        plane = np.linalg.lstsq(design, q[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_067",
+    "submitted_code": true,
+    "sha256": "38d04b5559b4a5ad0ad9afb94be2f0e161fc7585c7ff0302ceb8d7d233b57d20",
+    "lines": 209,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 16,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 157,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 171,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 183,
+        "statement": "for sign, hub in hubs:"
+      },
+      {
+        "line": 206,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 28,
+        "statement": "for k in range(len(tt)):"
+      },
+      {
+        "line": 55,
+        "statement": "for row, knot in zip(hinges, knots[1:-1]):"
+      },
+      {
+        "line": 63,
+        "statement": "for k in range(sides):"
+      },
+      {
+        "line": 83,
+        "statement": "for sign, constant in [(-1.0, lo - padding + delta),"
+      },
+      {
+        "line": 125,
+        "statement": "for normal, bound in planes:"
+      },
+      {
+        "line": 202,
+        "statement": "for sector in range(4):"
+      },
+      {
+        "line": 29,
+        "statement": "while len(hull) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_068",
+    "submitted_code": true,
+    "sha256": "96a1ed50207ffd4d4f915f7df6f8e58512dda900749b7c7934612c807f77dc7f",
+    "lines": 239,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 61,
+        "statement": "for i, t in enumerate(knots):"
+      },
+      {
+        "line": 169,
+        "statement": "for A, offsets in early:"
+      },
+      {
+        "line": 183,
+        "statement": "for j in range(24):"
+      },
+      {
+        "line": 223,
+        "statement": "for A, offsets in late:"
+      },
+      {
+        "line": 235,
+        "statement": "for i, (weight, bias) in enumerate(((W0, b0), (W1, b1),"
+      },
+      {
+        "line": 97,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 121,
+        "statement": "for j in range(k):"
+      },
+      {
+        "line": 189,
+        "statement": "for i, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 14,
+        "text": "    circle = np.linalg.lstsq(D, np.sum(clean[:, :2] ** 2, axis=1),"
+      },
+      {
+        "line": 43,
+        "text": "        # taper. This is a single geometric least-squares measurement."
+      },
+      {
+        "line": 53,
+        "text": "        v = np.linalg.lstsq(A, qx * qx + qy * qy, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_069",
+    "submitted_code": true,
+    "sha256": "8f1dd2338887d27cd32ccc350432e1df9e77af0a5668bb8a4e642281c4e1ca4f",
+    "lines": 199,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 142,
+        "statement": "for side in (1.0, -1.0):"
+      },
+      {
+        "line": 196,
+        "statement": "for i, (weight, bias) in enumerate(((W0, b0), (W1, b1), (W2, b2), (W3, b3))):"
+      },
+      {
+        "line": 29,
+        "statement": "for a, b in zip(ts, vs):"
+      },
+      {
+        "line": 84,
+        "statement": "for j in range(direction_count):"
+      },
+      {
+        "line": 111,
+        "statement": "for orientation, constant in ("
+      },
+      {
+        "line": 30,
+        "statement": "while len(stack) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_070",
+    "submitted_code": true,
+    "sha256": "ad33dc5f9ed127ce39906be28ff08169bfd897edbd09bdf0444c6f6acc7e49aa",
+    "lines": 309,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 20,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 173,
+        "statement": "for t, coefficient in zip(wing_knots, bow[1:]):"
+      },
+      {
+        "line": 239,
+        "statement": "for j in range(12):"
+      },
+      {
+        "line": 258,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 272,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 285,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 306,
+        "statement": "for i, (w, b) in enumerate(((W0, b0), (W1, b1), (W2, b2), (W3, b3))):"
+      },
+      {
+        "line": 65,
+        "statement": "for i in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 77,
+        "statement": "for w, c in faces:"
+      },
+      {
+        "line": 88,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 111,
+        "statement": "for a, mu, r in zip(axes, center, radius):"
+      },
+      {
+        "line": 130,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 227,
+        "statement": "for i in range(len(uz)):"
+      },
+      {
+        "line": 259,
+        "statement": "for fore_aft in (-1.0, 1.0):"
+      },
+      {
+        "line": 228,
+        "statement": "while len(chain) >= 2:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 125,
+        "text": "        return np.linalg.lstsq(A, Q[:, [0, 2]], rcond=None)[0]"
+      },
+      {
+        "line": 156,
+        "text": "    bow = np.linalg.lstsq(A, U[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 200,
+        "text": "    disk_beta = np.linalg.lstsq(np.column_stack((D[:, :2], np.ones(len(D)))), D[:, 2], rcond=None)[0]"
+      },
+      {
+        "line": 277,
+        "text": "        beta = np.linalg.lstsq(A, Q[:, 0], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_071",
+    "submitted_code": true,
+    "sha256": "40bec4c774c8743d8f01d61724b1e601880bbe2f0368c4bc5932bf87f7ece2eb",
+    "lines": 220,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 35,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 57,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 69,
+        "statement": "for side, ex in zip((-1.0, 1.0), engine_centers):"
+      },
+      {
+        "line": 79,
+        "statement": "for ex in engine_centers:"
+      },
+      {
+        "line": 113,
+        "statement": "for Q in wings:"
+      },
+      {
+        "line": 115,
+        "statement": "for Q in tails:"
+      },
+      {
+        "line": 137,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 170,
+        "statement": "for part_index, (Q, axis, radial_count) in enumerate(parts):"
+      },
+      {
+        "line": 217,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 139,
+        "statement": "for t in knots[axis]:"
+      },
+      {
+        "line": 155,
+        "statement": "for k in range(len(unique_a)):"
+      },
+      {
+        "line": 187,
+        "statement": "for j in range(radial_count):"
+      },
+      {
+        "line": 205,
+        "statement": "for sign, constant in ((-1.0, lo), (1.0, -hi)):"
+      },
+      {
+        "line": 156,
+        "statement": "while len(chain) >= 2:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 23,
+        "text": "        return np.linalg.lstsq(A, Q[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 182,
+        "text": "        trend = np.linalg.lstsq(A, transverse_points, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_072",
+    "submitted_code": true,
+    "sha256": "963c6bad524fe2029d28685c8b45247a16c6401b40b36aad5d8a19a6602f79eb",
+    "lines": 231,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 190,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 197,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 210,
+        "statement": "for direction in polygon_normals(yz_local, 8):"
+      },
+      {
+        "line": 219,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 228,
+        "statement": "for j in range(4):"
+      },
+      {
+        "line": 64,
+        "statement": "for z in stations:"
+      },
+      {
+        "line": 97,
+        "statement": "for j, n in enumerate(normals):"
+      },
+      {
+        "line": 121,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 130,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 146,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 156,
+        "statement": "for n, support in planes:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_073",
+    "submitted_code": true,
+    "sha256": "6d4fb86fd67153cf4e902a9f96a8f83fc45afe407751eaea765b35215aaa8a38",
+    "lines": 172,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 27,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 112,
+        "statement": "for part_index, (Q, axis, count, sides, padding) in enumerate(parts):"
+      },
+      {
+        "line": 38,
+        "statement": "for a, b, za, zb in ((0.087, 0.125, -0.080, 0.125),"
+      },
+      {
+        "line": 82,
+        "statement": "for j, v in enumerate(knots):"
+      },
+      {
+        "line": 139,
+        "statement": "for k, normal in enumerate(directions):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_074",
+    "submitted_code": true,
+    "sha256": "40066438b75a546fe8b8a81af526b682c8e1ee1dc0fe5797a72c877900912687",
+    "lines": 217,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 135,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 143,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 164,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 214,
+        "statement": "for i, (weight, bias) in enumerate(((W0, b0), (W1, b1), (W2, b2), (W3, b3))):"
+      },
+      {
+        "line": 27,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 60,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 95,
+        "statement": "for normal, bound in planes:"
+      },
+      {
+        "line": 114,
+        "statement": "for i in range(count):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_075",
+    "submitted_code": true,
+    "sha256": "99d668eb5eb2a725baf0ebb2f6b7254f75b686f8fd0efdb7465fa94375d0fe9b",
+    "lines": 286,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 187,
+        "statement": "for target in targets:"
+      },
+      {
+        "line": 211,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 220,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 237,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 252,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 272,
+        "statement": "for j, faces in enumerate(parts):"
+      },
+      {
+        "line": 51,
+        "statement": "for t, coefficient in terms:"
+      },
+      {
+        "line": 74,
+        "statement": "for j, angle in enumerate(angles):"
+      },
+      {
+        "line": 109,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 113,
+        "statement": "for n in directions:"
+      },
+      {
+        "line": 246,
+        "statement": "for station in stations:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 119,
+        "text": "        coefficients = np.linalg.lstsq(A, height, rcond=None)[0]"
+      },
+      {
+        "line": 158,
+        "text": "    cx, cy, constant = np.linalg.lstsq(A, rhs, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_076",
+    "submitted_code": true,
+    "sha256": "257c771a3489ad24c8c305d8774b864307309a5588d065a7d65240f892760e41",
+    "lines": 238,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 146,
+        "statement": "for i, z in enumerate(knots):"
+      },
+      {
+        "line": 168,
+        "statement": "for j, z in enumerate(interior_knots):"
+      },
+      {
+        "line": 192,
+        "statement": "for j, normal in enumerate(section_normals):"
+      },
+      {
+        "line": 206,
+        "statement": "for component, Q in ((1, left_panel), (2, right_panel)):"
+      },
+      {
+        "line": 214,
+        "statement": "for n, h in polygon_supports(fin_points[:, [1, 2]], 12):"
+      },
+      {
+        "line": 221,
+        "statement": "for n, h in polygon_supports(pocket_points[:, :2], 19):"
+      },
+      {
+        "line": 62,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 75,
+        "statement": "for n, h in polygon_supports(Q[:, [0, 2]], 16):"
+      },
+      {
+        "line": 104,
+        "statement": "for _, (_, total_normal) in ordered:"
+      },
+      {
+        "line": 111,
+        "statement": "for normal in roof_directions:"
+      },
+      {
+        "line": 133,
+        "statement": "for k in range(len(z)):"
+      },
+      {
+        "line": 150,
+        "statement": "for j in range(32):"
+      },
+      {
+        "line": 207,
+        "statement": "for normal, support in panel_supports(Q):"
+      },
+      {
+        "line": 92,
+        "statement": "for normal, area in zip(hull.equations[:, :3], areas):"
+      },
+      {
+        "line": 134,
+        "statement": "while len(chain) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_077",
+    "submitted_code": true,
+    "sha256": "1b88876467aa2878a6b2971c4abc193a10ccdbf09fb538c25189677faded44d3",
+    "lines": 207,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 164,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 171,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 179,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 187,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 35,
+        "statement": "for i in range(len(st)):"
+      },
+      {
+        "line": 99,
+        "statement": "for knot in knots[1:-1]:"
+      },
+      {
+        "line": 108,
+        "statement": "for j in range(directions):"
+      },
+      {
+        "line": 130,
+        "statement": "for sign, offset in ((-1.0, lower), (1.0, -upper)):"
+      },
+      {
+        "line": 36,
+        "statement": "while len(hull) >= 2:"
+      },
+      {
+        "line": 49,
+        "statement": "for j, knot in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_078",
+    "submitted_code": true,
+    "sha256": "255fa5dbb842017a66af9cdd85ffb7f9834a92e081d54bbd2f633b7d6b1cfcc1",
+    "lines": 197,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 14,
+        "statement": "for i in range(3):"
+      },
+      {
+        "line": 24,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 101,
+        "statement": "for k, position in enumerate(knots):"
+      },
+      {
+        "line": 115,
+        "statement": "for normal, profile in zip(cross_normals, supports):"
+      },
+      {
+        "line": 125,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 149,
+        "statement": "for n, h in zip(normals2, offsets2):"
+      },
+      {
+        "line": 154,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 172,
+        "statement": "for j, position in enumerate(hinge_knots):"
+      },
+      {
+        "line": 181,
+        "statement": "for component, constraints in enumerate(parts):"
+      },
+      {
+        "line": 194,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 15,
+        "statement": "for j in range(i + 1, 3):"
+      },
+      {
+        "line": 25,
+        "statement": "for sy in (-1.0, 1.0):"
+      },
+      {
+        "line": 55,
+        "statement": "for v in accumulated:"
+      },
+      {
+        "line": 79,
+        "statement": "for i in range(len(a)):"
+      },
+      {
+        "line": 110,
+        "statement": "for j in range(20):"
+      },
+      {
+        "line": 182,
+        "statement": "for a, b, hinge_coefficients in constraints:"
+      },
+      {
+        "line": 16,
+        "statement": "for si in (-1.0, 1.0):"
+      },
+      {
+        "line": 26,
+        "statement": "for sz in (-1.0, 1.0):"
+      },
+      {
+        "line": 80,
+        "statement": "while len(stack) >= 2:"
+      },
+      {
+        "line": 17,
+        "statement": "for sj in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_079",
+    "submitted_code": true,
+    "sha256": "39ae2dd553a297eb4ec575b97db996fefa4193c94c0e887a2a9ad3ecc02e0d21",
+    "lines": 355,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 221,
+        "statement": "for lo, hi in ((0.205, 0.245), (0.350, 0.385)):"
+      },
+      {
+        "line": 253,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 268,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 292,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 319,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 324,
+        "statement": "for group, mask in enumerate(gear_masks):"
+      },
+      {
+        "line": 347,
+        "statement": "for j in range(counts[1]):"
+      },
+      {
+        "line": 36,
+        "statement": "for k, a in terms.items():"
+      },
+      {
+        "line": 45,
+        "statement": "for a in axes:"
+      },
+      {
+        "line": 55,
+        "statement": "for a in axes:"
+      },
+      {
+        "line": 71,
+        "statement": "for k in range(1, len(z) - 1):"
+      },
+      {
+        "line": 78,
+        "statement": "for lo, hi in zip(edges[:-1], edges[1:]):"
+      },
+      {
+        "line": 97,
+        "statement": "for n in normals:"
+      },
+      {
+        "line": 112,
+        "statement": "for a in axes:"
+      },
+      {
+        "line": 137,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 152,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 171,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 242,
+        "statement": "for t, a in zip(knots, increments):"
+      },
+      {
+        "line": 121,
+        "statement": "for j in np.argsort(-lengths, kind='mergesort'):"
+      },
+      {
+        "line": 158,
+        "statement": "for j in np.argsort(-areas, kind='mergesort'):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_080",
+    "submitted_code": true,
+    "sha256": "c993f384f362b360396630745b0cfd363c73712095f8426e2b6e44984eb3415b",
+    "lines": 310,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 143,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 214,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 228,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 290,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 99,
+        "statement": "for i, t in enumerate(ts):"
+      },
+      {
+        "line": 118,
+        "statement": "for j, n in enumerate(normals):"
+      },
+      {
+        "line": 158,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 163,
+        "statement": "for j in order:"
+      },
+      {
+        "line": 179,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 193,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 263,
+        "statement": "for axis in (1, 2):"
+      },
+      {
+        "line": 283,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 66,
+        "statement": "for j, v in extras:"
+      },
+      {
+        "line": 197,
+        "statement": "for j in order:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_081",
+    "submitted_code": true,
+    "sha256": "006a62ab62916faa384b0ae8fa5bf3faeb6ede49a83655102a4216a17daba4af",
+    "lines": 203,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 175,
+        "statement": "for side in (1.0, -1.0):"
+      },
+      {
+        "line": 181,
+        "statement": "for side in (1.0, -1.0):"
+      },
+      {
+        "line": 195,
+        "statement": "for mask in (inner_pods, outer_pods):"
+      },
+      {
+        "line": 200,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 40,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 50,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 79,
+        "statement": "for key, record in ordered:"
+      },
+      {
+        "line": 92,
+        "statement": "for direction in directions[:budget]:"
+      },
+      {
+        "line": 129,
+        "statement": "for axis in (0, 1):"
+      },
+      {
+        "line": 196,
+        "statement": "for side in (1.0, -1.0):"
+      },
+      {
+        "line": 66,
+        "statement": "for n, area in zip(hull.equations[:, :3], areas):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_082",
+    "submitted_code": true,
+    "sha256": "94ac6df7a7093882081fdb0eeff3bd5c17d5b60cf0856ca1340f937d5cac3e22",
+    "lines": 237,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 138,
+        "statement": "for j in range(12):"
+      },
+      {
+        "line": 141,
+        "statement": "for axial in (-nose_slope, tail_slope):"
+      },
+      {
+        "line": 151,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 162,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 184,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 220,
+        "statement": "for j in range(components):"
+      },
+      {
+        "line": 93,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 142,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 186,
+        "statement": "for a, b, ceiling, za, zb, barrel in regions:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_083",
+    "submitted_code": true,
+    "sha256": "f7274b6c33192236cb55346fec92c9bcc4c4bec60a1e9af9da379627b173d0ca",
+    "lines": 253,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 174,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 180,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 198,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 211,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 224,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 240,
+        "statement": "for k in range(part):"
+      },
+      {
+        "line": 25,
+        "statement": "for normal, support in planes:"
+      },
+      {
+        "line": 79,
+        "statement": "for direction in directions:"
+      },
+      {
+        "line": 121,
+        "statement": "for k in range(7):"
+      },
+      {
+        "line": 148,
+        "statement": "for k in range(count):"
+      },
+      {
+        "line": 69,
+        "statement": "for k in order:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 88,
+        "text": "        coef = np.linalg.lstsq(A, q[:, thin_axis], rcond=None)[0]"
+      },
+      {
+        "line": 130,
+        "text": "            low_coef = np.linalg.lstsq(A, np.asarray(lower), rcond=None)[0]"
+      },
+      {
+        "line": 131,
+        "text": "            high_coef = np.linalg.lstsq(A, np.asarray(upper), rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_084",
+    "submitted_code": true,
+    "sha256": "ee3b389639742421c46e26fbec25dcdd0c646225fb7687f0337881cc9c8dd3aa",
+    "lines": 238,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 40,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 67,
+        "statement": "for t in knots[1:-1]:"
+      },
+      {
+        "line": 107,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 186,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 194,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 199,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 225,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 235,
+        "statement": "for layer in range(4):"
+      },
+      {
+        "line": 85,
+        "statement": "for i in range(sides):"
+      },
+      {
+        "line": 142,
+        "statement": "for diagonal in ((1.0, 1.0), (1.0, -1.0),"
+      },
+      {
+        "line": 148,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 157,
+        "statement": "for upper in (True, False):"
+      },
+      {
+        "line": 190,
+        "statement": "for lo, hi in ((0.034, 0.174), (0.146, 0.286), (0.258, 0.397)):"
+      },
+      {
+        "line": 176,
+        "statement": "for n, offset in planes:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 161,
+        "text": "            beta = np.linalg.lstsq(design[keep], depth[keep], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_085",
+    "submitted_code": true,
+    "sha256": "7829406fba834562c5beff11bba8db59ce8ddf55a539c7389d39d656fe87cfd9",
+    "lines": 262,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 24,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 59,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 81,
+        "statement": "for t in knots[1:-1]:"
+      },
+      {
+        "line": 90,
+        "statement": "for d, normal in enumerate(directions):"
+      },
+      {
+        "line": 101,
+        "statement": "for sign, bound in [(-1.0, zmin), (1.0, zmax)]:"
+      },
+      {
+        "line": 194,
+        "statement": "for sign in [-1.0, 1.0]:"
+      },
+      {
+        "line": 245,
+        "statement": "for sign in [-1.0, 1.0]:"
+      },
+      {
+        "line": 115,
+        "statement": "for normal, bound in zip(normals, bounds):"
+      },
+      {
+        "line": 156,
+        "statement": "for n in planar_normals:"
+      },
+      {
+        "line": 170,
+        "statement": "for mask in [fraction <= 0.35, fraction >= 0.65]:"
+      },
+      {
+        "line": 178,
+        "statement": "for side in [0, 1]:"
+      },
+      {
+        "line": 147,
+        "statement": "for j in order[:outline_budget - 4]:"
+      },
+      {
+        "line": 150,
+        "statement": "for angle in np.linspace(0.0, 2.0 * np.pi, outline_budget - 4,"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 163,
+        "text": "        plane = np.linalg.lstsq(design, h, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_086",
+    "submitted_code": true,
+    "sha256": "32a948bc194fb5f7de8d2f5aa5068aff82a1879b85ab8c9a0803e2cb15921b65",
+    "lines": 273,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 207,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 252,
+        "statement": "for component, constraints in enumerate(parts):"
+      },
+      {
+        "line": 19,
+        "statement": "for n, h in planes:"
+      },
+      {
+        "line": 34,
+        "statement": "for j in range(q.shape[1]):"
+      },
+      {
+        "line": 53,
+        "statement": "for j in range(m):"
+      },
+      {
+        "line": 82,
+        "statement": "for j in indices:"
+      },
+      {
+        "line": 88,
+        "statement": "for n, h in unique_planes(planes):"
+      },
+      {
+        "line": 96,
+        "statement": "for n2, h in polygon_planes(q2, polygon_budget):"
+      },
+      {
+        "line": 132,
+        "statement": "for a in (direction, perpendicular):"
+      },
+      {
+        "line": 223,
+        "statement": "for mask in (rod_x <= split, rod_x > split):"
+      },
+      {
+        "line": 255,
+        "statement": "for w, b in constraints:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_087",
+    "submitted_code": true,
+    "sha256": "0ec86120b84fd6c6b50833a2706a0e90bd2a34d0c958dd0a04dd685705c628d8",
+    "lines": 294,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 223,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 237,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 255,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 279,
+        "statement": "for j in range(components):"
+      },
+      {
+        "line": 49,
+        "statement": "for n, d in zip(normals, bounds):"
+      },
+      {
+        "line": 74,
+        "statement": "for z in stations:"
+      },
+      {
+        "line": 89,
+        "statement": "for axis in range(2):"
+      },
+      {
+        "line": 106,
+        "statement": "for z, change in zip(stations, changes):"
+      },
+      {
+        "line": 138,
+        "statement": "for n in footprint_normals:"
+      },
+      {
+        "line": 169,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 171,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 271,
+        "statement": "for angle in np.arange(8) * (np.pi / 4.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 145,
+        "text": "        aa, bb, cc = np.linalg.lstsq(design, t, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_088",
+    "submitted_code": true,
+    "sha256": "6b170b0a397cd38d1559979af8af351b1bb540cfbd946e7981ffe9e02746b9bc",
+    "lines": 286,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 233,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 240,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 251,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 266,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 43,
+        "statement": "for v, c in planes:"
+      },
+      {
+        "line": 59,
+        "statement": "for k, original_t in enumerate(knots):"
+      },
+      {
+        "line": 99,
+        "statement": "for t in knots[1:-1]:"
+      },
+      {
+        "line": 108,
+        "statement": "for j in range(nd):"
+      },
+      {
+        "line": 160,
+        "statement": "for n2 in polygon_normals(A, budget):"
+      },
+      {
+        "line": 134,
+        "statement": "for i in order:"
+      },
+      {
+        "line": 141,
+        "statement": "for n in distinct:"
+      },
+      {
+        "line": 185,
+        "statement": "for i in np.argsort(-areas, kind='mergesort'):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_089",
+    "submitted_code": true,
+    "sha256": "08abef515f593a3a773969798cc9ab04b9b3d962b30f2b53dba6ffd2a99f588c",
+    "lines": 250,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 99,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 106,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 132,
+        "statement": "for z in knots:"
+      },
+      {
+        "line": 140,
+        "statement": "for section in range(6):"
+      },
+      {
+        "line": 161,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 187,
+        "statement": "for side, inner_face, wheel_center in wheels:"
+      },
+      {
+        "line": 235,
+        "statement": "for component_index, constraints in enumerate(components):"
+      },
+      {
+        "line": 40,
+        "statement": "for axis, c in zip(axes, center):"
+      },
+      {
+        "line": 90,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 152,
+        "statement": "for d, h, slope in zip(directions, lower_support, slopes):"
+      },
+      {
+        "line": 201,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 206,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 237,
+        "statement": "for feature, constant in constraints:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 54,
+        "text": "        result = np.linalg.lstsq(a, np.sum(u * u, axis=1), rcond=None)[0]"
+      },
+      {
+        "line": 63,
+        "text": "        coefficients = np.linalg.lstsq(a, q[:, dependent_axis], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_090",
+    "submitted_code": true,
+    "sha256": "024d3b2bda38a9417fef7b95f83fdee96bd1fbb7bf767b69874d6b007e9a04bb",
+    "lines": 174,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 20,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 124,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 131,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 140,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 157,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 55,
+        "statement": "for k, tk in enumerate(knots):"
+      },
+      {
+        "line": 79,
+        "statement": "for channel, knot in zip(hinge_ids, knots[1:-1]):"
+      },
+      {
+        "line": 87,
+        "statement": "for j, normal in enumerate(normals):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_091",
+    "submitted_code": true,
+    "sha256": "e5ae6a3e65511e01375cf0a2438d4a6a85cdadd842a7a0789a2c5c5e2b7bf776",
+    "lines": 275,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 175,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 188,
+        "statement": "for q in pods:"
+      },
+      {
+        "line": 198,
+        "statement": "for q, knots, count in profiles:"
+      },
+      {
+        "line": 218,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 232,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 259,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 272,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 78,
+        "statement": "for n in normals:"
+      },
+      {
+        "line": 125,
+        "statement": "for n in normals:"
+      },
+      {
+        "line": 139,
+        "statement": "for i in range(len(zz)):"
+      },
+      {
+        "line": 200,
+        "statement": "for k in range(count):"
+      },
+      {
+        "line": 140,
+        "statement": "while len(stack) >= 2:"
+      },
+      {
+        "line": 208,
+        "statement": "for t, delta in zip(knots[1:-1], np.diff(slopes)):"
+      },
+      {
+        "line": 69,
+        "statement": "for i in order:"
+      },
+      {
+        "line": 105,
+        "statement": "for g in range(3):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_092",
+    "submitted_code": true,
+    "sha256": "478b5770676e9cf5ac58a38241412c2cae5b2856113db82d6603145dbb8d3848",
+    "lines": 155,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 36,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 44,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 109,
+        "statement": "for component, (q, axis, ndir, nstation) in enumerate(parts):"
+      },
+      {
+        "line": 151,
+        "statement": "for i in range(4):"
+      },
+      {
+        "line": 72,
+        "statement": "for t in stations:"
+      },
+      {
+        "line": 122,
+        "statement": "for k in range(ndir):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_093",
+    "submitted_code": true,
+    "sha256": "0bf6101719dd52e0b98593ff6e9d366a6673c4ff083912d373760063eafba6fd",
+    "lines": 208,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 125,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 135,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 150,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 157,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 180,
+        "statement": "for q, directions, transform, epsilon in parts:"
+      },
+      {
+        "line": 23,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 102,
+        "statement": "for j in range(len(directions)):"
+      },
+      {
+        "line": 187,
+        "statement": "for normal, support in planes:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 60,
+        "text": "        a, b, c = np.linalg.lstsq(design, outer[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_094",
+    "submitted_code": true,
+    "sha256": "6578c25cbebade88dab2eaec167b89c206420da364692b4950b663d36aa225d8",
+    "lines": 249,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 57,
+        "statement": "for j in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 86,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 90,
+        "statement": "for j, knot in enumerate(internal):"
+      },
+      {
+        "line": 113,
+        "statement": "for axis in range(2):"
+      },
+      {
+        "line": 163,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 180,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 211,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 229,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 118,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 151,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 172,
+        "statement": "for k in (-0.06, 0.0, 0.06):"
+      },
+      {
+        "line": 174,
+        "statement": "for k in (-0.12, 0.0, 0.12):"
+      },
+      {
+        "line": 187,
+        "statement": "for vertical in (-1.0, 1.0):"
+      },
+      {
+        "line": 218,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 119,
+        "statement": "for k in range(22):"
+      },
+      {
+        "line": 146,
+        "statement": "for index, value in overrides.items():"
+      },
+      {
+        "line": 188,
+        "statement": "for k in (-0.08, 0.08):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 26,
+        "text": "    circ = np.linalg.lstsq(a, rhs, rcond=None)[0]"
+      },
+      {
+        "line": 77,
+        "text": "            sol = np.linalg.lstsq(mat, val, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_095",
+    "submitted_code": true,
+    "sha256": "63d2e9be036f8f48f2d7e69da3750bfdce9866fd773074c6829abed9a10f27ea",
+    "lines": 244,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 127,
+        "statement": "for k in range(12):"
+      },
+      {
+        "line": 130,
+        "statement": "for slope, phase in ((-0.12, 0.0), (-0.30, np.pi / 6.0), (-0.75, 0.0)):"
+      },
+      {
+        "line": 134,
+        "statement": "for slope in (0.12, 0.32):"
+      },
+      {
+        "line": 143,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 153,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 168,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 198,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 221,
+        "statement": "for j, faces in enumerate(pieces):"
+      },
+      {
+        "line": 75,
+        "statement": "for mask in halves:"
+      },
+      {
+        "line": 100,
+        "statement": "for n2 in footprint_normals(uv):"
+      },
+      {
+        "line": 131,
+        "statement": "for k in range(6):"
+      },
+      {
+        "line": 135,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 178,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 192,
+        "statement": "for k in range(3):"
+      },
+      {
+        "line": 222,
+        "statement": "for n, bound in faces:"
+      },
+      {
+        "line": 37,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 40,
+        "statement": "for k in range(2):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 61,
+        "text": "        c = np.linalg.lstsq(design, tf, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_096",
+    "submitted_code": true,
+    "sha256": "a7511ac8cc91a53a294e41a0f6a033c02155887636bca45c0e86123857a08a21",
+    "lines": 222,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 56,
+        "statement": "for j in range(1, 8):"
+      },
+      {
+        "line": 70,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 85,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 97,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 157,
+        "statement": "for n, d in polygon_planes(fin_profile, 8):"
+      },
+      {
+        "line": 165,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 174,
+        "statement": "for original, attachment_y in gear_sets:"
+      },
+      {
+        "line": 203,
+        "statement": "for j, planes in enumerate(parts):"
+      },
+      {
+        "line": 11,
+        "statement": "for n, d in planes:"
+      },
+      {
+        "line": 31,
+        "statement": "for k in range(count):"
+      },
+      {
+        "line": 89,
+        "statement": "for k in range(8):"
+      },
+      {
+        "line": 111,
+        "statement": "for n, d in polygon_planes(footprint, 6):"
+      },
+      {
+        "line": 120,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 185,
+        "statement": "for n, d in polygon_planes(G[:, [1, 2]], 4):"
+      },
+      {
+        "line": 204,
+        "statement": "for n, d in planes:"
+      },
+      {
+        "line": 137,
+        "statement": "for group in (False, True):"
+      },
+      {
+        "line": 123,
+        "statement": "for unused in range(2):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_097",
+    "submitted_code": true,
+    "sha256": "94b8a1a019415b457ec5b71ca8234b8a6483281ecd509b284ab7a6b1dc0173dd",
+    "lines": 169,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 54,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 68,
+        "statement": "for ix in range(nx):"
+      },
+      {
+        "line": 118,
+        "statement": "for side in (-1, 1):"
+      },
+      {
+        "line": 69,
+        "statement": "for iz in range(nz):"
+      },
+      {
+        "line": 146,
+        "statement": "for other, extent in ((v, sv), (w, sw)):"
+      },
+      {
+        "line": 152,
+        "statement": "for direction in directions:"
+      },
+      {
+        "line": 147,
+        "statement": "for sign_u in (-1.0, 1.0):"
+      },
+      {
+        "line": 148,
+        "statement": "for sign_other in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_098",
+    "submitted_code": true,
+    "sha256": "a8a42b0d353e9384c2f4c9a904459bfd0975a2d248cfe0852ce873ade3ed446a",
+    "lines": 239,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 124,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 129,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 134,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 139,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 194,
+        "statement": "for part, planes in enumerate(blocks):"
+      },
+      {
+        "line": 212,
+        "statement": "for knot in knots[1:-1]:"
+      },
+      {
+        "line": 224,
+        "statement": "for part in range(len(blocks)):"
+      },
+      {
+        "line": 14,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 50,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 79,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 97,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 196,
+        "statement": "for normal, offset in planes:"
+      },
+      {
+        "line": 164,
+        "statement": "for i in range(len(vertices)):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_099",
+    "submitted_code": true,
+    "sha256": "a1cc6a1cda09ed13741175eca83f35bcadcb2d8dc271f9f4080e32e4ddc894b2",
+    "lines": 238,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 177,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 187,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 202,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 221,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 228,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 234,
+        "statement": "for i, (weight, bias) in enumerate(((W0, B0), (W1, B1),"
+      },
+      {
+        "line": 35,
+        "statement": "for w, b in constraints:"
+      },
+      {
+        "line": 54,
+        "statement": "for ij, eq in zip(h.simplices, h.equations):"
+      },
+      {
+        "line": 87,
+        "statement": "for eq, _, _ in oblique[:outline_extra]:"
+      },
+      {
+        "line": 112,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 117,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 139,
+        "statement": "for _, (area, vector) in ordered[:extra]:"
+      },
+      {
+        "line": 179,
+        "statement": "for slope in (-0.70, -0.28, 0.12, 0.38):"
+      },
+      {
+        "line": 96,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 124,
+        "statement": "for tri, eq in zip(h.simplices, h.equations):"
+      },
+      {
+        "line": 103,
+        "statement": "for eq, _, _ in side_edges[:2]:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 70,
+        "text": "        a, b, c = np.linalg.lstsq(design, A[:, 2], rcond=None)[0]"
+      },
+      {
+        "line": 153,
+        "text": "    cx, cy, constant = np.linalg.lstsq("
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_100",
+    "submitted_code": true,
+    "sha256": "855c8e1e0803242f239ae2e6de01f6e66fd7b7364c88302b381da3fd209e5fbd",
+    "lines": 247,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 192,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 205,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 212,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 222,
+        "statement": "for engine in nacelles:"
+      },
+      {
+        "line": 237,
+        "statement": "for g, rows in enumerate(groups):"
+      },
+      {
+        "line": 244,
+        "statement": "for j in range(4):"
+      },
+      {
+        "line": 41,
+        "statement": "for j in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 74,
+        "statement": "for k in range(len(ts)):"
+      },
+      {
+        "line": 96,
+        "statement": "for p in q:"
+      },
+      {
+        "line": 101,
+        "statement": "for p in q[::-1]:"
+      },
+      {
+        "line": 109,
+        "statement": "for j in range(sides):"
+      },
+      {
+        "line": 146,
+        "statement": "for j in ranked[:edge_budget]:"
+      },
+      {
+        "line": 75,
+        "statement": "while len(chain) >= 2:"
+      },
+      {
+        "line": 97,
+        "statement": "while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0.0:"
+      },
+      {
+        "line": 102,
+        "statement": "while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0.0:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  }
+]

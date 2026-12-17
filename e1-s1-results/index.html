@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验 1 · 设置 1 · 完整结果</title><meta name="description" content="HyperDiffusion 点云到 MLP 参数：100 个物体的结论、指标及二维和三维对照。"><link rel="stylesheet" href="results.css?v=clean-20261207"></head>
+<body><header class="compact-header"><div class="wrap"><a href="../index.html#direction-5">返回实验设置</a><h1>实验 1 · 设置 1：HyperDiffusion</h1></div></header>
+<main class="wrap">
+<section id="comparison" aria-labelledby="comparison-title"><h2 id="comparison-title" class="sr-only">可视化对比</h2><div class="controls"><div class="case-navigation"><label for="object-select">物体</label><button id="previous" type="button">上一个</button><select id="object-select" aria-label="选择物体" disabled></select><button id="next" type="button">下一个</button></div><span id="case-position" class="note"></span></div><div class="view-tabs" role="group" aria-label="对比方式"><button type="button" data-mode="2d" aria-pressed="true">2D 固定投影</button><button type="button" data-mode="3d" aria-pressed="false">3D 自由旋转</button></div><div class="case-title"><h3 id="case-title">正在加载案例…</h3><span id="case-badge" class="badge"></span></div><p id="case-notice" class="case-warning" hidden></p><p id="case-error" class="case-error" hidden></p>
+<div class="toolbar" aria-label="共同视角控制"><button type="button" data-view="oblique">斜视</button><button type="button" data-view="front">正视</button><button type="button" data-view="top">俯视</button><button type="button" data-view="side">侧视</button><button id="zoom-out" type="button">缩小</button><button id="zoom-in" type="button">放大</button><button id="reset-camera" type="button">重置</button><label><input id="overlay-input" type="checkbox">叠加输入点云</label></div>
+<p id="load-status" class="loading" role="status" aria-live="polite">正在加载对照数据…</p><button id="retry-3d" type="button" hidden>重新加载</button>
+<h3 class="row-title">第一行 · 点云</h3>
+<div class="panels point-panels">
+<article class="panel input"><div class="panel-head"><h3>输入点云</h3><p>2,048 个 XYZ 点</p></div><div class="canvas-box"><canvas data-kind="input" tabindex="0" aria-label="输入点云，与所有窗口同步视角"></canvas></div></article>
+<article class="panel reference"><div class="panel-head"><h3>拟合 MLP</h3><p>数据集已训练模型的表面点云</p></div><div class="canvas-box"><canvas data-kind="reference" tabindex="0" aria-label="拟合 MLP 表面点云，与所有窗口同步视角"></canvas></div></article>
+<article class="panel astra"><div class="panel-head"><h3>Astra 程序生成的 MLP</h3><p>程序生成模型的表面点云</p></div><div class="canvas-box"><canvas data-kind="astra" tabindex="0" aria-label="Astra 表面点云，与所有窗口同步视角"></canvas></div></article>
+</div>
+<h3 class="row-title">第二行 · 实体表面</h3>
+<div class="panels mesh-panels">
+<aside class="mesh-explainer"><strong>输入只有点云</strong><p>右侧显示两个 MLP 生成的表面。</p></aside>
+<article class="panel reference"><div class="panel-head"><h3>拟合 MLP</h3><p>实体网格 · 光照与阴影</p></div><div class="canvas-box"><canvas data-mesh="reference" tabindex="0" aria-label="拟合 MLP 实体网格，可同步旋转和缩放"></canvas><p id="mesh-reference-notice" class="canvas-notice">正在加载实体网格…</p></div></article>
+<article class="panel astra"><div class="panel-head"><h3>Astra 程序生成的 MLP</h3><p>实体网格 · 光照与阴影</p></div><div class="canvas-box"><canvas data-mesh="astra" tabindex="0" aria-label="Astra 实体网格，可同步旋转和缩放"></canvas><p id="mesh-astra-notice" class="canvas-notice">正在加载实体网格…</p></div></article>
+</div>
+<p id="view-help" class="note">3D 模式下拖动旋转，滚轮或双指缩放；所有窗口同步。</p>
+
+</section>
+<details id="all-results"><summary>全部 100 个物体的数据</summary>
+<div class="table-filter"><label for="status-filter">筛选</label><select id="status-filter"><option value="all">全部物体</option><option value="failed">未得到模型</option><option value="boundary">可能显示不全</option></select><span id="table-count" class="note"></span></div>
+<div class="table-wrap all-table"><table><thead><tr class="group-head"><th rowspan="2" scope="col">物体</th><th colspan="4" scope="colgroup">与输入点云比较</th><th colspan="5" scope="colgroup">与拟合 MLP 比较</th><th rowspan="2" scope="col">状态</th></tr><tr class="metric-head"><th scope="col">Astra<br>距离 ↓</th><th scope="col">Astra<br>F-score ↑</th><th scope="col">拟合 MLP<br>距离 ↓</th><th scope="col">拟合 MLP<br>F-score ↑</th><th scope="col">Astra<br>距离 ↓</th><th scope="col">Astra<br>F-score ↑</th><th scope="col">Astra<br>IoU ↑</th><th scope="col">凸包<br>F-score ↑</th><th scope="col">凸包<br>IoU ↑</th></tr></thead><tbody id="all-metrics"></tbody></table></div>
+<p class="note">Astra 指程序生成的 MLP；拟合 MLP 指数据集中通过训练拟合物体的模型。距离为 Chamfer L1，越小越好；F-score 与 IoU 越大越好。“—”表示无法计算。</p>
+</details>
+<details class="overview"><summary>查看全部物体的二维总览</summary><p class="note">灰色为输入点云，橙色为 Astra 输出；使用固定 XZ 投影。没有生成模型的物体也保留在图中。</p><a href="all_100.png" target="_blank" rel="noreferrer"><img loading="lazy" src="all_100.png" alt="全部 100 个物体的 XZ 投影对比" width="2400" height="2400"></a></details>
+<details id="execution-details"><summary>本次实验如何执行</summary><div class="detail-body">
+<p>gpt-6-astra / xhigh；100 个物体，每个输入 2,048 个 XYZ 点。坐标除以 2，不再居中、缩放或旋转。</p>
+<p>Astra 每个物体提交一次 Python 程序，由程序计算 MLP 参数；未迭代训练 MLP，也未向 Astra 提供拟合 MLP 的权重或评价反馈。网络为 27 → 128 → 128 → 128 → 1，共 36,737 个参数。</p>
+<p>汇总指标仅统计 99 个有效模型。表面距离和 F-score 直接比较输入点云；拟合 MLP 仅作辅助对照。体积网格 64³，表面网格 128³，表面采样 8,192 点，F-score 容差 0.01。展示点云采样 4,096 点，实体网格保持原样。</p>
+<h3>当前物体的构造说明（原文）</h3><p id="construction" class="original-text"></p><p id="prediction" class="original-text"></p>
+<p><a id="full-image" href="obj_001.png" target="_blank" rel="noreferrer">当前物体的原始三视图</a></p>
+</div></details>
+</main><footer class="wrap"><p class="note">方向 5 · 实验 1 · 设置 1 · 2026-12-06</p></footer><script src="viewer.js?v=fscore99-20261207" defer></script></body></html>

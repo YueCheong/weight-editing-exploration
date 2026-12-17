@@ -1,0 +1,756 @@
+{
+  "experiment": 7,
+  "setting": 4,
+  "is_final": true,
+  "updated_at": "2026-12-10T15:07:23.257365+00:00",
+  "model": "gpt-6-astra",
+  "budgets": {
+    "262": {
+      "planned": 10,
+      "completed": 9,
+      "failed": 1,
+      "pending": 0,
+      "mean": {
+        "psnr": 10.042252814202454,
+        "ssim": 0.30438902060430134,
+        "mse": 0.12331969926741354
+      },
+      "paired_count": 7,
+      "paired_mean": {
+        "psnr": 10.273500307806856,
+        "ssim": 0.31209441616374534,
+        "mse": 0.11689766904560983
+      },
+      "paired_baseline_mean": {
+        "psnr": 11.234897445397594,
+        "ssim": 0.3750017359852791,
+        "mse": 0.08634109666348255
+      },
+      "paired_delta": {
+        "psnr": -0.9613971375907386,
+        "ssim": -0.06290731982153375,
+        "mse": 0.03055657238212728
+      }
+    },
+    "528": {
+      "planned": 10,
+      "completed": 5,
+      "failed": 5,
+      "pending": 0,
+      "mean": {
+        "psnr": 10.897107944380926,
+        "ssim": 0.3683039482682943,
+        "mse": 0.09708369963443589
+      },
+      "paired_count": 4,
+      "paired_mean": {
+        "psnr": 10.750737926930427,
+        "ssim": 0.36164907133206725,
+        "mse": 0.10309555366340371
+      },
+      "paired_baseline_mean": {
+        "psnr": 12.188364993505845,
+        "ssim": 0.36984704062342644,
+        "mse": 0.0722466529476434
+      },
+      "paired_delta": {
+        "psnr": -1.437627066575418,
+        "ssim": -0.008197969291359186,
+        "mse": 0.03084890071576031
+      }
+    }
+  },
+  "scenes": [
+    {
+      "scene_index": 1,
+      "scene": "scene0610_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_001",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 7.521821743854762,
+            "ssim": 0.17936268635094166,
+            "mse": 0.20233475885120603
+          },
+          "baseline_paired": false
+        },
+        "528": {
+          "case_id": "b528_scene_001",
+          "state": "capacity_unavailable",
+          "status": "未实现目标面片预算",
+          "budget": 528,
+          "actual_patches": null,
+          "mean": null,
+          "baseline_paired": false,
+          "failure_note": "该提交报告的可支持面片上限为494，未达到528的目标。"
+        }
+      },
+      "baseline_mean": null,
+      "baseline_state": "model_failed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_001_truth_000.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_001_000.jpg",
+          "528": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_001_truth_133.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_001_133.jpg",
+          "528": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_001_truth_266.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_001_266.jpg",
+          "528": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_001_truth_399.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_001_399.jpg",
+          "528": null
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene": "scene0629_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_002",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 10.964968004930476,
+            "ssim": 0.3327912166714668,
+            "mse": 0.11498975677596696
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_002",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 528,
+          "actual_patches": 528,
+          "mean": {
+            "psnr": 10.78418764641198,
+            "ssim": 0.31901467591524124,
+            "mse": 0.1129093796025615
+          },
+          "baseline_paired": true
+        }
+      },
+      "baseline_mean": {
+        "psnr": 12.091533124244227,
+        "ssim": 0.25065693631768227,
+        "mse": 0.07148704379403276
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_002_truth_000.jpg",
+          "baseline": "images/scene_002_baseline_000.jpg",
+          "262": "images/b262_scene_002_000.jpg",
+          "528": "images/b528_scene_002_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_002_truth_133.jpg",
+          "baseline": "images/scene_002_baseline_133.jpg",
+          "262": "images/b262_scene_002_133.jpg",
+          "528": "images/b528_scene_002_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_002_truth_266.jpg",
+          "baseline": "images/scene_002_baseline_266.jpg",
+          "262": "images/b262_scene_002_266.jpg",
+          "528": "images/b528_scene_002_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_002_truth_399.jpg",
+          "baseline": "images/scene_002_baseline_399.jpg",
+          "262": "images/b262_scene_002_399.jpg",
+          "528": "images/b528_scene_002_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 3,
+      "scene": "scene0575_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_003",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 9.77884383136306,
+            "ssim": 0.31642603501677513,
+            "mse": 0.10878623207088019
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_003",
+          "state": "capacity_unavailable",
+          "status": "未实现目标面片预算",
+          "budget": 528,
+          "actual_patches": null,
+          "mean": null,
+          "baseline_paired": false,
+          "failure_note": "该提交报告的可支持面片上限为354，未达到528的目标。"
+        }
+      },
+      "baseline_mean": {
+        "psnr": 10.606949956964145,
+        "ssim": 0.41956645995378494,
+        "mse": 0.08776303027910604
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_003_truth_000.jpg",
+          "baseline": "images/scene_003_baseline_000.jpg",
+          "262": "images/b262_scene_003_000.jpg",
+          "528": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_003_truth_133.jpg",
+          "baseline": "images/scene_003_baseline_133.jpg",
+          "262": "images/b262_scene_003_133.jpg",
+          "528": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_003_truth_266.jpg",
+          "baseline": "images/scene_003_baseline_266.jpg",
+          "262": "images/b262_scene_003_266.jpg",
+          "528": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_003_truth_399.jpg",
+          "baseline": "images/scene_003_baseline_399.jpg",
+          "262": "images/b262_scene_003_399.jpg",
+          "528": null
+        }
+      ]
+    },
+    {
+      "scene_index": 4,
+      "scene": "scene0220_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_004",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 10.455764652281633,
+            "ssim": 0.29793982207775116,
+            "mse": 0.12116163721035286
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_004",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 528,
+          "actual_patches": 528,
+          "mean": {
+            "psnr": 9.535424331380598,
+            "ssim": 0.2616021540015936,
+            "mse": 0.14296098285740289
+          },
+          "baseline_paired": true
+        }
+      },
+      "baseline_mean": {
+        "psnr": 11.201742255004493,
+        "ssim": 0.25722334906458855,
+        "mse": 0.07816155703416529
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_004_truth_000.jpg",
+          "baseline": "images/scene_004_baseline_000.jpg",
+          "262": "images/b262_scene_004_000.jpg",
+          "528": "images/b528_scene_004_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_004_truth_133.jpg",
+          "baseline": "images/scene_004_baseline_133.jpg",
+          "262": "images/b262_scene_004_133.jpg",
+          "528": "images/b528_scene_004_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_004_truth_266.jpg",
+          "baseline": "images/scene_004_baseline_266.jpg",
+          "262": "images/b262_scene_004_266.jpg",
+          "528": "images/b528_scene_004_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_004_truth_399.jpg",
+          "baseline": "images/scene_004_baseline_399.jpg",
+          "262": "images/b262_scene_004_399.jpg",
+          "528": "images/b528_scene_004_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 5,
+      "scene": "scene0151_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_005",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 12.4912721404639,
+            "ssim": 0.39431510865688324,
+            "mse": 0.057836799078718096
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_005",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 528,
+          "actual_patches": 528,
+          "mean": {
+            "psnr": 12.51098301134197,
+            "ssim": 0.38857509195804596,
+            "mse": 0.05855747558389894
+          },
+          "baseline_paired": true
+        }
+      },
+      "baseline_mean": {
+        "psnr": 11.044352927948363,
+        "ssim": 0.45523081719875336,
+        "mse": 0.1013287394399349
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_005_truth_000.jpg",
+          "baseline": "images/scene_005_baseline_000.jpg",
+          "262": "images/b262_scene_005_000.jpg",
+          "528": "images/b528_scene_005_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_005_truth_133.jpg",
+          "baseline": "images/scene_005_baseline_133.jpg",
+          "262": "images/b262_scene_005_133.jpg",
+          "528": "images/b528_scene_005_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_005_truth_266.jpg",
+          "baseline": "images/scene_005_baseline_266.jpg",
+          "262": "images/b262_scene_005_266.jpg",
+          "528": "images/b528_scene_005_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_005_truth_399.jpg",
+          "baseline": "images/scene_005_baseline_399.jpg",
+          "262": "images/b262_scene_005_399.jpg",
+          "528": "images/b528_scene_005_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 6,
+      "scene": "scene0092_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_006",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 10.865711577576842,
+            "ssim": 0.47946974635124207,
+            "mse": 0.09241836726762051
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_006",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 528,
+          "actual_patches": 528,
+          "mean": {
+            "psnr": 10.17235671858716,
+            "ssim": 0.4774043634533882,
+            "mse": 0.09795437660975148
+          },
+          "baseline_paired": true
+        }
+      },
+      "baseline_mean": {
+        "psnr": 14.4158316668263,
+        "ssim": 0.5162770599126816,
+        "mse": 0.038009271522440734
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_006_truth_000.jpg",
+          "baseline": "images/scene_006_baseline_000.jpg",
+          "262": "images/b262_scene_006_000.jpg",
+          "528": "images/b528_scene_006_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_006_truth_133.jpg",
+          "baseline": "images/scene_006_baseline_133.jpg",
+          "262": "images/b262_scene_006_133.jpg",
+          "528": "images/b528_scene_006_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_006_truth_266.jpg",
+          "baseline": "images/scene_006_baseline_266.jpg",
+          "262": "images/b262_scene_006_266.jpg",
+          "528": "images/b528_scene_006_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_006_truth_399.jpg",
+          "baseline": "images/scene_006_baseline_399.jpg",
+          "262": "images/b262_scene_006_399.jpg",
+          "528": "images/b528_scene_006_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 7,
+      "scene": "scene0550_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_007",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 11.014391461783973,
+            "ssim": 0.35827500373125076,
+            "mse": 0.0804198800876374
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_007",
+          "state": "capacity_unavailable",
+          "status": "未实现目标面片预算",
+          "budget": 528,
+          "actual_patches": null,
+          "mean": null,
+          "baseline_paired": false,
+          "failure_note": "该提交报告的可支持面片上限为326，未达到528的目标。"
+        }
+      },
+      "baseline_mean": {
+        "psnr": 10.199304516861158,
+        "ssim": 0.5248042643070221,
+        "mse": 0.0967700317863521
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_007_truth_000.jpg",
+          "baseline": "images/scene_007_baseline_000.jpg",
+          "262": "images/b262_scene_007_000.jpg",
+          "528": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_007_truth_133.jpg",
+          "baseline": "images/scene_007_baseline_133.jpg",
+          "262": "images/b262_scene_007_133.jpg",
+          "528": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_007_truth_266.jpg",
+          "baseline": "images/scene_007_baseline_266.jpg",
+          "262": "images/b262_scene_007_266.jpg",
+          "528": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_007_truth_399.jpg",
+          "baseline": "images/scene_007_baseline_399.jpg",
+          "262": "images/b262_scene_007_399.jpg",
+          "528": null
+        }
+      ]
+    },
+    {
+      "scene_index": 8,
+      "scene": "scene0208_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_008",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 6.343550486248099,
+            "ssim": 0.005443980640848167,
+            "mse": 0.24267101082809267
+          },
+          "baseline_paired": true
+        },
+        "528": {
+          "case_id": "b528_scene_008",
+          "state": "capacity_unavailable",
+          "status": "未实现目标面片预算",
+          "budget": 528,
+          "actual_patches": null,
+          "mean": null,
+          "baseline_paired": false,
+          "failure_note": "该提交报告的可支持面片上限为412，未达到528的目标。"
+        }
+      },
+      "baseline_mean": {
+        "psnr": 9.084567669934478,
+        "ssim": 0.2012532651424408,
+        "mse": 0.13086800278834607
+      },
+      "baseline_state": "completed",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_008_truth_000.jpg",
+          "baseline": "images/scene_008_baseline_000.jpg",
+          "262": "images/b262_scene_008_000.jpg",
+          "528": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_008_truth_133.jpg",
+          "baseline": "images/scene_008_baseline_133.jpg",
+          "262": "images/b262_scene_008_133.jpg",
+          "528": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_008_truth_266.jpg",
+          "baseline": "images/scene_008_baseline_266.jpg",
+          "262": "images/b262_scene_008_266.jpg",
+          "528": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_008_truth_399.jpg",
+          "baseline": "images/scene_008_baseline_399.jpg",
+          "262": "images/b262_scene_008_399.jpg",
+          "528": null
+        }
+      ]
+    },
+    {
+      "scene_index": 9,
+      "scene": "scene0002_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_009",
+          "state": "construction_failed",
+          "status": "构造失败",
+          "budget": 262,
+          "actual_patches": null,
+          "mean": null,
+          "baseline_paired": false,
+          "failure_note": "构造代码出现数组越界，未产生有效权重。"
+        },
+        "528": {
+          "case_id": "b528_scene_009",
+          "state": "construction_failed",
+          "status": "构造失败",
+          "budget": 528,
+          "actual_patches": null,
+          "mean": null,
+          "baseline_paired": false,
+          "failure_note": "构造代码出现数组越界，未产生有效权重。"
+        }
+      },
+      "baseline_mean": null,
+      "baseline_state": "model_ready",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_009_truth_000.jpg",
+          "baseline": null,
+          "262": null,
+          "528": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_009_truth_133.jpg",
+          "baseline": null,
+          "262": null,
+          "528": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_009_truth_266.jpg",
+          "baseline": null,
+          "262": null,
+          "528": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_009_truth_399.jpg",
+          "baseline": null,
+          "262": null,
+          "528": null
+        }
+      ]
+    },
+    {
+      "scene_index": 10,
+      "scene": "scene0046_00",
+      "budgets": {
+        "262": {
+          "case_id": "b262_scene_010",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 262,
+          "actual_patches": 262,
+          "mean": {
+            "psnr": 10.943951429319348,
+            "ssim": 0.3754775859415531,
+            "mse": 0.08925885123624719
+          },
+          "baseline_paired": false
+        },
+        "528": {
+          "case_id": "b528_scene_010",
+          "state": "completed",
+          "status": "已完成",
+          "budget": 528,
+          "actual_patches": 528,
+          "mean": {
+            "psnr": 11.482588014182927,
+            "ssim": 0.39492345601320267,
+            "mse": 0.07303628351856459
+          },
+          "baseline_paired": false
+        }
+      },
+      "baseline_mean": null,
+      "baseline_state": "blocked_proxy_service",
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_010_truth_000.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_010_000.jpg",
+          "528": "images/b528_scene_010_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_010_truth_133.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_010_133.jpg",
+          "528": "images/b528_scene_010_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_010_truth_266.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_010_266.jpg",
+          "528": "images/b528_scene_010_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_010_truth_399.jpg",
+          "baseline": null,
+          "262": "images/b262_scene_010_399.jpg",
+          "528": "images/b528_scene_010_399.jpg"
+        }
+      ]
+    }
+  ],
+  "paired_budgets": {
+    "count": 5,
+    "delta_528_minus_262": {
+      "psnr": -0.24722561653351321,
+      "ssim": -0.0076947476714849476,
+      "mse": 0.0019506173206547573
+    }
+  },
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "test_frame_indices": [
+      0,
+      133,
+      266,
+      399
+    ],
+    "selection": "four evenly spaced held-out views, fixed before model calls",
+    "size": [
+      312,
+      234
+    ],
+    "rgb_resize": "PIL LANCZOS",
+    "samples": 256,
+    "sampling": "uniform near-to-far, deterministic, same for constructed and reference networks",
+    "near_far": "dataset test metadata in original world units",
+    "background": "black",
+    "camera_embedding": "zero for all models",
+    "primary_reference": "held-out real RGB images",
+    "metrics": [
+      "psnr",
+      "ssim",
+      "mse"
+    ],
+    "aggregation": "arithmetic mean over four views per scene, then equal-weight mean over scenes with all four valid views; report failures separately",
+    "secondary_reference": "original fitted checkpoint, not ground truth",
+    "random_seed": 20261209
+  },
+  "method": "Direct construction; closed-form geometry allowed; no network-weight/bias fitting, iteration, search, or evaluation feedback."
+}

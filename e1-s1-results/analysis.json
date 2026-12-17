@@ -1,0 +1,29 @@
+{
+  "boundary_cases": [
+    {
+      "case_id": "obj_055",
+      "boundary_occupied_fraction": 0.0002848307291666667,
+      "note": "Positive occupancy detected on the sampled query-box boundary; extracted geometry may be truncated."
+    },
+    {
+      "case_id": "obj_081",
+      "boundary_occupied_fraction": 0.00022379557291666666,
+      "note": "Positive occupancy detected on the sampled query-box boundary; extracted geometry may be truncated."
+    }
+  ],
+  "reference_missing_surface": [],
+  "reference_empty_occupancy_grid": [],
+  "model_turns_completed": 100,
+  "source_matches_model_response": 100,
+  "automatic_scan_flagged_cases": 38,
+  "flagged_cases_with_targeted_reviews": 38,
+  "valid_models_with_nonzero_pe_weights": 50,
+  "valid_models_with_zero_pe_weights": 49,
+  "run_started_utc": "2026-12-06T10:01:35Z",
+  "run_finished_utc": "2026-12-06T13:05:46.209754Z",
+  "wall_seconds": 11051.209754,
+  "editor_seconds_mean": 790.9606203627586,
+  "editor_seconds_median": 763.1040893793106,
+  "interpretation_scope": "Direct parameter-program construction for this fixed airplane setting. Scores measure agreement with the original fitted MLP, not ground-truth mesh accuracy or a general proof of geometry understanding. Closed-form geometry computation is allowed; no evaluator feedback was returned to the editor.",
+  "source_review_scope": "Automatic source scan plus targeted inspection of flagged geometry/linear-solve operations; not formal verification of arbitrary code."
+}

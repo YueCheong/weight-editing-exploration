@@ -1,0 +1,1372 @@
+{
+  "experiment": 7,
+  "is_final": false,
+  "publication_state": "partial",
+  "updated_at_utc": "2026-12-10T09:02:44.376480+00:00",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "xhigh",
+  "settings": {
+    "1": {
+      "planned": 10,
+      "completed": 10,
+      "failed": 0,
+      "pending": 0,
+      "states": {
+        "completed": 10
+      },
+      "mean": {
+        "psnr": 10.84567384560015,
+        "ssim": 0.38120246690232307,
+        "mse": 0.09576193659938727
+      },
+      "reference_mean": {
+        "psnr": 22.654136192267334,
+        "ssim": 0.715636245906353,
+        "mse": 0.008888970355299664
+      },
+      "reference_paired_mean": {
+        "psnr": 22.654136192267334,
+        "ssim": 0.715636245906353,
+        "mse": 0.008888970355299664
+      }
+    },
+    "2": {
+      "planned": 10,
+      "completed": 7,
+      "failed": 1,
+      "pending": 2,
+      "states": {
+        "completed": 7,
+        "editing": 2,
+        "model_failed": 1
+      },
+      "mean": {
+        "psnr": 11.234897445397594,
+        "ssim": 0.3750017359852791,
+        "mse": 0.08634109666348255
+      },
+      "reference_mean": {
+        "psnr": 22.654136192267334,
+        "ssim": 0.715636245906353,
+        "mse": 0.008888970355299664
+      },
+      "reference_paired_mean": {
+        "psnr": 22.343023351971414,
+        "ssim": 0.7150305541498321,
+        "mse": 0.00863929763287658
+      }
+    }
+  },
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "test_frame_indices": [
+      0,
+      133,
+      266,
+      399
+    ],
+    "selection": "four evenly spaced held-out views, fixed before model calls",
+    "size": [
+      312,
+      234
+    ],
+    "rgb_resize": "PIL LANCZOS",
+    "samples": 256,
+    "sampling": "uniform near-to-far, deterministic, same for constructed and reference networks",
+    "near_far": "dataset test metadata in original world units",
+    "background": "black",
+    "camera_embedding": "zero for all models",
+    "primary_reference": "held-out real RGB images",
+    "metrics": [
+      "psnr",
+      "ssim",
+      "mse"
+    ],
+    "aggregation": "arithmetic mean over four views per scene, then equal-weight mean over scenes with all four valid views; report failures separately",
+    "secondary_reference": "original fitted checkpoint, not ground truth",
+    "random_seed": 20261209
+  },
+  "method": "直接构造，不迭代、不搜索；允许闭式几何计算，禁止权重和偏置拟合（含闭式求解）及评价反馈。",
+  "image_display": "JPEG previews; metrics use full-precision rendered arrays before image encoding.",
+  "cases": [
+    {
+      "case_id": "s1_scene_001",
+      "setting": 1,
+      "scene": "scene0610_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 10.808887175711849,
+        "ssim": 0.5073117688298225,
+        "mse": 0.08556622146951218
+      },
+      "reference_mean": {
+        "psnr": 29.25512363498848,
+        "ssim": 0.8484182357788086,
+        "mse": 0.001472037923533463
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_001_truth_000.jpg",
+          "reference": "images/scene_001_reference_000.jpg",
+          "astra": "images/s1_scene_001_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.11224287005246895,
+            "psnr": 9.498412369189868,
+            "ssim": 0.4287377893924713
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_001_truth_133.jpg",
+          "reference": "images/scene_001_reference_133.jpg",
+          "astra": "images/s1_scene_001_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.06002388208697884,
+            "psnr": 12.2167591970038,
+            "ssim": 0.45664942264556885
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_001_truth_266.jpg",
+          "reference": "images/scene_001_reference_266.jpg",
+          "astra": "images/s1_scene_001_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.09836030185290406,
+            "psnr": 10.071801471471327,
+            "ssim": 0.46003270149230957
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_001_truth_399.jpg",
+          "reference": "images/scene_001_reference_399.jpg",
+          "astra": "images/s1_scene_001_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.07163783188569685,
+            "psnr": 11.448575665182403,
+            "ssim": 0.6838271617889404
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_001",
+      "setting": 2,
+      "scene": "scene0610_00",
+      "state": "model_failed",
+      "status": "输出截断",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 29.25512363498848,
+        "ssim": 0.8484182357788086,
+        "mse": 0.001472037923533463
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_001_truth_000.jpg",
+          "reference": "images/scene_001_reference_000.jpg",
+          "astra": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_001_truth_133.jpg",
+          "reference": "images/scene_001_reference_133.jpg",
+          "astra": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_001_truth_266.jpg",
+          "reference": "images/scene_001_reference_266.jpg",
+          "astra": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_001_truth_399.jpg",
+          "reference": "images/scene_001_reference_399.jpg",
+          "astra": null
+        }
+      ],
+      "error": true
+    },
+    {
+      "case_id": "s1_scene_002",
+      "setting": 1,
+      "scene": "scene0629_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 13.128457526018433,
+        "ssim": 0.4281533360481262,
+        "mse": 0.059174264867895024
+      },
+      "reference_mean": {
+        "psnr": 26.704683179320206,
+        "ssim": 0.7962234318256378,
+        "mse": 0.003147236725811126
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_002_truth_000.jpg",
+          "reference": "images/scene_002_reference_000.jpg",
+          "astra": "images/s1_scene_002_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.023984710596577648,
+            "psnr": 16.200655174343837,
+            "ssim": 0.4206518232822418
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_002_truth_133.jpg",
+          "reference": "images/scene_002_reference_133.jpg",
+          "astra": "images/s1_scene_002_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.09337488335514248,
+            "psnr": 10.297699277013063,
+            "ssim": 0.4273202121257782
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_002_truth_266.jpg",
+          "reference": "images/scene_002_reference_266.jpg",
+          "astra": "images/s1_scene_002_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.027150950443532586,
+            "psnr": 15.66214962938606,
+            "ssim": 0.43613970279693604
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_002_truth_399.jpg",
+          "reference": "images/scene_002_reference_399.jpg",
+          "astra": "images/s1_scene_002_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.0921865150763274,
+            "psnr": 10.353326023330773,
+            "ssim": 0.42850160598754883
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_002",
+      "setting": 2,
+      "scene": "scene0629_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 12.091533124244227,
+        "ssim": 0.25065693631768227,
+        "mse": 0.07148704379403276
+      },
+      "reference_mean": {
+        "psnr": 26.704683179320206,
+        "ssim": 0.7962234318256378,
+        "mse": 0.003147236725811126
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_002_truth_000.jpg",
+          "reference": "images/scene_002_reference_000.jpg",
+          "astra": "images/s2_scene_002_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.10077817153299279,
+            "psnr": 9.966335255231687,
+            "ssim": 0.19541971385478973
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_002_truth_133.jpg",
+          "reference": "images/scene_002_reference_133.jpg",
+          "astra": "images/s2_scene_002_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.022535865878992083,
+            "psnr": 16.47125750695117,
+            "ssim": 0.3048332631587982
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_002_truth_266.jpg",
+          "reference": "images/scene_002_reference_266.jpg",
+          "astra": "images/s2_scene_002_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.09539590298936802,
+            "psnr": 10.204702767352929,
+            "ssim": 0.21389663219451904
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_002_truth_399.jpg",
+          "reference": "images/scene_002_reference_399.jpg",
+          "astra": "images/s2_scene_002_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.06723823477477817,
+            "psnr": 11.723836967441121,
+            "ssim": 0.28847813606262207
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_003",
+      "setting": 1,
+      "scene": "scene0575_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 10.207319784711924,
+        "ssim": 0.37945348024368286,
+        "mse": 0.09753709336189473
+      },
+      "reference_mean": {
+        "psnr": 21.57000512607822,
+        "ssim": 0.7319311201572418,
+        "mse": 0.007195964125583415
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_003_truth_000.jpg",
+          "reference": "images/scene_003_reference_000.jpg",
+          "astra": "images/s1_scene_003_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.1027138538603675,
+            "psnr": 9.883709755912847,
+            "ssim": 0.48177608847618103
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_003_truth_133.jpg",
+          "reference": "images/scene_003_reference_133.jpg",
+          "astra": "images/s1_scene_003_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.12981103500687655,
+            "psnr": 8.866883873593018,
+            "ssim": 0.36644259095191956
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_003_truth_266.jpg",
+          "reference": "images/scene_003_reference_266.jpg",
+          "astra": "images/s1_scene_003_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.08268534649071058,
+            "psnr": 10.825714493603995,
+            "ssim": 0.2700556814670563
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_003_truth_399.jpg",
+          "reference": "images/scene_003_reference_399.jpg",
+          "astra": "images/s1_scene_003_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.0749381380896243,
+            "psnr": 11.252971015737838,
+            "ssim": 0.3995395600795746
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_003",
+      "setting": 2,
+      "scene": "scene0575_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 10.606949956964145,
+        "ssim": 0.41956645995378494,
+        "mse": 0.08776303027910604
+      },
+      "reference_mean": {
+        "psnr": 21.57000512607822,
+        "ssim": 0.7319311201572418,
+        "mse": 0.007195964125583415
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_003_truth_000.jpg",
+          "reference": "images/scene_003_reference_000.jpg",
+          "astra": "images/s2_scene_003_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.07247954154075474,
+            "psnr": 11.397845623918133,
+            "ssim": 0.46261632442474365
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_003_truth_133.jpg",
+          "reference": "images/scene_003_reference_133.jpg",
+          "astra": "images/s2_scene_003_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.10204688918386223,
+            "psnr": 9.912002298589824,
+            "ssim": 0.44079628586769104
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_003_truth_266.jpg",
+          "reference": "images/scene_003_reference_266.jpg",
+          "astra": "images/s2_scene_003_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.08052467758583257,
+            "psnr": 10.94071005384075,
+            "ssim": 0.3725926876068115
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_003_truth_399.jpg",
+          "reference": "images/scene_003_reference_399.jpg",
+          "astra": "images/s2_scene_003_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.09600101280597464,
+            "psnr": 10.17724185150788,
+            "ssim": 0.40226054191589355
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_004",
+      "setting": 1,
+      "scene": "scene0220_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 11.68897406803433,
+        "ssim": 0.4472084119915962,
+        "mse": 0.06903018757241552
+      },
+      "reference_mean": {
+        "psnr": 22.56853032991866,
+        "ssim": 0.7461639642715454,
+        "mse": 0.006549428570986988
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_004_truth_000.jpg",
+          "reference": "images/scene_004_reference_000.jpg",
+          "astra": "images/s1_scene_004_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.07120928182098753,
+            "psnr": 11.474633942716977,
+            "ssim": 0.3541015684604645
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_004_truth_133.jpg",
+          "reference": "images/scene_004_reference_133.jpg",
+          "astra": "images/s1_scene_004_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.0845676852596623,
+            "psnr": 10.72795556516617,
+            "ssim": 0.36445391178131104
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_004_truth_266.jpg",
+          "reference": "images/scene_004_reference_266.jpg",
+          "astra": "images/s1_scene_004_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.07093327837558777,
+            "psnr": 11.491499675795684,
+            "ssim": 0.4438364505767822
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_004_truth_399.jpg",
+          "reference": "images/scene_004_reference_399.jpg",
+          "astra": "images/s1_scene_004_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.04941050483342451,
+            "psnr": 13.061807088458492,
+            "ssim": 0.6264417171478271
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_004",
+      "setting": 2,
+      "scene": "scene0220_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 11.201742255004493,
+        "ssim": 0.25722334906458855,
+        "mse": 0.07816155703416529
+      },
+      "reference_mean": {
+        "psnr": 22.56853032991866,
+        "ssim": 0.7461639642715454,
+        "mse": 0.006549428570986988
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_004_truth_000.jpg",
+          "reference": "images/scene_004_reference_000.jpg",
+          "astra": "images/s2_scene_004_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.0546698621946654,
+            "psnr": 12.622520208253228,
+            "ssim": 0.20531469583511353
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_004_truth_133.jpg",
+          "reference": "images/scene_004_reference_133.jpg",
+          "astra": "images/s2_scene_004_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.08294307370600495,
+            "psnr": 10.81219874580605,
+            "ssim": 0.2252632975578308
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_004_truth_266.jpg",
+          "reference": "images/scene_004_reference_266.jpg",
+          "astra": "images/s2_scene_004_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.10670952403161893,
+            "psnr": 9.717968172223097,
+            "ssim": 0.23349495232105255
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_004_truth_399.jpg",
+          "reference": "images/scene_004_reference_399.jpg",
+          "astra": "images/s2_scene_004_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.06832376820437186,
+            "psnr": 11.654281893735597,
+            "ssim": 0.3648204505443573
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_005",
+      "setting": 1,
+      "scene": "scene0151_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 11.957070973392666,
+        "ssim": 0.4330083653330803,
+        "mse": 0.07124806775389832
+      },
+      "reference_mean": {
+        "psnr": 19.130195832561622,
+        "ssim": 0.6212764829397202,
+        "mse": 0.01746422885966823
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_005_truth_000.jpg",
+          "reference": "images/scene_005_reference_000.jpg",
+          "astra": "images/s1_scene_005_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.050153758623701486,
+            "psnr": 12.996965145206161,
+            "ssim": 0.4132801592350006
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_005_truth_133.jpg",
+          "reference": "images/scene_005_reference_133.jpg",
+          "astra": "images/s1_scene_005_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.03817540108610869,
+            "psnr": 14.182163913751767,
+            "ssim": 0.51636803150177
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_005_truth_266.jpg",
+          "reference": "images/scene_005_reference_266.jpg",
+          "astra": "images/s1_scene_005_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.13085049785935526,
+            "psnr": 8.832246206193663,
+            "ssim": 0.3181590437889099
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_005_truth_399.jpg",
+          "reference": "images/scene_005_reference_399.jpg",
+          "astra": "images/s1_scene_005_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.06581261344642785,
+            "psnr": 11.81690862841908,
+            "ssim": 0.4842262268066406
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_005",
+      "setting": 2,
+      "scene": "scene0151_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 11.044352927948363,
+        "ssim": 0.45523081719875336,
+        "mse": 0.1013287394399349
+      },
+      "reference_mean": {
+        "psnr": 19.130195832561622,
+        "ssim": 0.6212764829397202,
+        "mse": 0.01746422885966823
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_005_truth_000.jpg",
+          "reference": "images/scene_005_reference_000.jpg",
+          "astra": "images/s2_scene_005_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.06076903616218143,
+            "psnr": 12.163176518008749,
+            "ssim": 0.43303707242012024
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_005_truth_133.jpg",
+          "reference": "images/scene_005_reference_133.jpg",
+          "astra": "images/s2_scene_005_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.04020096411129894,
+            "psnr": 13.95763531413136,
+            "ssim": 0.534925639629364
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_005_truth_266.jpg",
+          "reference": "images/scene_005_reference_266.jpg",
+          "astra": "images/s2_scene_005_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.23884856588279005,
+            "psnr": 6.2187736200491255,
+            "ssim": 0.33520665764808655
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_005_truth_399.jpg",
+          "reference": "images/scene_005_reference_399.jpg",
+          "astra": "images/s2_scene_005_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.06549639160346912,
+            "psnr": 11.83782625960422,
+            "ssim": 0.5177538990974426
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_006",
+      "setting": 1,
+      "scene": "scene0092_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 8.354011075122772,
+        "ssim": 0.3381968252360821,
+        "mse": 0.17128489069755942
+      },
+      "reference_mean": {
+        "psnr": 23.143478619555403,
+        "ssim": 0.7913401871919632,
+        "mse": 0.0063825554490757625
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_006_truth_000.jpg",
+          "reference": "images/scene_006_reference_000.jpg",
+          "astra": "images/s1_scene_006_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.3432071289754846,
+            "psnr": 4.644436997203045,
+            "ssim": 0.2443261593580246
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_006_truth_133.jpg",
+          "reference": "images/scene_006_reference_133.jpg",
+          "astra": "images/s1_scene_006_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.14230485474042656,
+            "psnr": 8.467802836752798,
+            "ssim": 0.26967254281044006
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_006_truth_266.jpg",
+          "reference": "images/scene_006_reference_266.jpg",
+          "astra": "images/s1_scene_006_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.12508079178067255,
+            "psnr": 9.028093782694578,
+            "ssim": 0.2579840123653412
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_006_truth_399.jpg",
+          "reference": "images/scene_006_reference_399.jpg",
+          "astra": "images/s1_scene_006_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.0745467872936539,
+            "psnr": 11.275710683840662,
+            "ssim": 0.5808045864105225
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_006",
+      "setting": 2,
+      "scene": "scene0092_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 14.4158316668263,
+        "ssim": 0.5162770599126816,
+        "mse": 0.038009271522440734
+      },
+      "reference_mean": {
+        "psnr": 23.143478619555403,
+        "ssim": 0.7913401871919632,
+        "mse": 0.0063825554490757625
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_006_truth_000.jpg",
+          "reference": "images/scene_006_reference_000.jpg",
+          "astra": "images/s2_scene_006_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.0306088524757483,
+            "psnr": 15.141529517745065,
+            "ssim": 0.6071363091468811
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_006_truth_133.jpg",
+          "reference": "images/scene_006_reference_133.jpg",
+          "astra": "images/s2_scene_006_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.030257189393576068,
+            "psnr": 15.191714162847914,
+            "ssim": 0.4513694941997528
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_006_truth_266.jpg",
+          "reference": "images/scene_006_reference_266.jpg",
+          "astra": "images/s2_scene_006_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.03045916949949767,
+            "psnr": 15.162819423231053,
+            "ssim": 0.44007202982902527
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_006_truth_399.jpg",
+          "reference": "images/scene_006_reference_399.jpg",
+          "astra": "images/s2_scene_006_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.06071187472094089,
+            "psnr": 12.167263563481175,
+            "ssim": 0.5665304064750671
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_007",
+      "setting": 1,
+      "scene": "scene0550_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 11.653208091368855,
+        "ssim": 0.5168068706989288,
+        "mse": 0.06997900623245273
+      },
+      "reference_mean": {
+        "psnr": 24.3845471170037,
+        "ssim": 0.7539351135492325,
+        "mse": 0.003972197342814156
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_007_truth_000.jpg",
+          "reference": "images/scene_007_reference_000.jpg",
+          "astra": "images/s1_scene_007_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.04668387357443425,
+            "psnr": 13.308331157327684,
+            "ssim": 0.37023404240608215
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_007_truth_133.jpg",
+          "reference": "images/scene_007_reference_133.jpg",
+          "astra": "images/s1_scene_007_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.08368447925121814,
+            "psnr": 10.773550820376968,
+            "ssim": 0.6936585307121277
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_007_truth_266.jpg",
+          "reference": "images/scene_007_reference_266.jpg",
+          "astra": "images/s1_scene_007_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.07200858662484615,
+            "psnr": 11.426157132709351,
+            "ssim": 0.44674763083457947
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_007_truth_399.jpg",
+          "reference": "images/scene_007_reference_399.jpg",
+          "astra": "images/s1_scene_007_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.07753908547931239,
+            "psnr": 11.104793255061416,
+            "ssim": 0.556587278842926
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_007",
+      "setting": 2,
+      "scene": "scene0550_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 10.199304516861158,
+        "ssim": 0.5248042643070221,
+        "mse": 0.0967700317863521
+      },
+      "reference_mean": {
+        "psnr": 24.3845471170037,
+        "ssim": 0.7539351135492325,
+        "mse": 0.003972197342814156
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_007_truth_000.jpg",
+          "reference": "images/scene_007_reference_000.jpg",
+          "astra": "images/s2_scene_007_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.09698749234606398,
+            "psnr": 10.132842693969584,
+            "ssim": 0.37456926703453064
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_007_truth_133.jpg",
+          "reference": "images/scene_007_reference_133.jpg",
+          "astra": "images/s2_scene_007_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.08970289115772472,
+            "psnr": 10.471935592567831,
+            "ssim": 0.7407238483428955
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_007_truth_266.jpg",
+          "reference": "images/scene_007_reference_266.jpg",
+          "astra": "images/s2_scene_007_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.07845901563913336,
+            "psnr": 11.053571449086794,
+            "ssim": 0.5093212127685547
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_007_truth_399.jpg",
+          "reference": "images/scene_007_reference_399.jpg",
+          "astra": "images/s2_scene_007_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.1219307280024863,
+            "psnr": 9.138868331820419,
+            "ssim": 0.47460272908210754
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_008",
+      "setting": 1,
+      "scene": "scene0208_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 10.403592565220539,
+        "ssim": 0.24801534414291382,
+        "mse": 0.0944222424665904
+      },
+      "reference_mean": {
+        "psnr": 18.899723259362077,
+        "ssim": 0.5643435791134834,
+        "mse": 0.01576347235619639
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_008_truth_000.jpg",
+          "reference": "images/scene_008_reference_000.jpg",
+          "astra": "images/s1_scene_008_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.0868767118904251,
+            "psnr": 10.610966246206466,
+            "ssim": 0.35428714752197266
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_008_truth_133.jpg",
+          "reference": "images/scene_008_reference_133.jpg",
+          "astra": "images/s1_scene_008_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.11600084458078241,
+            "psnr": 9.355388487434432,
+            "ssim": 0.3413905203342438
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_008_truth_266.jpg",
+          "reference": "images/scene_008_reference_266.jpg",
+          "astra": "images/s1_scene_008_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.1156460200565868,
+            "psnr": 9.36869308826823,
+            "ssim": 0.1271742433309555
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_008_truth_399.jpg",
+          "reference": "images/scene_008_reference_399.jpg",
+          "astra": "images/s1_scene_008_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.05916539333856727,
+            "psnr": 12.279322438973022,
+            "ssim": 0.16920946538448334
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_008",
+      "setting": 2,
+      "scene": "scene0208_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 9.084567669934478,
+        "ssim": 0.2012532651424408,
+        "mse": 0.13086800278834607
+      },
+      "reference_mean": {
+        "psnr": 18.899723259362077,
+        "ssim": 0.5643435791134834,
+        "mse": 0.01576347235619639
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_008_truth_000.jpg",
+          "reference": "images/scene_008_reference_000.jpg",
+          "astra": "images/s2_scene_008_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.2084208515276653,
+            "psnr": 6.8105883407501375,
+            "ssim": 0.27586495876312256
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_008_truth_133.jpg",
+          "reference": "images/scene_008_reference_133.jpg",
+          "astra": "images/s2_scene_008_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.09132368996371187,
+            "psnr": 10.394165490159825,
+            "ssim": 0.29774710536003113
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_008_truth_266.jpg",
+          "reference": "images/scene_008_reference_266.jpg",
+          "astra": "images/s2_scene_008_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.1293391033952565,
+            "psnr": 8.882701539953828,
+            "ssim": 0.1144786849617958
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_008_truth_399.jpg",
+          "reference": "images/scene_008_reference_399.jpg",
+          "astra": "images/s2_scene_008_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.09438836626675061,
+            "psnr": 10.25081530887412,
+            "ssim": 0.11692231148481369
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_009",
+      "setting": 1,
+      "scene": "scene0002_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 7.909767557392978,
+        "ssim": 0.09181800973601639,
+        "mse": 0.17730240206192907
+      },
+      "reference_mean": {
+        "psnr": 19.097704723794806,
+        "ssim": 0.5855527594685555,
+        "mse": 0.017505268683341936
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_009_truth_000.jpg",
+          "reference": "images/scene_009_reference_000.jpg",
+          "astra": "images/s1_scene_009_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.11105789403534368,
+            "psnr": 9.544505662092206,
+            "ssim": 0.08250563591718674
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_009_truth_133.jpg",
+          "reference": "images/scene_009_reference_133.jpg",
+          "astra": "images/s1_scene_009_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.2581305968903493,
+            "psnr": 5.881605143516104,
+            "ssim": 0.12255224585533142
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_009_truth_266.jpg",
+          "reference": "images/scene_009_reference_266.jpg",
+          "astra": "images/s1_scene_009_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.09939373510354105,
+            "psnr": 10.026409887989427,
+            "ssim": 0.1524229645729065
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_009_truth_399.jpg",
+          "reference": "images/scene_009_reference_399.jpg",
+          "astra": "images/s1_scene_009_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.24062738221848226,
+            "psnr": 6.1865495359741765,
+            "ssim": 0.009791192598640919
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_009",
+      "setting": 2,
+      "scene": "scene0002_00",
+      "state": "editing",
+      "status": "请求中",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 19.097704723794806,
+        "ssim": 0.5855527594685555,
+        "mse": 0.017505268683341936
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_009_truth_000.jpg",
+          "reference": "images/scene_009_reference_000.jpg",
+          "astra": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_009_truth_133.jpg",
+          "reference": "images/scene_009_reference_133.jpg",
+          "astra": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_009_truth_266.jpg",
+          "reference": "images/scene_009_reference_266.jpg",
+          "astra": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_009_truth_399.jpg",
+          "reference": "images/scene_009_reference_399.jpg",
+          "astra": null
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s1_scene_010",
+      "setting": 1,
+      "scene": "scene0046_00",
+      "state": "completed",
+      "status": "已完成",
+      "mean": {
+        "psnr": 12.34544963902714,
+        "ssim": 0.4220522567629814,
+        "mse": 0.06207498950972525
+      },
+      "reference_mean": {
+        "psnr": 21.78737010009017,
+        "ssim": 0.7171775847673416,
+        "mse": 0.009437313515985167
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_010_truth_000.jpg",
+          "reference": "images/scene_010_reference_000.jpg",
+          "astra": "images/s1_scene_010_000.jpg",
+          "metrics": {
+            "frame": 0,
+            "mse": 0.07091497115849309,
+            "psnr": 11.492620693987094,
+            "ssim": 0.2841298580169678
+          }
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_010_truth_133.jpg",
+          "reference": "images/scene_010_reference_133.jpg",
+          "astra": "images/s1_scene_010_133.jpg",
+          "metrics": {
+            "frame": 133,
+            "mse": 0.08858115251507616,
+            "psnr": 10.526586734791026,
+            "ssim": 0.4405013620853424
+          }
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_010_truth_266.jpg",
+          "reference": "images/scene_010_reference_266.jpg",
+          "astra": "images/s1_scene_010_266.jpg",
+          "metrics": {
+            "frame": 266,
+            "mse": 0.03273627054009511,
+            "psnr": 14.849707988432716,
+            "ssim": 0.5834758877754211
+          }
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_010_truth_399.jpg",
+          "reference": "images/scene_010_reference_399.jpg",
+          "astra": "images/s1_scene_010_399.jpg",
+          "metrics": {
+            "frame": 399,
+            "mse": 0.05606756382523665,
+            "psnr": 12.512883138897726,
+            "ssim": 0.38010191917419434
+          }
+        }
+      ],
+      "error": false
+    },
+    {
+      "case_id": "s2_scene_010",
+      "setting": 2,
+      "scene": "scene0046_00",
+      "state": "editing",
+      "status": "请求中",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 21.78737010009017,
+        "ssim": 0.7171775847673416,
+        "mse": 0.009437313515985167
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_010_truth_000.jpg",
+          "reference": "images/scene_010_reference_000.jpg",
+          "astra": null
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_010_truth_133.jpg",
+          "reference": "images/scene_010_reference_133.jpg",
+          "astra": null
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_010_truth_266.jpg",
+          "reference": "images/scene_010_reference_266.jpg",
+          "astra": null
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_010_truth_399.jpg",
+          "reference": "images/scene_010_reference_399.jpg",
+          "astra": null
+        }
+      ],
+      "error": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "experiment": "e6_random_nonsemantic_pointcloud",
+  "run": "e6_random_surface_astra_xhigh_20261209",
+  "selection": {
+    "count": 10,
+    "seed": 20261209,
+    "method": "ten_independent_fixed_seed_random_fields_no_semantic_template_no_quality_filter"
+  },
+  "coordinates": {
+    "center": "full_source_pointcloud_bounding_box_midpoint",
+    "scale": "divide_by_full_source_pointcloud_bbox_diagonal",
+    "rotate": false,
+    "domain": [
+      -0.6,
+      0.6
+    ]
+  },
+  "network": {
+    "dimensions": [
+      3,
+      64,
+      64,
+      1
+    ],
+    "activation": "relu",
+    "positional_encoding": false,
+    "output": "positive_inside_negative_outside",
+    "surface_level": 0,
+    "parameters": 4481
+  },
+  "editor": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "workers": 4,
+    "timeout_seconds": 3600,
+    "calls_per_object": 1,
+    "feedback": false
+  },
+  "construction": {
+    "method": "direct",
+    "iterative_fitting": false,
+    "timeout_seconds": 120,
+    "weight_fitting": false,
+    "closed_form_weight_fitting": false,
+    "closed_form_geometry": true,
+    "method_gate": "hold_linear_solvers_and_suspicious_optimization_for_source_review_before_execution"
+  },
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "mesh_resolution": 128,
+    "surface_samples": 8192,
+    "fscore_distance": 0.01,
+    "seed": 20261207,
+    "reference": "held_out_random_surface_points",
+    "baseline": "convex_hull_from_same_input",
+    "volume_iou": null,
+    "volume_iou_reason": "Not evaluated: retain the experiment1_setting2 surface-point protocol; generator geometry is retained offline."
+  },
+  "generator": {
+    "kind": "windowed_correlated_gaussian_random_field",
+    "grid_resolution": 65,
+    "raw_domain": [
+      -1,
+      1
+    ],
+    "smoothing_sigma_voxels": [
+      2.5,
+      4.5
+    ],
+    "window": "product(cos(pi*x_i/2)^2)",
+    "field": "(standardized_smoothed_noise+1.5)*window-0.65",
+    "iso_level": 0,
+    "source_surface_points": 16384,
+    "input_points": 2048,
+    "held_out_points": 14336,
+    "keep_all_components": true,
+    "failure_policy": "stop_on_invalid_geometry_without_resampling"
+  }
+}

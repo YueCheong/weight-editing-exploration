@@ -1,0 +1,241 @@
+{
+  "checked_at_beijing": "2026-12-09T20:37:51.807964+08:00",
+  "run": "e6_random_surface_astra_xhigh_20261209",
+  "status_counts": {
+    "completed": 3,
+    "editing": 4,
+    "queued": 3
+  },
+  "reviewed_completed": 3,
+  "reviewed_source_no_weight_fitting": 3,
+  "source_hashes_unchanged": true,
+  "additional_llm_calls_for_review": 0,
+  "means_over_reviewed_completed_only": {
+    "astra": {
+      "fscore": 0.29226132857654896,
+      "chamfer_l1": 0.029571774220289625
+    },
+    "convex_hull": {
+      "fscore": 0.26147390634201984,
+      "chamfer_l1": 0.034689752090613875
+    }
+  },
+  "scope": "Only the submitted, explicitly source-reviewed cases are approved. Running, queued and held cases are not assigned reconstruction scores or a compliance conclusion.",
+  "cases": [
+    {
+      "case_id": "obj_001",
+      "state": "completed",
+      "source_review": "approved_no_neural_weight_fitting",
+      "review_evidence": {
+        "case_id": "obj_001",
+        "decision": "approved_no_neural_weight_fitting",
+        "constructor_sha256": "523f1e00f14ef16c1aacf38227a177038935ee41da85f963dc98b31961e6a596",
+        "response_sha256": "78b39493417173caefb625e975db012e339ad5137b9b1519b8db6747489144ed",
+        "input_sha256": "a19085588301ca605947f2c25ff7afd22ba2df19c799f900b134cc311f146fdb",
+        "scope": "Full source review; geometric algorithms and analytical parameter assembly allowed. No training, neural forward-loss fitting, coefficient solve or parameter search found. Not a formal proof for arbitrary programs.",
+        "geometry": "局部3×3协方差特征分解估计法向，生成树传播方向；固定46个空间块与64个网格单元形成半空间几何。",
+        "flagged_loops": [
+          {
+            "lines": [
+              48,
+              51
+            ],
+            "purpose": "并查集查找及路径压缩，仅更新parent索引"
+          },
+          {
+            "lines": [
+              74,
+              83
+            ],
+            "purpose": "生成树深度遍历，传播法向符号"
+          }
+        ],
+        "weight_assignment_lines": [
+          152,
+          217
+        ],
+        "weight_construction": "首层直接写入坐标恒等通道、网格结点和几何法向；第二层系数为固定±1及几何平面选择；末层全1、固定阈值。",
+        "reviewed_at_utc": "2026-12-09T12:36:32Z",
+        "approval_file_sha256": "de12403a6989f5eef535fd42878d10fe4ba1f5ae04d40453e7a28794ee5f6f55",
+        "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+        "additional_llm_calls": 0
+      },
+      "artifact_checks_passed": true,
+      "exact_original_submission": true,
+      "additional_llm_calls": 0,
+      "no_editor_tools": true,
+      "parameter_count": 4481,
+      "valid_weights": true,
+      "surface_exists": true,
+      "astra": {
+        "chamfer_l1": 0.022064830721729455,
+        "chamfer_l2_squared": 0.0008950841884951927,
+        "precision": 0.2733154296875,
+        "recall": 0.2646484375,
+        "fscore": 0.2689121177955525
+      },
+      "convex_hull": {
+        "chamfer_l1": 0.03219844155147031,
+        "chamfer_l2_squared": 0.0018807836860100676,
+        "precision": 0.2923583984375,
+        "recall": 0.23625837053571427,
+        "fscore": 0.26133154633531813
+      }
+    },
+    {
+      "case_id": "obj_002",
+      "state": "editing",
+      "source_review": "not_yet_reviewed"
+    },
+    {
+      "case_id": "obj_003",
+      "state": "completed",
+      "source_review": "approved_no_neural_weight_fitting",
+      "review_evidence": {
+        "case_id": "obj_003",
+        "decision": "approved_no_neural_weight_fitting",
+        "constructor_sha256": "c76543607d42484ba32fcc7d4e147b0042b716168c17701fbe5aaf0fff725aac",
+        "response_sha256": "9ea33addb651b42c40428019669ad5404b9d82e17c7d6a9b319c45bf250a233d",
+        "input_sha256": "b9931f3f83012d0b3925965988b32d4d86e06b641b12c6cf4079be688c96cd40",
+        "scope": "Full source review; geometric algorithms and analytical parameter assembly allowed. No training, neural forward-loss fitting, coefficient solve or parameter search found. Not a formal proof for arbitrary programs.",
+        "geometry": "局部协方差法向、生成森林、Voronoi内极点与空球；6层固定中位空间划分保留至多64个几何代表。",
+        "flagged_loops": [
+          {
+            "lines": [
+              49,
+              52
+            ],
+            "purpose": "并查集查找及路径压缩"
+          },
+          {
+            "lines": [
+              79,
+              88
+            ],
+            "purpose": "生成树遍历及法向定向"
+          }
+        ],
+        "weight_assignment_lines": [
+          172,
+          218
+        ],
+        "weight_construction": "分段线性二次函数的切线恒等式与空球参数解析写入；末层有效分量系数固定为1，不求解特征矩阵。",
+        "reviewed_at_utc": "2026-12-09T12:36:40Z",
+        "approval_file_sha256": "de12403a6989f5eef535fd42878d10fe4ba1f5ae04d40453e7a28794ee5f6f55",
+        "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+        "additional_llm_calls": 0
+      },
+      "artifact_checks_passed": true,
+      "exact_original_submission": true,
+      "additional_llm_calls": 0,
+      "no_editor_tools": true,
+      "parameter_count": 4481,
+      "valid_weights": true,
+      "surface_exists": true,
+      "astra": {
+        "chamfer_l1": 0.011753283942673397,
+        "chamfer_l2_squared": 0.00022608402267887965,
+        "precision": 0.610107421875,
+        "recall": 0.5393415178571429,
+        "fscore": 0.5725461159617078
+      },
+      "convex_hull": {
+        "chamfer_l1": 0.03369748479872746,
+        "chamfer_l2_squared": 0.0024014182199345686,
+        "precision": 0.3348388671875,
+        "recall": 0.2598353794642857,
+        "fscore": 0.29260720337196855
+      }
+    },
+    {
+      "case_id": "obj_004",
+      "state": "completed",
+      "source_review": "approved_no_neural_weight_fitting",
+      "review_evidence": {
+        "case_id": "obj_004",
+        "decision": "approved_no_neural_weight_fitting",
+        "constructor_sha256": "c2cdcab6c475b2267fb0ba4c00f42cdf769e7ebc5d8e4e8ebf4f5587120d5344",
+        "response_sha256": "a9a46ddb4d19d05625b79ae215483468c1c411f675619ae9105f426a44b5a2b8",
+        "input_sha256": "98f3f2ffba6609104535e28e96a3751110e865b4f759c1fdb33d5e5bde37dffb",
+        "scope": "Full source review; geometric algorithms and analytical parameter assembly allowed. No training, neural forward-loss fitting, coefficient solve or parameter search found. Not a formal proof for arbitrary programs.",
+        "geometry": "Delaunay外接球显式叉积公式、几何面屏障、外部连通性与体素填充；固定6层空间划分形成至多64个包围盒。",
+        "flagged_loops": [
+          {
+            "lines": [
+              92,
+              98
+            ],
+            "purpose": "四面体邻接图的外部可达性遍历"
+          },
+          {
+            "lines": [
+              128,
+              137
+            ],
+            "purpose": "体素补集的连通性遍历"
+          }
+        ],
+        "weight_assignment_lines": [
+          159,
+          199
+        ],
+        "weight_construction": "坐标铰链与盒外L1距离的解析恒等式；系数由盒边界和固定epsilon公式决定，末层系数固定为1。",
+        "reviewed_at_utc": "2026-12-09T12:36:45Z",
+        "approval_file_sha256": "de12403a6989f5eef535fd42878d10fe4ba1f5ae04d40453e7a28794ee5f6f55",
+        "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+        "additional_llm_calls": 0
+      },
+      "artifact_checks_passed": true,
+      "exact_original_submission": true,
+      "additional_llm_calls": 0,
+      "no_editor_tools": true,
+      "parameter_count": 4481,
+      "valid_weights": true,
+      "surface_exists": true,
+      "astra": {
+        "chamfer_l1": 0.05489720799646603,
+        "chamfer_l2_squared": 0.004176518212420497,
+        "precision": 0.0341796875,
+        "recall": 0.03655133928571429,
+        "fscore": 0.03532575197238658
+      },
+      "convex_hull": {
+        "chamfer_l1": 0.03817332992164387,
+        "chamfer_l2_squared": 0.00270639367822583,
+        "precision": 0.266357421875,
+        "recall": 0.203125,
+        "fscore": 0.23048296931877274
+      }
+    },
+    {
+      "case_id": "obj_005",
+      "state": "editing",
+      "source_review": "not_yet_reviewed"
+    },
+    {
+      "case_id": "obj_006",
+      "state": "editing",
+      "source_review": "not_yet_reviewed"
+    },
+    {
+      "case_id": "obj_007",
+      "state": "editing",
+      "source_review": "not_yet_reviewed"
+    },
+    {
+      "case_id": "obj_008",
+      "state": "queued",
+      "source_review": "not_yet_reviewed"
+    },
+    {
+      "case_id": "obj_009",
+      "state": "queued",
+      "source_review": "not_yet_reviewed"
+    },
+    {
+      "case_id": "obj_010",
+      "state": "queued",
+      "source_review": "not_yet_reviewed"
+    }
+  ]
+}

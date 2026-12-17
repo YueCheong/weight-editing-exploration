@@ -1,0 +1,40 @@
+{
+  "planned": 100,
+  "terminal": 100,
+  "completed": 98,
+  "failed": 2,
+  "valid_weights": 98,
+  "surface_exists": 98,
+  "categories": 73,
+  "metrics": {
+    "fscore": {
+      "n": 100,
+      "mean": 0.7408257039215903,
+      "median": 0.8021536111545438
+    },
+    "chamfer_l1": {
+      "n": 98,
+      "mean": 0.009163994920644639,
+      "median": 0.007451185723524715
+    },
+    "baseline_fscore": {
+      "n": 100,
+      "mean": 0.6184893083650038,
+      "median": 0.6150586135152675
+    },
+    "baseline_chamfer_l1": {
+      "n": 100,
+      "mean": 0.014756870765206763,
+      "median": 0.01180725138262687
+    },
+    "seconds": {
+      "n": 100,
+      "mean": 528.6447029709816,
+      "median": 488.91999113559723
+    }
+  },
+  "reference": "14336 held-out original surface points per object; no volume ground truth",
+  "fscore_definition": "Tolerance 0.01 after bbox-diagonal normalization. Failed constructors and empty surfaces score zero when evaluation succeeds; missing evaluation remains undefined.",
+  "input_tokens": 4895658,
+  "output_tokens": 1462928
+}

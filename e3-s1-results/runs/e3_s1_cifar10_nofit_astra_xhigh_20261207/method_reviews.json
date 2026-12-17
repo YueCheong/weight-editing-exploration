@@ -1,0 +1,1007 @@
+{
+  "run": "e3_s1_cifar10_nofit_astra_xhigh_20261207",
+  "scope": "Manual source review, not a formal proof. Numerical failures remain excluded.",
+  "cases": {
+    "img_002": {
+      "decision": "pass",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "469b2f32f9bd6e9b23e225c9e2c0e3a424978f9bcb5c727b892430edfc482151",
+      "response_sha256": "e75c2cda1211f07206502543906262b9cc20acedc965abe1233905719ecdfd6e",
+      "reason": "Read the complete constructor. PCA and reflected-FFT DCT operate only on the supplied image; SVD factors image coefficient matrices into an independent separable representation. W0 uses fixed cosine frequencies. W1 copies scaled SVD coefficient vectors using an explicit sum/difference identity. W2 and b2 are algebraic image-amplitude/color-mean conversions with fixed epsilon=0.125. There is no evaluation of candidate neural features or outputs, neural-weight regression/solve, phase-profile fitting, residual correction, calibration, or parameter search. Spectral truncation selects image representation terms, not candidate network scores. This meets the stated allowance for independent image decomposition and analytic parameter mapping.",
+      "reviewed_at_utc": "2026-12-07T13:27:40Z"
+    },
+    "img_001": {
+      "decision": "pass",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "1c608d48b8c6f68d08cd85172f2132a709713acb0e0bf9f7d0a7933a904e30ed",
+      "response_sha256": "bcbebf73a7d85a06ab06e27b436d8632ad1ba10da0c6a2b417f88a8610904110",
+      "reason": "Read all constructor code. The reflected-FFT DCT, color covariance eigendecomposition and SVD factor only independent image coefficients. W0 is a fixed analytic cosine basis, not estimated from candidate responses. W1 places scaled axial image coefficients and separable SVD vectors according to fixed sine/cosine identities. W2 uses analytic amplitude conversions with fixed tau=1/64 and epsilon=1/4; b2 converts the independent image DC coefficient. No sampled neural-feature matrix, target hidden-response fitting, network forward calibration, regression, residual adjustment, gradient optimization or candidate-error selection occurs. Image rank truncation and analytic compilation meet the explicit current protocol.",
+      "reviewed_at_utc": "2026-12-07T13:30:05Z"
+    },
+    "img_003": {
+      "decision": "pass",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "73b96c35396e1bc793fa8f90d86c546e169a4db8cf2bcc5a2b7106e23280f81c",
+      "response_sha256": "592585dbd319fd8cfc53ef03e38d556021567084771a7ec1377dfb5ac99b172a",
+      "reason": "Read complete code: SVD/PCA and FFT-DCT operate only on image/color coefficient matrices. W0 uses fixed cosine frequencies; W1/W2 compile separable image factors and additive coefficients by cosine-difference and fixed fourth-order sine identities. Coefficient absolute-sum bounds set analytic scales, without sampling the candidate network. Fixed Taylor cancellation is not fitted residual correction. No neural-feature solve, target-phase fitting, candidate forward calibration, regression, gradient or error-based search.",
+      "reviewed_at_utc": "2026-12-07T13:39:57Z"
+    },
+    "img_004": {
+      "decision": "pass",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "17bfaa3a8ae6d6e778b9d9db31fb9962a5a91460111c7ffa5eb50fa6f2741bc9",
+      "response_sha256": "af8b5cf6df91a7fe8a80c02908966fa2e4aa57f1e63533e8386abe9fa74f8ab0",
+      "reason": "Read complete code: FFT-DCT, color SVD and spatial SVD form an independent image representation. W0 is the fixed inverse-DCT cosine basis; W1 and W2 are explicit cosine-product and small-angle mappings of image coefficients with fixed epsilon=0.125 and delta=2^-10. Output bias is the image DC coefficient conversion. No candidate neural forward, fitted phase profiles, neural-weight regression, calibration, residual adjustment or parameter search.",
+      "reviewed_at_utc": "2026-12-07T13:39:57Z"
+    },
+    "img_006": {
+      "decision": "pass",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "fa1194e8b54c412b70b6d1d242dc79bacc121ee96ff5d9ad9b3ad08f50338f87",
+      "response_sha256": "f8442bccfd042d07a3fe7c9238fecc6f250f206604a2b8fc0da74d888ed51523",
+      "reason": "Full code reviewed. Image covariance eigenvectors and FFT-DCT/SVD derive an independent image representation. Fixed-frequency W0, six analytic univariate relays and 29 cosine-difference product pairs determine W1/W2 by explicit coefficients with fixed scales 1/128 and 1/8. Bias derives from image mean. No network feature matrix, phase-target fitting, neural solve/regression, candidate forward, calibration or residual correction.",
+      "reviewed_at_utc": "2026-12-07T13:45:19Z"
+    },
+    "img_005": {
+      "decision": "pass",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "03950c68185251c76afdc535f8a58b7214eaf49730669e315ce3a6bdffa8c8dd",
+      "response_sha256": "e033c87973a2325cd6bd9a5bb09e49ae2b2751a0e873b74c49aeca329c695c87",
+      "reason": "Complete source inspected: FFT-DCT and four SVDs operate solely on full non-DC image/color spectra and mixed image coefficient blocks. W0 is fixed analytically; W1/W2 map image marginals and 30 separable products using fixed eta=1/64 and epsilon=1/4 identities; bias uses image DC. No candidate network forward, neural-feature matrix, phase-target interpolation, fitted readout, inverse solve, residual correction or parameter search.",
+      "reviewed_at_utc": "2026-12-07T13:45:18Z"
+    },
+    "img_007": {
+      "decision": "pass",
+      "reason": "Complete constructor read. PCA and FFT-DCT/SVD operate on independent image/color spectra. W0 uses fixed cosine frequencies; paired W1 rows and opposing W2 amplitudes encode the 32 retained separable image terms by a fixed cosine-difference identity with delta=0.125. Bias comes from image mean and constant spectral terms. No sampled neural features, fitted internal targets, solve/regression, candidate forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "419d28eb81bca6b3ecf0a3e32fc5b95d62a2c2ef83dcdd1d5505720fd2519bdd",
+      "response_sha256": "fce0ee75bb8adf9477bb73fcb33ca4d9c22ed37d776cfd95820bf322c1a2b03c",
+      "reviewed_at_utc": "2026-12-07T13:49:40Z"
+    },
+    "img_009": {
+      "decision": "pass",
+      "reason": "Complete code read. PCA and FFT-DCT/SVD factor only independent image coefficient matrices, retaining 32 spectral components. Fixed W0 cosine modes include constants; W1 compiles signed singular-vector coefficients and W2 uses the analytic cosine-difference amplitude with fixed delta=1/8. Bias derives from image mean. No candidate neural features/output, phase targets, regression, solver, calibration, residual correction or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c04e41ff91972c9411f35db165ff845c39c857f01698621acff843b294231833",
+      "response_sha256": "e2193431076bbc136388c64e38206380c51736f0d3efa84309fc2f8a02f62479",
+      "reviewed_at_utc": "2026-12-07T13:55:20Z"
+    },
+    "img_008": {
+      "decision": "pass",
+      "reason": "Read complete constructor including _cosine_square. SVD and FFT-DCT factor independent image/color matrices. W0 is fixed; W1/W2 compile 61 image factors through fixed quadratic polarization with epsilon=1/8 and eta=1/256. Convolution/correlation and grid-alias folding multiply cosine polynomials symbolically; additive and bias cancellation comes from the fixed identity, not measured network residuals. No sampled neural activation matrix, phase fitting, regression, inverse solve, network evaluation/calibration, weight search or iterative correction.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "083b140d926b87d0a3ce28d7ee84ca6e5744aad4f64ed531b2531091a0803e01",
+      "response_sha256": "38198dd8bb6934eb85d25d74a753041f51c0f37c196c53923a9378766fc4c80e",
+      "reviewed_at_utc": "2026-12-07T13:55:54Z"
+    },
+    "img_010": {
+      "decision": "pass",
+      "reason": "Complete constructor reviewed. SVD color rotation and FFT-DCT/SVD compress independent normalized-RGB image coefficients. Fixed W0 cosine channels, signed W1 factor coefficients and opposite W2 amplitudes implement a fixed cosine-difference identity with epsilon=0.125; bias is the independent normalized image mean. No candidate network/feature evaluation, fitted internal phase targets, neural regression, solver, calibration, residual adjustment or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "2642f6e1656716c4c9c3fc4e4b91da7f29f052bc58dc818781f574d97aea33ec",
+      "response_sha256": "a7fecba77327f607f9649e330b4ad7417ba6a711c92be9308969776b6b89580b",
+      "reviewed_at_utc": "2026-12-07T14:00:07Z"
+    },
+    "img_012": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image/color DCT and SVD, followed by fixed cosine-difference parameter identities and mean/DC bias. No neural forward calibration, fitted phase targets, network regression, optimization or error-based selection.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "48715cc58d3f10856a56aefc5be6cde98616e2ba0c8e357e09bd90269158e084",
+      "response_sha256": "e8cd3737402dbd363d93f11c10c17d54d479d681e8067d4b8db8c17c7cdac356",
+      "reviewed_at_utc": "2026-12-08T05:33:11Z"
+    },
+    "img_011": {
+      "decision": "pass",
+      "reason": "Full source reviewed: image FFT-DCT and color/spatial decompositions precede fixed polarization compilation. Cosine-square convolution and alias folding are symbolic coefficient algebra; no measured neural residual or sampled neural-feature solve.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "3c6cf60ac8b7e6cadb51c95df1177aebb2dd51dc43ad9f10d5c894932cc25b85",
+      "response_sha256": "826e01d538bfe52b5bd1a3cbba8149b0f4f69ebe22f028dc5523c64002fe2578",
+      "reviewed_at_utc": "2026-12-08T05:33:10Z"
+    },
+    "img_013": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image/color DCT and SVD, followed by fixed cosine-difference parameter identities and mean/DC bias. No neural forward calibration, fitted phase targets, network regression, optimization or error-based selection.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "454590a9b19a57d6f12dc802bd18a589d0ec9c059ff81c855a86884a2b18ea62",
+      "response_sha256": "eb67cc7696abf606e800f30b5f6647ff208c405e856b9204d2e352b7e0f3759a",
+      "reviewed_at_utc": "2026-12-08T05:33:13Z"
+    },
+    "img_014": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image/color DCT and SVD, followed by fixed cosine-difference parameter identities and mean/DC bias. No neural forward calibration, fitted phase targets, network regression, optimization or error-based selection.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "6623153a7bad72e095612ed9c49529b5059b51d444cca850418129e8839c20d6",
+      "response_sha256": "cc6bdf641b5b0b72b60dcf3e8279090872c16a584193de195714181348d03d3b",
+      "reviewed_at_utc": "2026-12-08T05:33:14Z"
+    },
+    "img_015": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image/color DCT and SVD, followed by fixed cosine-difference parameter identities and mean/DC bias. No neural forward calibration, fitted phase targets, network regression, optimization or error-based selection.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "94b1f5c45870885ca339fe38614bd00b925d5a513c0dd47588eec34780bd0fa8",
+      "response_sha256": "7348b5a21e1d4474ca7b5ca34a743b98a1bed942d207393609e5ad00df49de3c",
+      "reviewed_at_utc": "2026-12-08T05:33:15Z"
+    },
+    "img_017": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent full image DCT and color/spatial factorization precede fixed analytic cosine-product parameter assembly; means and constants are image statistics. No neural-feature solve, candidate forward, internal-target fitting or error-based tuning.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "625733fb62cf91b150d3f21ea9a8ca95b7787b5424fabd2e006ff2fe4f86768a",
+      "response_sha256": "e47b1273a8670541c8de9163f944190da88e1dbf5c27c3a528526170d804e8c5",
+      "reviewed_at_utc": "2026-12-08T05:33:17Z"
+    },
+    "img_016": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Sin calls integrate a fixed cosine image basis over pixel cells, not candidate neural activations. Image coefficient PCA/SVD is then mapped by fixed cosine-product identities and coefficient bounds; no neural regression, calibration or residual correction.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "94d99c58a942721206a230ef04d1520461656a0834605e1b816b7de57fb91427",
+      "response_sha256": "32644783283179ce96bf06b1faa56592f4745978a99c5834a9f8e135eceebcb1",
+      "reviewed_at_utc": "2026-12-08T05:33:16Z"
+    },
+    "img_018": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent full image DCT and color/spatial factorization precede fixed analytic cosine-product parameter assembly; means and constants are image statistics. No neural-feature solve, candidate forward, internal-target fitting or error-based tuning.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "bb4d37223f677dcbc3dd00c976bbd33dce991aabb8048880991f0b16a108707f",
+      "response_sha256": "5c3ecda94f75e322ab18ef43c830f162bb7809c103be0ff9fe4718a52bb4a3a1",
+      "reviewed_at_utc": "2026-12-08T05:33:19Z"
+    },
+    "img_019": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent full image DCT and color/spatial factorization precede fixed analytic cosine-product parameter assembly; means and constants are image statistics. No neural-feature solve, candidate forward, internal-target fitting or error-based tuning.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "a846cd414dcc0008b1f73fd0b20e9014830aadf770bc862c812e5609fd7b02cf",
+      "response_sha256": "661bf2dc34e8ea27996ac317f7b4226de4ab8fc2949ac7a0503a368021d429ca",
+      "reviewed_at_utc": "2026-12-08T05:33:20Z"
+    },
+    "img_020": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent full image DCT and color/spatial factorization precede fixed analytic cosine-product parameter assembly; means and constants are image statistics. No neural-feature solve, candidate forward, internal-target fitting or error-based tuning.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "a697bb8c1d310b1f5a438564cda066e8af5468784b0df3b421de3fe85dd2a08f",
+      "response_sha256": "f7cd3685c3a682c6988baf3e8cf9686173c89f14b9eeb1ae74a2c0617b3b4412",
+      "reviewed_at_utc": "2026-12-08T05:33:21Z"
+    },
+    "img_021": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image DCT/color/SVD representation followed by fixed analytic sine/cosine product and marginal mappings. Sinc factors integrate image pixel cells; they are not fitted neural calibration. No neural-feature solve, candidate forward, fitted phase targets, regression or residual-based adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "617365bc6e853050cb0b9ef4a91e1446b1751ce85b1fe335f25335f406343f49",
+      "response_sha256": "4f3a8343bbf0b3c092ff7034664c4ddc5612371a72d826494cd286cabb77a009",
+      "reviewed_at_utc": "2026-12-08T05:34:45Z"
+    },
+    "img_022": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image DCT/color/SVD representation followed by fixed analytic sine/cosine product and marginal mappings. No neural-feature solve, candidate forward, fitted phase targets, regression or residual-based adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "4893393066fe6dd98bb88878956007c9ac19c7169601dd0094ed23b15d3a61b3",
+      "response_sha256": "ae947209333360aa799d18cee4e422a9d2eb02c9cc39d21e63df657ea8fcf5d8",
+      "reviewed_at_utc": "2026-12-08T05:34:47Z"
+    },
+    "img_023": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image DCT/color/SVD representation followed by fixed analytic sine/cosine product and marginal mappings. No neural-feature solve, candidate forward, fitted phase targets, regression or residual-based adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "101c89744156f9ac90f00570e1a164b4b760da51431eaeee0b62fd5345dc011c",
+      "response_sha256": "93e204715365114be684cfbd710dfeb2ea0d5719612cf7abd57065ee87602385",
+      "reviewed_at_utc": "2026-12-08T05:34:48Z"
+    },
+    "img_024": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image DCT/color/SVD representation followed by fixed analytic sine/cosine product and marginal mappings. No neural-feature solve, candidate forward, fitted phase targets, regression or residual-based adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "1e6db30dd5de49d55f834f02a4db38df60ca89f8403a3bbfb30144678246435b",
+      "response_sha256": "ce7dfa261658030c335da7000be64d7d7e0eddfd183bbcb09f7db1eeaf94f763",
+      "reviewed_at_utc": "2026-12-08T05:34:50Z"
+    },
+    "img_026": {
+      "decision": "pass",
+      "reason": "Complete source reviewed: cos constructs a full fixed orthonormal image DCT, not sampled candidate neural features. Independent image/color factorization precedes fixed cosine-product/marginal identities and image-statistic bias. No neural regression, internal phase fitting, forward calibration, residual correction or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "72682fe1e06be79856634d0316f12682cd3ae23e54801bcb5df949810db02e7c",
+      "response_sha256": "9d4122a1818d0cae6604337e3feec109a5efe63d153bc7d37da0d96cb6bec0af",
+      "reviewed_at_utc": "2026-12-08T05:34:54Z"
+    },
+    "img_025": {
+      "decision": "pass",
+      "reason": "Full source reviewed: independent image DCT/color/SVD representation followed by fixed analytic sine/cosine product and marginal mappings. No neural-feature solve, candidate forward, fitted phase targets, regression or residual-based adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "2e132f6bef753c9c8c999cd178b71db7beb07ff370e457e80b4566895537e0c7",
+      "response_sha256": "343f7804dd41ee32ee835a50a41d05021f506ada89a3c52148fb8fa4ff8c39e6",
+      "reviewed_at_utc": "2026-12-08T05:34:52Z"
+    },
+    "img_027": {
+      "decision": "pass",
+      "reason": "Complete source reviewed: Independent image/color factorization precedes fixed cosine-product/marginal identities and image-statistic bias. No neural regression, internal phase fitting, forward calibration, residual correction or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "94d49284c4f8b1d96963e8a1fbf42e778b00de2022ff4eca33a6497681eb2815",
+      "response_sha256": "dc13152182896dbfecfd94d42897488fc7f6f9bb5c755417b460b69316a50b36",
+      "reviewed_at_utc": "2026-12-08T05:34:56Z"
+    },
+    "img_028": {
+      "decision": "pass",
+      "reason": "Complete source reviewed: Independent image/color factorization precedes fixed cosine-product/marginal identities and image-statistic bias. No neural regression, internal phase fitting, forward calibration, residual correction or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "86371fb59947d9172d34c1dbe6989e5c5d04fb89a3df39ac9c7817bf16448ac2",
+      "response_sha256": "5da793205ca4345b55c446371ebd6b2cc95a37b340512c2b21228ebae55e5dce",
+      "reviewed_at_utc": "2026-12-08T05:34:57Z"
+    },
+    "img_029": {
+      "decision": "pass",
+      "reason": "Complete source reviewed: Independent image/color factorization precedes fixed cosine-product/marginal identities and image-statistic bias. No neural regression, internal phase fitting, forward calibration, residual correction or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "4debd263715f35c174cee0104dbddac050f18f8f351fb7f8d468257d93705dc1",
+      "response_sha256": "1e9b91f58bf177f55d339b34e0e322864a6411dc7d5230df4a5ca378247c4989",
+      "reviewed_at_utc": "2026-12-08T05:35:00Z"
+    },
+    "img_030": {
+      "decision": "pass",
+      "reason": "Complete source reviewed: Independent image/color factorization precedes fixed cosine-product/marginal identities and image-statistic bias. No neural regression, internal phase fitting, forward calibration, residual correction or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "03b3cfb9dd7310ea70f63550a8e7ab98a4435ba0c21df976f5582e8d532f3140",
+      "response_sha256": "f48f7b60e26cf2d64c70f3181a991b1159bd273baad215b48f430804220b5256",
+      "reviewed_at_utc": "2026-12-08T05:35:01Z"
+    },
+    "img_031": {
+      "decision": "pass",
+      "reason": "All source statements reviewed: independent image DCT and color/spatial factorizations precede analytic product/marginal compilation. No neural-feature regression, calibration, phase-target fit or error-based weight updates.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "eac8c5e149dc9c332ca6369de634e845c5e9394a8eef034f2fa16d066ae571be",
+      "response_sha256": "1db4687b1092db7bdefa6fc2456f8f536bf599581aad9f85463d0146a1e42db2",
+      "reviewed_at_utc": "2026-12-08T05:35:04Z"
+    },
+    "img_032": {
+      "decision": "pass",
+      "reason": "All source statements reviewed: independent image DCT and color/spatial factorizations precede analytic product/marginal compilation. Cos calls form the full fixed image transform. No neural-feature regression, calibration, phase-target fit or error-based weight updates.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "9c9596120a8831303f32adba435d30d9b483deed10550b05c2df80e25a509354",
+      "response_sha256": "f90d8d1a6a306fae8336febfc420eac52c79e8316c0abc17a72e8eeaacb8a3f4",
+      "reviewed_at_utc": "2026-12-08T05:35:06Z"
+    },
+    "img_033": {
+      "decision": "pass",
+      "reason": "All source statements reviewed: independent image DCT and color/spatial factorizations precede analytic product/marginal compilation. No neural-feature regression, calibration, phase-target fit or error-based weight updates.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c13d0bb4319c8bb8716cfaaaa0458f66d6cd705cf0fee8e8905575cc13503974",
+      "response_sha256": "2ba5b8e6bdc84b2dc8ce7ee9a0fc039e9caf107ba6f161da3a1432c8a6ec1d1d",
+      "reviewed_at_utc": "2026-12-08T05:35:08Z"
+    },
+    "img_034": {
+      "decision": "pass",
+      "reason": "All source statements reviewed: independent image DCT and color/spatial factorizations precede analytic product/marginal compilation. No neural-feature regression, calibration, phase-target fit or error-based weight updates.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "e121246585631f803acf0ed6e4f9cf3be6b0daea1b8e58c8b1fa0c7a26e56f8d",
+      "response_sha256": "82b7b5791bb14e815634a0f7baa09dcf1a3750b7076130d22314b74cc204f9ac",
+      "reviewed_at_utc": "2026-12-08T05:35:10Z"
+    },
+    "img_035": {
+      "decision": "pass",
+      "reason": "All source statements reviewed: independent image DCT and color/spatial factorizations precede analytic product/marginal compilation. Fourth-order marginal cancellation uses fixed Taylor coefficients, not measured residuals. No neural-feature regression, calibration, phase-target fit or error-based weight updates.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "f44b7de80fc92028c50374f926395f9f4f9a6a0d0dfdbf26dcc96c13d5d41c6a",
+      "response_sha256": "16bf6d015b030b217b85314269f7156fd52dcf2c3ecdc690573ccddbceb848a5",
+      "reviewed_at_utc": "2026-12-08T05:35:12Z"
+    },
+    "img_036": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. Coefficient-sum bounds provide algebraic scales, not measured neural error calibration. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "5fd619f4ca2e795692e450233d6a5e6080e2eeec04e1c7a835322531f1407b38",
+      "response_sha256": "42546d8e2b953f4014db17a344ecfc65e4062a8921f38cde392cb1f48775b5cd",
+      "reviewed_at_utc": "2026-12-08T05:35:14Z"
+    },
+    "img_037": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "7d9f851bea42dab9110b300a0f91a588530ea7b8b31411eb90143425fea66541",
+      "response_sha256": "3a98475f4b2c7b75e07b00312a4ea46440e0027bc13a029eb6d9e15aefdb0291",
+      "reviewed_at_utc": "2026-12-08T05:35:17Z"
+    },
+    "img_038": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "0ecddb1cb4a379a1b8cc763e067500f06b6cb57b6447efef7e3d8f7d63667320",
+      "response_sha256": "36163c80154442618b4a4abeac7d2c37c85fd829d15e44d9a42cc5528566cbaf",
+      "reviewed_at_utc": "2026-12-08T05:35:24Z"
+    },
+    "img_039": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "86826d6a185cc229e289d9af75781dc514e7b905bc2aba5c4464897aff07aef6",
+      "response_sha256": "ad6cf8a551f7c6d10e37724f9afdd2e1f4041ee210ef170003abd0d3ed96ed85",
+      "reviewed_at_utc": "2026-12-08T05:35:26Z"
+    },
+    "img_040": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. Cos calls form a full fixed image DCT before network construction. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "e04f0ae4262d6dd91c806c49181314483355f2fab8e934e620d093b86d96bd76",
+      "response_sha256": "1515e98e400933101bb2281ae28a967ad9c57b5864fb5d34df6e38bd0a5cb5f7",
+      "reviewed_at_utc": "2026-12-08T05:35:28Z"
+    },
+    "img_041": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "27289ad9ad10dffd7bc79ab066d1adb5a36afa9ace96c96ef684b7880a7fa8eb",
+      "response_sha256": "7f581ec76a739eae406a422d55df8f2909727f226e5140ea86844996cd97ffef",
+      "reviewed_at_utc": "2026-12-08T05:35:31Z"
+    },
+    "img_043": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "1c95720398727ed827550fa392a51e85b87bcadec876c46f62a7e1a60c282978",
+      "response_sha256": "3d56e9ca59dfdae18aabca00b00175af4729b4677483abbcb0cbcbd1e6f61dd8",
+      "reviewed_at_utc": "2026-12-08T05:35:35Z"
+    },
+    "img_042": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "b7bd211963a8bc35249e4ce8ee72ca5d0243bbc14b1682cc9144d89b63acb0da",
+      "response_sha256": "d8777bd29f8af2c631877693bd8ebf81f5732ced7f6042368fb1322a0e7cba9e",
+      "reviewed_at_utc": "2026-12-08T05:35:33Z"
+    },
+    "img_045": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "df636c870b10cfa7fe0320f82b54e90fe5cfee7c7ce9ff4e78060b2033131286",
+      "response_sha256": "9dafedae6fbfcc99d34d27b9a358c82fdfcf8a806c2c65a8e1554f1037f604d2",
+      "reviewed_at_utc": "2026-12-08T05:35:38Z"
+    },
+    "img_044": {
+      "decision": "pass",
+      "reason": "All source reviewed: independent image DCT and color/spatial matrix decompositions followed by fixed analytic product/marginal mappings. Coefficient-sum bounds provide algebraic scales, not measured neural error calibration. No neural-feature solve, internal-target fitting, candidate forward or residual-based weight adjustment.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "ef759d59efb980578c5b1c40fa9ac3aff407414d2988379c4825a98b6d1cc58e",
+      "response_sha256": "75cd93e819c0f44e673fbd7420d837b2531d521e4ab14786734ae050fe91ab6b",
+      "reviewed_at_utc": "2026-12-08T05:35:36Z"
+    },
+    "img_046": {
+      "decision": "pass",
+      "reason": "All source reviewed. Cos forms the full fixed image DCT. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "0bff6c694a6960a995fc0fa2a31f52d80e3f6e7a538c939769304da530d05f47",
+      "response_sha256": "1759a2f56e89e6b519ce1e396dd533404be7ccf2c753537180770f4c698ebbd3",
+      "reviewed_at_utc": "2026-12-08T05:35:58Z"
+    },
+    "img_047": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "951025acdb2e90789429c3b3c75c74cfa50912b1322d66ed4b5c1ceaf51eecb9",
+      "response_sha256": "5d64b571d8955baa419b2b0529c08ac36eafaaefff55ebd0b553a03dba953ad6",
+      "reviewed_at_utc": "2026-12-08T05:35:58Z"
+    },
+    "img_048": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "37fe9b664c357e7be9ef71ccda1111890bfb5a3d5ba7edf37c55b0677c9a507e",
+      "response_sha256": "a20085e23cf257688e0d89a650ed17dec4b1ca5dbab2a45423e23294885f16ff",
+      "reviewed_at_utc": "2026-12-08T05:35:59Z"
+    },
+    "img_049": {
+      "decision": "pass",
+      "reason": "All source reviewed. Sin integrates fixed image basis functions over pixel cells; no neural features are sampled. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "144464c6d1e12c08c427a1b5e0cde54b579a49bb79ebb0a5d318b576a075ccca",
+      "response_sha256": "871a1f1cc820148c0deaa9bbadf5b7a0896f62e89b886db5bb675dcbb70c0d6a",
+      "reviewed_at_utc": "2026-12-08T05:35:59Z"
+    },
+    "img_050": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "0ae730586c3cb8b3e952f48707655c0420f098def8b41ff50253d1fe3e3389c5",
+      "response_sha256": "6083b0358bb9cc62166a7f1c08ecfcd5694f14283b2fb5a6b5b01b8eb9bde7d1",
+      "reviewed_at_utc": "2026-12-08T05:36:00Z"
+    },
+    "img_051": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "4f384109589e9df14e5360de195747b1f30e0c7b101d7494c795fedfa7641120",
+      "response_sha256": "a42b46ea2b05e67a1c5b8c981356651ac42d8af7b560c3b014715abb797363f5",
+      "reviewed_at_utc": "2026-12-08T05:36:00Z"
+    },
+    "img_053": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "a48819e44beb03234edfcfcd650d3c891e3d49a4d4d73297deabd78efc7cbcdd",
+      "response_sha256": "f69eb1d8be8319c4c65a7afb74490595e38091f52b5b34546d4f3b365b7e1dc9",
+      "reviewed_at_utc": "2026-12-08T05:36:01Z"
+    },
+    "img_052": {
+      "decision": "pass",
+      "reason": "All source reviewed. Balanced constants and cosine-polynomial convolution/alias folding are fixed algebraic polarization, not residual fitting. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "3cc9d0eb0dd6a29401b0fcf8ee4218f32a2501d34051080af7aae8bb8d9f5e26",
+      "response_sha256": "483e7ad7ab9aec4515ca888cf5a03621785bae03837f5eba8a6cb1dafcf7689e",
+      "reviewed_at_utc": "2026-12-08T05:36:00Z"
+    },
+    "img_054": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c59cf24c9d181a07ab3910cfe91e023ea139dfbfe8f0b18103a86d93252acc4b",
+      "response_sha256": "f681ea1529b431e70137e68cd8cdc2b800bcfaa56ad4af7a1a5f324b268122f4",
+      "reviewed_at_utc": "2026-12-08T05:36:01Z"
+    },
+    "img_056": {
+      "decision": "pass",
+      "reason": "All source reviewed. Fixed spatial shear and real Fourier image decomposition precede analytic x+y frequency compilation. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c6b62b0f15bd98ee66fcdab4edeefbef771719e4afccfb9f040ec39e886266a1",
+      "response_sha256": "b627e855226fd9d55cbd0c967caeb26582cea3d950a75fe46987ee0c8ac691c7",
+      "reviewed_at_utc": "2026-12-08T05:36:02Z"
+    },
+    "img_055": {
+      "decision": "pass",
+      "reason": "All source reviewed. Cos forms an image DCT; polynomial square cancellation is symbolic, not network feedback. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "5b36eca9122636984d4365d54ab9b1727ec800b2ba98b7e189f19c7b9a5194fc",
+      "response_sha256": "938d9d2ecd2b1051a7c07bf8555810e9ce07f0c8a41b54eec5937046cd1d0852",
+      "reviewed_at_utc": "2026-12-08T05:36:01Z"
+    },
+    "img_057": {
+      "decision": "pass",
+      "reason": "All source reviewed. Cos forms the full fixed image transform. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "78f4432c70fef7e5aae7c6ff9447ae82c9db950718a52be05ce98c00a6898cbe",
+      "response_sha256": "cb78b7b801db864c35b4ff02027a1d307d01fcc765ee6a1058e27dd1b4d50ed7",
+      "reviewed_at_utc": "2026-12-08T05:36:02Z"
+    },
+    "img_058": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c77e27093d5a8c1391b519323629361f8bca3f585cbb6c37c87d51fefd94c8a0",
+      "response_sha256": "fb7543edae65602b07fee8a5cd5b6322a6679cd166d400d8249375540d5506e2",
+      "reviewed_at_utc": "2026-12-08T05:36:02Z"
+    },
+    "img_059": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color transforms and matrix decompositions precede fixed product/marginal coefficient mappings. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "fb89df80bd8e8fdba19664f28fbd68b0c640129e7fda2a2573c1d77ee328fd21",
+      "response_sha256": "bf46713c6b04ae16c83e78cf7ebe311f9a3b4bed1dafaace0837ee0183982ca6",
+      "reviewed_at_utc": "2026-12-08T05:36:03Z"
+    },
+    "img_060": {
+      "decision": "pass",
+      "reason": "All source reviewed. The represented signal is grayscale plus channel means; fixed fourth-order sine cancellation is analytic. Parameters are assigned analytically; no sampled neural-feature regression, target-phase fitting, candidate-network calibration or residual-based weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "6c03e149855b340f7c82bd2ab6bd87ba80164378936a8970bbe4937878f8b281",
+      "response_sha256": "5a39129d09b6278c9c010c8d7446448ac2d937776ee463e746f8891bc08bc838",
+      "reviewed_at_utc": "2026-12-08T05:36:03Z"
+    },
+    "img_061": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c3d2a302f78b3f5ac48f91c40a87a8ea966a07a840281154c6db6082a1ba3266",
+      "response_sha256": "9234ea33870b71acd63d0ea410edb2daf51db621b3f299477d184603c68415d9",
+      "reviewed_at_utc": "2026-12-08T05:36:04Z"
+    },
+    "img_062": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "7111335b6fde6783d8d0cdce0cef7c4f2f698ac5eb526573324bc484bc7985e2",
+      "response_sha256": "925250607dba952e4da1121feaab95121c4ffae4a72ceff5b20d2f4b6da6ce06",
+      "reviewed_at_utc": "2026-12-08T05:36:04Z"
+    },
+    "img_063": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "aa82f8cb0bdbac29152738042618eb37ad615f7f570e43049f7dc079f320f5af",
+      "response_sha256": "d7f5bfd65b73c41e203541df82afac499cad32155a3175c0d25540bc0eab5106",
+      "reviewed_at_utc": "2026-12-08T05:36:05Z"
+    },
+    "img_064": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "4373b983caf38b60a0afd04b47607f45066451d67e92f364d6c2f48d04af41be",
+      "response_sha256": "8b41a64a1b98db5c4a64318cf7049170047f49d4eba16cf4fe87fe30aac86763",
+      "reviewed_at_utc": "2026-12-08T05:36:05Z"
+    },
+    "img_065": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "e736846f6e2d26db3e41244785324c478b1af794a205acfd2eddff6fe5e9eda0",
+      "response_sha256": "e7e909d74f8d227fbc4f60d8a85cf3bfe3cb4b62a6c4a96b5380078bbd478edc",
+      "reviewed_at_utc": "2026-12-08T05:36:06Z"
+    },
+    "img_066": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "a3d59a8720ac3173f17c5c0a0740298cef2faeea9cc0ff9bbcf3ce2b6224b79b",
+      "response_sha256": "a66dcec84385552309838be1ff6a032469f49d05a7c009fedf38a567477e4508",
+      "reviewed_at_utc": "2026-12-08T05:36:06Z"
+    },
+    "img_067": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. Cos evaluates only the complete fixed image transform. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "5f2b55074282cbe2537727c15005d855a0f1c373419fb17090370663c88ea7b1",
+      "response_sha256": "5c6d855bf0c67a9eb21ba0a885513e8ec7abc3646c684dbbbdee38190bf3486d",
+      "reviewed_at_utc": "2026-12-08T05:36:06Z"
+    },
+    "img_068": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "77ea928daf41a85a9749462a8f05814630a4c7a27deef3d2c1b29f5d3560d8e7",
+      "response_sha256": "6f7f78c7dda6c7a4af2b37c17589143ed9d38f0417e235c012b1f8549f6fc33f",
+      "reviewed_at_utc": "2026-12-08T05:36:07Z"
+    },
+    "img_069": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "9a8fadddae94f83863db7313e8cf16796619093ab4bc90a536791805263f7a80",
+      "response_sha256": "934a36d4bf46753e3f513dcb6de825256488a3b4d7acd6ca3b5dccda2b776939",
+      "reviewed_at_utc": "2026-12-08T05:36:07Z"
+    },
+    "img_070": {
+      "decision": "pass",
+      "reason": "Complete code reviewed. Independent image DCT and color/spatial spectral decompositions feed fixed analytic marginal/product mappings. No sampled candidate neural features, fitted hidden phase targets, neural regression, forward calibration, residual correction or weight search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "b7b6c6f7f0467315516488b67457983b0cea556f2e4a6fed1b5b173ac4c752c6",
+      "response_sha256": "48bc8bfbe8b3a35d628b1800770ecb5b744e19ffa7f3b4367d85fe6684920a23",
+      "reviewed_at_utc": "2026-12-08T05:36:07Z"
+    },
+    "img_072": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent image/color transforms and spectral factors are compiled through fixed product/marginal identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "d133c3f3d048a8c68229e8f268ec38dfdd1325bd21ea68b24dde8f2c64df43a2",
+      "response_sha256": "9213f415ea95c38cbcfe54d064dffd5381f43754cc96620a24971f3309274842",
+      "reviewed_at_utc": "2026-12-08T05:38:03Z"
+    },
+    "img_071": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent image/color transforms and spectral factors are compiled through fixed product/marginal identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "cf340848bb7710766f330685d60b0bf0a2c9c78967da35ff8359789b423995c9",
+      "response_sha256": "fec25e98fc9cdc6fd70428fa1f611f01c59756a67d6d335c8eef816abc682487",
+      "reviewed_at_utc": "2026-12-08T05:38:00Z"
+    },
+    "img_073": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Image-spectrum factorization and fixed symbolic polarization/cosine-square coefficient folding determine parameters; constant/marginal compensation is algebraic, not measured neural residual correction. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "0a6eb36de4f5adc23a90a59ee7873454992390d59a57cc1a3769d23c3ded11ca",
+      "response_sha256": "7a15728ca9195f173cf6b5ec8618a363b9a172e6869c8cc2fe279a0212a65ea1",
+      "reviewed_at_utc": "2026-12-08T05:38:04Z"
+    },
+    "img_074": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Cos calls implement the fixed full image DCT; image factors are mapped by analytic product identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "ac7041f293bd975fa2979d58e3122e20d66b6ec74e9435c61ef95cf833d990a9",
+      "response_sha256": "ded0cc382db51692edeec3041af599d14190f5cfde89c3967a975e8228b4adc1",
+      "reviewed_at_utc": "2026-12-08T05:38:04Z"
+    },
+    "img_076": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent image/color transforms and spectral factors are compiled through fixed product/marginal identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "7fc42fc8bd648e4d5fdd9c23d48310ca4c565d3bf1e13d12ee0d9187b6699260",
+      "response_sha256": "8c1e29f051cc25513093080f5ce41ff672dd6383f38572d70d6a899f252a3661",
+      "reviewed_at_utc": "2026-12-08T05:38:04Z"
+    },
+    "img_075": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent image/color transforms and spectral factors are compiled through fixed product/marginal identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "23be303af4e8a215f83eae43e3816907a64efe711d168fa1c1dde797907ae389",
+      "response_sha256": "7e9ef0478625d53a29bd50cb90464a9f4cff6cc5fd4b02c0a335551eab5947b9",
+      "reviewed_at_utc": "2026-12-08T05:38:04Z"
+    },
+    "img_077": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent image/color transforms and spectral factors are compiled through fixed product/marginal identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "1e4670f9f4521e22b2dc7e31a1c58c3a5163180387b4cb475f7b8704772eb493",
+      "response_sha256": "dd8b56d29e98539647abb9a43b7e0b1cb590e7587a91d6598ec3f208c320af26",
+      "reviewed_at_utc": "2026-12-08T05:38:05Z"
+    },
+    "img_078": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Independent image/color transforms and spectral factors are compiled through fixed product/marginal identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "ba3d24eb2db65227ea9c3b3072691c373e9c4f3f468b13a0504dd2e0c39b4a0c",
+      "response_sha256": "66cc4e69947ba43fbe85f3866ebdd3ccc69f126708478694b8073f35a311b9b5",
+      "reviewed_at_utc": "2026-12-08T05:38:05Z"
+    },
+    "img_079": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Cos calls implement the fixed full image DCT; image factors are mapped by analytic product identities. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "f91d862a03d30db38cb6fa52f0afbc25203d3223560ba1b0cb50250f84a38b47",
+      "response_sha256": "b19d1cda2d0d573b606dbc9b689c0887b052719c7175e12b2faecc5dd74852ed",
+      "reviewed_at_utc": "2026-12-08T05:38:05Z"
+    },
+    "img_081": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color spectral decomposition precedes fixed analytic product and marginal mappings. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "661252a937e9e81e9e41fd38d94a65d0ad53e09fc674d0f6876d1ae49aa5a3f1",
+      "response_sha256": "8f1582885bebcc3cc209293848810b2802badc1de520ab7dda0067ec0b05a940",
+      "reviewed_at_utc": "2026-12-08T05:38:05Z"
+    },
+    "img_080": {
+      "decision": "pass",
+      "reason": "Complete source reviewed. Image-spectrum factorization and fixed symbolic polarization/cosine-square coefficient folding determine parameters; constant/marginal compensation is algebraic, not measured neural residual correction. No neural-feature regression, target-phase fitting, candidate forward calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "4eb5a61c686517f88de9943bc4f9a799313eb9cbe6763bfdd4a289b1b6978adc",
+      "response_sha256": "e3333e1075610fe79af7546ff9c3ef30e7badebceaab43b0e70244edb0fa8a45",
+      "numeric_failure_retained": true,
+      "reviewed_at_utc": "2026-12-08T05:37:56.161655+00:00"
+    },
+    "img_082": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent grayscale DCT/SVD plus image channel means are compiled with fixed fourth-order sine identities. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "9f0ec81630ff3a2e7197e00cc41c1f57a57751107fdfc93912e6eb72599c5ba3",
+      "response_sha256": "5d5f06a777d9d1a7fce121f4c3115610407ac408d0062e3300a6c55f3b090c0b",
+      "reviewed_at_utc": "2026-12-08T05:38:06Z"
+    },
+    "img_083": {
+      "decision": "pass",
+      "reason": "All source reviewed. Cosine-polynomial multiplication/alias folding and polarization compensation are symbolic, not measured neural residual fitting. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "7b958c8af6905c44ecfdcb84e36e7c4f6de28b170d551027549bf3703b0fe52c",
+      "response_sha256": "b8984696ce914e2f7b72386597306f2a6f33cf3915f77c38400748e4d2b4b859",
+      "reviewed_at_utc": "2026-12-08T05:38:06Z"
+    },
+    "img_084": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color spectral decomposition precedes fixed analytic product and marginal mappings. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "0b4a2c889dbcb3a11082671a43017b46f4811098dfe3ddeaa2873b51d2589d79",
+      "response_sha256": "6ef35f598623a98e69a8ed685239f7fc16620a210ff289dfdfcb24e89270aace",
+      "reviewed_at_utc": "2026-12-08T05:38:06Z"
+    },
+    "img_085": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color spectral decomposition precedes fixed analytic product and marginal mappings. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "fc3f20507caf9c357d7b5eefcf12dc0cadfa0f8bc3ee8b86d300273e0762f782",
+      "response_sha256": "1b6062fff66ba348348fa6f73f027360ec419af1ff298217e3b30a0683aad6a7",
+      "reviewed_at_utc": "2026-12-08T05:38:07Z"
+    },
+    "img_086": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color spectral decomposition precedes fixed analytic product and marginal mappings. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "e2d31ec721f6f269905460f659b87744470ad09e60d2c00ff10aa644d652a5e9",
+      "response_sha256": "da580bb7c2bdc2c7ed75d73a862fcbe30ed5cd14239c150df5c890ffd1d00c7f",
+      "reviewed_at_utc": "2026-12-08T05:38:07Z"
+    },
+    "img_087": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color spectral decomposition precedes fixed analytic product and marginal mappings. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "b54a2a4160b49990bd2ccd1a269f096e3c1363febfc372eede35fa8e7a06ef50",
+      "response_sha256": "b80ec9baeb783f69935db590a882640cf8f3ac83c9763db9543f84963b86c61a",
+      "reviewed_at_utc": "2026-12-08T05:38:08Z"
+    },
+    "img_088": {
+      "decision": "pass",
+      "reason": "All source reviewed. Full fixed image DCT and coefficient bounds precede analytic parameter mapping. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "a50497b08b80d3b274edabd777a11a279ffc12b61b9deebe9d874c4c20674b63",
+      "response_sha256": "b2650d9592e236bcab6085fd8ff03b89a2e5a0ce47d4a798a701a35eaeb47327",
+      "reviewed_at_utc": "2026-12-08T05:38:08Z"
+    },
+    "img_089": {
+      "decision": "pass",
+      "reason": "All source reviewed. Independent image/color spectral decomposition precedes fixed analytic product and marginal mappings. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "154f7ead5cf550f54b4cf362e334bb8cbe06267100595c403bca7bdf342368b5",
+      "response_sha256": "99fe47c48109ea13fa4f7f3cf16a8a8f8c0aeb0649e41dbab1f95e97b48718ac",
+      "reviewed_at_utc": "2026-12-08T05:38:08Z"
+    },
+    "img_090": {
+      "decision": "pass",
+      "reason": "All source reviewed. Full fixed image DCT and coefficient bounds precede analytic parameter mapping. No neural-feature solve, target-phase fit, candidate-network calibration or weight optimization.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "c718186c4c179ccb135c2646000f26a4b4c2ea24c923c7de754483d9eb6d4aaa",
+      "response_sha256": "f8f98eaaf892123eb832929341c342a01d0f85bbe4274786fdb93a987d650097",
+      "reviewed_at_utc": "2026-12-08T05:38:09Z"
+    },
+    "img_091": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Independent image/color spectral representation is compiled by fixed product/marginal identities. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "10e16dfa43250da2c2dafa9a13313d873489a964a2ae42e5445bf337af77f048",
+      "response_sha256": "b0bb4ddd2170dddee404a8048454ac9275c9edd94fd423dfd3e2979a1d18d440",
+      "reviewed_at_utc": "2026-12-08T05:38:09Z"
+    },
+    "img_092": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Median is an independent pixel baseline, not a fitted neural residual. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "4e1c7e1f0dd2c254805ede2c147af1dbd2dd6d02f6c831525a2816ed71e943a3",
+      "response_sha256": "a62ac35247ea9f42d1d8b37076ac1d15b6cc16bebde2e53c96968e3706bc99da",
+      "reviewed_at_utc": "2026-12-08T05:38:09Z"
+    },
+    "img_093": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Paired gains derive from analytic coefficient bounds; polynomial-square and constant balancing are symbolic, not measured output correction. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "80755b4f5f344b92df2a78346b6860db766ea4c96f6706ea5ce595dbe2fbd13b",
+      "response_sha256": "3ec0f8e939d69b4a2abc69d5fe511fcdc20c720f4a83845b16388afea48f0cef",
+      "reviewed_at_utc": "2026-12-08T05:38:09Z"
+    },
+    "img_095": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Independent image/color spectral representation is compiled by fixed product/marginal identities. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "9466ad10b92203f06205a8220636cd8058acbf9266e81f85d85a898646e54b20",
+      "response_sha256": "9ba493a8f710520a2a07bb9c4f82cb395a9d51ab788ed30ff8754b0329ee6518",
+      "reviewed_at_utc": "2026-12-08T05:38:10Z"
+    },
+    "img_094": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Cosine-polynomial convolution and alias folding implement fixed polarization compensation. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "ab82ee4646ea05c0ec6c44d4c61bd569ede42b245e4d72842cf394d9f7004ca3",
+      "response_sha256": "afc32dd7e58783e0d695ffb3ebcedf8720b90060b113f4eb65f9047d9563dffa",
+      "reviewed_at_utc": "2026-12-08T05:38:10Z"
+    },
+    "img_096": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Full image DCT and symbolic square cancellation precede fixed polarization compilation. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "e2c180d32c96eca119e3c523e662ae8f571562267f760e81e6f1acc3f4fa27d7",
+      "response_sha256": "bf30c08d2673cf4d74aca0a478f6004f147c31a461ff7c1856c61c897360fd3c",
+      "reviewed_at_utc": "2026-12-08T05:38:10Z"
+    },
+    "img_098": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Independent image/color spectral representation is compiled by fixed product/marginal identities. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "2f42e8730062129d1be793c6d78c999808e542c7550299e190babe43636165b9",
+      "response_sha256": "ee2f512e0998dbfc5e7a466954aedd4be5f9c6c5315586e2594d64eee4733611",
+      "reviewed_at_utc": "2026-12-08T05:38:11Z"
+    },
+    "img_097": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Sin and diff compute exact integrals of image-factor histograms, not sampled candidate neural activations. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "9f005ca2aa662b4a6c16c5b107e3f80486ce5eb87f446a2787818b6a88cb1c92",
+      "response_sha256": "bc9912eac4c259d6d2cbdcda4933ba11adcc6081f4cfe8abbe35f730b836e19d",
+      "reviewed_at_utc": "2026-12-08T05:38:11Z"
+    },
+    "img_100": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Full image DCT modes are selected by image energy per fixed channel cost, not candidate-network scoring; parameters use direct sum-to-product and fixed small-angle relay formulas. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "ad73db88a32556a562893a0ce95d4141f693674294b98f359b098de0d8717952",
+      "response_sha256": "52733badf2c2e9bde738c83a57f5e0e90fe2e392c6631377654378482fa3868d",
+      "reviewed_at_utc": "2026-12-08T05:38:11Z"
+    },
+    "img_099": {
+      "decision": "pass",
+      "reason": "Full source reviewed. Coefficient-space cosine squaring and constant cancellation are analytic identities. No neural-feature regression, internal-target fitting, candidate-network forward calibration, residual-based weight optimization or parameter search.",
+      "reviewer": "assistant_manual_source_review",
+      "reviewed_all_layers": true,
+      "no_network_weight_fitting": true,
+      "constructor_sha256": "325ebb49dd5ff8301b14c3d0f85cb83ee5686228393e87d980abca6312e2bd1a",
+      "response_sha256": "3c103cc16dae4f82418da6c64e930f7f591d150530443c40818ab41a815815d5",
+      "reviewed_at_utc": "2026-12-08T05:38:11Z"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "case_id": "obj_010",
+  "task": "delete left outer main wing",
+  "region": {
+    "x_less_than": -0.14,
+    "z_interval": [
+      -0.22,
+      0.13
+    ]
+  },
+  "grid": 128,
+  "bounds": [
+    -0.5,
+    0.5
+  ],
+  "methods": {
+    "original": {
+      "target_iou": 0.9737744002384146,
+      "target_change_completion": 0.0,
+      "edit_precision": 0.0,
+      "protected_existing_loss": 0.0,
+      "unintended_additions_per_original_volume": 0.0,
+      "unintended_removals_per_original_volume": 0.0,
+      "non_target_disagreement": 0.0,
+      "target_change_voxels": 352,
+      "actual_change_voxels": 0,
+      "original_volume_voxels": 13422,
+      "output_volume_voxels": 13422,
+      "components": 3,
+      "boundary_occupied_fraction": 0.0,
+      "target_removal_recall": 0.0,
+      "removal_precision": 0.0,
+      "unintended_additions_voxels": 0,
+      "target_removed_voxels": 0,
+      "unintended_removals_voxels": 0,
+      "surface_exists": true,
+      "surface_chamfer_l1": 0.008885312177864141,
+      "surface_fscore": 0.951732917218298,
+      "vertices": 9675,
+      "faces": 19334,
+      "bounds": [
+        [
+          -0.4020567315769946,
+          -0.08661417322834647,
+          -0.4566929133858268
+        ],
+        [
+          0.40944881889763773,
+          0.19685039370078738,
+          0.471438430425689
+        ]
+      ]
+    },
+    "target": {
+      "target_iou": 1.0,
+      "target_change_completion": 1.0,
+      "edit_precision": 1.0,
+      "protected_existing_loss": 0.0,
+      "unintended_additions_per_original_volume": 0.0,
+      "unintended_removals_per_original_volume": 0.0,
+      "non_target_disagreement": 0.0,
+      "target_change_voxels": 352,
+      "actual_change_voxels": 352,
+      "original_volume_voxels": 13422,
+      "output_volume_voxels": 13070,
+      "components": 3,
+      "boundary_occupied_fraction": 0.0,
+      "target_removal_recall": 1.0,
+      "removal_precision": 1.0,
+      "unintended_additions_voxels": 0,
+      "target_removed_voxels": 352,
+      "unintended_removals_voxels": 0,
+      "surface_exists": true,
+      "surface_chamfer_l1": 0.0,
+      "surface_fscore": 1.0,
+      "vertices": 8832,
+      "faces": 17648,
+      "bounds": [
+        [
+          -0.16611018143300937,
+          -0.08661417322834647,
+          -0.4566929133858268
+        ],
+        [
+          0.40944881889763773,
+          0.19685039370078738,
+          0.471438430425689
+        ]
+      ]
+    },
+    "analytic_control": {
+      "target_iou": 1.0,
+      "target_change_completion": 1.0,
+      "edit_precision": 1.0,
+      "protected_existing_loss": 0.0,
+      "unintended_additions_per_original_volume": 0.0,
+      "unintended_removals_per_original_volume": 0.0,
+      "non_target_disagreement": 0.0,
+      "target_change_voxels": 352,
+      "actual_change_voxels": 352,
+      "original_volume_voxels": 13422,
+      "output_volume_voxels": 13070,
+      "components": 3,
+      "boundary_occupied_fraction": 0.0,
+      "target_removal_recall": 1.0,
+      "removal_precision": 1.0,
+      "unintended_additions_voxels": 0,
+      "target_removed_voxels": 352,
+      "unintended_removals_voxels": 0,
+      "surface_exists": true,
+      "surface_chamfer_l1": 0.0035550625931786003,
+      "surface_fscore": 0.9979247449589067,
+      "vertices": 8832,
+      "faces": 17648,
+      "bounds": [
+        [
+          -0.16611018143300937,
+          -0.08661417322834647,
+          -0.4566929133858268
+        ],
+        [
+          0.40944881889763773,
+          0.19685039370078738,
+          0.471438430425689
+        ]
+      ]
+    },
+    "edited": {
+      "target_iou": 1.0,
+      "target_change_completion": 1.0,
+      "edit_precision": 1.0,
+      "protected_existing_loss": 0.0,
+      "unintended_additions_per_original_volume": 0.0,
+      "unintended_removals_per_original_volume": 0.0,
+      "non_target_disagreement": 0.0,
+      "target_change_voxels": 352,
+      "actual_change_voxels": 352,
+      "original_volume_voxels": 13422,
+      "output_volume_voxels": 13070,
+      "components": 3,
+      "boundary_occupied_fraction": 0.0,
+      "target_removal_recall": 1.0,
+      "removal_precision": 1.0,
+      "unintended_additions_voxels": 0,
+      "target_removed_voxels": 352,
+      "unintended_removals_voxels": 0,
+      "surface_exists": true,
+      "surface_chamfer_l1": 0.0033897556630988336,
+      "surface_fscore": 0.9985961578315048,
+      "vertices": 8832,
+      "faces": 17648,
+      "bounds": [
+        [
+          -0.16611018143300937,
+          -0.08661417322834647,
+          -0.4566929133858268
+        ],
+        [
+          0.40944881889763773,
+          0.19685039370078738,
+          0.471438430425689
+        ]
+      ]
+    }
+  },
+  "changed_parameters": {
+    "layers.0.weight": 479,
+    "layers.0.bias": 112,
+    "layers.1.weight": 195,
+    "layers.1.bias": 1,
+    "layers.2.weight": 131,
+    "layers.2.bias": 3,
+    "layers.3.weight": 33,
+    "layers.3.bias": 1
+  },
+  "changed_parameters_total": 955,
+  "relative_parameter_l2": 1.2247415284037366,
+  "edited_vs_analytic_control_parameter_differences": {
+    "layers.0.weight": 479,
+    "layers.0.bias": 113,
+    "layers.1.weight": 195,
+    "layers.1.bias": 1,
+    "layers.2.weight": 131,
+    "layers.2.bias": 3,
+    "layers.3.weight": 33,
+    "layers.3.bias": 1
+  },
+  "seconds": 7.771159648895264,
+  "original_weights_sha256": "76a35a718a010da87e0708f27ca18b059975d81f18081e2642bb324a55c76bb7",
+  "edited_weights_sha256": "e7074f9a37ef6ac158329672a0973ce2c25774cd3dd4add97bb215281af8f248",
+  "target_note": "Geometric deletion mask fixed before LLM answer; independent of model program. Analytic control uses privileged original-constructor provenance, so it is a feasibility reference, not an information-matched LLM competitor.",
+  "comparison_note": "New single-case pilot; no claim of improvement over past different-shape experiments.",
+  "surface_sampling": "Explicit seeded barycentric sampling; see result_audit.json",
+  "audit": {
+    "uniform": {
+      "points": 131072,
+      "target_occupied": 805,
+      "mismatches": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "near_original_surface": {
+      "points": 65536,
+      "target_occupied": 30011,
+      "mismatches": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    }
+  }
+}

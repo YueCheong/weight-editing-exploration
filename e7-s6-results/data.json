@@ -1,0 +1,685 @@
+{
+  "experiment": 7,
+  "setting": 6,
+  "revision": 1,
+  "is_final": true,
+  "updated_at": "2026-12-11T16:15:18.260684+00:00",
+  "model": "gpt-6-astra",
+  "summary": {
+    "planned": 10,
+    "completed": 3,
+    "failed": 7,
+    "pending": 0,
+    "failure_counts": {
+      "model_failed": 6,
+      "transport_failed": 1
+    },
+    "failure_stages": {
+      "模型输出": 4,
+      "响应格式与解析": 2,
+      "传输": 1
+    },
+    "mean": {
+      "psnr": 9.316169087678546,
+      "ssim": 0.23134158179163933,
+      "mse": 0.14903399083952504
+    },
+    "reference_mean": {
+      "psnr": 22.801136447266828,
+      "ssim": 0.7212212930123011,
+      "mse": 0.009053631385488781
+    },
+    "paired_count": 3,
+    "paired_mean": {
+      "psnr": 9.316169087678546,
+      "ssim": 0.23134158179163933,
+      "mse": 0.14903399083952504
+    },
+    "paired_baseline_mean": {
+      "psnr": 11.445876102399026,
+      "ssim": 0.32103703419367474,
+      "mse": 0.08365911342271097
+    },
+    "paired_delta": {
+      "psnr": -2.1297070147204806,
+      "ssim": -0.08969545240203541,
+      "mse": 0.06537487741681407
+    }
+  },
+  "assessment": {
+    "baseline_completed_count": 7,
+    "paired_complete": false,
+    "numerical_pass": false,
+    "visual_review": {
+      "reviewed_scene_indices": [
+        2,
+        4,
+        5
+      ],
+      "reviewed_frames": [
+        0,
+        133,
+        266,
+        399
+      ],
+      "observations": {
+        "2": "Uniform gray veil removed; mattress/table/cabinets and picture are recognizable. Large missing walls/ceiling become black holes, geometry and appearance remain inaccurate versus setting2; not a visual improvement overall.",
+        "5": "All four fixed views inspected against truth and setting2. Uniform veil removed and a few furniture/stove-like parts distinguishable, but extensive black missing floor and wall regions dominate every view. Main table and sofa shapes are incomplete or misplaced; no overall reconstruction-quality improvement. PSNR and SSIM both below setting2.",
+        "4": "All four fixed views compared with truth and setting2. No uniform gray veil. Some dining wall decorations, table/chair parts and bins remain recognizable, but floor, cabinet fronts and large background regions are missing as black areas; silhouettes and coverage are substantially worse in three views. The dining-wall view retains rough color regions but lacks detail. Slight SSIM gain does not offset lower PSNR/higher MSE and broad visual incompleteness."
+      },
+      "weights_modified": false,
+      "rerendered_for_review": false,
+      "passed": false,
+      "summary": "已逐一检查完成场景的全部四视角：均匀灰色遮挡已消除，但墙面、地面及主要物体仍有大面积黑色缺失，整体重建未超过设置2。",
+      "reviewed_at": "2026-12-11T16:13:49.368141+00:00"
+    },
+    "accepted": false,
+    "status": "未达到超过设置2的完整验收条件"
+  },
+  "scenes": [
+    {
+      "scene_index": 1,
+      "scene": "scene0610_00",
+      "case_id": "s6_scene_001",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 29.25512363498848,
+        "ssim": 0.8484182357788086,
+        "mse": 0.001472037923533463
+      },
+      "baseline_state": "model_failed",
+      "baseline_mean": null,
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_001_truth_000.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_001_truth_133.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_001_truth_266.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_001_truth_399.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene": "scene0629_00",
+      "case_id": "s6_scene_002",
+      "state": "completed",
+      "status": "已完成",
+      "failure_note": "",
+      "failure_stage": "",
+      "diagnostics": {
+        "observed_anchors": 67,
+        "triangulated_points": 58,
+        "major_surfaces": 15,
+        "candidate_primitives": 172,
+        "colored_primitives": 171,
+        "selected_primitives": 171,
+        "selected_major_surfaces": 15,
+        "selected_details": 133,
+        "bank0_hinges": 241,
+        "bank0_primitives": 42,
+        "bank1_hinges": 240,
+        "bank1_primitives": 126,
+        "bank2_hinges": 14,
+        "bank2_primitives": 3,
+        "density_bias": -8.0
+      },
+      "mean": {
+        "psnr": 10.059050114838657,
+        "ssim": 0.3096166141331196,
+        "mse": 0.17286880318183356
+      },
+      "reference_mean": {
+        "psnr": 26.704683179320206,
+        "ssim": 0.7962234318256378,
+        "mse": 0.003147236725811126
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 12.091533124244227,
+        "ssim": 0.25065693631768227,
+        "mse": 0.07148704379403276
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_002_truth_000.jpg",
+          "baseline": "images/scene_002_baseline_000.jpg",
+          "astra": "images/scene_002_astra_000.jpg",
+          "reference": "images/scene_002_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_002_truth_133.jpg",
+          "baseline": "images/scene_002_baseline_133.jpg",
+          "astra": "images/scene_002_astra_133.jpg",
+          "reference": "images/scene_002_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_002_truth_266.jpg",
+          "baseline": "images/scene_002_baseline_266.jpg",
+          "astra": "images/scene_002_astra_266.jpg",
+          "reference": "images/scene_002_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_002_truth_399.jpg",
+          "baseline": "images/scene_002_baseline_399.jpg",
+          "astra": "images/scene_002_astra_399.jpg",
+          "reference": "images/scene_002_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 3,
+      "scene": "scene0575_00",
+      "case_id": "s6_scene_003",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 21.57000512607822,
+        "ssim": 0.7319311201572418,
+        "mse": 0.007195964125583415
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 10.606949956964145,
+        "ssim": 0.41956645995378494,
+        "mse": 0.08776303027910604
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_003_truth_000.jpg",
+          "baseline": "images/scene_003_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_003_truth_133.jpg",
+          "baseline": "images/scene_003_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_003_truth_266.jpg",
+          "baseline": "images/scene_003_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_003_truth_399.jpg",
+          "baseline": "images/scene_003_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 4,
+      "scene": "scene0220_00",
+      "case_id": "s6_scene_004",
+      "state": "completed",
+      "status": "已完成",
+      "failure_note": "",
+      "failure_stage": "",
+      "diagnostics": {
+        "observed_anchors": 107,
+        "triangulated_points": 46,
+        "major_surfaces": 17,
+        "candidate_primitives": 50,
+        "selected_primitives": 50,
+        "selected_major_surfaces": 17,
+        "selected_details": 15,
+        "bank0_hinges": 243,
+        "bank0_primitives": 44,
+        "bank1_hinges": 38,
+        "bank1_primitives": 6,
+        "bank2_hinges": 0,
+        "bank2_primitives": 0,
+        "colored_primitives": 50,
+        "density_bias": -8.0
+      },
+      "mean": {
+        "psnr": 9.549697271711374,
+        "ssim": 0.2642593253403902,
+        "mse": 0.12319057902012857
+      },
+      "reference_mean": {
+        "psnr": 22.56853032991866,
+        "ssim": 0.7461639642715454,
+        "mse": 0.006549428570986988
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 11.201742255004493,
+        "ssim": 0.25722334906458855,
+        "mse": 0.07816155703416529
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_004_truth_000.jpg",
+          "baseline": "images/scene_004_baseline_000.jpg",
+          "astra": "images/scene_004_astra_000.jpg",
+          "reference": "images/scene_004_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_004_truth_133.jpg",
+          "baseline": "images/scene_004_baseline_133.jpg",
+          "astra": "images/scene_004_astra_133.jpg",
+          "reference": "images/scene_004_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_004_truth_266.jpg",
+          "baseline": "images/scene_004_baseline_266.jpg",
+          "astra": "images/scene_004_astra_266.jpg",
+          "reference": "images/scene_004_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_004_truth_399.jpg",
+          "baseline": "images/scene_004_baseline_399.jpg",
+          "astra": "images/scene_004_astra_399.jpg",
+          "reference": "images/scene_004_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 5,
+      "scene": "scene0151_00",
+      "case_id": "s6_scene_005",
+      "state": "completed",
+      "status": "已完成",
+      "failure_note": "",
+      "failure_stage": "",
+      "diagnostics": {
+        "feature_observations": 81823,
+        "matched_edges": 357,
+        "tracks": 15,
+        "observed_anchors": 59,
+        "triangulated_points": 58,
+        "major_surfaces": 5,
+        "candidate_primitives": 58,
+        "colored_primitives": 58,
+        "selected_primitives": 58,
+        "selected_major_surfaces": 5,
+        "selected_details": 34,
+        "bank0_hinges": 243,
+        "bank0_primitives": 46,
+        "bank1_hinges": 59,
+        "bank1_primitives": 12,
+        "bank2_hinges": 0,
+        "bank2_primitives": 0,
+        "density_bias": -8.0
+      },
+      "mean": {
+        "psnr": 8.339759876485607,
+        "ssim": 0.1201488059014082,
+        "mse": 0.151042590316613
+      },
+      "reference_mean": {
+        "psnr": 19.130195832561622,
+        "ssim": 0.6212764829397202,
+        "mse": 0.01746422885966823
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 11.044352927948363,
+        "ssim": 0.45523081719875336,
+        "mse": 0.1013287394399349
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_005_truth_000.jpg",
+          "baseline": "images/scene_005_baseline_000.jpg",
+          "astra": "images/scene_005_astra_000.jpg",
+          "reference": "images/scene_005_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_005_truth_133.jpg",
+          "baseline": "images/scene_005_baseline_133.jpg",
+          "astra": "images/scene_005_astra_133.jpg",
+          "reference": "images/scene_005_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_005_truth_266.jpg",
+          "baseline": "images/scene_005_baseline_266.jpg",
+          "astra": "images/scene_005_astra_266.jpg",
+          "reference": "images/scene_005_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_005_truth_399.jpg",
+          "baseline": "images/scene_005_baseline_399.jpg",
+          "astra": "images/scene_005_astra_399.jpg",
+          "reference": "images/scene_005_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 6,
+      "scene": "scene0092_00",
+      "case_id": "s6_scene_006",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "服务返回说明文字与构造 JSON 两条消息，冻结解析器拼接后无法解析；保留原响应，未重新提取执行。",
+      "failure_stage": "响应格式与解析",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 23.143478619555403,
+        "ssim": 0.7913401871919632,
+        "mse": 0.0063825554490757625
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 14.4158316668263,
+        "ssim": 0.5162770599126816,
+        "mse": 0.038009271522440734
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_006_truth_000.jpg",
+          "baseline": "images/scene_006_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_006_truth_133.jpg",
+          "baseline": "images/scene_006_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_006_truth_266.jpg",
+          "baseline": "images/scene_006_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_006_truth_399.jpg",
+          "baseline": "images/scene_006_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 7,
+      "scene": "scene0550_00",
+      "case_id": "s6_scene_007",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 24.3845471170037,
+        "ssim": 0.7539351135492325,
+        "mse": 0.003972197342814156
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 10.199304516861158,
+        "ssim": 0.5248042643070221,
+        "mse": 0.0967700317863521
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_007_truth_000.jpg",
+          "baseline": "images/scene_007_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_007_truth_133.jpg",
+          "baseline": "images/scene_007_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_007_truth_266.jpg",
+          "baseline": "images/scene_007_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_007_truth_399.jpg",
+          "baseline": "images/scene_007_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 8,
+      "scene": "scene0208_00",
+      "case_id": "s6_scene_008",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 18.899723259362077,
+        "ssim": 0.5643435791134834,
+        "mse": 0.01576347235619639
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 9.084567669934478,
+        "ssim": 0.2012532651424408,
+        "mse": 0.13086800278834607
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_008_truth_000.jpg",
+          "baseline": "images/scene_008_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_008_truth_133.jpg",
+          "baseline": "images/scene_008_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_008_truth_266.jpg",
+          "baseline": "images/scene_008_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_008_truth_399.jpg",
+          "baseline": "images/scene_008_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 9,
+      "scene": "scene0002_00",
+      "case_id": "s6_scene_009",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "服务返回说明文字与构造 JSON 两条消息，冻结解析器拼接后无法解析；保留原响应，未重新提取执行。",
+      "failure_stage": "响应格式与解析",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 19.097704723794806,
+        "ssim": 0.5855527594685555,
+        "mse": 0.017505268683341936
+      },
+      "baseline_state": "model_ready",
+      "baseline_mean": null,
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_009_truth_000.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_009_truth_133.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_009_truth_266.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_009_truth_399.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 10,
+      "scene": "scene0046_00",
+      "case_id": "s6_scene_010",
+      "state": "transport_failed",
+      "status": "传输失败",
+      "failure_note": "冻结次数内未收到完整响应；不计作已验证的方法失败。",
+      "failure_stage": "传输",
+      "diagnostics": {},
+      "mean": null,
+      "reference_mean": {
+        "psnr": 21.78737010009017,
+        "ssim": 0.7171775847673416,
+        "mse": 0.009437313515985167
+      },
+      "baseline_state": "blocked_proxy_service",
+      "baseline_mean": null,
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_010_truth_000.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_010_truth_133.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_010_truth_266.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_010_truth_399.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_399.jpg"
+        }
+      ]
+    }
+  ],
+  "method": "Observation-grounded large scene surfaces and main object solids, shared-halfspace plateau gates, visible region colors, negligible empty density; no neural fitting, iteration, search, pretrained models or evaluation feedback.",
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "test_frame_indices": [
+      0,
+      133,
+      266,
+      399
+    ],
+    "selection": "four evenly spaced held-out views, fixed before model calls",
+    "size": [
+      312,
+      234
+    ],
+    "rgb_resize": "PIL LANCZOS",
+    "samples": 256,
+    "sampling": "uniform near-to-far, deterministic, same for constructed and reference networks",
+    "near_far": "dataset test metadata in original world units",
+    "background": "black",
+    "camera_embedding": "zero for all models",
+    "primary_reference": "held-out real RGB images",
+    "metrics": [
+      "psnr",
+      "ssim",
+      "mse"
+    ],
+    "aggregation": "arithmetic mean over four views per scene, then equal-weight mean over scenes with all four valid views; report failures separately",
+    "secondary_reference": "original fitted checkpoint, not ground truth",
+    "random_seed": 20261209
+  }
+}

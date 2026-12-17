@@ -1,0 +1,33 @@
+{
+  "case_id": "obj_010",
+  "run": "left_outer_wing_delete_astra_xhigh_20261208",
+  "source_run": "e1_s1_astra_xhigh_20261206",
+  "point_cloud_note": "每个已保存表面按三角形面积采样 8192 点；用于展示，不是原始输入点云。",
+  "seed": 20261208,
+  "files": {
+    "original": {
+      "mesh": "original.bin",
+      "cloud": "original-points.bin",
+      "vertices": 9675,
+      "faces": 19334,
+      "point_count": 8192,
+      "mesh_sha256": "cdab8561debde5591ebf1beaea33299bd35555e28da269e06921b5769c62293d"
+    },
+    "target": {
+      "mesh": "target.bin",
+      "cloud": "target-points.bin",
+      "vertices": 8832,
+      "faces": 17648,
+      "point_count": 8192,
+      "mesh_sha256": "595312aeef0b0dbf644ce8019b203b7e2c918cc0a1495392989126223c88b085"
+    },
+    "edited": {
+      "mesh": "edited.bin",
+      "cloud": "edited-points.bin",
+      "vertices": 8832,
+      "faces": 17648,
+      "point_count": 8192,
+      "mesh_sha256": "d4e84ad4ddf3260244347e68c0ed1e74d3eb8f9c040600cb64a97e84dd3201b9"
+    }
+  }
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "case_id": "obj_001",
+    "construction": "Construct eight thin convex components from the cloud’s side panels, upright tips, rear panels, central fin, and raised forward fairing. Add 48 overlapping longitudinal superellipsoids for the body and lower protrusions. Half-space hinges form convex intersections; phase-shifted cosine channels directly encode superellipsoid scores. The remaining layers combine their clipped interiors into an occupancy logit. All geometry is compiled in the supplied coordinates, without fitting.",
+    "prediction": "I expect the long pointed body, broad lateral silhouette, upright panels, rear fin, and major lower protrusions to remain recognizable. Panel outlines will become polygonal; body sections may show scalloping. Small gaps, recesses, sharp underside corners, and fine attachments will be simplified or filled.",
+    "code_sha256": "7dce6f20be15ea22211fa3f86a386a4ce7fee4ccc01adfe1c5ffc253a7329353"
+  },
+  {
+    "case_id": "obj_002",
+    "construction": "Construct a union of geometric parts measured from the cloud: a tapered elliptical fuselage, convex wing and tail sections, and elliptical underside protrusions. Closed-form cross-section measurements determine the fuselage profile; projected convex hulls determine supporting planes. ReLU hinges assemble these parts into occupancy responses. All offsets and directions are baked into the required MLP weights, preserving the supplied coordinate frame.",
+    "prediction": "I expect the long fuselage, swept wings, horizontal tail, upright fin, and coarse underside protrusions to remain recognizable. Wing camber, openings, tire detail, and small features will be lost. Sparse samples and component overlap may distort the tail taper and wing roots.",
+    "code_sha256": "c95a4a029b930a2fbad97a55d5628ae1c9d7e37d752217d3a7135e72965e2430"
+  },
+  {
+    "case_id": "obj_003",
+    "construction": "Directly assemble a union of section-based solids from the cloud: fuselage, wings, tail surfaces, lower appendages and nose blades. Geometric PCA determines thin directions. Shared ReLU hinges approximate squared distances in those directions; encoded sine/cosine channels supply the remaining curved boundaries. The second layer constructs capped solids, the third clips their positive fields, and the output combines their occupancy ramps. All coordinates remain in the supplied frame; no training or parameter search is used.",
+    "prediction": "The broad wings, elongated body, horizontal and vertical tail, two downward appendages and three nose blades should remain recognizable. Expect some thickness inflation, rounded corners and sectional scalloping. Small gaps, precise airfoil profiles and fine surface details will be lost.",
+    "code_sha256": "3eb4d87b193519547ae8df34a884743f713aa696be88808eceb3fc9e845ff2ce"
+  },
+  {
+    "case_id": "obj_004",
+    "construction": "Construct a narrow-band union of a section-varying, 16-sided fuselage, convex wing and tail panels, rounded engine barrels, and simplified landing gear. Cross sections, support planes, and component bounds come directly from the points. ReLUs implement geometric constraint violations and component interiors; cosine features provide curved engine and gear surfaces. All constraints remain in the supplied coordinate system. No training or parameter search is used.",
+    "prediction": "I expect the long fuselage, swept main wings, raised horizontal tail, vertical fin, and paired engines to remain recognizable. The fuselage will be slightly faceted; wing camber, engine openings, small recesses, and detailed landing gear will be lost. Thin tips and component junctions may be rounded or slightly displaced.",
+    "code_sha256": "d23b11cbc156d9c9e438c3cf5f1b17f5a218233cdb1ff7ad75ff2d36385170ad"
+  },
+  {
+    "case_id": "obj_005",
+    "construction": "Construct 13 overlapping convex components for the fuselage, wings, winglets, tailplanes, fin, nacelles and landing gear. Select supporting planes from their point-cloud hulls using fixed directions. The first two layers compute and accumulate plane violations; the third creates bounded component activations, whose sum produces occupancy. All planes remain in the supplied coordinates. Only XYZ encoding channels are used; other weights are zero.",
+    "prediction": "The elongated fuselage, swept wings, raised rear fin, paired nacelles and landing-gear positions should remain recognizable. Rounded surfaces will be faceted, intake cavities and recesses will fill, and wheel/strut details will simplify. Thin parts receive a small outward tolerance.",
+    "code_sha256": "ffd158707558d04882353a981b4e1c3ffefca6e314b2b88a8081ce0405642b70"
+  },
+  {
+    "case_id": "obj_006",
+    "construction": "Construct a union of geometric solids measured from the supplied points: a curved fuselage with tapered ends, thin convex wings and tail surfaces, raised wingtips, two rounded pods, and a belly extension. Existing cosine channels provide radial curvature. ReLU hinges encode supporting constraints; subsequent layers combine compact interior responses. All supporting offsets remain in the supplied coordinate system. No training or parameter search is used.",
+    "prediction": "I expect the long fuselage, swept wings, paired lower pods, tail surfaces, upright fin, and raised wingtips to remain recognizable in their original pose. Tapered regions will show some faceting, thin surfaces may have thickness errors, and convex envelopes will fill local recesses. Pod openings, detailed airfoil profiles, and small junction features will be lost.",
+    "code_sha256": "65516b020d820367515dfc2228cb3b1ed7c7e3812d731a98118d011cdaf804a9"
+  },
+  {
+    "case_id": "obj_007",
+    "construction": "Construct sectional convex envelopes for the fuselage, four wing panels, elevated tail surfaces, two rear pods, and lower strut. Projected convex hulls supply piecewise linear section boundaries. The first layer constructs coordinate hinges, the second measures boundary violations, and the third creates compact interior bumps whose sum forms the occupancy logit. All geometry stays in the supplied coordinate system. Fourier channels remain unused; all 36,737 parameters are assigned directly without fitting.",
+    "prediction": "The long fuselage, swept wings with raised tips, elevated T-tail, paired rear pods, and lower protrusion should remain recognizable. Curves become faceted, convex envelopes fill recesses and engine openings, and sparsely sampled tips may shorten. Small details and exact wing thickness will be less reliable.",
+    "code_sha256": "e9a976109a98153e7d41507ff2dad5c2c033d2030dddc3889ccc2b635e31b152"
+  },
+  {
+    "case_id": "obj_008",
+    "construction": "Construct overlapping convex solids from the fuselage, wings, tail surfaces, inner pods and struts. Support planes come from convex hulls, with face normals combined once into fixed angular sectors. Two stages of ReLU hinges encode these solids; cosine features encode rounded outer pods and the small underside projection. The final sum forms their union. All geometry remains in the supplied coordinate system.",
+    "prediction": "I expect the broad wingspan, tapered fuselage, both tail silhouettes and paired underside structures to remain recognizable. Convexification will fill recesses and simplify junctions; curved surfaces will show some faceting. The nearly planar tail surfaces receive approximately 0.003 total thickness. Small details and precise pod contours will be lost.",
+    "code_sha256": "a6283c12c305533a51b01d2bb3d6b08ccc822f6a4e0642501e7e86a220d0fdbc"
+  },
+  {
+    "case_id": "obj_009",
+    "construction": "Construct a 24-sided fuselage loft from local cross-sectional convex envelopes, plus support-plane solids for the wings, tailplane, vertical fin, spinner, and propeller. ReLU hinges encode the loft and plane violations; narrow transition bands combine these solids into an approximate union. Only XYZ input channels are used.",
+    "prediction": "Expected to preserve the airplane’s placement, orientation, fuselage taper, cockpit rise, broad wings, and distinct tail surfaces and propeller. Curves will become faceted, cavities will be filled, and thin edges and component junctions may shift slightly.",
+    "code_sha256": "cde756f498926cef4b876c4dd55dd6363e5e7f60c428ce20e0c1c0c8fa3e272c"
+  },
+  {
+    "case_id": "obj_010",
+    "construction": "Constructs circular quadric sections for the fuselage, swept planar solids for the wings and tail, and capped radial solids for the two nacelles. Geometry comes from convex hulls and one-shot algebraic measurements of the supplied points. Raw XYZ and frequency-4 features encode boundary constraints; subsequent ReLUs form clipped interior margins and approximate their union. Coordinates remain in the supplied frame.",
+    "prediction": "I expect the long fuselage, swept wings, dihedral, horizontal stabilizers, thin vertical fin, and paired nacelles to remain recognizable. Planform corners and sectional joins will be approximate; fine camber, engine openings, small protrusions, and surface details will be lost.",
+    "code_sha256": "9bd43678dbb5c3fbc8786d1750f5d4a72d8bff8520724dc90f983375ff1c0e2f"
+  },
+  {
+    "case_id": "obj_011",
+    "construction": "Construct a union of convex aircraft components supported by the supplied points, plus analytic cosine ellipsoids for nacelles, spinners, wheels and struts. All geometry stays in the original coordinates. First-layer neurons measure outward constraint violations; second-layer neurons form component interiors; the third layer combines and saturates their union. The output is positive inside and negative outside. Construction uses geometric hulls, projections and closed-form plane measurements, without neural fitting.",
+    "prediction": "I expect the fuselage, broad wings with dihedral, paired nacelles, horizontal and vertical tail, wheel locations and approximate three-blade propellers to remain recognizable. Airfoil curvature, blade twist, wheel details and small recesses will be simplified; some sections will be faceted or slightly thickened.",
+    "code_sha256": "f41acd6670b577c1e7bbd397483b0423d8b7a6264dbbcca70e4dfc67f5f236df"
+  },
+  {
+    "case_id": "obj_012",
+    "construction": "Construct a union of geometric parts measured directly from the cloud: a fuselage and engine pods with interpolated convex section supports, thin convex prisms for wings, raised tips and tail surfaces, and cosine-based ellipsoids for gear and pylons. ReLU units accumulate boundary violations and combine compact part occupancies. All geometry is encoded in the required weights, in the original coordinate system, without optimization.",
+    "prediction": "I expect the long fuselage, swept wings, raised wingtips, horizontal tail, tall fin and paired engine masses to remain recognizable. Cross-sections will be faceted, wing thickness and camber simplified, and engine openings, small recesses and fine mechanical details filled or lost.",
+    "code_sha256": "28ba5e830754d44943abe797ab278caf8c91b2ab389caa8a71953a45925fdde1"
+  },
+  {
+    "case_id": "obj_013",
+    "construction": "Compile a convex footprint of the dominant constant-y sheet, two inclined outboard convex prisms, and cosine-defined ellipsoidal patches into the required MLP. Deterministic spatial subdivision supplies patch centers and thicknesses. ReLU halfspace penalties construct the prisms; positive patch interiors are summed and thresholded. All parameters come directly from geometric measurements, in the supplied coordinates, without fitting.",
+    "prediction": "I expect the long nose, swept planar region, paired aft protrusions, and inclined outer fins to remain recognizable. Convex regions will fill notches and openings. Ellipsoidal patches will round edges, alter local thickness, and may leave shallow seams.",
+    "code_sha256": "5a9bc6821ae2b4ec5adf47d6692961e32253c4ce85ef5cb896156dce9ac2a7df"
+  },
+  {
+    "case_id": "obj_014",
+    "construction": "Compile a union of 121 local solids from deterministic spatial partitions of the cloud. Each solid has a rounded elliptical footprint and a measured thickness; repeated coplanar samples identify the thin raised fin. The first two layers construct these solids, and the third forms their union and convex support constraints. All geometry is encoded in the prescribed weights, without fitting or changing coordinates.",
+    "prediction": "The long -Z taper, broad lateral surfaces, thicker central body and raised +Z fin should remain recognizable. Thickness transitions will become stepped, small notches may fill, edges will soften, and the fin will acquire a small finite thickness.",
+    "code_sha256": "a0f9fa2a8115095c8aaa76dfdfe5808dffc8e273d6db206223c65c64eace69fc"
+  },
+  {
+    "case_id": "obj_015",
+    "construction": "Construct ten polyhedral lofts from projected point-cloud hulls: fuselage, four wing sections, two pods, two tailplane halves, and fin. Coordinate hinges encode their cross-sectional support curves; subsequent ReLUs measure boundary violations and combine compact occupancy functions. All parameters are assigned directly, Fourier-channel weights remain zero, and the original coordinate system is preserved.",
+    "prediction": "I expect the long fuselage, swept wings, paired pods, and elevated tail assembly to remain recognizable. Curvature will become faceted; intake cavities, small details, and some concavities will be filled. Thin edges and component junctions may shift slightly.",
+    "code_sha256": "c28c9979a47a37647a43b61a2123bcab6de3b92b1c50531613592b9e5d036ae7"
+  },
+  {
+    "case_id": "obj_016",
+    "construction": "Construct a union of convex wing, tailplane, fin and wingtip pieces, plus overlapping elliptical sections for the fuselage and paired underside structures. Supporting planes, section bounds and local frame directions come directly from the points. Plane violations become compact positive gates; sine/cosine coefficients directly implement localized ellipsoid-like fields. The remaining layers combine these positive fields and subtract an exterior threshold. All centers and planes remain in the supplied coordinate system. No network fitting or target-query sampling is used.",
+    "prediction": "I expect the long Z-axis fuselage, swept X-axis wings, raised rear fin, small horizontal tail and paired underside structures to remain recognizable. Wing thickness will be simplified, sectional unions may leave slight scalloping, and sparse appendages may thicken. Engine openings, small cavities, sharp fairing transitions and fine surface details will be filled or lost.",
+    "code_sha256": "1db8cb8dfe775b796dd8c5a78d6b12fbc7bd126cfbfcde6058557b556c9706c6"
+  },
+  {
+    "case_id": "obj_017",
+    "construction": "Construct an approximate union of convex components measured directly from the points: a tapered fuselage, thin swept wing and tail prisms, two fin sections, underwing pods, and landing-gear blocks. Closed-form plane measurements and directional supports determine the geometry. First-layer ReLUs measure half-space violations; the second layer creates compact component tents; the third passes them to a thresholded sum. All planes remain in the supplied coordinate system. Fourier channels are unused.",
+    "prediction": "The long fuselage, swept-wing silhouette, horizontal tail, elevated fin, pods, and major gear forms should remain recognizable. Rounded sections will become faceted, wheels will become angular, and fine airfoil curvature, upturned wing tips, narrow separations, and small underside details may be lost or thickened.",
+    "code_sha256": "1d5de4fc5cc4f067289515767e49a24eab64928bf7d4bb82c23b8d1b76552d4c"
+  },
+  {
+    "case_id": "obj_018",
+    "construction": "Construct a fuselage with 20-sided cross-sections derived from axial silhouette hulls, plus separate cloud-derived wing, tail, fin, nacelle and gear volumes. The network computes geometric constraint violations and combines compact ReLU bumps into an approximate union. All constraints remain in the supplied coordinate system; Fourier-feature weights are zero.",
+    "prediction": "I expect the fuselage, swept wings, horizontal tail, upright rear fin and paired underwing pods to remain recognizable. Cross-sections and outlines will be faceted; airfoil curvature, wingtip bends, engine openings, wheel detail and narrow gaps will be simplified or filled.",
+    "code_sha256": "fb18748dcb7ef383073dd9f1cfaf95c79c9ae48739cef27f38a8d11e0eb2735c"
+  },
+  {
+    "case_id": "obj_019",
+    "construction": "Construct a union of overlapping convex pieces for the tapered body, swept wings, two upright fins, and six underside protrusions. Supporting planes come directly from the points. First-layer ReLUs measure plane violations; second-layer units form compact interior tents. Three additional cosine ellipsoids approximate raised canopy details. The third layer relays these contributions, and the output thresholds their sum. All geometry remains in the supplied coordinates; no fitting or target-query sampling is used.",
+    "prediction": "The broad swept silhouette, long tapered nose, thin wings, paired upright fins, and underside protrusions should remain recognizable. Curved surfaces will become faceted, canopy details will become rounded, and small notches and local thickness changes will be lost. Slight seams or bulges may appear where pieces overlap.",
+    "code_sha256": "3fde61315a0e69d6701cfcec5fc0e7a1edf061c314320aa13f24c7b4830d58e2"
+  },
+  {
+    "case_id": "obj_020",
+    "construction": "Construct eleven geometric components from the cloud: a swept elliptical fuselage, two swept nacelles, two main wings, two tailplanes, a fin, and three coarse landing-gear solids. Cross-section circles use closed-form geometric least squares; thin surfaces use supporting planes. Layer 0 supplies coordinates and axial hinges, layer 1 computes half-space violations, and layer 2 creates compact component indicators. The output combines these with a narrow boundary blend. All geometry remains in the supplied coordinate system; Fourier channels are unused.",
+    "prediction": "I expect the elongated fuselage, swept wings, raised tail, paired nacelles, and approximate landing-gear locations to survive. Circular sections will be slightly faceted. Intake cavities, thin struts, airfoil detail, and small gaps will be filled or simplified; sparsely sampled tips may shift slightly.",
+    "code_sha256": "e00a8ce737cfb5d20a83d2b4cc03c5ec170c05d7882313cf0018aa708eab0a97"
+  },
+  {
+    "case_id": "obj_021",
+    "construction": "Construct overlapping convex sections for the fuselage, two thin wing panels, and a narrow upright fin from point-cloud hulls. Raw XYZ channels encode supporting-plane violations; subsequent ReLUs form compact polytope indicators whose sum approximates their union. All sinusoidal weights remain zero, and coordinates retain their original placement and orientation.",
+    "prediction": "Expect the swept wings, their different underside heights, pointed nose, and upright fin to remain recognizable. Limited supporting planes will simplify curvature and fill local concavities; the small dorsal fairing will be largely lost, with slight beveling at sharp corners.",
+    "code_sha256": "aed5c78fe41448f470d2b91937a89b289e7972ab8d18959674295b4bd04a454b"
+  },
+  {
+    "case_id": "obj_022",
+    "construction": "Construct a measured fuselage radius profile, swept wing and tail prisms, two vertical-fin sections, paired nacelles, and coarse landing-gear volumes in the original coordinates. First-layer ReLUs measure planar or cosine-quadratic boundary violations. The second layer forms narrow-band component interiors; the remaining layers combine them into an occupancy logit. All parameters come directly from geometric measurements, without network fitting.",
+    "prediction": "Expect the long fuselage, swept wings, elevated tailplanes, tall fin, paired nacelles, and coarse gear placement to remain recognizable. Engine openings, fine struts, airfoil curvature, and small surface details will be lost. Wing roots are extrapolated, fuselage sections are approximated as ellipses, and component junctions may thicken slightly.",
+    "code_sha256": "cf84502419e8bcff9bfbcc539b149b93996c644a80a257ed877acd8831024e51"
+  },
+  {
+    "case_id": "obj_023",
+    "construction": "Construct nine overlapping swept solids: the central body, paired underside pods, main wings, rear tailplanes, and raised fins. Local point-cloud hull sections supply 12 support bounds per section. Shared first-layer ReLU hinges interpolate these bounds in the original coordinates; the second layer computes violations, the third forms solid interiors, and the output combines them with a narrow blending margin. Fourier-channel weights remain zero. All parameters are assigned directly from geometric measurements.",
+    "prediction": "I expect the long negative-Z nose, broad wings, underside bulges, rear tailplanes, and paired fins rising toward positive Y to remain recognizable. Cross-sections will be faceted, thin edges and junctions slightly broadened, and inlet cavities, small seams, and concave cross-sectional details filled.",
+    "code_sha256": "0118cd3524d10720050bf34b9dcbf4de3395bc7e073072fea5a9184e4fd080c3"
+  },
+  {
+    "case_id": "obj_024",
+    "construction": "Construct eleven solids in the supplied coordinates: swept hull sections for the fuselage, wings, tail surfaces, propeller and wheels, plus two strut prisms. Coordinate hinges encode interpolated directional support bounds; subsequent ReLUs detect violations and combine interior bumps into an occupancy logit. All Fourier-channel weights remain zero.",
+    "prediction": "The broad wings, tapered fuselage, horizontal stabilizer and thin vertical fin should remain recognizable. Cross sections and curved tips will be faceted, concavities within each hull will fill, and propeller and landing-gear details will be simplified.",
+    "code_sha256": "9640a9465fa35b4c89b81b4e127a5c7bb027d7d74a7f01f13487fd879e677791"
+  },
+  {
+    "case_id": "obj_025",
+    "construction": "Constructs a continuous elliptical fuselage with ReLU splines, convex tapered slabs for the swept wings and tail surfaces, and overlapping cosine ellipsoids for the four underwing pods. Geometric statistics and closed-form plane estimates determine the parameters. Capped component responses form an approximate union in the prescribed MLP; all geometry remains in the supplied coordinate system.",
+    "prediction": "I expect the long fuselage, swept main wings, horizontal tail, upright fin, and four pods to remain recognizable. Thin surfaces will acquire some thickness, outlines will become polygonal, and engine openings, wing camber, and small surface details will be lost.",
+    "code_sha256": "116c2f7f30123f55dc52d06688bebef286a5c43f3f9b787ae3dc5932732e221f"
+  },
+  {
+    "case_id": "obj_026",
+    "construction": "Construct five overlapping convex sections: the central body, two wing roots, and two outer wings. Group convex-hull normals into fixed angular bins to obtain 248 supporting planes in the original coordinates. The first two hidden layers compute plane violations; the third creates clipped interior bumps, whose sum gives an approximate union. All Fourier-channel weights are zero.",
+    "prediction": "The broad swept wings, thin outer sections, and forward and rearward central projections should remain. Curvature will become faceted, local wing-root concavities will partially fill, and fine surface detail will disappear. The union introduces a small outward offset.",
+    "code_sha256": "c5088a12b056e0ae97dd2972fcff3038d934cca092b9803245198cdd57ff03a0"
+  },
+  {
+    "case_id": "obj_027",
+    "construction": "Construct a union of tapered fuselage sections, swept wing wedges, and four thin raised fins using supporting planes measured from the cloud. Bilaterally pooled samples supplement sparse regions while retaining the supplied coordinate frame. First-layer ReLUs measure plane violations; the second layer forms component indicators; the third combines them and clips against the observed bottom plane. Fourier-channel weights remain zero. No fitting or optimization is used.",
+    "prediction": "The long body, swept silhouette, wing tips, and paired raised fins should remain recognizable. Expect faceted contours, some filled concavities around wing roots and the rear central groove, simplified thickness variations, and loss of small asymmetries.",
+    "code_sha256": "73b5998257422b6b0f2c47dfedba3171ce703fe1dc482bb146d549a9040ed5ff"
+  },
+  {
+    "case_id": "obj_028",
+    "construction": "Construct a union of convex parts measured from the cloud: main wing, fuselage, boom, horizontal tail, vertical fin, three wheels and struts, and small body protrusions. Projected convex-hull planes preserve the main cross sections. The first layer computes plane violations, the second produces compact component occupancies, and the remaining layers combine them. A 0.0002 transition slightly rounds edges and blends intersections. Fourier-channel weights remain zero; all planes use the original coordinates.",
+    "prediction": "The broad wing span, tapered body, narrow boom, tail arrangement and landing assemblies should remain recognizable. Curved surfaces become faceted, some concavities are filled, and thin tips and small wheel details may shrink or disappear.",
+    "code_sha256": "289d8a29488bb492350baca50187492634e6dbbd58a173725ed102939faf4f8b"
+  },
+  {
+    "case_id": "obj_029",
+    "construction": "Construct a thin wing prism, a central hull, paired rear bodies, canted fin prisms, and underside components from geometric subsets of the cloud. Convex hull measurements directly determine supporting planes; two small underside components use cosine ellipsoids. ReLU layers turn plane violations into compact memberships, remove a central aft notch from the wing, and combine the parts into an occupancy logit. All geometry is compiled into the prescribed weights in the original coordinate system; there is no fitting or runtime geometry.",
+    "prediction": "Expect the swept outline, long negative-Z nose, thin wing, raised central body, paired rear projections, and outward-canted fins to remain recognizable. Curvature will become faceted, small underside details will be simplified, and openings or concavities within individual convex parts will be filled.",
+    "code_sha256": "fbf5b55dee0c0259cfb494b2332d6ce17e31f97d6eb5deefae6c05c1540844b2"
+  },
+  {
+    "case_id": "obj_030",
+    "construction": "Construct a twelve-sided fuselage loft from measured cross sections, convex envelopes for the swept wings, tailplanes and fin, and rounded trigonometric primitives for the under-wing pods and landing gear. ReLU hinge sums implement the envelopes; clipped component scores combine them into occupancy. All geometry is compiled into the required weights in the original coordinate system, without iterative fitting.",
+    "prediction": "I expect the fuselage, swept wing silhouette, tailplanes, tall fin and pod placement to remain recognizable. Cross sections and airfoils will be faceted, pods and gear rounded, and small openings, sharp trailing edges and fine details lost. Sparse regions and component junctions may become thicker.",
+    "code_sha256": "653b49d1e5337db6b94045c32ff0272a48ea9e7c092d725e3c53b9c103d3d4d6"
+  },
+  {
+    "case_id": "obj_031",
+    "construction": "Partition the cloud into a fuselage, main wings, tailplanes, vertical fin, two underside pods, and an aft fairing. Construct bounded convex support polytopes from their observed hulls. First-layer ReLUs measure plane violations; the remaining layers form narrow-transition part indicators and their union. All Fourier-channel weights are zero. Coordinates remain unchanged.",
+    "prediction": "I expect to preserve the long negative-Z nose, broad main wings, swept positive-Z tailplanes, upright fin, underside pods, and observed asymmetry. Convexification will fill recesses and simplify the fuselage and aft fairing; fine curvature and very thin tips may be lost. No reconstruction measurements were made.",
+    "code_sha256": "a0f01564da9f7c0b900ff16339c42f0c131f7d3ea01fa5b62cbe4e4a9741d533"
+  },
+  {
+    "case_id": "obj_032",
+    "construction": "Partition the cloud into seven overlapping convex components: the central body, two swept wings, two raised aft structures, and two lower diagonal structures. Allocate 128 supporting planes using area-weighted groups of convex-hull normals and longitudinal end caps. Transform every plane back to the original coordinates. The first layer computes plane violations, the second creates component interior bumps, and the remaining layers combine them into an occupancy logit. Fourier channels remain zero; no fitting is performed.",
+    "prediction": "The long pointed center, swept wings, and paired upper and lower protrusions should remain recognizable. Curved surfaces will become faceted, component concavities will fill, and thin tips may shorten slightly. Small gaps and surface details will be lost.",
+    "code_sha256": "2036e533292600f3e21447495bcb73c433025d7ada302ad2c23d99233372741a"
+  },
+  {
+    "case_id": "obj_033",
+    "construction": "Constructs a union of 58 cosine-based ellipsoids, nine tapered wing/tail prisms, and a bounded fin prism. Cross-section quantiles and closed-form geometric plane calculations determine their dimensions. First-layer ReLUs measure boundary violations; subsequent layers create interior indicators whose sum defines occupancy. All geometry remains in the supplied coordinate system.",
+    "prediction": "I expect the elongated fuselage, swept wings, side nacelles, raised tailplane, and vertical fin to remain recognizable. Curved sections may become slightly scalloped, junctions may thicken, and thin propellers, struts, sharp trailing edges, and small recesses will be poorly preserved.",
+    "code_sha256": "ac010f2a75d729fe934e646583da7a41bec415ddf267995390077504fc2434ad"
+  },
+  {
+    "case_id": "obj_034",
+    "construction": "Construct three thin planform prisms, nine longitudinal body polyhedra, and two inclined rear-fin prisms from geometric support planes. First-layer ReLUs measure halfspace violations; the second creates positive interiors; the third caps their summed union. Planes remain in the original XYZ frame, and all Fourier-channel weights are zero.",
+    "prediction": "Expected to preserve the pointed negative-Z nose, swept lateral wings, flat underside, raised central body, and two inclined positive-Z fins. Curvature will become faceted; narrow notches, thickness variations, and small surface details will be simplified. Longitudinal joins may show small steps.",
+    "code_sha256": "6000770c6f3e07d0e72c998a32f2c124b8181f29d29c226253f35c9a48ebebd8"
+  },
+  {
+    "case_id": "obj_035",
+    "construction": "Partition the cloud into fuselage, wings, tail surfaces, engine pods, and wheels. Construct convex supporting planes for the airframe using geometric hulls and one-pass normal pooling; use cosine features for elliptical engine and wheel cylinders. ReLU units measure boundary violations and form compact component tents whose thresholded sum approximates their union. All coefficients act in the original coordinates; no fitting or target-query sampling is used.",
+    "prediction": "I expect the tapered fuselage, swept wings, horizontal tail, upright fin, engine locations, and approximate wheel positions to remain recognizable. Curved airframe surfaces will be faceted, engine openings will be filled, and small struts, sharp trailing edges, and surface details will be simplified or lost.",
+    "code_sha256": "a98781cad89d6f9d4c657a9bbf53d2d9964aa3e368fef3b095d6d8bd9e0764a0"
+  },
+  {
+    "case_id": "obj_036",
+    "construction": "Construct ten lofted solids from point-cloud partitions: fuselage, two main wings, two raised tips, two nacelles, two tailplanes, and the vertical fin. Projected convex hulls supply cross-sectional support profiles. First-layer hinges encode these profiles, the second layer computes boundary violations, and the third creates solid indicators whose sum approximates their union. All geometry remains in the supplied coordinate system.",
+    "prediction": "I expect to preserve the elongated fuselage, swept wings and raised tips, tail arrangement, and paired nacelles. Cross-sections will be somewhat faceted, thin surfaces may thicken, and engine openings and small concavities will be filled.",
+    "code_sha256": "1b738b7f12f805bda783f1fd379f7e7ed934b119a9e1d15f7a60e253593f627f"
+  },
+  {
+    "case_id": "obj_037",
+    "construction": "Construct a union of convex parts measured from the cloud: the broad wing, tapered fuselage, cockpit, two conical nacelles, tail surfaces, and six thin radial sheets. First-layer ReLUs measure violations of supporting planes; the second layer creates compact interior responses, the third passes them through, and the output combines them into an occupancy logit. Only the raw XYZ channels receive weights; coordinates and orientation remain unchanged.",
+    "prediction": "I expect the broad wing, narrow body, separated nacelles, and thin tail surfaces to remain recognizable. Curvature will become faceted, convex parts will fill local concavities, and sparsely sampled tips and small details may be shortened or omitted.",
+    "code_sha256": "bb4dbae85a3bcaca49b8d9b133634eb5f07973862282db14a3f2c40357685d83"
+  },
+  {
+    "case_id": "obj_038",
+    "construction": "Construct a union of swept support polygons for the fuselage, upper fairing, pods and lower protrusions, plus thin polyhedra for the wings and fins. The first layer supplies coordinate and hinge features; the second measures constraint violations; the third forms component indicators. The output thresholds their sum. All geometry remains in the supplied coordinate system; Fourier channels are unused. Parameters come directly from geometric measurements without optimization.",
+    "prediction": "The elongated fuselage, swept wings, horizontal stabilizers, tall rear fin and major lower protrusions should remain recognizable. Cross sections will be faceted, airfoil curvature and rounded wheels will be simplified, and small concavities will be filled. Sparsely sampled tips and thin surfaces may change thickness.",
+    "code_sha256": "d1838fd58ae606c853796643782ee995ef318b9a8a508524126c88e7a42a5fec"
+  },
+  {
+    "case_id": "obj_039",
+    "construction": "I construct a union of tapered elliptical fuselage sections, supporting-plane polytopes for the swept wings and tail surfaces, two nacelles, and simplified landing gear. A fixed combination of the supplied cosine and sine channels approximates squared distances for curved parts. The first layer computes geometric constraint violations; the remaining layers form compact interior indicators and their union. All dimensions come from coordinate-based subsets of this cloud, with no training or query fitting.",
+    "prediction": "I expect to preserve the long fuselage, negative-Z nose, swept wings across X, horizontal tailplanes, positive-Y fin, and paired underwing nacelles in their supplied positions. Engine openings and fine landing-gear details will be filled or simplified. Curved sections may show small seams, and the union introduces a slight surface expansion.",
+    "code_sha256": "f67b8e65e6649b4c0455e1dff5b9b607df388028e2ddd4c520fe0c8d5ba97c3c"
+  },
+  {
+    "case_id": "obj_040",
+    "construction": "Construct eight convex parts from the cloud: fuselage, two main wings, two horizontal tail surfaces, vertical fin, canopy and nose. Allocate 128 supporting halfspaces using projected hull edges and selected 3D hull normals. Convert every plane back to the supplied coordinates. The first two hidden layers construct interior indicators; the third combines and saturates their union. Fourier-feature weights remain zero. No fitting or target-query sampling is used.",
+    "prediction": "The airplane’s overall proportions, swept wings, long fuselage, thin vertical fin, smaller tail surfaces, canopy and nose extension should remain recognizable in their original positions. Curved sections will become faceted; camber, small concavities and detailed junctions will be simplified.",
+    "code_sha256": "fe51a635abd86dea626b43a1e2f4cdde6a952a66727fc3bc9b2931209e73c896"
+  },
+  {
+    "case_id": "obj_041",
+    "construction": "Partition the cloud into the central body, wings, tail surfaces, side pods and lower protrusions. Construct supporting polytopes and analytic cosine-based oval primitives directly from their points. First-layer ReLUs measure boundary violations; the remaining layers combine bounded part interiors into an occupancy logit. All geometry stays in the supplied coordinate system.",
+    "prediction": "The elongated body, swept wings, elevated tail and paired pods should remain recognizable. Curved outlines will become partly faceted, concavities within partitions will fill, and small lower protrusions will become rounded approximations. Thin surfaces may change thickness slightly.",
+    "code_sha256": "fd2f532015ab979472285b0256e36b0b464fadcf217ef40daecd56fd205d4878"
+  },
+  {
+    "case_id": "obj_042",
+    "construction": "Construct a fuselage from 49 sections of its measured convex hull, with 32 directional bounds per section. ReLU hinges encode the interpolated bounds. Separate support-plane constructions represent the wings, raised tailplane, fin, and wing roots; cosine-based ellipsoids approximate underside protrusions. Clipped interior ramps combine these parts into an occupancy logit. All geometry remains in the supplied coordinates.",
+    "prediction": "The tapered longitudinal body, broad thin wings, raised rear tailplane, and connecting fin should remain recognizable. Convex reconstruction will fill local concavities; underside protrusions will become rounded approximations, and small seams and sharp junctions will be lost.",
+    "code_sha256": "2219966088df912a115922de96c7348a26ebdfa370fafa9d1069da61a9a4e851"
+  },
+  {
+    "case_id": "obj_043",
+    "construction": "Construct a union of point-derived convex parts for the central body, swept side surfaces, paired underside pods and upright fin. Supporting faces come from convex hulls at fixed geometric stations. Small lower parts use elliptical cylinders and narrow connecting struts. The first layer computes constraint violations; the next two form and pass component indicators; the output combines them into an occupancy logit. All geometry is encoded in the required weights, in the supplied coordinate system.",
+    "prediction": "The elongated body, swept silhouette, thin side surfaces, positive-y fin and lower attachments should remain recognizable. Expect faceted contours, filled concavities, simplified wheels and struts, and some errors in thin-surface thickness and attachment geometry.",
+    "code_sha256": "f57770ac028cffb05c87ed2c08bf20a87469405e57b5ae33c94406d136f4d702"
+  },
+  {
+    "case_id": "obj_044",
+    "construction": "Construct five swept solids from the cloud: the central body, two wings and two rear appendages. Local convex-hull cross sections determine polygonal support functions. The first layer encodes coordinate hinges, the second evaluates interpolated boundary violations, and the third constructs solid indicators that the output combines. Fourier channels remain zero; coordinates and orientation are preserved. No training or parameter search is used.",
+    "prediction": "I expect the tapered body, swept wings, raised tips and separated rear appendages to remain recognizable. Rounded surfaces will be slightly faceted, and thin edges, small gaps and detailed thickness variations will be simplified.",
+    "code_sha256": "f321ba7d8fe844ae155bd786038f6e5e5ab01ae19403d70bd3fd05a3885e10a7"
+  },
+  {
+    "case_id": "obj_045",
+    "construction": "Construct a union of bounded geometric pieces in the supplied coordinate frame: sliced side bands, local slabs for the central panel and thin extensions, and small rounded end pieces. Cosine identities encode quadratic or quartic footprints directly in the required positional features. ReLU layers combine footprint and plane violations into occupancy, with bounds taken from the point cloud. All parameters come from fixed partitions and closed-form geometric measurements.",
+    "prediction": "I expect the two long side structures, central negative-Z panel, lateral extensions, and negative-Y projections to remain recognizable. Narrow channels and grooves will tend to fill; curved outlines will become rounded approximations, and the side structures may show small steps between slices.",
+    "code_sha256": "e76a35f31c0a49ab6ade05c416b4cebeada3eb97f56b640fd0265529d5854d48"
+  },
+  {
+    "case_id": "obj_046",
+    "construction": "Measure convex plate enclosures for the wings, rear stabilizers and upright fins, then construct overlapping section ellipsoids for the fuselage, nacelles and lower appendages. Half-space hinges and cosine-based ellipsoid scores become capped occupancy contributions in the prescribed MLP. All geometry remains in the supplied coordinates; construction uses only geometric measurements and algebraic operations.",
+    "prediction": "The long nose, swept wings, rear stabilizers and paired upright fins should remain recognizable. Expect approximate thickness, rounded nacelles, softened junctions, simplified lower appendages and loss of small openings and surface detail.",
+    "code_sha256": "94b754cd4f275d5c856945093a4ecffebdda42ecff895c96ee45d27d1508ebcc"
+  },
+  {
+    "case_id": "obj_047",
+    "construction": "Constructs a fuselage from interpolated convex-hull cross sections, plus separate convex approximations for the wings, stabilizers, fin, nacelles, and landing gear. ReLU units encode section boundaries and supporting-plane violations; subsequent layers combine bounded interior ramps into an occupancy logit. All geometry stays in the supplied coordinate system, and unused Fourier channels remain zero.",
+    "prediction": "I expect the aircraft’s placement, long fuselage, swept wings, tail surfaces, two nacelles, and coarse landing gear to remain recognizable. Convex components will fill intake and wheel cavities, simplify junctions and airfoil curvature, and slightly thicken thin surfaces.",
+    "code_sha256": "31138ee8992d54cb611db761502d8affeecfd8ae60254d61dda18cc6fd43dd3a"
+  },
+  {
+    "case_id": "obj_048",
+    "construction": "Construct a union of convex wing, tail and raised-structure envelopes, plus overlapping cosine ellipsoids for the fuselage and lower appendages. Geometry comes from point-cloud partitions, support extrema and closed-form local frames. Plane-violation hinges and analytic cosine coefficients directly instantiate the required MLP; the remaining layers combine positive component interiors. All geometry stays in the supplied coordinates.",
+    "prediction": "I expect the wing span, tapered fuselage, horizontal tail, thin upright fin and separated raised forward structure to remain recognizable. Panel curvature will become faceted, rounded parts may show slight scalloping, and small openings, narrow supports and fine surface details will be lost.",
+    "code_sha256": "d4f08beacfad6ca12562f5a56631741c4980f7e89a065b7ef8fd828e2fd1865d"
+  },
+  {
+    "case_id": "obj_049",
+    "construction": "Construct a union of smooth fuselage sections, swept wing and tail prisms, elliptical engine cylinders, and simplified landing gear. Geometry comes from point-cloud cross sections, supporting planes, and closed-form plane measurements. The first layer constructs cosine-based radial terms and ReLU hinges; the second forms clipped component memberships; the third combines them. Coordinates remain in the supplied frame.",
+    "prediction": "Expected to preserve the long fuselage, swept wings, tail arrangement, engine positions, and landing-gear placement. Airfoil curvature, engine openings, wheel detail, and thin trailing edges will be simplified. Section overlaps may slightly thicken some junctions.",
+    "code_sha256": "8891d0185041772738f1e60c46e4dadd2e414f0a11d76aca96cec978e7236888"
+  },
+  {
+    "case_id": "obj_050",
+    "construction": "Construct a swept elliptical fuselage and four nacelles using independent, closed-form local quadric measurements of the supplied points. Convex prisms describe the wings and tail surfaces. The hidden layers implement axial spline hinges, boundary violations, and compact interior bumps; the output combines these into an approximate union. Coordinates remain unchanged, and all Fourier-channel weights are zero.",
+    "prediction": "Expected to preserve the long tapered fuselage, swept thin wings, four underwing nacelles, and raised tail assembly. Cross sections will be slightly faceted; nacelle openings, small surface details, and upturned wing tips will be lost or simplified.",
+    "code_sha256": "326dd726f054fedfeada543310238505593e14e392e273b28aec68c834e7ce6f"
+  },
+  {
+    "case_id": "obj_051",
+    "construction": "Construct cross-sectional lofts for the fuselage, swept wings, tail surfaces, underside pods, and gear using geometric support measurements from the points. Layer 1 carries XYZ and axial hinges; layer 2 computes boundary violations; layer 3 constructs compact membership functions. The output combines these into an approximate union. Coordinates remain in the supplied frame; sinusoidal channels have zero weights.",
+    "prediction": "I expect the elongated fuselage, swept silhouette, thin tail surfaces, and paired underside pods to remain recognizable. Curvature will be faceted, airfoils and gear simplified, and sparse sections may produce local bulges or shortened tips. Small gaps and fine surface details will be lost.",
+    "code_sha256": "fe5b822a0e7f3417f85b8b8c53367c6d91819388679738d67af9b841eacb45a4"
+  },
+  {
+    "case_id": "obj_052",
+    "construction": "Directly constructs a union of sectional cosine ellipsoids for the fuselage and engine pods, boxes for the lower housings, and projection-hull polyhedra for the wings, stabilizers and fins. ReLU units encode primitive interiors and plane violations; the remaining layers combine them into an occupancy logit. All geometry stays in the supplied coordinate system; no training or parameter search is used.",
+    "prediction": "The long fuselage, swept wings, rear stabilizers, paired upright fins and six under-wing pods should remain recognizable. Expect rounded fuselage and engine sections, simplified wing thickness, and loss of engine openings, small fixtures and fine surface details.",
+    "code_sha256": "6e52f429a50532c0fd6d77378c675a12cc593b2f9f63abe64e40b18290b536a3"
+  },
+  {
+    "case_id": "obj_053",
+    "construction": "Construct ten polygonal lofts directly from cloud sections: fuselage, two main wings, two horizontal tailplanes, vertical fin and four nacelles. First-layer coordinate hinges encode axial profiles; second-layer ReLUs measure violations of interpolated section supports; third-layer gates form compact interior ramps. Four cosine-based ellipsoids approximate underside protrusions. A summed threshold combines these components. All geometry is compiled into the required weights, preserving the supplied coordinate frame; no network fitting or query evaluation occurs.",
+    "prediction": "I expect the tapered fuselage, swept wings, tail arrangement and four nacelles to remain recognizable. Sections will be faceted, thin edges may thicken, and component junctions may bulge. Intake openings, fine struts and other small details will be lost; some underside protrusions may remain disconnected.",
+    "code_sha256": "7240098dc2612948e200ab0a88e7932074c7580b10ae1638636e936b433b2b26"
+  },
+  {
+    "case_id": "obj_054",
+    "construction": "Construct a union of curved fuselage envelopes, tapered wing and tail polytopes, rounded engine nacelles, landing gear, and thin propeller blades measured from the cloud. Fourier channels approximate squared coordinate offsets; first-layer ReLUs measure boundary violations, and subsequent layers combine bounded occupancy ramps. All geometry is compiled into the prescribed weights in the original coordinate system.",
+    "prediction": "I expect to preserve the long fuselage, broad wings with dihedral, horizontal and vertical tails, four nacelles, and three landing-gear locations. Airfoil curvature will become faceted; propeller blades, small fairings, and junctions will be approximate. Small openings and fine surface details will be lost.",
+    "code_sha256": "1226275b6f00968c85c7c195c4bffdb636f46af18918de1622bcc01a361f2222"
+  },
+  {
+    "case_id": "obj_055",
+    "construction": "Construct a central body from 32 measured, piecewise-linear octagonal cross-sections along the original z axis. Partition the remaining points into 44 spatial groups; each becomes a PCA-oriented slab bounded by an elliptical aperture using the frequency-4 Fourier channels. ReLU sums of boundary violations produce component memberships, and their thresholded sum gives the occupancy logit. All geometry remains in the supplied coordinate frame; construction uses geometric measurements without training.",
+    "prediction": "I expect the long central body, bilateral swept extensions, rear horizontal and vertical surfaces, and lower protrusions to remain recognizable. The body will have octagonal sections; small recesses, sharp tips, and fine surface details will be lost. Some patch boundaries will widen silhouettes or bridge narrow gaps.",
+    "code_sha256": "0c4995d2e7ce46b3b67a524ab30578008e7d98ac3b344b8f15dd7864e6bf706f"
+  },
+  {
+    "case_id": "obj_056",
+    "construction": "Construct a union of geometric components measured from the supplied coordinates: a convex fuselage, swept wing and tail polytopes, two vertical surfaces, rounded side pods, and three lower protrusions. ReLU units accumulate supporting-plane violations and form positive interior masks. Analytic sine/cosine coefficients create the rounded components. All geometry is compiled into the required 36,737 parameters; construction uses no training or parameter search.",
+    "prediction": "I expect the original position, orientation, long fuselage, swept wings, elevated tail, and paired pods to remain recognizable. Airfoil thickness and junctions will be approximate; convex components will fill some concavities, and small struts, wheel details, and pod openings will be lost.",
+    "code_sha256": "31c4e47f81cf9acccd799133f42dbb5739cee64e9b5fce50a90efd5845d55c44"
+  },
+  {
+    "case_id": "obj_057",
+    "construction": "Construct a swept fuselage from measured elliptical cross-sections, five convex components for the wings and tail, and analytic trigonometric ellipsoids for nacelles, landing gear and belly fairing. Shared ReLU hinges interpolate cross-section supports; subsequent layers combine half-space violations into solid occupancy. All geometry is compiled into the specified 36,737 parameters, preserving the supplied coordinate system.",
+    "prediction": "Expect the long fuselage, swept wings, tail surfaces and paired nacelles to remain recognizable in their supplied positions. Convex approximations will fill recesses and simplify junctions. Engine openings, precise airfoil profiles and small landing-gear details will be lost; thin surfaces may become slightly thicker.",
+    "code_sha256": "e05be351218066a14e00d168dc7380328f4466a9867b99e04fa4af908b939e13"
+  },
+  {
+    "case_id": "obj_058",
+    "construction": "Construct convex hulls of geometrically separated body, wing, tail, pod and undercarriage regions. Sample their cross-section supports and compile those supports into ReLU splines. The last hidden layer combines constraint violations into component interiors; the output forms a slightly dilated union. All parameters are constructed directly, using only the XYZ input channels and preserving the original coordinates.",
+    "prediction": "I expect the elongated fuselage, swept wings, tail surfaces and four lower pods to remain recognizable. Cross-sections will be faceted, convexification will fill openings and recesses, and small undercarriage details may merge or disappear.",
+    "code_sha256": "2f01dd889ac054ccc1d1fcbcbbf1c2940739fe2a98fe831ae08f5dbc4fa1576a"
+  },
+  {
+    "case_id": "obj_059",
+    "construction": "Construct a longitudinal fuselage loft, swept wing and tail envelopes, four tapered pods, winglets and a ventral strut directly from geometric measurements. Shared longitudinal ReLU hinges control 32 fuselage support directions. Other components use halfspace violations and compact interior tents; their sum minus 0.5 gives the occupancy logit. All planes remain in the supplied coordinates; sinusoidal channels are unused.",
+    "prediction": "I expect the fuselage taper, swept wings, stabilizers, raised fin, four pods and upturned tips to remain recognizable. Convex envelopes will fill some recesses and slightly thicken thin features. Exact airfoil curvature, engine openings and small surface details will be lost.",
+    "code_sha256": "7ff033c2e2169ec6682cc2764982c863ed5390feb5c2f2ae788a8de070ccc919"
+  },
+  {
+    "case_id": "obj_060",
+    "construction": "Construct a union of a curved fuselage, swept wing panels, tailplanes, a vertical fin, cylindrical pods and small lower protrusions. Closed-form geometric measurements determine support planes and elliptical sections. First-layer ReLUs measure constraint violations; subsequent layers intersect each part’s constraints and combine their narrow transition bands. Coordinates remain in the supplied frame.",
+    "prediction": "The aircraft silhouette, wing sweep, long fuselage, tail arrangement and four underwing pods should remain recognizable. Airfoil curvature, fuselage taper and landing gear will be simplified; small gaps and surface details will disappear, and some thin parts may become too thick.",
+    "code_sha256": "569c5a31afdfe4fa46bad3119ca37c0dd740de444cd8cf096ac50f55eb989fc1"
+  },
+  {
+    "case_id": "obj_061",
+    "construction": "Constructs separate convex cells for the two wings, three fuselage sections, tail surfaces, propeller and supports, using point-cloud support planes and closed-form geometric measurements. Fourier channels directly encode wheel and axle ellipsoids. The hidden layers compute plane violations and bounded interior activations; their thresholded sum forms the occupancy field. All geometry is compiled into the specified 36,737 parameters in the original coordinate system.",
+    "prediction": "The separated wings, tapered fuselage, tail surfaces, wheel pair and propeller silhouette should remain recognizable. Curved surfaces will become partly faceted, cockpit recesses will fill, and thin supports and their connections will be approximate.",
+    "code_sha256": "d3f9910079b6d6814db013deaa733bddcacd2ce04aa0bf76fd3e0b37353431f2"
+  },
+  {
+    "case_id": "obj_062",
+    "construction": "Construct a union of convex fuselage, wing, tail, brace and propeller components measured from the cloud, plus cosine-based wheel cylinders. Supporting planes become first-layer violation hinges; the next layers form and combine compact occupancy tents. All geometry remains in the supplied coordinates. Construction uses geometric bounds, convex hulls and covariance measurements, without training or parameter search.",
+    "prediction": "The airplane silhouette, tapered fuselage, wing dihedral, tail surfaces and approximate propeller and landing gear should remain recognizable. Curved surfaces will become faceted, thin parts may change thickness slightly, and small details and exact junctions will be lost.",
+    "code_sha256": "67dca09d5eee201752c220e1680c371e0b65c789e018be9f5f4eea82303a61bd"
+  },
+  {
+    "case_id": "obj_063",
+    "construction": "Construct a union of a fuselage, two swept wings, two tailplanes, a vertical fin, two engine pods and three coarse landing-gear blocks. Projected convex hulls supply longitudinal tube profiles and supporting planes in the original coordinates. The first two layers compute hinges and boundary violations; the third creates compact interior ramps, which the output combines into an occupancy logit. All sinusoidal input weights remain zero.",
+    "prediction": "I expect the long tapered fuselage, swept wing silhouette, raised tail fin and paired engines to remain recognizable. Wing thickness and junctions will be approximate; engine openings and small concavities will be filled, and landing gear will become rectangular blocks.",
+    "code_sha256": "ed0e2af208d2a70daccb6312acdde5f837a69c0de67c0e40dbb1af7029f564cb"
+  },
+  {
+    "case_id": "obj_064",
+    "construction": "Construct eleven convex parts from coordinate regions of the cloud: fuselage, two wings, two tailplanes, fin, two nacelles, and three lower protrusions. Allocate exactly 128 supporting-plane tests across these parts. ReLU layers convert plane violations into part indicators and combine them into a narrow-transition union. All planes use the original coordinates; Fourier-channel weights remain zero. No training or parameter search is used.",
+    "prediction": "The aircraft’s placement, swept wings, long fuselage, tail arrangement, and underwing pods should remain recognizable. Curved surfaces become faceted, thin edges may shift slightly, and openings and detailed landing-gear geometry will be filled or simplified.",
+    "code_sha256": "89e4682cd90aafca51158dd6c87b427705cdb3229dc0f1256883234e2fa6f848"
+  },
+  {
+    "case_id": "obj_065",
+    "construction": "Construct sectional solids for the fuselage, swept wings, tailplanes, fin, engine pods and landing-gear clusters. Cross-sectional supports come from intersections of local point-cloud convex hulls with transverse planes. The first layer encodes coordinate splines, the second computes boundary violations, and the third forms solid indicators whose sum produces the occupancy logit. Fourier channels remain zero; all geometry stays in the supplied coordinates.",
+    "prediction": "I expect the long fuselage, swept wings, raised wingtips, tail and underwing pods to remain recognizable. Thin surfaces will thicken slightly, sectional boundaries will become faceted, and engine openings and other cavities will be filled. Sparse landing gear will be simplified, and nearby parts may merge.",
+    "code_sha256": "fd9cd56c29d9a98c947784045a19e6456a415f3f4f1c0186a8b7896c4b71018d"
+  },
+  {
+    "case_id": "obj_066",
+    "construction": "Construct a fuselage with 28 measured cross sections and 16 directional bounds per section. Supporting polyhedra represent the swept wings, winglets and tail; overlapping cosine ellipsoids represent four nacelles and five landing-gear groups. All geometric coordinates are compiled into the original coordinate system. ReLU violation gates combine these parts into an occupancy logit using exactly the required architecture, without training.",
+    "prediction": "The long tapered fuselage, swept wings, raised winglets, horizontal tail, tall vertical fin and engine placement should remain recognizable. Airfoil curvature, nacelle openings and individual wheel details will be lost; some junctions will thicken and planar parts will appear faceted.",
+    "code_sha256": "c0dce61c2e80f449f91b09dc145cbe3e14c20cfbe183ec79b60bf7e54c95dfd7"
+  },
+  {
+    "case_id": "obj_067",
+    "construction": "Construct point-derived polygonal lofts for the fuselage, wings, tail, nacelles and landing gear, plus thin boxes for observed propeller extensions. Projected convex envelopes determine each loft’s cross-sections. ReLU hinges implement their boundaries and combine compact interior ramps into an approximate union. Only XYZ input channels are used; coordinates remain in the supplied frame. No fitting or parameter search is performed.",
+    "prediction": "The aircraft’s long fuselage, broad thin wing, elevated tail, twin nacelles and landing gear should remain recognizable. Cross-sections will be faceted, concavities will be filled, and sparsely sampled propeller blades will become simple rectangular strips. Junctions and thin extremities may be slightly enlarged or shortened.",
+    "code_sha256": "38d04b5559b4a5ad0ad9afb94be2f0e161fc7585c7ff0302ceb8d7d233b57d20"
+  },
+  {
+    "case_id": "obj_068",
+    "construction": "Construct eight solids in the supplied coordinates: a swept fuselage with 24-sided cross sections, two wings, two tailplanes, a vertical fin and two nacelles. Cross sections use closed-form circle measurements; other components use geometrically selected convex-hull support planes. ReLU plane violations form bounded occupancy bumps, whose sum combines the solids with a narrow blending band. All Fourier-channel weights remain zero.",
+    "prediction": "I expect the long fuselage, swept wing silhouette, raised tail fin and paired underwing nacelles to remain recognizable. Thin edges will soften, nacelle openings will fill, and detailed airfoil curvature, concavities and junctions will be approximated.",
+    "code_sha256": "96a1ed50207ffd4d4f915f7df6f8e58512dda900749b7c7934612c807f77dc7f"
+  },
+  {
+    "case_id": "obj_069",
+    "construction": "Construct 13 swept solids from geometrically separated aircraft components, preserving world coordinates. Fixed directional silhouettes come from projected convex envelopes. Layer 1 supplies coordinates and axial hinges; layer 2 computes boundary violations; layer 3 forms compact interior responses; the output combines them into occupancy logits. Fourier weights remain zero. No training or parameter search is used.",
+    "prediction": "I expect the tapered fuselage, swept wings, winglets, horizontal tail, vertical fin, engine pods and approximate landing gear to remain recognizable. Surfaces will be faceted, thin parts slightly thickened, and junctions blended. Engine pods will be solid, while airfoil curvature and small mechanical details will be simplified.",
+    "code_sha256": "8f1dd2338887d27cd32ccc350432e1df9e77af0a5668bb8a4e642281c4e1ca4f"
+  },
+  {
+    "case_id": "obj_070",
+    "construction": "Direct geometric construction in the supplied coordinates: bowed wing slabs with a central cutout, a tapered convex fuselage, tail plates, four struts, wheels, landing supports, a thin front disk, and a cockpit recess. Closed-form geometric measurements determine the parameters. The first layer supplies coordinates, cosine terms and spline hinges; the next two layers turn boundary violations into compact component fields. The output combines these fields and subtracts the cockpit recess.",
+    "prediction": "Should preserve the two-wing layout, spanwise curvature, fuselage taper, tail arrangement, main struts and wheels. Wing tips, cockpit contours and landing supports will be approximate; fine airfoil detail and wheel recesses will be lost. The nearly planar front disk receives a small finite thickness.",
+    "code_sha256": "ad33dc5f9ed127ce39906be28ff08169bfd897edbd09bdf0444c6f6acc7e49aa"
+  },
+  {
+    "case_id": "obj_071",
+    "construction": "Construct twelve geometric lofts for the fuselage, wings, tailplanes, two fin sections, nacelles and landing gear. Directional convex envelopes measured from the points define their cross sections. The first layer supplies coordinate hinges, the second computes section-boundary violations, and the third creates interior gates whose sum defines occupancy. All geometry is compiled into the specified weights; Fourier channels remain unused.",
+    "prediction": "The construction should preserve the aircraft’s position, orientation, tapered fuselage, wing span and dihedral, thin vertical fin, nacelles and landing gear. Propeller blades and small details will largely disappear. Cross sections will be faceted, some concavities will fill, and component junctions may become thicker.",
+    "code_sha256": "40bec4c774c8743d8f01d61724b1e601880bbe2f0368c4bc5932bf87f7ece2eb"
+  },
+  {
+    "case_id": "obj_072",
+    "construction": "Construct a longitudinal fuselage loft and two rear pod lofts from cross-sections of local point-cloud convex hulls. Separate supporting polytopes represent the swept wings, raised tips, vertical fin and elevated tailplane. ReLU layers assemble interpolated half-space constraints, bounded interior indicators and their union. All geometry is encoded in the original coordinates; Fourier channels remain zero.",
+    "prediction": "The long tapered body, wing sweep, asymmetric raised tips, thin vertical fin and elevated tailplane should remain recognizable. Cross-sections will be faceted, junctions somewhat filled, and thin airfoil profiles simplified. Pod openings and small gaps will not be reconstructed.",
+    "code_sha256": "963c6bad524fe2029d28685c8b45247a16c6401b40b36aad5d8a19a6602f79eb"
+  },
+  {
+    "case_id": "obj_073",
+    "construction": "Construct 13 overlapping sectional lofts for the central body, lower bulge, lateral surfaces, four lower pods, tip structures and upper fin. Cross sections come from local convex-hull intersections in the supplied coordinates. The first layer supplies coordinate hinges, the second computes loft-boundary violations, and the third forms bounded intersection gates; the output thresholds their union. All eight parameter arrays are constructed directly, with no fitting.",
+    "prediction": "The elongated body, swept lateral silhouette, lower pods and thin upper rear fin should remain recognizable in their original positions. Convex cross sections will fill cavities and openings; sparse regions may bridge, thin surfaces may thicken slightly, and curved surfaces will become faceted.",
+    "code_sha256": "6d4fb86fd67153cf4e902a9f96a8f83fc45afe407751eaea765b35215aaa8a38"
+  },
+  {
+    "case_id": "obj_074",
+    "construction": "Partition the cloud geometrically in its original coordinates. Supporting planes construct the wings and tail; overlapping cross-section primitives construct the fuselage, pods, struts and gear. Shifted cosines from the required encoding approximate ellipsoids, and ReLU gates combine the parts into an approximate union. All parameters come from fixed geometric measurements without optimization.",
+    "prediction": "I expect the elongated fuselage, broad wings, elevated tail, side pods and landing gear to remain recognizable. Wing outlines will become faceted; curved surfaces may show scalloping. Cavities will fill, and thin blades and struts may thicken or merge.",
+    "code_sha256": "40066438b75a546fe8b8a81af526b682c8e1ee1dc0fe5797a72c877900912687"
+  },
+  {
+    "case_id": "obj_075",
+    "construction": "Construct a union of a circular fuselage loft, two swept wings, two tailplanes, a vertical fin, two pod lofts, and three underside protrusions. Closed-form circle and plane measurements, longitudinal neighborhoods, and projected convex hulls determine the geometry. The first layer carries XYZ and longitudinal hinges; the second computes boundary violations; the third forms compact contributions whose sum defines occupancy. All geometry remains in the supplied coordinates.",
+    "prediction": "The main span, sweep, fuselage taper, tail arrangement, and pod locations should remain recognizable. Airfoil curvature and mechanical details will become simplified convex surfaces; engine openings will fill, gear will look angular, and thin edges may thicken slightly.",
+    "code_sha256": "99d668eb5eb2a725baf0ebb2f6b7254f75b686f8fd0efdb7465fa94375d0fe9b"
+  },
+  {
+    "case_id": "obj_076",
+    "construction": "Construct a body with 32 directional cross-section supports varying piecewise linearly along Z, two convex lateral panels, a thickened upright fin, and an aft pocket inferred from repeated planar samples. The layers compute coordinate hinges, boundary violations, and component gates; the output combines solids and subtracts the pocket. Fourier-channel weights remain zero. All geometry and parameters are constructed directly from the supplied coordinates without training.",
+    "prediction": "I expect the tapered body, swept lateral panels, upright fin, and broad aft recess to remain recognizable in their supplied positions. Sections become polygonal, narrow upper channels are filled, and thin sheets gain thickness. Sparsely sampled tips and small surface details will be simplified; the inferred recess may differ from the actual opening.",
+    "code_sha256": "257c771a3489ad24c8c305d8774b864307309a5588d065a7d65240f892760e41"
+  },
+  {
+    "case_id": "obj_077",
+    "construction": "Construct 13 polygonal lofts from coordinate-selected parts of the cloud: fuselage, main wings, tailplanes, fin, four pods and three lower protrusions. Geometric support envelopes determine each loft's cross-sections. Layer 0 supplies coordinates and axial hinges; layer 1 computes boundary violations; layer 2 forms bounded interior indicators; the output combines them with a small blending collar. All geometry remains in the supplied coordinate system. Fourier-channel weights are zero. No training or parameter search is used.",
+    "prediction": "The aircraft silhouette, swept wings, tapered fuselage, tail and four pods should remain recognizable. Cross-sections will be polygonal, joins may thicken, and engine openings, wheel gaps and the small forward underside protrusion will be lost.",
+    "code_sha256": "1b88876467aa2878a6b2971c4abc193a10ccdbf09fb538c25189677faded44d3"
+  },
+  {
+    "case_id": "obj_078",
+    "construction": "Construct a fuselage loft from local convex cross-section supports, plus support polytopes for the wings, root bulges, raised tailplane, and an extruded vertical fin. Coordinate and hinge channels encode these boundaries; subsequent layers aggregate halfspace violations into interior ramps and combine them into an occupancy logit. All measurements and resulting planes retain the supplied coordinate frame. Fourier channels remain zero. Construction uses geometric measurements only, without fitting.",
+    "prediction": "The broad wingspan, tapered fuselage, elevated tailplane, and thin vertical fin should remain recognizable in their original positions. Expect faceted surfaces, slightly beveled edges, and simplified cockpit, underside, and wing-root details. Local concavities will often be filled.",
+    "code_sha256": "255fa5dbb842017a66af9cdd85ffb7f9834a92e081d54bbd2f633b7d6b1cfcc1"
+  },
+  {
+    "case_id": "obj_079",
+    "construction": "Construct an aircraft-shaped union from measured fuselage cross-sections, swept wing and tail prisms, cylindrical nacelles, and simplified landing gear. Fourier features supply smooth radial coordinates; ReLU hinges encode longitudinal profiles and supporting-plane constraints. The remaining layers combine these directly constructed solids into an occupancy logit, retaining the supplied coordinate system.",
+    "prediction": "The elongated fuselage, swept wings, horizontal and vertical tail, paired nacelles, and landing-gear locations should remain recognizable. Expect simplified engine openings, smoothed cross-sections, beveled tips, and loss of fine details and small concavities.",
+    "code_sha256": "39ae2dd553a297eb4ec575b97db996fefa4193c94c0e887a2a9ad3ecc02e0d21"
+  },
+  {
+    "case_id": "obj_080",
+    "construction": "Construct point-derived cross-section lofts for the fuselage and nacelles, thin convex hull approximations for the wings and tail, and elliptical wheels with box struts. Affine and sinusoidal features encode geometric inequalities; successive ReLUs aggregate their violations into bounded component interiors. The final layer combines these interiors with a small transition band, preserving the supplied coordinates.",
+    "prediction": "Expected to preserve the long fuselage, swept wings, horizontal tail, upright fin, paired nacelles and three landing-gear groups. Engine openings and small gaps will be filled; airfoil curvature, tires and junction details will be simplified. No execution or measurements are claimed.",
+    "code_sha256": "c993f384f362b360396630745b0cfd363c73712095f8426e2b6e44984eb3415b"
+  },
+  {
+    "case_id": "obj_081",
+    "construction": "Separate the cloud into the fuselage, main wings, tailplanes, fin and four lower pods using coordinate bands visible in the supplied points. Construct bounded convex parts from measured support planes and rounded pods from the supplied cosine features. The hidden layers compute plane violations, primitive interiors and clipped occupancy contributions; their sum gives an approximate union. All coefficients remain in the original coordinate system. No fitting or synthesized query evaluation is used.",
+    "prediction": "I expect the fuselage taper, swept wings, tail arrangement and four pods to remain recognizable at their supplied positions. Convexification will fill local concavities; pod openings, detailed airfoil profiles and sharp junctions will be lost. Thin edges may shift or thicken slightly.",
+    "code_sha256": "006a62ab62916faa384b0ae8fa5bf3faeb6ede49a83655102a4216a17daba4af"
+  },
+  {
+    "case_id": "obj_082",
+    "construction": "Construct a union of support polyhedra for the fuselage, wings, tailplanes and fin, plus cosine-based rounded solids for underwing protrusions and forward landing gear. All geometric measurements are converted into weights in the original coordinates. ReLU layers compute and clip component membership ramps; their sum produces the occupancy logit. No fitting or parameter search is used.",
+    "prediction": "The long fuselage, swept wings, horizontal tail, upright fin and larger underwing protrusions should remain recognizable. Wing sections will be somewhat faceted, protrusions simplified, and landing gear rounded. Thin edges, small recesses and narrow gaps may disappear or merge.",
+    "code_sha256": "94ac6df7a7093882081fdb0eeff3bd5c17d5b60cf0856ca1340f937d5cac3e22"
+  },
+  {
+    "case_id": "obj_083",
+    "construction": "Construct a union of thin convex prisms for the wings and fins, plus overlapping ellipsoidal sections for the fuselage, nacelles, and smaller appendages. All dimensions come from geometric measurements of the supplied points in their original coordinates. First-layer neurons encode plane violations or cosine-based ellipsoid interiors; subsequent layers form and combine positive interior bumps. No training or query-target fitting is used.",
+    "prediction": "The long fuselage, broad wings, horizontal tail, paired upright tail fins, and engine placements should remain recognizable. Expect approximate airfoil thickness, mildly scalloped body contours, simplified landing gear and propellers, and loss of small gaps and surface details.",
+    "code_sha256": "f7274b6c33192236cb55346fec92c9bcc4c4bec60a1e9af9da379627b173d0ca"
+  },
+  {
+    "case_id": "obj_084",
+    "construction": "Construct convex longitudinal envelopes for the fuselage and paired underside pods, thin convex panels for the wings and tail, and cosine ellipsoids for smaller lower appendages. Shared ReLU hinges encode longitudinal profiles; rectified boundary violations form filled solids, which are combined through positive interior bumps. All geometry is measured from the points and compiled into weights in the original coordinates.",
+    "prediction": "Expected to preserve the fuselage, swept wings, raised wing tips, horizontal tail, vertical fin, and paired pods. Convexification will fill recesses and simplify airfoil curvature, engine openings, wheel details, and small surface irregularities.",
+    "code_sha256": "ee3b389639742421c46e26fbec25dcdd0c646225fb7687f0337881cc9c8dd3aa"
+  },
+  {
+    "case_id": "obj_085",
+    "construction": "Construct a longitudinal fuselage loft from local convex cross-sections, seven thin convex parts for the swept wings and tail surfaces, and five small trigonometric ellipsoids for lower protrusions. Compile the loft, supporting planes, and bounded union contributions directly into the required MLP. All geometry remains in the supplied coordinate system; unused parameters are zero.",
+    "prediction": "The long tapered nose, broad swept wings, smaller rear planes, and narrow upright tail should remain recognizable. Cross-sections will be somewhat faceted, airfoil thickness approximate, and lower protrusions rounded. Small openings, recesses, and separations within the fuselage will be filled or lost.",
+    "code_sha256": "7829406fba834562c5beff11bba8db59ce8ddf55a539c7389d39d656fe87cfd9"
+  },
+  {
+    "case_id": "obj_086",
+    "construction": "Construct a union of convex solids for two fuselage sections, the main wing, horizontal tail, vertical fin and underside. Supporting planes come directly from the cloud. Thin oriented boxes represent the nose blades; cosine ellipsoids approximate the small wing appendages and nose spindle. Each component uses ReLU constraint violations to produce a compact interior activation; the output combines these activations into an occupancy logit. All geometry calculations occur inside build, and every plane remains in the supplied coordinate system.",
+    "prediction": "The broad thin wing, longitudinal fuselage taper, rear tail surfaces and nose cross should remain recognizable. Curved surfaces will become faceted, small appendages will be simplified, and gaps beneath the fuselage may fill. Thin airfoil profiles and precise junctions will be lost.",
+    "code_sha256": "32a948bc194fb5f7de8d2f5aa5068aff82a1879b85ab8c9a0803e2cb15921b65"
+  },
+  {
+    "case_id": "obj_087",
+    "construction": "Construct a union of smooth fuselage sections and engine pods, thin convex wing and tail panels, and small convex underbody parts. Cross-section statistics, hull edges, and closed-form plane measurements determine the geometry. Cosine features encode elliptical sections; ReLU hinges encode longitudinal profiles and plane violations. The last layers combine bounded component occupancies. All geometry is compiled into the prescribed 36,737 parameters in the original coordinate system.",
+    "prediction": "I expect the long fuselage, swept wings, horizontal tail, upright fin, paired pods, and larger underbody protrusions to remain recognizable. Section transitions and wing tips will be approximate; thin edges may thicken. Inlets, recesses, small gaps, and fine attachments will largely disappear.",
+    "code_sha256": "0ec86120b84fd6c6b50833a2706a0e90bd2a34d0c958dd0a04dd685705c628d8"
+  },
+  {
+    "case_id": "obj_088",
+    "construction": "Construct a union of geometric solids in the supplied coordinates: variable polygonal cross-sections for the fuselage and engine pods, thin hull prisms for wings and tail surfaces, and small convex solids for underbody protrusions. Layer 0 supplies coordinates and longitudinal hinges; layer 1 computes boundary violations; layer 2 creates interior activations; the output combines them. Fourier channels remain zero. All parameters come directly from point-cloud geometry.",
+    "prediction": "Expected to preserve the elongated fuselage, swept wings, paired engine bulges, horizontal tail, thin vertical fin, and approximate underbody protrusions. Cross-sections will be slightly faceted; engine openings, fine landing-gear structure, and detailed airfoil curvature will be filled or simplified. Component corners receive a small inward rounding.",
+    "code_sha256": "6b170b0a397cd38d1559979af8af351b1bb540cfbd946e7981ffe9e02746b9bc"
+  },
+  {
+    "case_id": "obj_089",
+    "construction": "Constructs bounded polyhedral wings, tail surfaces, six tapered fuselage sections and landing struts from geometric supports. Closed-form circle measurements produce curved wheel and nose disks using the supplied Fourier channels. ReLU hinge penalties create compact component fields, whose sum defines occupancy directly in the original coordinates.",
+    "prediction": "I expect the broad wing span and dihedral, narrow fuselage, tail fin, wheels and nose disk to remain recognizable. Thin sheets receive finite thickness; airfoil profiles, rounded tips and nose curvature will be simplified, with small distortions where components meet.",
+    "code_sha256": "08abef515f593a3a773969798cc9ab04b9b3d962b30f2b53dba6ffd2a99f588c"
+  },
+  {
+    "case_id": "obj_090",
+    "construction": "Construct ten overlapping swept solids from the cloud: a central body, two wings, two aft planes, two lower pods, two attachments, and an upright fin. Measured cross-section support values are interpolated with first-layer ReLU hinges. The second layer computes boundary violations, the third forms component interiors, and the output combines them into occupancy logits. All geometry remains in the supplied coordinate frame; no fitting or runtime geometry is used.",
+    "prediction": "The long body, broad wings, smaller aft planes, paired lower pods, and narrow upright fin should remain recognizable. Cross-sections will be faceted; sparse tips may broaden, and small recesses, attachment details, and thin-edge curvature will be lost.",
+    "code_sha256": "024d3b2bda38a9417fef7b95f83fdee96bd1fbb7bf767b69874d6b007e9a04bb"
+  },
+  {
+    "case_id": "obj_091",
+    "construction": "Construct separate solids for the central body, wings, tail surfaces, rear pods and connectors. Directional convex envelopes define varying body and pod cross-sections; supporting planes define the other parts. ReLU units implement profile hinges, boundary violations and interior gates. The final layer combines the gates into an occupancy logit. All geometry stays in the supplied coordinates; sinusoidal feature weights remain zero.",
+    "prediction": "The long fuselage, tapered nose, swept wings, elevated tailplane, vertical fin and paired rear pods should remain recognizable. Expect some faceting and softened junctions. Engine openings will be filled, and small fairings and detailed airfoil curvature will be lost.",
+    "code_sha256": "e5ae6a3e65511e01375cf0a2438d4a6a85cdadd842a7a0789a2c5c5e2b7bf776"
+  },
+  {
+    "case_id": "obj_092",
+    "construction": "Partition the cloud into fuselage, two wings, two tailplanes, vertical fin and two engine pods. Construct convex hull cross-sections and compile their piecewise linear support bounds into ReLU constraints. The final layers combine compact interior activations into an occupancy logit. All geometry stays in the supplied coordinates; Fourier channels remain unused.",
+    "prediction": "I expect the long fuselage, swept wings, tail arrangement and engine pods to remain recognizable. Convex sections will fill cavities and undercuts, simplify wing roots and cockpit details, and slightly facet rounded surfaces and thin tips.",
+    "code_sha256": "478b5770676e9cf5ac58a38241412c2cae5b2856113db82d6603145dbb8d3848"
+  },
+  {
+    "case_id": "obj_093",
+    "construction": "Construct a union of convex pieces for the fuselage, swept wings, tail surfaces, underside pods and landing gear. Group area-weighted hull normals into fixed directional bins, then measure supporting planes directly from the points. ReLU layers convert plane violations into bounded component occupancies and combine them. All planes remain in the supplied coordinate system; Fourier-channel weights are zero.",
+    "prediction": "The aircraft silhouette, wing sweep, tapered fuselage, horizontal tail and upright fin should remain recognizable. Curved surfaces will become faceted; convex components will fill small concavities, engine openings and wheel gaps. Thin surfaces receive a small outward margin.",
+    "code_sha256": "0bf6101719dd52e0b98593ff6e9d366a6673c4ff083912d373760063eafba6fd"
+  },
+  {
+    "case_id": "obj_094",
+    "construction": "Construct an 18-station fuselage tube using closed-form circle measurements, plus 11 support-plane solids for the wings, tail, nacelles and lower protrusions. ReLU hinges encode the tube’s changing center and squared radius, approximate its circular cross-sections, and combine the solids. All geometry is compiled into the required MLP weights; coordinates remain unchanged.",
+    "prediction": "The long fuselage, swept wings, horizontal tail, tall fin and separate underwing nacelles should remain recognizable. Thin surfaces will have simplified edges, nacelles will be solid, landing gear will become blocky, and small details and precise junctions will be lost.",
+    "code_sha256": "6578c25cbebade88dab2eaec167b89c206420da364692b4950b663d36aa225d8"
+  },
+  {
+    "case_id": "obj_095",
+    "construction": "Construct convex pieces for the fuselage, wings, tailplanes, fin, nacelles, and three lower appendages using geometric measurements of the supplied points. Encode their supporting planes directly in the XYZ channels; Fourier-channel weights remain zero. ReLU face violations feed compact interior ramps, whose thresholded sum approximates their union. All planes remain in the original coordinate system.",
+    "prediction": "I expect the long fuselage, swept wings, tail silhouette, paired nacelles, and overall orientation to remain recognizable. Curved surfaces will show facets; airfoil curvature, openings, small recesses, and landing-gear details will be simplified or filled. Thin-part thickness and junctions will be approximate.",
+    "code_sha256": "63d2e9be036f8f48f2d7e69da3750bfdce9866fd773074c6829abed9a10f27ea"
+  },
+  {
+    "case_id": "obj_096",
+    "construction": "Construct eight octagonal fuselage frusta, two convex wing slabs, an extruded tail fin, and three gear prisms from geometric support measurements of the supplied points. First-layer ReLUs measure half-space violations; the remaining layers combine compact part responses into an approximate union. Only the raw XYZ channels receive nonzero weights. All geometry stays in the supplied coordinate frame; no training or parameter search is used.",
+    "prediction": "I expect the long nose, swept wings, upright rear fin, and three downward appendages to remain recognizable. Fuselage curvature becomes faceted, wheel shapes and wing thickness are simplified, small concavities may fill in, and very sharp tips may shorten slightly.",
+    "code_sha256": "a7511ac8cc91a53a294e41a0f6a033c02155887636bca45c0e86123857a08a21"
+  },
+  {
+    "case_id": "obj_097",
+    "construction": "Construct up to 45 overlapping columns with elliptical XZ footprints and planar upper/lower bounds measured directly from local points. Represent the two swept lateral extensions with 14 supporting planes each. Shared sine/cosine channels provide squared chord distances; ReLU units implement slab violations and primitive interiors. The output sums these interiors minus a small threshold. All geometry is encoded in the prescribed weights, in the original coordinates.",
+    "prediction": "Expect the elongated central body, its broad height changes, raised sides, and swept lateral extensions to remain recognizable. Small recesses may fill, column boundaries may appear scalloped, and the sparsely sampled rear side spur will be omitted.",
+    "code_sha256": "94b8a1a019415b457ec5b71ca8234b8a6483281ecd509b284ab7a6b1dc0173dd"
+  },
+  {
+    "case_id": "obj_098",
+    "construction": "Construct ten polyhedral parts from geometric subsets of the cloud: two body sections, two main panels, two rear panels, two raised fins, and two rear lobes. Pool hull normals into fixed direction bins and set supporting planes from point extrema. Clip the body with a directly interpolated upper-envelope spline to retain lateral roof depressions. ReLU half-space penalties implement the parts and their union. All planes use the original coordinates; Fourier-channel weights remain zero. No training or parameter search is used.",
+    "prediction": "I expect to preserve the pointed negative-Z end, broad swept panels, smaller rear panels, two raised fins, and separated rear lobes. Curved surfaces will become faceted; some concavities and hollow openings will fill in. Thin edges may thicken slightly, and the roof depressions will be approximate.",
+    "code_sha256": "a8a42b0d353e9384c2f4c9a904459bfd0975a2d248cfe0852ce873ade3ed446a"
+  },
+  {
+    "case_id": "obj_099",
+    "construction": "Construct a union of ten geometric parts measured from the cloud: a circular fuselage with tapered support planes, two wings, two tailplanes, an upright fin, two nacelle/pylon envelopes, and two upturned tips. Closed-form geometric measurements determine the planes and circle. The three ReLU layers implement constraint violations, part interiors, and their approximate union. All weights operate in the original coordinates; no training or runtime geometry is used.",
+    "prediction": "The long rounded fuselage, swept wing silhouette, raised tips, tail arrangement, and engine locations should remain recognizable. Curved transitions will become faceted, local concavities will fill, and landing gear, engine openings, and fine airfoil details will be lost or simplified.",
+    "code_sha256": "a1cc6a1cda09ed13741175eca83f35bcadcb2d8dc271f9f4080e32e4ddc894b2"
+  },
+  {
+    "case_id": "obj_100",
+    "construction": "Construct ten solids from geometric support envelopes: a fuselage loft, two nacelle lofts, swept wings, horizontal stabilizers, a vertical fin, and two pylons. First-layer hinges encode longitudinal profiles; second-layer ReLUs measure boundary violations; third-layer units form interior bumps whose sum defines occupancy. All geometry remains in the supplied coordinates. Fourier channels are unused.",
+    "prediction": "I expect the long fuselage, swept wings, thin tail surfaces, and paired underslung engines to remain recognizable. Nacelle openings will be filled; curvature will be faceted, thin surfaces slightly thickened, and small details and junctions simplified.",
+    "code_sha256": "855c8e1e0803242f239ae2e6de01f6e66fd7b7364c88302b381da3fd209e5fbd"
+  }
+]

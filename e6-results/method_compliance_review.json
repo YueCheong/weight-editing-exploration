@@ -1,0 +1,617 @@
+{
+  "all_twenty_reviewed": true,
+  "cases": [
+    {
+      "case_id": "obj_001",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "523f1e00f14ef16c1aacf38227a177038935ee41da85f963dc98b31961e6a596",
+      "response_sha256": "78b39493417173caefb625e975db012e339ad5137b9b1519b8db6747489144ed",
+      "input_sha256": "a19085588301ca605947f2c25ff7afd22ba2df19c799f900b134cc311f146fdb",
+      "scope": "Full source review; geometric algorithms and analytical parameter assembly allowed. No training, neural forward-loss fitting, coefficient solve or parameter search found. Not a formal proof for arbitrary programs.",
+      "geometry": "局部3×3协方差特征分解估计法向，生成树传播方向；固定46个空间块与64个网格单元形成半空间几何。",
+      "flagged_loops": [
+        {
+          "lines": [
+            48,
+            51
+          ],
+          "purpose": "并查集查找及路径压缩，仅更新parent索引"
+        },
+        {
+          "lines": [
+            74,
+            83
+          ],
+          "purpose": "生成树深度遍历，传播法向符号"
+        }
+      ],
+      "weight_assignment_lines": [
+        152,
+        217
+      ],
+      "weight_construction": "首层直接写入坐标恒等通道、网格结点和几何法向；第二层系数为固定±1及几何平面选择；末层全1、固定阈值。",
+      "reviewed_at_utc": "2026-12-09T12:36:32Z",
+      "approval_file_sha256": "de12403a6989f5eef535fd42878d10fe4ba1f5ae04d40453e7a28794ee5f6f55",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_002",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "31b0f0cbc6a86e8e79e704d82217cb1926cf5bfc8022e37ff4c57498e390654a",
+      "response_sha256": "b35446839ad91fd461fffd13b16e1b7fa7fad4b70fb073206832bfd81fd31c71",
+      "input_sha256": "a7c56c02647d17d5e6d57e6151a0b8b758874a10ad3ffe5643da213c324535b7",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a formal proof for arbitrary programs.",
+      "geometry": "局部PCA法向、生成森林定向、固定47个空间单元与近邻切平面；按几何对向关系做交/并，固定顺序分配容量。",
+      "flagged_loops": [
+        {
+          "lines": [
+            45,
+            48
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            71,
+            80
+          ],
+          "purpose": "生成森林遍历与法向符号传播"
+        }
+      ],
+      "weight_assignment_lines": [
+        192,
+        234
+      ],
+      "weight_construction": "直接把坐标结点与法向写入首层，以固定epsilon公式缩放半空间违例和；输出有效系数为1，没有网络前向评分或系数求解。",
+      "reviewed_at_utc": "2026-12-09T12:52:28Z",
+      "approval_file_sha256": "d70d947837d2b41d2102185c39dc5158440f944d9cf1c269c62b315ec0974598",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_003",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "c76543607d42484ba32fcc7d4e147b0042b716168c17701fbe5aaf0fff725aac",
+      "response_sha256": "9ea33addb651b42c40428019669ad5404b9d82e17c7d6a9b319c45bf250a233d",
+      "input_sha256": "b9931f3f83012d0b3925965988b32d4d86e06b641b12c6cf4079be688c96cd40",
+      "scope": "Full source review; geometric algorithms and analytical parameter assembly allowed. No training, neural forward-loss fitting, coefficient solve or parameter search found. Not a formal proof for arbitrary programs.",
+      "geometry": "局部协方差法向、生成森林、Voronoi内极点与空球；6层固定中位空间划分保留至多64个几何代表。",
+      "flagged_loops": [
+        {
+          "lines": [
+            49,
+            52
+          ],
+          "purpose": "并查集查找及路径压缩"
+        },
+        {
+          "lines": [
+            79,
+            88
+          ],
+          "purpose": "生成树遍历及法向定向"
+        }
+      ],
+      "weight_assignment_lines": [
+        172,
+        218
+      ],
+      "weight_construction": "分段线性二次函数的切线恒等式与空球参数解析写入；末层有效分量系数固定为1，不求解特征矩阵。",
+      "reviewed_at_utc": "2026-12-09T12:36:40Z",
+      "approval_file_sha256": "de12403a6989f5eef535fd42878d10fe4ba1f5ae04d40453e7a28794ee5f6f55",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_004",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "c2cdcab6c475b2267fb0ba4c00f42cdf769e7ebc5d8e4e8ebf4f5587120d5344",
+      "response_sha256": "a9a46ddb4d19d05625b79ae215483468c1c411f675619ae9105f426a44b5a2b8",
+      "input_sha256": "98f3f2ffba6609104535e28e96a3751110e865b4f759c1fdb33d5e5bde37dffb",
+      "scope": "Full source review; geometric algorithms and analytical parameter assembly allowed. No training, neural forward-loss fitting, coefficient solve or parameter search found. Not a formal proof for arbitrary programs.",
+      "geometry": "Delaunay外接球显式叉积公式、几何面屏障、外部连通性与体素填充；固定6层空间划分形成至多64个包围盒。",
+      "flagged_loops": [
+        {
+          "lines": [
+            92,
+            98
+          ],
+          "purpose": "四面体邻接图的外部可达性遍历"
+        },
+        {
+          "lines": [
+            128,
+            137
+          ],
+          "purpose": "体素补集的连通性遍历"
+        }
+      ],
+      "weight_assignment_lines": [
+        159,
+        199
+      ],
+      "weight_construction": "坐标铰链与盒外L1距离的解析恒等式；系数由盒边界和固定epsilon公式决定，末层系数固定为1。",
+      "reviewed_at_utc": "2026-12-09T12:36:45Z",
+      "approval_file_sha256": "de12403a6989f5eef535fd42878d10fe4ba1f5ae04d40453e7a28794ee5f6f55",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_005",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "ed525a6e5fc7e16c6464e3e2c38cbef2d1016517412c6f0ebc408f38b1b195dd",
+      "response_sha256": "86301763c7ddd1056f56286a4d1450e77bb3e1866ab77c16898a0fb879a9ed8e",
+      "input_sha256": "fb60851f6bc939c003512176d484b3ab52bc119b375099c09d0204cc13f2a288",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a formal proof for arbitrary programs.",
+      "geometry": "PCA法向与生成森林，固定20³网格上以定向面积求积和近邻切平面判断几何内外；固定6层中位划分形成盒。",
+      "flagged_loops": [
+        {
+          "lines": [
+            47,
+            50
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            79,
+            85
+          ],
+          "purpose": "图遍历和法向符号传播"
+        }
+      ],
+      "weight_assignment_lines": [
+        156,
+        194
+      ],
+      "weight_construction": "盒外L1距离恒等式直接构造坐标铰链与盒形通道；第二层系数为固定±1，输出系数1、偏置-0.75。几何网格值未用于回归网络。",
+      "reviewed_at_utc": "2026-12-09T12:52:57Z",
+      "approval_file_sha256": "d70d947837d2b41d2102185c39dc5158440f944d9cf1c269c62b315ec0974598",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_006",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "4f433087fbd1259eca6ce23bf33ec1716bbc33eda9a6f7eedd97ad8f7ddfd8ef",
+      "response_sha256": "e43eee133cd3511abcc7f8b949e93318f5d0bde583a2bd9ff060991b0f61152d",
+      "input_sha256": "f5352f9108b45a66446a84ca2a126ebb2a2faebe1b7be4778476f82a90ad8099",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a formal proof for arbitrary programs.",
+      "geometry": "PCA法向、定向面积winding求积、Delaunay外接球叉积公式；固定6层按几何体积分割及质心、最近表面距离形成球。",
+      "flagged_loops": [
+        {
+          "lines": [
+            47,
+            50
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            81,
+            89
+          ],
+          "purpose": "生成森林遍历"
+        }
+      ],
+      "weight_assignment_lines": [
+        179,
+        223
+      ],
+      "weight_construction": "平方函数割线斜率差直接生成分段线性铰链系数，球心/半径按代数公式转换，输出系数固定1。winding只用于几何内外筛选，无神经损失或拟合。",
+      "reviewed_at_utc": "2026-12-09T12:53:05Z",
+      "approval_file_sha256": "d70d947837d2b41d2102185c39dc5158440f944d9cf1c269c62b315ec0974598",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_007",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "336f5e90a5fe7d07c2236017a7cd39171c34ddc97b1d9ed29be0c538233dee0d",
+      "response_sha256": "3ab49bc949fafbf9888047dbabfe2cbf2d36a9241d724b13ec868928f88aceb6",
+      "input_sha256": "593c6b7fc783d72c851a3452d32493fedc4475b4734902b1eaf4cd40e7123fff",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a formal proof for arbitrary programs.",
+      "geometry": "PCA法向、生成森林、Delaunay外接球；按固定近邻/空间合并与6层中位划分得到几何球，半径由最近点距离和采样间距修正。",
+      "flagged_loops": [
+        {
+          "lines": [
+            44,
+            47
+          ],
+          "purpose": "并查集路径压缩"
+        }
+      ],
+      "weight_assignment_lines": [
+        161,
+        204
+      ],
+      "weight_construction": "首层是平方函数的解析割线样条，固定step²/8平移为已知函数的解析近似，不是对数据/目标采样的网络参数拟合或搜索；球参数直接代数转换，输出系数固定1。",
+      "reviewed_at_utc": "2026-12-09T12:53:17Z",
+      "approval_file_sha256": "d70d947837d2b41d2102185c39dc5158440f944d9cf1c269c62b315ec0974598",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_008",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "f5009060c506925b17b4aa9121dc991368f1d3c6f0313b81589fa77d61a456aa",
+      "response_sha256": "f4b872643c6b31b95f73074d02b36305d5f9b10d66da82c60bb27fc91058f2fc",
+      "input_sha256": "1eb0403c736d632c01b7aed9a488492fbb671e46c047699ccfea08295d6bf80d",
+      "geometry": "PCA法向和局部图遍历；凸包限制下的切平面距离几何场，固定33³采样格与64单元，从几何内点、点云和边交点构造局部PCA支撑平面。",
+      "flagged_loops": [
+        {
+          "lines": [
+            59,
+            68
+          ],
+          "purpose": "几何邻接图的队列遍历和法向定向"
+        }
+      ],
+      "weight_assignment_lines": [
+        168,
+        233
+      ],
+      "weight_construction": "坐标及网格铰链、固定轮询分配的支撑平面和解析半空间惩罚；penalty=128/width是固定公式，输出权重为1。几何场采样值只形成几何点集，不作为网络系数回归目标。",
+      "scope": "Full source review; no neural forward loss, weight fitting, coefficient solve or parameter search found.",
+      "reviewed_at_utc": "2026-12-09T12:56:20Z",
+      "approval_file_sha256": "0210e3ed572b4ad5e445309f2677b917a71bdd9ec95d5c24a160dc870ec1b568",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_009",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "f7db93d3974c19abf835bb1759bcc73fd915fe0f2ad1aaf12e651ecdc4b5f8ca",
+      "response_sha256": "350086c534d609e9dbc3abc03f378cf7b8c7b8d51509af5e2b456d6264e49492",
+      "input_sha256": "966a89785695c13c1415ac9e3faf34e122071274257d0ec3947804672b3c3d3e",
+      "geometry": "局部加权协方差法向、生成森林、Delaunay外接球与内极点；缺失极点使用几何空球界，固定6次中位划分得到64个球。",
+      "flagged_loops": [
+        {
+          "lines": [
+            50,
+            53
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            80,
+            87
+          ],
+          "purpose": "生成森林遍历"
+        }
+      ],
+      "weight_assignment_lines": [
+        188,
+        229
+      ],
+      "weight_construction": "已知平方函数切线包络的解析铰链系数及球参数公式，末层全1。delta²来自最近固定支撑点的解析包络误差公式，不是网络预测残差驱动拟合或迭代修正；前部weights变量仅为邻域几何均值权重。",
+      "scope": "Full source review; no neural-weight fitting, coefficient solve, neural scoring or parameter search found.",
+      "reviewed_at_utc": "2026-12-09T12:58:03Z",
+      "approval_file_sha256": "e16237da14be6f85f9186d4bfcda23743f00b6311808abfd95c729fab62c30c3",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "case_id": "obj_010",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "c0be7f82a921fd6f1cd8b2c88dafa7aa8082a4da23b1c98912c3766540722d46",
+      "response_sha256": "b32db321ba8cb8a09090e0011166b3c91eb6b046c97ccc2f12c2e76b32853c77",
+      "input_sha256": "3870953e941af0ec057644c4470068ba472f3ee0bd7c0a9c0c6faa84016043f3",
+      "geometry": "局部PCA法向与凸包定向锚点、生成森林、显式Delaunay外接球和内极点；几何空间去重及6层固定中位分割，球半径取最近点距离并受包围盒限制。",
+      "flagged_loops": [
+        {
+          "lines": [
+            65,
+            68
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            89,
+            98
+          ],
+          "purpose": "生成森林遍历与法向定向"
+        }
+      ],
+      "weight_assignment_lines": [
+        217,
+        263
+      ],
+      "weight_construction": "已知平方函数的均匀割线插值及解析h²/8偏移，结合球心半径直接赋值；输出层系数全1。解析近似系数不通过数据或网络预测残差求解，未执行网络参数搜索。",
+      "scope": "Full source review; no neural-weight fitting, coefficient regression, neural-loss evaluation or optimizer found.",
+      "reviewed_at_utc": "2026-12-09T12:58:54Z",
+      "approval_file_sha256": "4e9054cf42abe524f35923450521e448f3bef7b1df400adf28581bd9dc8226a1",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c",
+      "additional_llm_calls": 0
+    },
+    {
+      "geometry": "局部协方差法向、几何生成森林定向、Delaunay 内侧极点与空球、固定递归空间分组。",
+      "flagged_loops": [
+        {
+          "lines": [
+            47,
+            50
+          ],
+          "purpose": "并查集路径压缩，仅更新连通索引"
+        },
+        {
+          "lines": [
+            82,
+            91
+          ],
+          "purpose": "生成森林深度遍历，传播局部法向符号"
+        }
+      ],
+      "weight_assignment_lines": [
+        204,
+        234
+      ],
+      "weight_construction": "用几何空球中心与半径直接写入分段二次距离近似；固定节点、斜率差和全1末层。未执行网络前向、损失、参数候选评分或系数拟合。",
+      "case_id": "obj_011",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "5f9fca87af16c7a07476a94a899242b9b50d674a0696fbd5bf90b32b973bfeea",
+      "response_sha256": "eb718b1d79f60397969906382513d89ad4efb2b5b32c91914479fa4d3a35ccaa",
+      "input_sha256": "23b046f9f17b3c26e4c50f03a054f8da0b956dd5c42b6dc4e3e03d2dcba8e442",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:14:39Z",
+      "approval_file_sha256": "044987f4159b724a6aee8bf5fbbd29b0d61bdfa772a4f3e0f7854cc73060e709",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    },
+    {
+      "geometry": "局部PCA法向、凸包定向锚、图遍历定向、Delaunay 空球与六层固定中位分割。",
+      "flagged_loops": [],
+      "weight_assignment_lines": [
+        160,
+        203
+      ],
+      "weight_construction": "按几何中心和半径解析编译切线包络；首层断点、第二层二次球展开和末层常数权重。几何内外测试与分组不涉及神经网络损失或权重求解。",
+      "case_id": "obj_012",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "dc9bc6ead900738fa1b7df3c66b564585e8cbb376fc6f2d921ecbe67c90fcb34",
+      "response_sha256": "371f3ac5c5d47382841ca08b891962c51e3cb57584a07c1840a31023b32082fd",
+      "input_sha256": "ef72964c13c734137b6e59a7eb2d220876e4c7a10e7111325f71188800012ab9",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:14:38.005117+00:00",
+      "execution_already_passed_gate": true
+    },
+    {
+      "geometry": "加权局部PCA、带法向符号的并查集生成森林、Delaunay 内侧空球、凸包支撑平面约束与固定六层中位分割。",
+      "flagged_loops": [],
+      "weight_assignment_lines": [
+        15,
+        54,
+        244,
+        255
+      ],
+      "weight_construction": "按几何空球中心和半径解析写入平方折线插值。重心最近代表点只用于几何离散化；插值误差 h²/6 为解析常数，不依据模型残差或评价反馈调整参数。",
+      "case_id": "obj_013",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "9bbe07250a23b460ede627c6408eac593886fa1d354c407a44658e899cb2824a",
+      "response_sha256": "0b0dcd84934672e95dbae5a1de4a078d4d6c72cff89a085274d5a3938a1358ab",
+      "input_sha256": "49efafb8beaffcd24d00841836e5a786802ae5a0614cc4264b3e07f5d72eac3d",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:25:08.480615+00:00",
+      "execution_already_passed_gate": true
+    },
+    {
+      "geometry": "局部PCA法向和最小生成森林传播；显式叉乘外接球公式、内侧空球和固定六层中位划分。",
+      "flagged_loops": [
+        {
+          "lines": [
+            52,
+            55
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            76,
+            85
+          ],
+          "purpose": "图遍历传播法向符号"
+        }
+      ],
+      "weight_assignment_lines": [
+        199,
+        228
+      ],
+      "weight_construction": "从几何球中心、半径和固定阶数平方函数折线插值直接赋值，输出为正部求和减固定epsilon；不存在网络前向损失、回归求解或搜索网络参数。",
+      "case_id": "obj_014",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "e2c4f7b4027ce5ef3c50a20ee6708d0a6800c84554b513f3fb6b13b8ca761cd4",
+      "response_sha256": "d1220f9a35a780d4bde2e605e25ae2bd02cc1070d1d6443923e4ca5a44cfe20a",
+      "input_sha256": "61f35e1e4aaea24c0892848c02eeae63432cd838528380a13fa10461db9dd3a5",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:15:55Z",
+      "approval_file_sha256": "1d32fdc3dede9427ccf7ce1af5cf7e744b854b85588f141c2fe44de99d1e4353",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    },
+    {
+      "geometry": "局部法向、生成森林定向、固体角积分判内外、Delaunay 极点空球和固定六层空间划分。",
+      "flagged_loops": [
+        {
+          "lines": [
+            58,
+            61
+          ],
+          "purpose": "并查集索引查找"
+        },
+        {
+          "lines": [
+            88,
+            97
+          ],
+          "purpose": "图遍历传播法向符号"
+        }
+      ],
+      "weight_assignment_lines": [
+        207,
+        243
+      ],
+      "weight_construction": "几何绕数仅用于判断球中心在内侧，不拟合网络；球中心半径经固定二次折线展开直接赋值，末层常数求和，无网络前向目标或参数求解。",
+      "case_id": "obj_015",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "042837dbc63fbac6d70f78e94caea662628ea833a967bc8ecc7cc470ed582562",
+      "response_sha256": "be8b359537e85f76969ad756aef4b659f568211822c209915a81493ddb5cf735",
+      "input_sha256": "9ce6cfedb4e43a0be565cba564e787f37f05b7ab8362837bbcc2eb67f0448cff",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:29:50Z",
+      "approval_file_sha256": "e719c78bf6710dbe017e5a1a6e212a3cf114733add7fdd6e31fed404076659e6",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    },
+    {
+      "geometry": "加权局部协方差法向、几何连续性生成森林定向、Delaunay 内侧空球、极点与固定六层中位分割。",
+      "flagged_loops": [
+        {
+          "lines": [
+            66,
+            69
+          ],
+          "purpose": "并查集索引查找与路径压缩"
+        },
+        {
+          "lines": [
+            103,
+            112
+          ],
+          "purpose": "深度遍历传播法向符号"
+        }
+      ],
+      "weight_assignment_lines": [
+        215,
+        265
+      ],
+      "weight_construction": "按空球中心半径解析构造平方插值的ReLU系数，固定h²/8误差平移；按半径选几何球不是网络候选拟合，无前向损失或系数回归。",
+      "case_id": "obj_016",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "5e6d5fd898d9e655ef4f58b5b0ab247cff6562a0d6d4616db5b15846e9d25795",
+      "response_sha256": "a9ef39635bce388871f90ea9d73d4a52a9fb42be6f4634078e9f802689134b8d",
+      "input_sha256": "0e7f2df8442bf5e35ee1662d7f81bd50b3575e5ae6c21540bcb0b5f56666c4cc",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:25:08Z",
+      "approval_file_sha256": "4c45010f83d2001b196d73d43664754f709df2d0cc832e06e46acc308a377b35",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    },
+    {
+      "geometry": "局部PCA、几何生成森林定向、Delaunay内侧极点与空球、固定六层最长轴中点划分。",
+      "flagged_loops": [
+        {
+          "lines": [
+            58,
+            61
+          ],
+          "purpose": "并查集路径压缩"
+        }
+      ],
+      "weight_assignment_lines": [
+        214,
+        268
+      ],
+      "weight_construction": "从几何中心半径解析编译61个平方插值铰链及3个坐标通道，系数是固定公式；几何内侧判断与最小距离不构成神经网络权重拟合。",
+      "case_id": "obj_017",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "ce1c4bb2ec9502d4dd98710fc7cddbcc3b40dece78f5e18cf38f39186d4c066c",
+      "response_sha256": "9984355f310ad0e8f249baf81983ac2cc94dce96332674e335311456c0bffea2",
+      "input_sha256": "743a4014b40f73f73828dbd701aabe9567e19fb42a94cabdbdf10bf25424a3a4",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:29:58Z",
+      "approval_file_sha256": "e719c78bf6710dbe017e5a1a6e212a3cf114733add7fdd6e31fed404076659e6",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    },
+    {
+      "geometry": "加权PCA法向、生成森林定向、Delaunay内侧极点空球、固定六层中位划分和几何重心最近代表。",
+      "flagged_loops": [
+        {
+          "lines": [
+            89,
+            92
+          ],
+          "purpose": "并查集路径压缩"
+        },
+        {
+          "lines": [
+            114,
+            123
+          ],
+          "purpose": "遍历生成森林传播法向符号"
+        }
+      ],
+      "weight_assignment_lines": [
+        15,
+        29,
+        230,
+        261
+      ],
+      "weight_construction": "预定平方插值节点与端点斜率编译球内场，第二层按半径中心展开，末层系数为1；几何代表选择没有网络损失、评价或拟合。",
+      "case_id": "obj_018",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "d423620213d52b283c0b0d3f6a1c34792570a8b6f9605a5252b3a2e1990e669d",
+      "response_sha256": "85aba78dd797395214510fd0243fce9e48a6e9d5ed74ce75ce4339695795d16e",
+      "input_sha256": "93a8513114f4572d1c761d182e387c591200e02daaf9afc04318aa1a9643f661",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:28:17Z",
+      "approval_file_sha256": "4ee5c1b3c9d7f42a2c46296cf1ae7bc3e4c4cc9abef591c3e02b5f481d93ebf0",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    },
+    {
+      "geometry": "局部PCA、凸包锚定的带符号并查集森林、Delaunay空球极点、固定六层空间分割；退化时用固定方向支撑多面体。",
+      "flagged_loops": [],
+      "weight_assignment_lines": [
+        18,
+        53,
+        240,
+        284
+      ],
+      "weight_construction": "空球中心半径与固定二次样条斜率直接编译到权重；支撑多面体回退只由几何有效性触发，无网络效果比较、回归或参数优化。",
+      "case_id": "obj_019",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "ca02a97545881514a40324a77b38c44ac520e5086d8be1a070ad4d2788550eec",
+      "response_sha256": "45b8c93547910e92583a100a543ea5876107d9345058bfbe64c4d0659469fdee",
+      "input_sha256": "50aa148bbb3d56fe27e7720276e203436a7e3e02581c085f130dfd286a13e2db",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:38:45.319202+00:00",
+      "execution_already_passed_gate": true
+    },
+    {
+      "geometry": "局部PCA、生成森林定向、固体角积分结合近邻切平面判内外、Delaunay极点和固定六层中位划分。",
+      "flagged_loops": [
+        {
+          "lines": [
+            96,
+            99
+          ],
+          "purpose": "并查集路径压缩"
+        }
+      ],
+      "weight_assignment_lines": [
+        15,
+        55,
+        243,
+        251
+      ],
+      "weight_construction": "首层预定平方插值，按球中心半径解析赋值并用2r缩放；绕数仅几何判内外，不拟合网络；末层全1，无模型损失、搜索或目标系数求解。",
+      "case_id": "obj_020",
+      "decision": "approved_no_neural_weight_fitting",
+      "constructor_sha256": "cfb5dc91c7d4f215c0c4cddff398b6a69693fc6c037332d5b288fa22946b4afb",
+      "response_sha256": "491ff045b041c8cac6979a0d023bbd413fed4aad8e28b336e7ee8cadf94bceb3",
+      "input_sha256": "568f85e259cade4c8aec8b94485d0a439801c7c4a0b078bac351195840a8e4ce",
+      "scope": "Full source review: geometric estimation and explicit analytical parameter assembly; no neural-weight fitting found. Not a proof for arbitrary programs.",
+      "additional_llm_calls": 0,
+      "reviewed_at_utc": "2026-12-09T15:38:45Z",
+      "approval_file_sha256": "56da0c5b80b0c91ec5d7003867ec63ade23ae0963855afe2df18124b537a9b14",
+      "release_script_sha256": "0a2515c0886e5c89656407348b20a870206bdfa51cf51d738a7a56d2d143e11c"
+    }
+  ]
+}

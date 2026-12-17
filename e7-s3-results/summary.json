@@ -1,0 +1,91 @@
+{
+  "complete": true,
+  "completed": 20,
+  "planned": 20,
+  "paired_scenes": [
+    "scene0002_00",
+    "scene0046_00",
+    "scene0092_00",
+    "scene0151_00",
+    "scene0208_00",
+    "scene0220_00",
+    "scene0550_00",
+    "scene0575_00",
+    "scene0610_00",
+    "scene0629_00"
+  ],
+  "aggregate": {
+    "262": {
+      "n": 10,
+      "mean": {
+        "psnr": 10.612607765271063,
+        "ssim": 0.3246867150533944,
+        "mse": 0.10170226020358905
+      }
+    },
+    "528": {
+      "n": 10,
+      "mean": {
+        "psnr": 10.522195923823984,
+        "ssim": 0.3108531242003664,
+        "mse": 0.10319262802213791
+      }
+    },
+    "setting1": {
+      "n": 10,
+      "mean": {
+        "psnr": 10.84567384560015,
+        "ssim": 0.38120246690232307,
+        "mse": 0.09576193659938727
+      }
+    },
+    "fitted": {
+      "n": 10,
+      "mean": {
+        "psnr": 22.654136192267334,
+        "ssim": 0.715636245906353,
+        "mse": 0.008888970355299664
+      }
+    }
+  },
+  "failures": [],
+  "constructor_sha256": "d6e9aa54ff1be25538c41854807a996dc82260663f555c4bbe0f07ef7603016d",
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "test_frame_indices": [
+      0,
+      133,
+      266,
+      399
+    ],
+    "selection": "four evenly spaced held-out views, fixed before model calls",
+    "size": [
+      312,
+      234
+    ],
+    "rgb_resize": "PIL LANCZOS",
+    "samples": 256,
+    "sampling": "uniform near-to-far, deterministic, same for constructed and reference networks",
+    "near_far": "dataset test metadata in original world units",
+    "background": "black",
+    "camera_embedding": "zero for all models",
+    "primary_reference": "held-out real RGB images",
+    "metrics": [
+      "psnr",
+      "ssim",
+      "mse"
+    ],
+    "aggregation": "arithmetic mean over four views per scene, then equal-weight mean over scenes with all four valid views; report failures separately",
+    "secondary_reference": "original fitted checkpoint, not ground truth",
+    "random_seed": 20261209
+  },
+  "note": "The two setting-3 groups share one frozen method. Setting 1 used scene-specific constructors, so comparison with setting 1 also changes method.",
+  "paired_delta_528_minus_262": {
+    "psnr": -0.0904118414470787,
+    "ssim": -0.013833590853027988,
+    "mse": 0.00149036781854886
+  }
+}

@@ -1,0 +1,3615 @@
+[
+  {
+    "case_id": "obj_001",
+    "submitted_code": true,
+    "sha256": "7e277b2638fd243181cbfb1a7858f319b7e806ea3b9ee5f419a38c85c416f693",
+    "lines": 92,
+    "imports": [
+      "import numpy as np",
+      "import math"
+    ],
+    "loops": [
+      {
+        "line": 53,
+        "statement": "for axis, intervals in enumerate((11, 11, 10)):"
+      },
+      {
+        "line": 80,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 57,
+        "statement": "for knot in range(intervals):"
+      },
+      {
+        "line": 58,
+        "statement": "for sign in (1.0, -1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_002",
+    "submitted_code": true,
+    "sha256": "e8dac5102118632030d1d3c0896c3d9f0e225e878d971a5dcb976af9cce74de4",
+    "lines": 118,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 33,
+        "statement": "for i, t in enumerate(knots):"
+      },
+      {
+        "line": 90,
+        "statement": "for j in range(1, count - 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_003",
+    "submitted_code": true,
+    "sha256": "36397f348af7c827f7608eacf4da2b122576b94d31c9f8aaf952c05120c2c148",
+    "lines": 178,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 18,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 29,
+        "statement": "for j, t in enumerate(knots[1:-1]):"
+      },
+      {
+        "line": 42,
+        "statement": "for j, t in enumerate(knots):"
+      },
+      {
+        "line": 71,
+        "statement": "for j, normal in enumerate(normals):"
+      },
+      {
+        "line": 114,
+        "statement": "for initial in np.flatnonzero(empty):"
+      },
+      {
+        "line": 122,
+        "statement": "while stack:"
+      },
+      {
+        "line": 145,
+        "statement": "for hole_index, (component_area, _, ids) in enumerate(components):"
+      },
+      {
+        "line": 125,
+        "statement": "for neighbor in triangulation.neighbors[current]:"
+      },
+      {
+        "line": 160,
+        "statement": "for k in range(facets):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_004",
+    "submitted_code": true,
+    "sha256": "7ba6da32093f850f26b644fbea14d1c451f6dd74ecad5574917752f5a5f95563",
+    "lines": 165,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 42,
+        "statement": "for axis, knots, slots in specifications:"
+      },
+      {
+        "line": 52,
+        "statement": "for i, height in enumerate(y_knots):"
+      },
+      {
+        "line": 87,
+        "statement": "for j in range(46):"
+      },
+      {
+        "line": 106,
+        "statement": "for axis, knots, slots in specifications:"
+      },
+      {
+        "line": 142,
+        "statement": "for k, group in enumerate(groups):"
+      },
+      {
+        "line": 133,
+        "statement": "for x_group in np.array_split(ordered_x, 4):"
+      },
+      {
+        "line": 137,
+        "statement": "for group in np.array_split(ordered_z, 4):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_005",
+    "submitted_code": true,
+    "sha256": "f406295139004508c3bca85aa076e1aaabf0465047fcbcbf3a50af482c80e397",
+    "lines": 199,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 90,
+        "statement": "for k, v in enumerate(vknots):"
+      },
+      {
+        "line": 109,
+        "statement": "for k in range(len(nodes)):"
+      },
+      {
+        "line": 156,
+        "statement": "for i in range(nx):"
+      },
+      {
+        "line": 178,
+        "statement": "for k in range(1, len(vknots) - 1):"
+      },
+      {
+        "line": 157,
+        "statement": "for j in range(nz):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 23,
+        "text": "    plane = np.linalg.lstsq(design[lower], p[lower, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_006",
+    "submitted_code": true,
+    "sha256": "8005dd9a46485c919141311ccaf3fb6551b61dc4edfdf67e96a1580098cdf2b0",
+    "lines": 158,
+    "imports": [
+      "import numpy as np",
+      "import math"
+    ],
+    "loops": [
+      {
+        "line": 31,
+        "statement": "for face, mask in enumerate(faces):"
+      },
+      {
+        "line": 40,
+        "statement": "for degree in range(2, 5):"
+      },
+      {
+        "line": 63,
+        "statement": "for r, n in enumerate(directions):"
+      },
+      {
+        "line": 91,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 97,
+        "statement": "for other_axis in (1, 2):"
+      },
+      {
+        "line": 107,
+        "statement": "for angle in (math.pi / 6, math.pi / 3):"
+      },
+      {
+        "line": 114,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 73,
+        "statement": "for degree in range(2, 5):"
+      },
+      {
+        "line": 83,
+        "statement": "for j, knot in enumerate(knots[1:-1]):"
+      },
+      {
+        "line": 92,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 98,
+        "statement": "for angle in (math.pi / 12, math.pi / 6, math.pi / 4,"
+      },
+      {
+        "line": 108,
+        "statement": "for sy in (-1.0, 1.0):"
+      },
+      {
+        "line": 115,
+        "statement": "for sy in (-1.0, 1.0):"
+      },
+      {
+        "line": 75,
+        "statement": "for j in range(degree):"
+      },
+      {
+        "line": 100,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 109,
+        "statement": "for sz in (-1.0, 1.0):"
+      },
+      {
+        "line": 116,
+        "statement": "for sz in (-1.0, 1.0):"
+      },
+      {
+        "line": 101,
+        "statement": "for so in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 32,
+        "text": "        coefficients[face] = np.linalg.lstsq("
+      },
+      {
+        "line": 48,
+        "text": "        powers[:, :, degree] = np.linalg.lstsq("
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_007",
+    "submitted_code": true,
+    "sha256": "6b03e6330bf7a940c234109d839e33393c08594b5982aee705f12c9a366a7f88",
+    "lines": 149,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 106,
+        "statement": "for j, knot in enumerate(knots):"
+      },
+      {
+        "line": 38,
+        "statement": "for j in ids:"
+      },
+      {
+        "line": 76,
+        "statement": "for radius in radii:"
+      },
+      {
+        "line": 44,
+        "statement": "while len(chain) >= 2:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 16,
+        "text": "    c = np.linalg.lstsq(a, xx * xx + zz * zz, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_008",
+    "submitted_code": true,
+    "sha256": "a38ad8d415a4b20c72a9773cf4e87e83df070b07efd5b6956da49cb51a362e50",
+    "lines": 129,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 22,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 43,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 25,
+        "statement": "for j, knot in enumerate(nodes[a][1:-1]):"
+      },
+      {
+        "line": 49,
+        "statement": "for side_index, sign in enumerate((-1.0, 1.0)):"
+      },
+      {
+        "line": 105,
+        "statement": "for axis, values in zip(tangent, profiles):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 65,
+        "text": "            gradients = np.zeros((len(face), 2), dtype=np.float64)"
+      },
+      {
+        "line": 67,
+        "text": "            gradients[usable] = ("
+      },
+      {
+        "line": 71,
+        "text": "            gradients = np.clip(gradients, -0.75, 0.75)"
+      },
+      {
+        "line": 76,
+        "text": "            # targets, optimization, or neural-network fitting."
+      },
+      {
+        "line": 82,
+        "text": "                'nki,nki->nk', gradients[indices], delta"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_009",
+    "submitted_code": true,
+    "sha256": "21a38966940858753a521859423258d3cb8a7ccd96d938c86675652a78cab04c",
+    "lines": 113,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for k, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_010",
+    "submitted_code": true,
+    "sha256": "ffe19216af5f2bb315a8e8c249452535f152f96512bae7383feebf7aff139b9e",
+    "lines": 214,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 23,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 40,
+        "statement": "for d in directions:"
+      },
+      {
+        "line": 86,
+        "statement": "for d, ids in zip(directions, diagonal_ids):"
+      },
+      {
+        "line": 147,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 179,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 186,
+        "statement": "for sx in range(2):"
+      },
+      {
+        "line": 152,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 180,
+        "statement": "for b in range(a + 1, 3):"
+      },
+      {
+        "line": 187,
+        "statement": "for sy in range(2):"
+      },
+      {
+        "line": 181,
+        "statement": "for sa in range(2):"
+      },
+      {
+        "line": 188,
+        "statement": "for sz in range(2):"
+      },
+      {
+        "line": 167,
+        "statement": "for moment, compiled in zip(mixed_samples, mixed_network):"
+      },
+      {
+        "line": 182,
+        "statement": "for sb in range(2):"
+      },
+      {
+        "line": 183,
+        "statement": "for angle in angles:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_011",
+    "submitted_code": true,
+    "sha256": "0e415f41acee18b5ed6a252c86e52da737f8f7bfc713582bca03677c508d1194",
+    "lines": 204,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 87,
+        "statement": "for knots, direction, shift in raw_specs:"
+      },
+      {
+        "line": 114,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 161,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 166,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 171,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 190,
+        "statement": "for row, direction in enumerate(directions, start=2):"
+      },
+      {
+        "line": 134,
+        "statement": "for specification, values in zip("
+      },
+      {
+        "line": 162,
+        "statement": "for slope in (-0.08, -0.02, 0.0, 0.02, 0.08):"
+      },
+      {
+        "line": 164,
+        "statement": "for slope in (-0.08, 0.0, 0.08):"
+      },
+      {
+        "line": 167,
+        "statement": "for sy in (-1.0, 1.0):"
+      },
+      {
+        "line": 172,
+        "statement": "for slope in bevel_slopes:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_012",
+    "submitted_code": true,
+    "sha256": "b2b07bd023f4215beffdd52a214e70ac72c07a6986383769544c76aafefd3b45",
+    "lines": 143,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 36,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 105,
+        "statement": "for axis, direction_count in enumerate((20, 18, 20)):"
+      },
+      {
+        "line": 127,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 73,
+        "statement": "for j, location in enumerate(knots):"
+      },
+      {
+        "line": 109,
+        "statement": "for direction in range(direction_count):"
+      },
+      {
+        "line": 128,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 91,
+        "text": "        # every projected sample in that cell without optimization."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_013",
+    "submitted_code": true,
+    "sha256": "5f5f8f44e1a24eb969c6c807c090f2972739401fc41b1c1a6f14acf36ef99168",
+    "lines": 122,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 36,
+        "statement": "for k, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_014",
+    "submitted_code": true,
+    "sha256": "4118e6fc19fdedb2a85b808501e9f21ea5d0e473a4ec7e69a3c7356b6d37e9f5",
+    "lines": 169,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 45,
+        "statement": "for j, theta in enumerate(directions):"
+      },
+      {
+        "line": 104,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 137,
+        "statement": "for j, theta in enumerate(directions):"
+      },
+      {
+        "line": 156,
+        "statement": "for row, expression in enumerate(violations):"
+      },
+      {
+        "line": 118,
+        "statement": "for j in range(1, intervals):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 15,
+        "text": "    a, b, c, d, e, ellipticity = np.linalg.lstsq("
+      },
+      {
+        "line": 33,
+        "text": "    top = np.linalg.lstsq(graphs[upper], y[upper], rcond=None)[0]"
+      },
+      {
+        "line": 34,
+        "text": "    floor = np.linalg.lstsq(graphs[lower], y[lower], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_015",
+    "submitted_code": true,
+    "sha256": "aa1325f477728e25d8c3df8d2251ffdd88a5a32d634144b714e4f3ccb61e16de",
+    "lines": 182,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 103,
+        "statement": "for j, level in enumerate(knots):"
+      },
+      {
+        "line": 151,
+        "statement": "for j, direction in enumerate(cap_directions):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_016",
+    "submitted_code": true,
+    "sha256": "46af0b1ce1df50b26afe170bf4f749ed923be327193d1886fe3c438b2cdd2605",
+    "lines": 125,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 40,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 49,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 54,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 88,
+        "statement": "for j in range(2):"
+      },
+      {
+        "line": 96,
+        "statement": "for a, values in zip(tangent, profiles):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_017",
+    "submitted_code": true,
+    "sha256": "c1db0757a53a5c07fe879bd8407d209779f61a06a1d419b9c0e955c7f9112b3a",
+    "lines": 148,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 43,
+        "statement": "for t in range(len(sites)):"
+      },
+      {
+        "line": 75,
+        "statement": "for j in range(24):"
+      },
+      {
+        "line": 94,
+        "statement": "for i in range(nx):"
+      },
+      {
+        "line": 97,
+        "statement": "for j in range(ny):"
+      },
+      {
+        "line": 102,
+        "statement": "for j in range(diagonal_count):"
+      },
+      {
+        "line": 110,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 120,
+        "statement": "for i in range(nx):"
+      },
+      {
+        "line": 121,
+        "statement": "for j in range(ny):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_018",
+    "submitted_code": true,
+    "sha256": "e90a10c52d2534de75bad35e2ee773abc1ccd6c42b74ab7766263218cc3d789e",
+    "lines": 153,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 23,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 53,
+        "statement": "for axis, direction_count in ((0, 16), (1, 24), (2, 16)):"
+      },
+      {
+        "line": 115,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 40,
+        "statement": "for k in range(len(s)):"
+      },
+      {
+        "line": 68,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 97,
+        "statement": "for j in range(direction_count):"
+      },
+      {
+        "line": 41,
+        "statement": "while len(hull) >= 2:"
+      },
+      {
+        "line": 78,
+        "statement": "for j in range(direction_count):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_019",
+    "submitted_code": true,
+    "sha256": "b4d65c939d7ac745e9afca0ef5a804b9072124603358e8740912a70f87edf8d8",
+    "lines": 150,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 91,
+        "statement": "for j in range(20):"
+      },
+      {
+        "line": 106,
+        "statement": "for j in range(19):"
+      },
+      {
+        "line": 135,
+        "statement": "for j in range(20):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 23,
+        "text": "        plane = np.linalg.lstsq(design[face], p[face, 0], rcond=None)[0]"
+      },
+      {
+        "line": 74,
+        "text": "        rear_plane = np.linalg.lstsq(design[rear_face], p[rear_face, 0], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_020",
+    "submitted_code": true,
+    "sha256": "c90be3aaa83cd9e9f68f83ee837e7a31e4b8ed6cbcf2d0154083bc111c22c9e5",
+    "lines": 140,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 82,
+        "statement": "for angle in np.arange(16) * (2.0 * np.pi / 16.0):"
+      },
+      {
+        "line": 86,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 97,
+        "statement": "for direction, bound in zip(directions, front_support):"
+      },
+      {
+        "line": 102,
+        "statement": "for direction, bound in zip(directions, back_support):"
+      },
+      {
+        "line": 110,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 128,
+        "statement": "for row, constraints in enumerate(cells):"
+      },
+      {
+        "line": 87,
+        "statement": "for angle in np.arange(4) * (np.pi / 2.0):"
+      },
+      {
+        "line": 121,
+        "statement": "for angle in angle0 + np.arange(7) * (2.0 * np.pi / 7.0):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 29,
+        "text": "        return np.linalg.lstsq(A, samples[:, 0], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_021",
+    "submitted_code": true,
+    "sha256": "ecb542d7c2d387fdf26024404abe626f68d963fa773ecee87f194b3a5df158c7",
+    "lines": 91,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 44,
+        "statement": "for bit in range(6):"
+      },
+      {
+        "line": 65,
+        "statement": "for k in range(61):"
+      },
+      {
+        "line": 74,
+        "statement": "for k in range(3):"
+      },
+      {
+        "line": 45,
+        "statement": "for axis in range(3):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_022",
+    "submitted_code": true,
+    "sha256": "3e3d0ee816f14f2120118dbf9b89dc3b9edd474810ba777459a8aa9b256fe045",
+    "lines": 225,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 52,
+        "statement": "for corner in range(3):"
+      },
+      {
+        "line": 82,
+        "statement": "for i in np.flatnonzero(np.abs(alignment) > 0.8):"
+      },
+      {
+        "line": 96,
+        "statement": "for e in np.argsort(cost, kind='stable'):"
+      },
+      {
+        "line": 101,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 105,
+        "statement": "for root in np.unique(roots):"
+      },
+      {
+        "line": 160,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 191,
+        "statement": "for level in range(6):"
+      },
+      {
+        "line": 220,
+        "statement": "for j in range(len(C)):"
+      },
+      {
+        "line": 65,
+        "statement": "while parent[a] != a:"
+      },
+      {
+        "line": 168,
+        "statement": "for j in range(int(counts[axis])):"
+      },
+      {
+        "line": 193,
+        "statement": "for group in groups:"
+      },
+      {
+        "line": 135,
+        "statement": "for corner in range(4):"
+      },
+      {
+        "line": 138,
+        "statement": "for corner in range(4):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_023",
+    "submitted_code": true,
+    "sha256": "eaaa13e4b6eaef7c871c0488333f075b4b1f35d31fd26bd479d7dba6042876ba",
+    "lines": 87,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 23,
+        "statement": "for i, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_024",
+    "submitted_code": true,
+    "sha256": "ca6133f1847c5f280ccdd3a17e2e60f49d716cbf917c502c9927a054d8c4d449",
+    "lines": 84,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 19,
+        "statement": "for j, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_025",
+    "submitted_code": true,
+    "sha256": "997a4809c673878982f3001cf372503f192f930b83684c21d6238d3b2ccd1763",
+    "lines": 144,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 84,
+        "statement": "for section in range(1, len(knots)-1):"
+      },
+      {
+        "line": 47,
+        "statement": "for harmonic in range(1, 5):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 17,
+        "text": "    circle = np.linalg.lstsq(g[middle], (x*x + z*z)[middle], rcond=None)[0]"
+      },
+      {
+        "line": 29,
+        "text": "        lower = np.linalg.lstsq(cap_design[lower_samples], y[lower_samples], rcond=None)[0]"
+      },
+      {
+        "line": 33,
+        "text": "        upper = np.linalg.lstsq(cap_design[upper_samples], y[upper_samples], rcond=None)[0]"
+      },
+      {
+        "line": 81,
+        "text": "    # radii. There are no occupancy targets, optimization steps, or searches."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_026",
+    "submitted_code": true,
+    "sha256": "47c3d0b5fa61187e0e5cefffe9fc1fbcdf73b5c91f267409f03a6f9cf66f9bda",
+    "lines": 241,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, Delaunay, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 60,
+        "statement": "for axis, interior_count in enumerate((11, 9, 11)):"
+      },
+      {
+        "line": 96,
+        "statement": "for j, normal in enumerate(directions[:30]):"
+      },
+      {
+        "line": 111,
+        "statement": "for corner in range(3):"
+      },
+      {
+        "line": 123,
+        "statement": "for i in range(count):"
+      },
+      {
+        "line": 145,
+        "statement": "for _ in range(count):"
+      },
+      {
+        "line": 194,
+        "statement": "for start in range(0, len(centers), 256):"
+      },
+      {
+        "line": 211,
+        "statement": "for i in range(len(centers)):"
+      },
+      {
+        "line": 231,
+        "statement": "for j in range(len(centers)):"
+      },
+      {
+        "line": 67,
+        "statement": "for k in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 88,
+        "statement": "for group in groups:"
+      },
+      {
+        "line": 124,
+        "statement": "for j_value in neighbors[i, 1:]:"
+      },
+      {
+        "line": 154,
+        "statement": "for j, cost, parity in adjacency[i]:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 206,
+        "text": "    # Spatial aggregation allocates the finite cap budget without optimizing"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_027",
+    "submitted_code": true,
+    "sha256": "d0315031249f64fb6e924f588fe78ec1149d7996433e343ce577cd49e25ea24d",
+    "lines": 123,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 25,
+        "statement": "for j, level in enumerate(levels):"
+      },
+      {
+        "line": 39,
+        "statement": "for sector in range(24):"
+      },
+      {
+        "line": 55,
+        "statement": "for count, multiplier, phase in ((8, 1.05, 0.0), (10, 1.95, 0.5), (12, 3.30, 0.0)):"
+      },
+      {
+        "line": 58,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 106,
+        "statement": "for row in (2, 3):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 45,
+        "text": "    plane = np.linalg.lstsq(design, rim[:, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_028",
+    "submitted_code": true,
+    "sha256": "49da74d0f920784f2b0e24b581c62d0650eb06da1ba00db37c6b3cbcd1ace3f4",
+    "lines": 126,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 73,
+        "statement": "for axis, count, direction_count in specifications:"
+      },
+      {
+        "line": 112,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 97,
+        "statement": "for j in range(direction_count):"
+      },
+      {
+        "line": 113,
+        "statement": "for sign, bound in ((-1.0, lo[axis] - 0.5 * pad),"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_029",
+    "submitted_code": true,
+    "sha256": "7118d498b8409c2d148ade8b777884f34e6557fbea3b0f22f301e3afd387a538",
+    "lines": 240,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 35,
+        "statement": "for j, s in enumerate(knots):"
+      },
+      {
+        "line": 173,
+        "statement": "for direction in range(12):"
+      },
+      {
+        "line": 211,
+        "statement": "for direction in range(24):"
+      },
+      {
+        "line": 224,
+        "statement": "for _, direction, _, center, radius in cavities:"
+      },
+      {
+        "line": 88,
+        "statement": "for j, s in enumerate(knots):"
+      },
+      {
+        "line": 136,
+        "statement": "for j, current in levels.items():"
+      },
+      {
+        "line": 145,
+        "statement": "for i in range(len(records)):"
+      },
+      {
+        "line": 150,
+        "statement": "for group in groups.values():"
+      },
+      {
+        "line": 94,
+        "statement": "for edge in range(3):"
+      },
+      {
+        "line": 109,
+        "statement": "for a, b in intervals:"
+      },
+      {
+        "line": 114,
+        "statement": "for i in range(len(merged) - 1):"
+      },
+      {
+        "line": 129,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 137,
+        "statement": "for previous_level in (j - 1, j - 2):"
+      },
+      {
+        "line": 138,
+        "statement": "for a in current:"
+      },
+      {
+        "line": 139,
+        "statement": "for b in levels.get(previous_level, []):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_030",
+    "submitted_code": true,
+    "sha256": "1741c05d97054435fdc5f17c1c2143d20cfb850e53d6d1920e68b8e19ca50f10",
+    "lines": 109,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 22,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 58,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 94,
+        "statement": "for k in range(4):"
+      },
+      {
+        "line": 49,
+        "statement": "for k in range(5):"
+      },
+      {
+        "line": 70,
+        "statement": "for k in range(5):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_031",
+    "submitted_code": true,
+    "sha256": "6c3679165e6efe2ac08c508e76f35ef8ac962ed35dfb56fbe2839c810d761851",
+    "lines": 88,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 39,
+        "statement": "for k, station in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_032",
+    "submitted_code": true,
+    "sha256": "21110f6377bfa5a1c2e5493bd798e8205cbf611fa0e0a2660daa804ca69a01c0",
+    "lines": 176,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 99,
+        "statement": "for j in range(1, 10):"
+      },
+      {
+        "line": 115,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 122,
+        "statement": "for j in range(48):"
+      },
+      {
+        "line": 130,
+        "statement": "for j in range(10):"
+      },
+      {
+        "line": 136,
+        "statement": "for count, elevation, phase in ((24, 0.20, 0.0),"
+      },
+      {
+        "line": 153,
+        "statement": "for row, normal in enumerate(directions):"
+      },
+      {
+        "line": 140,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 155,
+        "statement": "for axis in range(3):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 21,
+        "text": "    def cap_gradient(upper):"
+      },
+      {
+        "line": 34,
+        "text": "    upper_gradient = cap_gradient(True)"
+      },
+      {
+        "line": 35,
+        "text": "    lower_gradient = cap_gradient(False)"
+      },
+      {
+        "line": 36,
+        "text": "    height_axis = np.array([-upper_gradient[0], 1.0, -upper_gradient[1]])"
+      },
+      {
+        "line": 37,
+        "text": "    bottom_normal = np.array([lower_gradient[0], -1.0, lower_gradient[1]])"
+      },
+      {
+        "line": 58,
+        "text": "        coefficients = np.linalg.lstsq(design, -x*x, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_033",
+    "submitted_code": true,
+    "sha256": "713260a01be7a359c7ddc3784c77662e177be48f4c64d262ce8a4d783785627c",
+    "lines": 247,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Voronoi"
+    ],
+    "loops": [
+      {
+        "line": 77,
+        "statement": "for edge in order:"
+      },
+      {
+        "line": 92,
+        "statement": "for start in range(n):"
+      },
+      {
+        "line": 144,
+        "statement": "for begin in range(0, len(vertex_ids), 128):"
+      },
+      {
+        "line": 157,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 216,
+        "statement": "for axis in np.argsort(-fractions, kind='mergesort')[:remainder]:"
+      },
+      {
+        "line": 223,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 240,
+        "statement": "for j, center in enumerate(centers):"
+      },
+      {
+        "line": 72,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 98,
+        "statement": "while stack:"
+      },
+      {
+        "line": 231,
+        "statement": "for j in range(1, count + 1):"
+      },
+      {
+        "line": 101,
+        "statement": "for b in adjacency[a]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_034",
+    "submitted_code": true,
+    "sha256": "57a6ca07c8930bf6f5d9e8ce3b822036ba89c467139050ad5d1b236330e9aec6",
+    "lines": 248,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 30,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 53,
+        "statement": "for _, i, j in edges:"
+      },
+      {
+        "line": 68,
+        "statement": "for start in root_order:"
+      },
+      {
+        "line": 131,
+        "statement": "for begin in range(0, len(centers), 512):"
+      },
+      {
+        "line": 168,
+        "statement": "for indices in groups:"
+      },
+      {
+        "line": 210,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 229,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 31,
+        "statement": "for k in range(1, 18):"
+      },
+      {
+        "line": 48,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 76,
+        "statement": "while stack:"
+      },
+      {
+        "line": 78,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_035",
+    "submitted_code": true,
+    "sha256": "12e544770a134f5e6caf167ceab1534e8fee8044995a2b14fc9be06c0463b523",
+    "lines": 161,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 33,
+        "statement": "for t_index, t in enumerate(yk):"
+      },
+      {
+        "line": 110,
+        "statement": "for axis, knots in ((1, yk), (0, xk), (2, zk)):"
+      },
+      {
+        "line": 130,
+        "statement": "for j in range(48):"
+      },
+      {
+        "line": 39,
+        "statement": "for j in range(48):"
+      },
+      {
+        "line": 43,
+        "statement": "for k in range(len(yy)):"
+      },
+      {
+        "line": 44,
+        "statement": "while len(hull) >= 2:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_036",
+    "submitted_code": true,
+    "sha256": "338b1f58f38999b2b7b67304c915babf9c203838043ac6c740880530881d7192",
+    "lines": 233,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 21,
+        "statement": "for j, t in enumerate(stations):"
+      },
+      {
+        "line": 56,
+        "statement": "for k in ranked:"
+      },
+      {
+        "line": 72,
+        "statement": "for center in centers:"
+      },
+      {
+        "line": 144,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 151,
+        "statement": "for j, (slope, intercept) in enumerate(slot_lines):"
+      },
+      {
+        "line": 176,
+        "statement": "for j in range(len(stations)):"
+      },
+      {
+        "line": 214,
+        "statement": "for j, ((slope, intercept), radius) in enumerate(zip(slot_lines, slot_radii)):"
+      },
+      {
+        "line": 221,
+        "statement": "for j, (weights, bias) in enumerate(constraints):"
+      },
+      {
+        "line": 63,
+        "statement": "for k in ranked:"
+      },
+      {
+        "line": 76,
+        "statement": "for j, t in enumerate(stations):"
+      },
+      {
+        "line": 108,
+        "statement": "for j, t in enumerate(stations):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_037",
+    "submitted_code": true,
+    "sha256": "ba3f1ede9361fb3795e9461d7204765029d99fe5bf2e15b3c6d6298fa8c2f44b",
+    "lines": 218,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 76,
+        "statement": "for e in edge_order:"
+      },
+      {
+        "line": 89,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 93,
+        "statement": "for root in np.unique(roots):"
+      },
+      {
+        "line": 141,
+        "statement": "for j in np.argsort(radii, kind='mergesort'):"
+      },
+      {
+        "line": 191,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 209,
+        "statement": "for j, center in enumerate(C):"
+      },
+      {
+        "line": 71,
+        "statement": "while parent[i] != i:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_038",
+    "submitted_code": true,
+    "sha256": "3fde801d1c341fcab928d1e977ecd8879a09c025d62ddb2d587f9e764339eade",
+    "lines": 207,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 58,
+        "statement": "for vertex in hull.vertices:"
+      },
+      {
+        "line": 72,
+        "statement": "for edge_index in np.argsort(costs, kind='stable'):"
+      },
+      {
+        "line": 81,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 84,
+        "statement": "for root in np.unique(roots):"
+      },
+      {
+        "line": 180,
+        "statement": "for axis in range(3):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_039",
+    "submitted_code": true,
+    "sha256": "d33c8e998bf6819ee581b72e415d4e549141c2f876d2824fbc4d7fc5d440ac4b",
+    "lines": 123,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 47,
+        "statement": "for index in np.argsort(-depth, kind='mergesort'):"
+      },
+      {
+        "line": 62,
+        "statement": "for anchor_number, index in enumerate(anchors):"
+      },
+      {
+        "line": 51,
+        "statement": "for previous in anchors:"
+      },
+      {
+        "line": 103,
+        "statement": "for factor in factors:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_040",
+    "submitted_code": true,
+    "sha256": "e8b6641be24f6b90bd1d3bd2814b75797ebb54da0ce5eda42a39c485658e2388",
+    "lines": 212,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 140,
+        "statement": "for row, ids in enumerate(leaves):"
+      },
+      {
+        "line": 195,
+        "statement": "for coord, start, lo_index, hi_index, lo_value in ("
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 38,
+        "text": "        base_a, base_b, base_c = np.linalg.lstsq("
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_041",
+    "submitted_code": true,
+    "sha256": "36c21666961db884a412b9151a8bef37650826e192880dbc8c75285f7e6fe478",
+    "lines": 136,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 74,
+        "statement": "for j, z in enumerate(knots):"
+      },
+      {
+        "line": 114,
+        "statement": "for i in range(62):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 35,
+        "text": "        plane = np.linalg.lstsq(design, q[:, 2], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_042",
+    "submitted_code": true,
+    "sha256": "2f3f43778238e8ae0153d577f100410d57508fef8c57565fcfc82ccc38f6fa14",
+    "lines": 156,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 57,
+        "statement": "for j in range(16):"
+      },
+      {
+        "line": 61,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 94,
+        "statement": "for j in range(12):"
+      },
+      {
+        "line": 107,
+        "statement": "for count, tilt in ((8, 0.28), (6, 1.0)):"
+      },
+      {
+        "line": 118,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 108,
+        "statement": "for j in range(count):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_043",
+    "submitted_code": true,
+    "sha256": "03457ad99b9097e6164d4b6d82fc880a6e37c15f5330c0f6c0b77d5a51672c02",
+    "lines": 141,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 17,
+        "statement": "for j in range(1, 9):"
+      },
+      {
+        "line": 43,
+        "statement": "for j in range(16):"
+      },
+      {
+        "line": 47,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 121,
+        "statement": "for component_index, (vertices, normals) in enumerate(components):"
+      },
+      {
+        "line": 48,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 85,
+        "statement": "for j in range(angular_count):"
+      },
+      {
+        "line": 89,
+        "statement": "for k in range(len(sections) - 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_044",
+    "submitted_code": true,
+    "sha256": "2a0f425927248a549388fc6f22e13d53152ba7aa1075a716451d0ad58abcf920",
+    "lines": 121,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 26,
+        "statement": "for k, height in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_045",
+    "submitted_code": true,
+    "sha256": "d86d0b86674315396f0bd328f419be0ebef5b63d69f7508c4b2d0bdb065dc721",
+    "lines": 96,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 34,
+        "statement": "for i, level in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_046",
+    "submitted_code": true,
+    "sha256": "9d712ea3a333d47d25c785a3240fd4805c6bc9042be6e759faa2589aa0d59b8a",
+    "lines": 136,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 27,
+        "statement": "for value in proposed[1:-1]:"
+      },
+      {
+        "line": 56,
+        "statement": "for i, level in enumerate(levels):"
+      },
+      {
+        "line": 87,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 123,
+        "statement": "for row, normal in enumerate(cap_normals, start=48):"
+      },
+      {
+        "line": 88,
+        "statement": "for sector in range(7):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_047",
+    "submitted_code": true,
+    "sha256": "421a772aba6de1dae609dbd131fa9063249a9ffacbb5214f0bbcbd975d8e363c",
+    "lines": 181,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 33,
+        "statement": "for k, yy in enumerate(knots):"
+      },
+      {
+        "line": 144,
+        "statement": "for j, direction in enumerate(directions):"
+      },
+      {
+        "line": 153,
+        "statement": "for j, zz in enumerate(zknots):"
+      },
+      {
+        "line": 77,
+        "statement": "for zz in zknots:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_048",
+    "submitted_code": true,
+    "sha256": "375da136a313a44178fcfdc404fae42bec178552d7f7ffae2fdbb2cfbf81a0df",
+    "lines": 123,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 24,
+        "statement": "for j in range(32):"
+      },
+      {
+        "line": 30,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 36,
+        "statement": "for side in (-1.0, 1.0):"
+      },
+      {
+        "line": 48,
+        "statement": "for j, (_, _, d, m) in enumerate(features):"
+      },
+      {
+        "line": 55,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 90,
+        "statement": "for m, center in enumerate(centers):"
+      },
+      {
+        "line": 100,
+        "statement": "for j, (aa, cc, d, m) in enumerate(features):"
+      },
+      {
+        "line": 31,
+        "statement": "for sz in (-1.0, 1.0):"
+      },
+      {
+        "line": 37,
+        "statement": "for m, slopes in ((0, (0.04, 0.08, 0.14, 0.24, 0.40)),"
+      },
+      {
+        "line": 32,
+        "statement": "for slope in (0.025, 0.065):"
+      },
+      {
+        "line": 40,
+        "statement": "for d in slopes:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_049",
+    "submitted_code": true,
+    "sha256": "51ef0c01899b0d1d529fb9c2691d9ccfd48ac8be06a6d71a66caa989c5b8088d",
+    "lines": 147,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 17,
+        "statement": "for m, b in zip(-tilts, intercepts):"
+      },
+      {
+        "line": 96,
+        "statement": "for k, station in enumerate(stations):"
+      },
+      {
+        "line": 118,
+        "statement": "for j in range(61):"
+      },
+      {
+        "line": 19,
+        "statement": "while slopes:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 47,
+        "text": "        cap_measurement = np.linalg.lstsq(design, end[interior, 1], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_050",
+    "submitted_code": true,
+    "sha256": "d21770046b7328bddc3bd6be6520eef353d4c41ff3d12b01e9641fc6a4f9c711",
+    "lines": 132,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 50,
+        "statement": "for angle in np.arange(12) * (2.0 * np.pi / 12.0):"
+      },
+      {
+        "line": 65,
+        "statement": "for angle in np.linspace(-0.5 * np.pi, 0.5 * np.pi, 11):"
+      },
+      {
+        "line": 77,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 88,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 116,
+        "statement": "for gate, group in enumerate((body_planes, outer_planes, hole_planes)):"
+      },
+      {
+        "line": 27,
+        "statement": "for fraction in fractions:"
+      },
+      {
+        "line": 118,
+        "statement": "for normal, support in group:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_051",
+    "submitted_code": true,
+    "sha256": "d867205bd73c1004ea96b18d2e35c0020f626ec9348ddb608ab8fbbd73f8b49f",
+    "lines": 123,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 32,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 93,
+        "statement": "for feature, direction, threshold, right in path:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_052",
+    "submitted_code": true,
+    "sha256": "ee7f73fd7bcb6a5fc53bb9226b607a704f812ddc27fafa8f22bc4403a2f317e3",
+    "lines": 116,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 14,
+        "statement": "for base in (0.0, 180.0):"
+      },
+      {
+        "line": 27,
+        "statement": "for k, level in enumerate(knots):"
+      },
+      {
+        "line": 60,
+        "statement": "for k in range(62):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_053",
+    "submitted_code": true,
+    "sha256": "39eee684194e8de72bc2aadddd542b9c223a731028021f379cf0a8c45cff0db9",
+    "lines": 93,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 26,
+        "statement": "for k in range(1, section_count - 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_054",
+    "submitted_code": true,
+    "sha256": "b1ccf58515fd4ffd58f1a056b7072f011e145813af3d4fe6d72fb913513f40aa",
+    "lines": 113,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_055",
+    "submitted_code": true,
+    "sha256": "168d15e8d1d14648f1176cab347c03786949af865dfb452e7a214eeac6ef24f4",
+    "lines": 117,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 34,
+        "statement": "for j, level in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_056",
+    "submitted_code": true,
+    "sha256": "6105644f4c63e73540d944e74b271471fa10dcb408735b765b5668c7f830d25e",
+    "lines": 144,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree",
+      "import math"
+    ],
+    "loops": [
+      {
+        "line": 22,
+        "statement": "for upper in (False, True):"
+      },
+      {
+        "line": 44,
+        "statement": "for j, height in enumerate(knots):"
+      },
+      {
+        "line": 122,
+        "statement": "for k, plane in enumerate(cap_planes):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 27,
+        "text": "            plane = np.linalg.lstsq(design, cap[:, 1], rcond=1e-12)[0]"
+      },
+      {
+        "line": 56,
+        "text": "        a = np.linalg.lstsq(design * root_weight[:, None],"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_057",
+    "submitted_code": true,
+    "sha256": "736b4eb1283b1c776499c4e6fa1b7d692241668de983f3f5663103fac15a0888",
+    "lines": 142,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 43,
+        "statement": "for j in range(9):"
+      },
+      {
+        "line": 48,
+        "statement": "for channel, knot in zip(axial_ids, nodes[1:-1]):"
+      },
+      {
+        "line": 52,
+        "statement": "for j in range(number_sides):"
+      },
+      {
+        "line": 73,
+        "statement": "for direction in directions:"
+      },
+      {
+        "line": 86,
+        "statement": "for knot in knots[1:-1]:"
+      },
+      {
+        "line": 114,
+        "statement": "for coefficient, square in zip(square_coefficients, squares):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 101,
+        "text": "            coefficients = np.linalg.lstsq(design, y[mask], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_058",
+    "submitted_code": true,
+    "sha256": "9202bc6baba91da8e9298c7e8c5bc1d4f2807a10114ad643c9b187e305218ec8",
+    "lines": 91,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 20,
+        "statement": "for k, y in enumerate(stations):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_059",
+    "submitted_code": true,
+    "sha256": "a087bf0d4936dd839a783f16585f77de4e568ec70ff89adaa0d425d4ebaaffed",
+    "lines": 89,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 25,
+        "statement": "for i, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_060",
+    "submitted_code": true,
+    "sha256": "343cf4d2324e10ed1a77442e8b6479cfc29d6bb5477d333fb21629258f0cf1c4",
+    "lines": 163,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 34,
+        "statement": "for i, y in enumerate(ys):"
+      },
+      {
+        "line": 78,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 122,
+        "statement": "for direction, knots, values in curves:"
+      },
+      {
+        "line": 146,
+        "statement": "for k in range(16):"
+      },
+      {
+        "line": 35,
+        "statement": "for j, z in enumerate(zs):"
+      },
+      {
+        "line": 83,
+        "statement": "for k, knot in enumerate(knots):"
+      },
+      {
+        "line": 90,
+        "statement": "for component in range(2):"
+      },
+      {
+        "line": 104,
+        "statement": "for _, _, values in curves:"
+      },
+      {
+        "line": 126,
+        "statement": "for k in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 49,
+        "statement": "for group in (order[:16], order[-16:]):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_061",
+    "submitted_code": true,
+    "sha256": "d5fce5657f82fbc6cbaaeb983c8547ac185f61f6c2e23c98a6633e8960c4bc63",
+    "lines": 112,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 15,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 66,
+        "statement": "for axis, transverse_axes, count in specifications:"
+      },
+      {
+        "line": 92,
+        "statement": "for axis in (1, 2):"
+      },
+      {
+        "line": 33,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 79,
+        "statement": "for j in range(count):"
+      },
+      {
+        "line": 93,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_062",
+    "submitted_code": true,
+    "sha256": "a30067d9faf4dd7f28b5662ae1f3d887939fcb5925658508a43625ace4f92887",
+    "lines": 197,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 61,
+        "statement": "for e in order:"
+      },
+      {
+        "line": 80,
+        "statement": "for seed in range(n):"
+      },
+      {
+        "line": 140,
+        "statement": "for index in np.argsort(-radii, kind='mergesort'):"
+      },
+      {
+        "line": 167,
+        "statement": "for axis, count in enumerate((20, 21, 20)):"
+      },
+      {
+        "line": 182,
+        "statement": "for i, (center, radius) in enumerate(zip(selected_centers, selected_radii)):"
+      },
+      {
+        "line": 56,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 86,
+        "statement": "while stack:"
+      },
+      {
+        "line": 174,
+        "statement": "for j in range(1, len(knots) - 1):"
+      },
+      {
+        "line": 89,
+        "statement": "for v, relation in adjacency[u]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_063",
+    "submitted_code": true,
+    "sha256": "c37343070ce3c00d9f883de2ba7258dc662a3aa94e49865b4bfc691d3c33be8e",
+    "lines": 99,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for j, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_064",
+    "submitted_code": true,
+    "sha256": "7fdfaa37c72bccd0b600d3dc5a58547aaa96de8f3e226914f46a653130905ca5",
+    "lines": 115,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 82,
+        "statement": "for cell in range(4):"
+      },
+      {
+        "line": 39,
+        "statement": "for j in range(len(anchors)):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_065",
+    "submitted_code": true,
+    "sha256": "c8d94887f92e005c7610029b045648178250c70d263361cea24c4dd5d678642a",
+    "lines": 188,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 32,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 64,
+        "statement": "for _ in range(n):"
+      },
+      {
+        "line": 84,
+        "statement": "for label in range(component_count):"
+      },
+      {
+        "line": 173,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 34,
+        "statement": "for k in range(int(intervals[axis])):"
+      },
+      {
+        "line": 135,
+        "statement": "for j in np.argsort(radii, kind='mergesort'):"
+      },
+      {
+        "line": 143,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 145,
+        "statement": "for group in groups:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_066",
+    "submitted_code": true,
+    "sha256": "6a2e3a1ef866b70969a5c34e7e302e41129e3557d53b9203afbb7a56b8ac321b",
+    "lines": 227,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 44,
+        "statement": "for e in edge_order:"
+      },
+      {
+        "line": 60,
+        "statement": "for seed in root_order:"
+      },
+      {
+        "line": 136,
+        "statement": "for cell_id in range(int(cell_ids.max()) + 1):"
+      },
+      {
+        "line": 188,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 203,
+        "statement": "for axis, knots, increments in spline_parts:"
+      },
+      {
+        "line": 39,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 68,
+        "statement": "for a in traversal:"
+      },
+      {
+        "line": 69,
+        "statement": "for b in adjacency[a]:"
+      },
+      {
+        "line": 118,
+        "statement": "for j in np.argsort(radii, kind='mergesort'):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_067",
+    "submitted_code": true,
+    "sha256": "e1ee2ace5f29ab2012d177f658e41c4274c4c82474b4b1474c4af213a84616c0",
+    "lines": 65,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 39,
+        "statement": "for k in range(64):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_068",
+    "submitted_code": true,
+    "sha256": "44843d57594feb7ecfccab5dd08ae4e1bf0917adea170d273bd8cff2d21e7379",
+    "lines": 160,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 53,
+        "statement": "for j, t in enumerate(knots):"
+      },
+      {
+        "line": 107,
+        "statement": "for k, d in enumerate(directions):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 52,
+        "text": "    # for changing radius across each axial neighborhood. No optimization."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_069",
+    "submitted_code": true,
+    "sha256": "68939fa41e39175aeed55d8bd4d7c9c9d0da60c41cb2d0d2b00581023b4ad49a",
+    "lines": 170,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 45,
+        "statement": "for t in inner:"
+      },
+      {
+        "line": 50,
+        "statement": "for t in z_knots:"
+      },
+      {
+        "line": 92,
+        "statement": "for k, t in enumerate(stations):"
+      },
+      {
+        "line": 122,
+        "statement": "for j, (nx, nz) in enumerate(directions):"
+      },
+      {
+        "line": 139,
+        "statement": "for sign, boxes, ky, kz in specifications:"
+      },
+      {
+        "line": 67,
+        "statement": "for k in range(len(yy)):"
+      },
+      {
+        "line": 101,
+        "statement": "for j in range(24):"
+      },
+      {
+        "line": 140,
+        "statement": "for yl, yh in y_boxes:"
+      },
+      {
+        "line": 68,
+        "statement": "while len(chain) >= 2:"
+      },
+      {
+        "line": 142,
+        "statement": "for zl, zh in boxes:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 106,
+        "text": "    # enclosure operation, with no optimization or synthesized queries."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_070",
+    "submitted_code": true,
+    "sha256": "a0881a788be7b281d0c7b898c142b328fa54642fce645bb527a4ad9d1d58b2f2",
+    "lines": 116,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 30,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 97,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 99,
+        "statement": "for j in range(7):"
+      },
+      {
+        "line": 103,
+        "statement": "for n in normals:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_071",
+    "submitted_code": true,
+    "sha256": "c85f34d99723e3c31d79cb40066ee9a1f9d4b3cb12822a2ec6c7f95a044ffed3",
+    "lines": 105,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 24,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 39,
+        "statement": "for i, t in enumerate(knots):"
+      },
+      {
+        "line": 66,
+        "statement": "for j, direction in enumerate(directions):"
+      },
+      {
+        "line": 78,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 80,
+        "statement": "for tilt in (0.35, 1.1):"
+      },
+      {
+        "line": 87,
+        "statement": "for normal in normals:"
+      },
+      {
+        "line": 82,
+        "statement": "for k in range(8):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_072",
+    "submitted_code": true,
+    "sha256": "21f87b9a9e964a4f53b67dbfdb062eb7d5830f26e21041ccc83a6f7f58965929",
+    "lines": 190,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 81,
+        "statement": "for j in range(18):"
+      },
+      {
+        "line": 95,
+        "statement": "for radial_scale in (1.0, 0.12):"
+      },
+      {
+        "line": 116,
+        "statement": "for angle in np.linspace(-0.5 * np.pi, 0.5 * np.pi, 9):"
+      },
+      {
+        "line": 129,
+        "statement": "for j in range(9):"
+      },
+      {
+        "line": 153,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 162,
+        "statement": "for j in range(7):"
+      },
+      {
+        "line": 176,
+        "statement": "for row, indices in enumerate(components):"
+      },
+      {
+        "line": 96,
+        "statement": "for j in range(8):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 141,
+        "text": "    coefficients = np.linalg.lstsq(design, uh, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_073",
+    "submitted_code": true,
+    "sha256": "f239e6281802859b3d0031200cb4c92084b5e7c9299252725019da521fe8912f",
+    "lines": 161,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 86,
+        "statement": "for j in range(4):"
+      },
+      {
+        "line": 144,
+        "statement": "for lower in (True, False):"
+      },
+      {
+        "line": 21,
+        "statement": "for normal, support in planes:"
+      },
+      {
+        "line": 73,
+        "statement": "for sector in range(8):"
+      },
+      {
+        "line": 128,
+        "statement": "for direction in axes.T:"
+      },
+      {
+        "line": 150,
+        "statement": "for group in split_extension(Q):"
+      },
+      {
+        "line": 130,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_074",
+    "submitted_code": true,
+    "sha256": "ccf98a4787a5de61968f59ef87ef0172e8cfdd5ec0e7f7a905e88ff0a8a39935",
+    "lines": 92,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for i, height in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_075",
+    "submitted_code": false
+  },
+  {
+    "case_id": "obj_076",
+    "submitted_code": true,
+    "sha256": "ac97f2bafa6f053db103c6bf112bc646c7fff747b6184c002027d300ff689e75",
+    "lines": 243,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 55,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 82,
+        "statement": "for _, i, j in edges:"
+      },
+      {
+        "line": 100,
+        "statement": "for seed in range(n):"
+      },
+      {
+        "line": 168,
+        "statement": "for j in np.argsort(-radii, kind='mergesort'):"
+      },
+      {
+        "line": 214,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 228,
+        "statement": "for i, (center, radius) in enumerate(zip(centers, radii)):"
+      },
+      {
+        "line": 56,
+        "statement": "for j0 in neighbors[i, 1:]:"
+      },
+      {
+        "line": 76,
+        "statement": "while parent[a] != a:"
+      },
+      {
+        "line": 106,
+        "statement": "while stack:"
+      },
+      {
+        "line": 221,
+        "statement": "for j in range(1, count + 1):"
+      },
+      {
+        "line": 231,
+        "statement": "for axis, knots in enumerate(knots_by_axis):"
+      },
+      {
+        "line": 109,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_077",
+    "submitted_code": true,
+    "sha256": "ef17fea0b16f83683360a503dbe81fad926a51d74127f717823e95bf647b8c9f",
+    "lines": 195,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import Delaunay, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 85,
+        "statement": "for j, t in enumerate(knots):"
+      },
+      {
+        "line": 129,
+        "statement": "for j in range(nk):"
+      },
+      {
+        "line": 173,
+        "statement": "for row, direction in enumerate(directions):"
+      },
+      {
+        "line": 54,
+        "statement": "for e in range(3):"
+      },
+      {
+        "line": 71,
+        "statement": "for lo, hi in intervals:"
+      },
+      {
+        "line": 137,
+        "statement": "for j in range(nk):"
+      },
+      {
+        "line": 117,
+        "statement": "for left, right in zip(intervals[:-1], intervals[1:]):"
+      },
+      {
+        "line": 131,
+        "statement": "for other in (j - 1, j + 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_078",
+    "submitted_code": true,
+    "sha256": "495b8d834fbaf8eceb55da4186870587d066ebb583f255b963a5e3dc2dddb722",
+    "lines": 108,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 27,
+        "statement": "for k, level in enumerate(stations):"
+      },
+      {
+        "line": 94,
+        "statement": "for j in range(14):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_079",
+    "submitted_code": true,
+    "sha256": "b01c053bc6d7db47e8efd4b458aa66b04fd9cc4d76793436129ea94f5401b172",
+    "lines": 146,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 55,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 113,
+        "statement": "for j in range(58):"
+      },
+      {
+        "line": 129,
+        "statement": "for i, (center, radius) in enumerate(voids):"
+      },
+      {
+        "line": 87,
+        "statement": "for j in order:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_080",
+    "submitted_code": true,
+    "sha256": "11d901e6a3f5c3e34a29203e3a9cc3323f40fd95918a799d65027db5db46e6e4",
+    "lines": 175,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 118,
+        "statement": "for j in range(54):"
+      },
+      {
+        "line": 165,
+        "statement": "for j in range(60):"
+      },
+      {
+        "line": 18,
+        "statement": "for t in knots:"
+      },
+      {
+        "line": 81,
+        "statement": "for j, t in enumerate(zk):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_081",
+    "submitted_code": true,
+    "sha256": "8c75aaa33dfa7b38825972fb7c5a073bafa5d7eead3118cdf40fb50d6961d401",
+    "lines": 181,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 107,
+        "statement": "for axis, knots in ((0, kx), (1, ky), (2, kz)):"
+      },
+      {
+        "line": 158,
+        "statement": "for j in range(55):"
+      },
+      {
+        "line": 168,
+        "statement": "for row, normal in enumerate(outer_normals, start=3):"
+      },
+      {
+        "line": 62,
+        "statement": "for t in knots:"
+      },
+      {
+        "line": 79,
+        "statement": "for t in kz:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 143,
+        "text": "    # Aggregate hull facet normals in fixed angular bins, without optimization."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_082",
+    "submitted_code": true,
+    "sha256": "0b50212e8b00e51c0a5297d57d2713244136ad0f060eba7d3600b349571aaaf5",
+    "lines": 90,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 69,
+        "statement": "for unit, (part, anchors) in enumerate("
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_083",
+    "submitted_code": true,
+    "sha256": "af07961aeb723828c3db620e1ab4f634cf4b3ffc400dea5e33fafed24d3f3047",
+    "lines": 107,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for k, height in enumerate(stations):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_084",
+    "submitted_code": true,
+    "sha256": "7cb20a283b7f6a80978e840bc56d3305541e972dd069bde0f77f401eac1227d9",
+    "lines": 121,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 60,
+        "statement": "for j in range(14):"
+      },
+      {
+        "line": 69,
+        "statement": "for sign_x, sign_z in ((-1, -1), (-1, 1), (1, -1), (1, 1)):"
+      },
+      {
+        "line": 109,
+        "statement": "for j, channels in enumerate(parts):"
+      },
+      {
+        "line": 99,
+        "statement": "for j in range(8):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 25,
+        "text": "        coefficients = np.linalg.lstsq(design, q[:, 1], rcond=None)[0]"
+      },
+      {
+        "line": 87,
+        "text": "        coefficients = np.linalg.lstsq(design, x*x + z*z, rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_085",
+    "submitted_code": true,
+    "sha256": "c9c5ed6cee274ee27a54e0ca6491bbab0926e2e18e355d6d1b53636d9532b95b",
+    "lines": 108,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 33,
+        "statement": "for j, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_086",
+    "submitted_code": true,
+    "sha256": "c0987b428bc1ceec11cc32d1159aa27ce94e97ef9cfd3c6418f94750557de6cd",
+    "lines": 95,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 23,
+        "statement": "for k, t in enumerate(knots):"
+      },
+      {
+        "line": 70,
+        "statement": "for j in range(62):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_087",
+    "submitted_code": true,
+    "sha256": "e8181baab16372506c067e7f9ce5abbe740807216ce8de1583ed722d06a215d9",
+    "lines": 128,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 22,
+        "statement": "for sign in (1.0, -1.0):"
+      },
+      {
+        "line": 34,
+        "statement": "for normal, support in faces:"
+      },
+      {
+        "line": 40,
+        "statement": "for j in range(24):"
+      },
+      {
+        "line": 46,
+        "statement": "for face_normal, _ in faces:"
+      },
+      {
+        "line": 70,
+        "statement": "for j in range(10):"
+      },
+      {
+        "line": 110,
+        "statement": "for i, (normal, support) in enumerate(planes):"
+      },
+      {
+        "line": 47,
+        "statement": "for j in range(8):"
+      },
+      {
+        "line": 80,
+        "statement": "for section in sections:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 25,
+        "text": "        coef = np.linalg.lstsq(design, q[:, 0], rcond=None)[0]"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_088",
+    "submitted_code": true,
+    "sha256": "7cfe08766f3280356686761209e661095936558ef4c6987450d1ebb03de9c645",
+    "lines": 98,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 40,
+        "statement": "for i, y in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_089",
+    "submitted_code": true,
+    "sha256": "818d485c97f6ba03d8dd058b30dad9177f12613f5d9056dd9975d628fd3a0624",
+    "lines": 182,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 14,
+        "statement": "for h in np.linspace(base + 0.07, hi[1] - 0.13, 6):"
+      },
+      {
+        "line": 80,
+        "statement": "for j in range(14):"
+      },
+      {
+        "line": 91,
+        "statement": "for j in range(9, 13):"
+      },
+      {
+        "line": 101,
+        "statement": "for j in range(9, 15):"
+      },
+      {
+        "line": 119,
+        "statement": "for component, (values, sign) in enumerate(((outer, 1.0),"
+      },
+      {
+        "line": 150,
+        "statement": "for part, mask in enumerate(masks):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 21,
+        "text": "            v = np.linalg.lstsq(a, q[:, 0] ** 2 + q[:, 2] ** 2,"
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_090",
+    "submitted_code": true,
+    "sha256": "400ed85ea5c69b0c440da1ae1f8cb469338a6e41dbe5732539f24d947b17fb38",
+    "lines": 165,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Voronoi, ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 56,
+        "statement": "for start in range(0, len(candidates), 256):"
+      },
+      {
+        "line": 84,
+        "statement": "for i in range(len(P)):"
+      },
+      {
+        "line": 109,
+        "statement": "for ids in leaves:"
+      },
+      {
+        "line": 133,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 149,
+        "statement": "for j in range(64):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_091",
+    "submitted_code": true,
+    "sha256": "382f47f186c1f7e93f6a716dd601b0294edfe65bb7e767488db815de609abfc5",
+    "lines": 133,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull, Voronoi, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 46,
+        "statement": "for i in range(64):"
+      },
+      {
+        "line": 97,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 103,
+        "statement": "for j in range(20):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_092",
+    "submitted_code": true,
+    "sha256": "6d74b43cb9bb3bd7566d42976a1a77302bd776ac7f3ddeb5eedbc4a0d80996fc",
+    "lines": 121,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 14,
+        "statement": "for i, t in enumerate(grid):"
+      },
+      {
+        "line": 52,
+        "statement": "for j in range(36):"
+      },
+      {
+        "line": 63,
+        "statement": "for j, center in enumerate(z_centers):"
+      },
+      {
+        "line": 75,
+        "statement": "for j, center in enumerate(x_centers):"
+      },
+      {
+        "line": 88,
+        "statement": "for i, t in enumerate(knots):"
+      },
+      {
+        "line": 64,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 76,
+        "statement": "for sign in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_093",
+    "submitted_code": true,
+    "sha256": "07e4990a93fff47f0581c8a09f7f973b1c841ff082c502bf5342ad3e48113a86",
+    "lines": 193,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 37,
+        "statement": "for axis in (0, 2):"
+      },
+      {
+        "line": 68,
+        "statement": "for j in range(1, 12):"
+      },
+      {
+        "line": 73,
+        "statement": "for j in range(1, 14):"
+      },
+      {
+        "line": 80,
+        "statement": "for tilt in (0.0, 0.5, 1.0, 2.0):"
+      },
+      {
+        "line": 141,
+        "statement": "for normal, support in planes:"
+      },
+      {
+        "line": 149,
+        "statement": "for i in range(5):"
+      },
+      {
+        "line": 154,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 165,
+        "statement": "for i in range(5):"
+      },
+      {
+        "line": 46,
+        "statement": "for sign in (-1.0, 1.0):"
+      },
+      {
+        "line": 81,
+        "statement": "for sx in (-1.0, 1.0):"
+      },
+      {
+        "line": 166,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 82,
+        "statement": "for sz in (-1.0, 1.0):"
+      },
+      {
+        "line": 178,
+        "statement": "for offset in (0, 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_094",
+    "submitted_code": true,
+    "sha256": "b7f802a4eab872873db03dda0ddfac9a28af9408ee30003976b181b906c03e02",
+    "lines": 147,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 27,
+        "statement": "for j, t in enumerate(kx):"
+      },
+      {
+        "line": 40,
+        "statement": "for mask in (x <= middle, x > middle):"
+      },
+      {
+        "line": 50,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 90,
+        "statement": "for j in range(59):"
+      },
+      {
+        "line": 114,
+        "statement": "for side in range(2):"
+      },
+      {
+        "line": 43,
+        "statement": "for j, t in enumerate(kz):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_095",
+    "submitted_code": true,
+    "sha256": "3136bfcc2afca9f27ea58f7df6df147986a0e2ea9aec591b481cec355b17e39c",
+    "lines": 188,
+    "imports": [
+      "import numpy as np"
+    ],
+    "loops": [
+      {
+        "line": 82,
+        "statement": "for a, b in ((0, 1), (0, 2), (1, 2)):"
+      },
+      {
+        "line": 111,
+        "statement": "for j in range(2):"
+      },
+      {
+        "line": 173,
+        "statement": "for mask in (S[:, 0] < 0.13, S[:, 0] >= 0.13):"
+      },
+      {
+        "line": 83,
+        "statement": "for sa in (-1.0, 1.0):"
+      },
+      {
+        "line": 84,
+        "statement": "for sb in (-1.0, 1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_096",
+    "submitted_code": true,
+    "sha256": "0ec29b68085e41d957ecf0626de21de558182207ac7e860192c27a969d3a85dc",
+    "lines": 90,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 38,
+        "statement": "for k, z in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_097",
+    "submitted_code": true,
+    "sha256": "069cec7018f9910cf5cb185fc0bd1809d06e6dd4567405a2115f2aee9e154177",
+    "lines": 136,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 37,
+        "statement": "for i in range(nx):"
+      },
+      {
+        "line": 60,
+        "statement": "for i in range(16):"
+      },
+      {
+        "line": 64,
+        "statement": "for i in range(30):"
+      },
+      {
+        "line": 87,
+        "statement": "for i in range(7):"
+      },
+      {
+        "line": 92,
+        "statement": "for k in range(13):"
+      },
+      {
+        "line": 101,
+        "statement": "for i in range(7):"
+      },
+      {
+        "line": 38,
+        "statement": "for j in range(nz):"
+      },
+      {
+        "line": 102,
+        "statement": "for j in range(7):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_098",
+    "submitted_code": true,
+    "sha256": "600e895ae4565d6c0d4f30c7cc5a7ebe9eb17fd6595ee9a85e254f328357b9a8",
+    "lines": 101,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 24,
+        "statement": "for j, height in enumerate(stations):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_099",
+    "submitted_code": true,
+    "sha256": "3a11196b258c918a51a979eadbe94a8044a7c33634fce40585c948354877c47f",
+    "lines": 112,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 38,
+        "statement": "for k in range(1, count - 1):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_100",
+    "submitted_code": true,
+    "sha256": "e733f8933e6b3866443aba388a2f8e1b19123aa16f6d9fb4d839f8d8e23d8e7c",
+    "lines": 95,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import ConvexHull, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 29,
+        "statement": "for i, t in enumerate(knots):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  }
+]

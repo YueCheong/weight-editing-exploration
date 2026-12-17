@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验 1 · 设置 3 · 前 10 个物体</title><meta name="description" content="实验 1 设置 3：相同前 10 个物体的小网络与 MLP3D 对照，支持同步二维、三维可视化。"><link rel="stylesheet" href="results.css?v=s3-20261207"></head>
+<body><header class="compact-header"><div class="wrap"><a href="../index.html#direction-5">返回实验设置</a><h1>实验 1 · 设置 3：MLP3D · 前 10 个物体</h1></div></header>
+<main class="wrap">
+<section id="comparison" aria-labelledby="comparison-title"><h2 id="comparison-title" class="sr-only">可视化对比</h2><div class="controls"><div class="case-navigation"><label for="object-select">物体</label><button id="previous" type="button">上一个</button><select id="object-select" aria-label="选择物体" disabled></select><button id="next" type="button">下一个</button></div><span id="case-position" class="note"></span></div><div class="view-tabs" role="group" aria-label="对比方式"><button type="button" data-mode="2d" aria-pressed="true">2D 固定投影</button><button type="button" data-mode="3d" aria-pressed="false">3D 自由旋转</button></div><div class="case-title"><h3 id="case-title">正在加载案例…</h3><span id="case-badge" class="badge"></span></div><p id="case-notice" class="case-warning" hidden></p><p id="case-error" class="case-error" hidden></p>
+<div class="toolbar" aria-label="共同视角控制"><button type="button" data-view="oblique">斜视</button><button type="button" data-view="front">正视</button><button type="button" data-view="top">俯视</button><button type="button" data-view="side">侧视</button><button id="zoom-out" type="button">缩小</button><button id="zoom-in" type="button">放大</button><button id="reset-camera" type="button">重置</button><label><input id="overlay-input" type="checkbox">叠加输入点云</label></div>
+<p id="load-status" class="loading" role="status" aria-live="polite">正在加载对照数据…</p><button id="retry-3d" type="button" hidden>重新加载</button>
+<h3 class="row-title">第一行 · 点云</h3>
+<div class="panels point-panels">
+<article class="panel input"><div class="panel-head"><h3>输入点云</h3><p>2,048 个 XYZ 点</p></div><div class="canvas-box"><canvas data-kind="input" tabindex="0" aria-label="输入点云，与所有窗口同步视角"></canvas></div></article>
+<article class="panel reference"><div class="panel-head"><h3>设置 2 · 小网络</h3><p>4,481 参数 · 原设置 2</p></div><div class="canvas-box"><canvas data-kind="reference" tabindex="0" aria-label="设置 2 · 小网络 表面点云，与所有窗口同步视角"></canvas></div></article>
+<article class="panel astra"><div class="panel-head"><h3>设置 3 · MLP3D</h3><p>36,737 参数 · 本轮对照</p></div><div class="canvas-box"><canvas data-kind="astra" tabindex="0" aria-label="Astra 表面点云，与所有窗口同步视角"></canvas></div></article>
+</div>
+<h3 class="row-title">第二行 · 实体表面</h3>
+<div class="panels mesh-panels">
+<aside class="mesh-explainer"><strong>输入只有点云</strong><p>右侧对比原设置 2 小网络与本轮 MLP3D 的表面。</p></aside>
+<article class="panel reference"><div class="panel-head"><h3>设置 2 · 小网络</h3><p>相同光照 · 无自阴影</p></div><div class="canvas-box"><canvas data-mesh="reference" tabindex="0" aria-label="设置 2 · 小网络 实体网格，可同步旋转和缩放"></canvas><p id="mesh-reference-notice" class="canvas-notice">正在加载实体网格…</p></div></article>
+<article class="panel astra"><div class="panel-head"><h3>设置 3 · MLP3D</h3><p>相同光照 · 无自阴影</p></div><div class="canvas-box"><canvas data-mesh="astra" tabindex="0" aria-label="Astra 实体网格，可同步旋转和缩放"></canvas><p id="mesh-astra-notice" class="canvas-notice">正在加载实体网格…</p></div></article>
+</div>
+<p id="view-help" class="note">3D 模式下拖动旋转，滚轮或双指缩放；所有窗口同步。</p>
+
+</section>
+<details id="all-results"><summary>本轮 10 个物体的数据</summary>
+<div class="table-filter"><label for="status-filter">筛选</label><select id="status-filter"><option value="all">全部物体</option><option value="failed">未得到模型</option><option value="boundary">可能显示不全</option></select><span id="table-count" class="note"></span></div>
+<div class="table-wrap all-table"><table><thead><tr class="group-head"><th rowspan="2" scope="col">物体</th><th colspan="4" scope="colgroup">与输入点云比较</th><th colspan="4" scope="colgroup">与留出点云比较</th><th rowspan="2" scope="col">状态</th></tr><tr class="metric-head"><th>小网络<br>距离 ↓</th><th>小网络<br>F-score ↑</th><th>MLP3D<br>距离 ↓</th><th>MLP3D<br>F-score ↑</th><th>小网络<br>距离 ↓</th><th>小网络<br>F-score ↑</th><th>MLP3D<br>距离 ↓</th><th>MLP3D<br>F-score ↑</th></tr></thead><tbody id="all-metrics"></tbody></table></div>
+<p class="note">两组都是 Astra 直接构造的模型。距离为 Chamfer L1，越小越好；F-score 容差为 0.01，越大越好。仅比较相同的 10 个物体，不与设置 2 的 100 个物体总均值直接比较。</p></details>
+<details class="overview"><summary>查看十例整体对比图</summary><p class="note">从左到右：输入点云、设置 2 小网络、设置 3 MLP3D；同视角和同尺度。</p><a href="first10_comparison.webp" target="_blank" rel="noreferrer"><img loading="lazy" src="first10_comparison.webp" alt="十个相同物体的输入、小网络和 MLP3D 整体对比" width="2700" height="7380"></a></details>
+<details class="overview"><summary>查看前三例表面局部放大图</summary><p class="note">左侧小网络，右侧 MLP3D。球面更平滑，竹笋台阶减轻，皮带仍有块状台阶；未进行几何平滑或零点精化。</p><a href="surface_closeups.png" target="_blank" rel="noreferrer"><img loading="lazy" src="surface_closeups.png" alt="三个物体的小网络与大网络表面细节比较" width="2160" height="2520"></a></details>
+<details id="execution-details"><summary>本次实验如何执行</summary><div class="detail-body">
+<p>实验 1 · 设置 3；本轮包含与设置 2 相同的前 10 个物体（obj_001–obj_010）。前三例直接复用原有参数和结果，仅新增后七例。每个物体 2,048 个输入点、14,336 个留出评价点，文件哈希与设置 2 一致。</p>
+<p>gpt-6-astra / xhigh；每个物体提交构造程序，隔离执行生成参数，不向模型反馈评价结果。网络改为 MLP3D：4 级位置编码得到 27 维输入，27 → 128 → 128 → 128 → 1，前三层 ReLU、输出线性，共 36,737 参数。编码保留 XYZ，正余弦频率为 1、2、4、8，不乘 π。</p>
+<p>坐标沿用设置 2：居中、包围盒对角线归一化为 1，不旋转；查询域 [-0.6, 0.6]³。表面仍采用原始 128³ 线性 Marching Cubes，评价各采样 8,192 点，未做零点精化或网格平滑。显示保留全部三角面，使用相同逐面着色、光照和视角，关闭实体自阴影，保留地面投影。</p>
+<p>10 / 10 个模型成功。前三例留出点云 F-score（小网络 → MLP3D）：球 0.942 → 0.945，竹笋 0.995 → 0.998，皮带 0.857 → 0.647。竹笋程序未使用 Fourier 输入通道；这三例不能支持“扩大网络即可消除台阶”。</p>
+<p>服务器前两次连接尝试没有取得有效回答，失败日志保留；之后使用同版本官方 CLI 在本机发送完全相同的提示，构造和评价仍在指定服务器执行。每物体只使用一份有效提交。前三例来源运行 e1_s2_mlp3d_first3_astra_xhigh_20261207 保留；十例汇总运行名为 e1_s3_first10_astra_xhigh_20261207。新增七例中，两次请求因 HTTP 429 在有效回答前终止，降低并发后用相同提示重试；每个物体仅使用一份有效提交。</p>
+<p>相同 10 个物体的留出点云均值（小网络 → MLP3D）：F-score 0.896727 → 0.852219；表面距离 0.006278 → 0.006991。摘要仅统计有效表面，逐例状态见数据表。</p>
+<h3>当前物体的构造说明（原文）</h3><p id="construction" class="original-text"></p><p id="prediction" class="original-text"></p>
+<p><a id="full-image" href="obj_001_comparison.webp" target="_blank" rel="noreferrer">当前物体的同视角对比图</a></p>
+<div class="downloads"><a href="e1_s3_pilot_results.zip">下载参数与构造代码</a><a href="comparison.csv">逐物体指标 CSV</a><a href="verification.json">核验记录</a></div></div></details>
+</main><footer class="wrap"><p class="note">方向 5 · 实验 1 · 设置 3 · 2026-12-07</p></footer><script src="viewer.js?v=s3-first10-20261207" defer></script></body></html>

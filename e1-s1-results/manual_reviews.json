@@ -1,0 +1,175 @@
+{
+  "obj_001": {
+    "method": "geometric_halfspace_and_trigonometric_components",
+    "iteration_review": "Read full constructor; finite geometric assembly, no optimizer or query-based neural fitting found",
+    "infrastructure_replay": "Same submission; QhullError alias only"
+  },
+  "obj_002": {
+    "method": "geometric_least_squares_then_parameter_assembly",
+    "flag_review": "lstsq solves tail-plane, circular cross-section and sheet geometry directly from surface points; no iterative weight fitting or field-query targets"
+  },
+  "obj_019": {
+    "failure_kind": "empty_geometric_subset",
+    "evidence": "constructor.py line 184: np.min(low_all[:, 1]); selected lower-appendage point set was empty",
+    "submission_changed": false,
+    "model_retry": false
+  },
+  "obj_010": {
+    "flag_review": "Circle centers, wing slab, and local body radial geometry are solved from surface samples; no iterative neural weight updates.",
+    "review_scope": "Read all least-squares call sites and their local inputs/outputs; not a formal proof of arbitrary submitted code."
+  },
+  "obj_011": {
+    "flag_review": "Least squares estimates geometric midplanes and propeller slabs from original points.",
+    "review_scope": "Read all least-squares call sites and their local inputs/outputs; not a formal proof of arbitrary submitted code."
+  },
+  "obj_012": {
+    "flag_review": "Least squares estimates the tilt of a thin geometric slab.",
+    "review_scope": "Read all least-squares call sites and their local inputs/outputs; not a formal proof of arbitrary submitted code."
+  },
+  "obj_017": {
+    "flag_review": "Single geometric midplane solve on original points.",
+    "review_scope": "Read all least-squares call sites and their local inputs/outputs; not a formal proof of arbitrary submitted code."
+  },
+  "obj_018": {
+    "flag_review": "Wing and tail planes are estimated from selected original points, then used for geometric filtering.",
+    "review_scope": "Read all least-squares call sites and their local inputs/outputs; not a formal proof of arbitrary submitted code."
+  },
+  "obj_020": {
+    "flag_review": "Algebraic tapered circular section solve on original surface points.",
+    "review_scope": "Read all least-squares call sites and their local inputs/outputs; not a formal proof of arbitrary submitted code."
+  },
+  "obj_022": {
+    "flag_review": "Least squares estimates a geometric sheet midplane from supplied coordinates and heights.",
+    "review_scope": "Inspected flagged lines and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_025": {
+    "flag_review": "Least squares estimates geometric envelopes, a centerline, and tail/fin planes from supplied point-derived quantities.",
+    "review_scope": "Inspected flagged lines and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_033": {
+    "flag_review": "np.gradient computes geometric centerline slopes, not neural weight gradients; least squares estimates local chord envelopes and planes from original points.",
+    "review_scope": "Inspected flagged lines and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_041": {
+    "flag_review": "The optimization keyword is in a comment explaining a single covariance measurement; no optimization call at the flagged location.",
+    "review_scope": "Inspected flagged lines and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_038": {
+    "flag_review": "One least-squares midplane estimate on original point coordinates; subsequent residuals estimate geometric thickness.",
+    "review_scope": "Inspected flagged calls and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_047": {
+    "flag_review": "One least-squares sheet-plane estimate from original points; no iterative weight fitting.",
+    "review_scope": "Inspected flagged calls and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_048": {
+    "flag_review": "Flag is a comment for one fixed geometric smoothing stencil; no optimizer call.",
+    "review_scope": "Inspected flagged calls and their local data flow; not a formal proof of arbitrary program semantics.",
+    "additional_scan": "The 2x2 linear solve estimates geometric panel shear/slopes from original points."
+  },
+  "obj_050": {
+    "flag_review": "Independent algebraic quadratic section solves on original surface points; coefficients become geometric center/radius/support values, then network parameters.",
+    "review_scope": "Inspected flagged calls and their local data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_049": {
+    "flag_review": "Direct plane measurements from original surface coordinates, used for sheet tilt and wing filtering.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_053": {
+    "flag_review": "One geometric shear-plane solve on original point sections.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_054": {
+    "flag_review": "Plane and sweep estimates on original surface points define a geometric shear frame.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_056": {
+    "flag_review": "One closed-form center-plane estimate determines slab normals.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_057": {
+    "flag_review": "Algebraic circle center/radius estimation from surface cross-sections.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_058": {
+    "flag_review": "Plane and linear trend estimates align original geometric sections.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_060": {
+    "flag_review": "One plane measurement establishes a geometric slab normal.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_061": {
+    "flag_review": "Geometric spanwise slopes and support-strut centerlines are solved directly from original points.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_063": {
+    "flag_review": "One sheet-inclination plane solve; residual envelopes determine thickness.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_066": {
+    "flag_review": "A plane measurement supplies a geometric attachment edge.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_068": {
+    "flag_review": "Cylinder and locally tapered circle equations are solved on original points.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_070": {
+    "flag_review": "Closed-form line/plane estimates and a one-shot piecewise-linear wing-profile regression use original surface coordinates; no synthesized occupancy-query targets or iterative updates at the flagged calls.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_071": {
+    "flag_review": "Geometric planes and cross-section trends are solved directly from source coordinates.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_075": {
+    "flag_review": "Geometric plane and circle equations are solved on selected original surface points.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_046": {
+    "additional_scan": "The pseudoinverse solves a geometric plane slope from centered original coordinates; no neural fitting loop."
+  },
+  "obj_052": {
+    "additional_scan": "The while loop pads a fixed number of selected supporting directions by repeating the final selected hull edge; it does not optimize network parameters."
+  },
+  "obj_069": {
+    "additional_scan": "The while loop is the monotone-chain convex-envelope stack operation on projected geometric points."
+  },
+  "obj_083": {
+    "flag_review": "Geometric midplanes and linear envelope slopes from original section coordinates.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_084": {
+    "flag_review": "Two one-pass plane estimates for upper and lower geometric surfaces.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_085": {
+    "flag_review": "One geometric midplane estimate, followed by fixed thickness measurements.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_087": {
+    "flag_review": "One geometric sheet-plane estimate; fixed analytic taper follows.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_089": {
+    "flag_review": "Algebraic circle estimate from a convex boundary and geometric sheet-plane estimates.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_093": {
+    "flag_review": "One outer-sheet plane estimate defines a geometric frame.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_094": {
+    "flag_review": "Algebraic circular and locally tapered cross-section estimates from original points.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_095": {
+    "flag_review": "One plane estimate and two geometric spanwise thickness measurements.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  },
+  "obj_099": {
+    "flag_review": "Geometric frame/plane estimates and a circular body cross-section solve on original points.",
+    "review_scope": "Inspected all flagged call sites and nearby data flow; not a formal proof of arbitrary program semantics."
+  }
+}

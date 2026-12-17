@@ -1,0 +1,1358 @@
+[
+  {
+    "case_id": "obj_001",
+    "submitted_code": true,
+    "sha256": "523f1e00f14ef16c1aacf38227a177038935ee41da85f963dc98b31961e6a596",
+    "lines": 218,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 25,
+        "statement": "for i in range(count):"
+      },
+      {
+        "line": 53,
+        "statement": "for _, i, j in edges:"
+      },
+      {
+        "line": 68,
+        "statement": "for start in range(count):"
+      },
+      {
+        "line": 114,
+        "statement": "for j, ids in enumerate(patches):"
+      },
+      {
+        "line": 140,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 161,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 172,
+        "statement": "for row, index in enumerate(cell_indices):"
+      },
+      {
+        "line": 26,
+        "statement": "for j0 in neighbors[i, 1:]:"
+      },
+      {
+        "line": 48,
+        "statement": "while int(parent[i]) != i:"
+      },
+      {
+        "line": 74,
+        "statement": "while stack:"
+      },
+      {
+        "line": 164,
+        "statement": "for t in range(5):"
+      },
+      {
+        "line": 176,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 188,
+        "statement": "for candidate0 in local_patch_ids:"
+      },
+      {
+        "line": 207,
+        "statement": "for j in included:"
+      },
+      {
+        "line": 77,
+        "statement": "for j in adjacency[i]:"
+      },
+      {
+        "line": 193,
+        "statement": "for existing in included:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 95,
+        "text": "    # Assemble 46 spatial surface patches without optimizing a field."
+      },
+      {
+        "line": 210,
+        "text": "    # Fixed analytical compilation, with no feature solve, loss, or training."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_002",
+    "submitted_code": true,
+    "sha256": "31b0f0cbc6a86e8e79e704d82217cb1926cf5bfc8022e37ff4c57498e390654a",
+    "lines": 235,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 23,
+        "statement": "for i in range(count):"
+      },
+      {
+        "line": 50,
+        "statement": "for _, i, j in edges:"
+      },
+      {
+        "line": 65,
+        "statement": "for start in range(count):"
+      },
+      {
+        "line": 106,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 110,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 118,
+        "statement": "for ix in range(4):"
+      },
+      {
+        "line": 161,
+        "statement": "for cell in cells:"
+      },
+      {
+        "line": 202,
+        "statement": "for index, (normal, bias) in enumerate(zip(plane_normals, plane_biases)):"
+      },
+      {
+        "line": 209,
+        "statement": "for cell in cells:"
+      },
+      {
+        "line": 24,
+        "statement": "for jj in neighbors[i, 1:]:"
+      },
+      {
+        "line": 45,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 71,
+        "statement": "while stack:"
+      },
+      {
+        "line": 119,
+        "statement": "for iy in range(4):"
+      },
+      {
+        "line": 214,
+        "statement": "for cuts in groups:"
+      },
+      {
+        "line": 74,
+        "statement": "for j in adjacency[i]:"
+      },
+      {
+        "line": 120,
+        "statement": "for iz in range(3):"
+      },
+      {
+        "line": 218,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 223,
+        "statement": "for cut in cuts:"
+      },
+      {
+        "line": 132,
+        "statement": "for a in range(3):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 160,
+        "text": "    # Fixed cell order allocates capacity; there is no loss or model scoring."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_003",
+    "submitted_code": true,
+    "sha256": "c76543607d42484ba32fcc7d4e147b0042b716168c17701fbe5aaf0fff725aac",
+    "lines": 219,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Voronoi"
+    ],
+    "loops": [
+      {
+        "line": 54,
+        "statement": "for edge_id in order:"
+      },
+      {
+        "line": 73,
+        "statement": "for seed in range(n):"
+      },
+      {
+        "line": 125,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 189,
+        "statement": "for axis, count in enumerate((20, 20, 21)):"
+      },
+      {
+        "line": 202,
+        "statement": "for unit, representative in enumerate(representatives):"
+      },
+      {
+        "line": 49,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 79,
+        "statement": "while stack:"
+      },
+      {
+        "line": 153,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 166,
+        "statement": "for group in groups:"
+      },
+      {
+        "line": 191,
+        "statement": "for k in range(count):"
+      },
+      {
+        "line": 82,
+        "statement": "for b in adjacency[a]:"
+      },
+      {
+        "line": 155,
+        "statement": "for group in groups:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_004",
+    "submitted_code": true,
+    "sha256": "c2cdcab6c475b2267fb0ba4c00f42cdf769e7ebc5d8e4e8ebf4f5587120d5344",
+    "lines": 200,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import Delaunay, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 45,
+        "statement": "for side, fv in enumerate(face_vertices):"
+      },
+      {
+        "line": 92,
+        "statement": "while stack:"
+      },
+      {
+        "line": 128,
+        "statement": "while stack:"
+      },
+      {
+        "line": 167,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 172,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 182,
+        "statement": "for row, (lower, upper) in enumerate(boxes):"
+      },
+      {
+        "line": 94,
+        "statement": "for side in range(4):"
+      },
+      {
+        "line": 130,
+        "statement": "for dx, dy, dz in directions:"
+      },
+      {
+        "line": 187,
+        "statement": "for axis in range(3):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_005",
+    "submitted_code": true,
+    "sha256": "ed525a6e5fc7e16c6464e3e2c38cbef2d1016517412c6f0ebc408f38b1b195dd",
+    "lines": 195,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 53,
+        "statement": "for e in order:"
+      },
+      {
+        "line": 73,
+        "statement": "for root in range(n):"
+      },
+      {
+        "line": 122,
+        "statement": "for start in range(0, len(far_ids), 128):"
+      },
+      {
+        "line": 165,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 174,
+        "statement": "for j, (lo, hi) in enumerate(boxes):"
+      },
+      {
+        "line": 47,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 79,
+        "statement": "while stack:"
+      },
+      {
+        "line": 169,
+        "statement": "for k in range(resolution):"
+      },
+      {
+        "line": 176,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 82,
+        "statement": "for j, relation in adjacency[i]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_006",
+    "submitted_code": true,
+    "sha256": "4f433087fbd1259eca6ce23bf33ec1716bbc33eda9a6f7eedd97ad8f7ddfd8ef",
+    "lines": 224,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 53,
+        "statement": "for edge in edge_order:"
+      },
+      {
+        "line": 73,
+        "statement": "for root_value in root_order:"
+      },
+      {
+        "line": 150,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 165,
+        "statement": "for indices in groups:"
+      },
+      {
+        "line": 190,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 196,
+        "statement": "for axis, count in enumerate((21, 20, 20)):"
+      },
+      {
+        "line": 210,
+        "statement": "for j, (center, radius) in enumerate(zip(ball_centers, radii)):"
+      },
+      {
+        "line": 47,
+        "statement": "while parent[a] != a:"
+      },
+      {
+        "line": 81,
+        "statement": "while stack:"
+      },
+      {
+        "line": 96,
+        "statement": "for start in range(0, len(X), 128):"
+      },
+      {
+        "line": 152,
+        "statement": "for indices in groups:"
+      },
+      {
+        "line": 203,
+        "statement": "for knot, change in zip(knots, changes):"
+      },
+      {
+        "line": 83,
+        "statement": "for b in adjacency[a]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_007",
+    "submitted_code": true,
+    "sha256": "336f5e90a5fe7d07c2236017a7cd39171c34ddc97b1d9ed29be0c538233dee0d",
+    "lines": 205,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 49,
+        "statement": "for e in np.argsort(edge_cost, kind='mergesort'):"
+      },
+      {
+        "line": 62,
+        "statement": "for root in range(n):"
+      },
+      {
+        "line": 132,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 147,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 174,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 191,
+        "statement": "for row, (center, radius2) in enumerate(balls):"
+      },
+      {
+        "line": 44,
+        "statement": "while parent[a] != a:"
+      },
+      {
+        "line": 67,
+        "statement": "for a in component:"
+      },
+      {
+        "line": 134,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 68,
+        "statement": "for b in adjacency[a]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_008",
+    "submitted_code": true,
+    "sha256": "f5009060c506925b17b4aa9121dc991368f1d3c6f0313b81589fa77d61a456aa",
+    "lines": 234,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull"
+    ],
+    "loops": [
+      {
+        "line": 40,
+        "statement": "for a, b in pairs[admissible]:"
+      },
+      {
+        "line": 50,
+        "statement": "for root in root_order:"
+      },
+      {
+        "line": 84,
+        "statement": "for start in range(0, len(queries), 1024):"
+      },
+      {
+        "line": 101,
+        "statement": "for ix in range(4):"
+      },
+      {
+        "line": 178,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 186,
+        "statement": "for rank in range(5):"
+      },
+      {
+        "line": 199,
+        "statement": "for row, component in enumerate(components):"
+      },
+      {
+        "line": 59,
+        "statement": "while head < len(queue):"
+      },
+      {
+        "line": 102,
+        "statement": "for iy in range(4):"
+      },
+      {
+        "line": 179,
+        "statement": "for k in range(5):"
+      },
+      {
+        "line": 189,
+        "statement": "for component in components:"
+      },
+      {
+        "line": 214,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 223,
+        "statement": "for extra_slot in component['extra']:"
+      },
+      {
+        "line": 62,
+        "statement": "for b in adjacency[a]:"
+      },
+      {
+        "line": 103,
+        "statement": "for iz in range(4):"
+      },
+      {
+        "line": 123,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 142,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 151,
+        "statement": "for sign in (1.0, -1.0):"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_009",
+    "submitted_code": true,
+    "sha256": "f7db93d3974c19abf835bb1759bcc73fd915fe0f2ad1aaf12e651ecdc4b5f8ca",
+    "lines": 230,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 56,
+        "statement": "for e in edge_order:"
+      },
+      {
+        "line": 74,
+        "statement": "for start in range(n):"
+      },
+      {
+        "line": 137,
+        "statement": "for t in range(len(tetrahedra)):"
+      },
+      {
+        "line": 149,
+        "statement": "for i in np.flatnonzero(~available):"
+      },
+      {
+        "line": 169,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 199,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 208,
+        "statement": "for j in range(64):"
+      },
+      {
+        "line": 50,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 80,
+        "statement": "while stack:"
+      },
+      {
+        "line": 138,
+        "statement": "for vertex in tetrahedra[t]:"
+      },
+      {
+        "line": 152,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 171,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 203,
+        "statement": "for k in range(19):"
+      },
+      {
+        "line": 216,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 83,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_010",
+    "submitted_code": true,
+    "sha256": "c0be7f82a921fd6f1cd8b2c88dafa7aa8082a4da23b1c98912c3766540722d46",
+    "lines": 264,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 37,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 70,
+        "statement": "for e in edge_order:"
+      },
+      {
+        "line": 83,
+        "statement": "for start in range(n):"
+      },
+      {
+        "line": 159,
+        "statement": "for j in range(4):"
+      },
+      {
+        "line": 239,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 248,
+        "statement": "for j, (center, radius) in enumerate(spheres):"
+      },
+      {
+        "line": 65,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 89,
+        "statement": "while stack:"
+      },
+      {
+        "line": 186,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 199,
+        "statement": "for ids in leaves:"
+      },
+      {
+        "line": 240,
+        "statement": "for k in range(1, 21):"
+      },
+      {
+        "line": 92,
+        "statement": "for j in adjacency[i]:"
+      },
+      {
+        "line": 188,
+        "statement": "for ids in leaves:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_011",
+    "submitted_code": true,
+    "sha256": "5f9fca87af16c7a07476a94a899242b9b50d674a0696fbd5bf90b32b973bfeea",
+    "lines": 235,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 52,
+        "statement": "for e in np.argsort(edge_lengths, kind='mergesort'):"
+      },
+      {
+        "line": 72,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 76,
+        "statement": "for start in range(n):"
+      },
+      {
+        "line": 146,
+        "statement": "for t in np.argsort(radius_squared, kind='mergesort'):"
+      },
+      {
+        "line": 183,
+        "statement": "for ids in leaves:"
+      },
+      {
+        "line": 207,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 219,
+        "statement": "for i, (center, radius) in enumerate(balls):"
+      },
+      {
+        "line": 47,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 82,
+        "statement": "while stack:"
+      },
+      {
+        "line": 208,
+        "statement": "for j in range(20):"
+      },
+      {
+        "line": 85,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 164,
+        "text": "    # There is no network evaluation, loss, or parameter fitting."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_012",
+    "submitted_code": true,
+    "sha256": "dc9bc6ead900738fa1b7df3c66b564585e8cbb376fc6f2d921ecbe67c90fcb34",
+    "lines": 204,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 26,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 57,
+        "statement": "for root in range(n):"
+      },
+      {
+        "line": 133,
+        "statement": "for depth in range(6):"
+      },
+      {
+        "line": 150,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 173,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 27,
+        "statement": "for j0 in neighbors[i, 1:]:"
+      },
+      {
+        "line": 46,
+        "statement": "for triangle, equation in zip(hull.simplices, hull.equations):"
+      },
+      {
+        "line": 62,
+        "statement": "for i in component:"
+      },
+      {
+        "line": 135,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 63,
+        "statement": "for j in graph[i]:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 131,
+        "text": "    # These partition geometry; they never evaluate a network or a loss."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_013",
+    "submitted_code": true,
+    "sha256": "9bbe07250a23b460ede627c6408eac593886fa1d354c407a44658e899cb2824a",
+    "lines": 257,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 42,
+        "statement": "for a in range(3):"
+      },
+      {
+        "line": 78,
+        "statement": "for corner in range(3):"
+      },
+      {
+        "line": 91,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 98,
+        "statement": "for i, j in sorted(pairs):"
+      },
+      {
+        "line": 123,
+        "statement": "for _, i, j, relation in edges:"
+      },
+      {
+        "line": 142,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 146,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 190,
+        "statement": "for start in range(0, len(C), 256):"
+      },
+      {
+        "line": 203,
+        "statement": "for t, vertices in enumerate(S):"
+      },
+      {
+        "line": 215,
+        "statement": "for depth in range(6):"
+      },
+      {
+        "line": 229,
+        "statement": "for group in groups:"
+      },
+      {
+        "line": 245,
+        "statement": "for row, (center, radius) in enumerate(zip(centers, radii)):"
+      },
+      {
+        "line": 92,
+        "statement": "for value in neighbors[i, 1:]:"
+      },
+      {
+        "line": 204,
+        "statement": "for value in vertices:"
+      },
+      {
+        "line": 217,
+        "statement": "for group in groups:"
+      },
+      {
+        "line": 247,
+        "statement": "for a in range(3):"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 89,
+        "text": "    # no neural features, predictions, targets, or losses are evaluated."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_014",
+    "submitted_code": true,
+    "sha256": "e2c4f7b4027ce5ef3c50a20ee6708d0a6800c84554b513f3fb6b13b8ca761cd4",
+    "lines": 229,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 27,
+        "statement": "for i in range(count):"
+      },
+      {
+        "line": 57,
+        "statement": "for _, a, b in edges:"
+      },
+      {
+        "line": 70,
+        "statement": "for start in range(count):"
+      },
+      {
+        "line": 141,
+        "statement": "for t in range(len(ball_centers)):"
+      },
+      {
+        "line": 170,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 183,
+        "statement": "for ids in cells:"
+      },
+      {
+        "line": 211,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 28,
+        "statement": "for neighbor in neighbors[i, 1:]:"
+      },
+      {
+        "line": 52,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 76,
+        "statement": "while stack:"
+      },
+      {
+        "line": 172,
+        "statement": "for ids in cells:"
+      },
+      {
+        "line": 212,
+        "statement": "for k in range(1, 21):"
+      },
+      {
+        "line": 79,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_015",
+    "submitted_code": true,
+    "sha256": "042837dbc63fbac6d70f78e94caea662628ea833a967bc8ecc7cc470ed582562",
+    "lines": 244,
+    "imports": [
+      "import math",
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 37,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 64,
+        "statement": "for e0 in np.argsort(edge_cost, kind='mergesort'):"
+      },
+      {
+        "line": 82,
+        "statement": "for root in range(n):"
+      },
+      {
+        "line": 161,
+        "statement": "for t0 in np.argsort(circumradius, kind='mergesort'):"
+      },
+      {
+        "line": 192,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 222,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 227,
+        "statement": "for k, (center, radius) in enumerate(zip(centers, radii)):"
+      },
+      {
+        "line": 38,
+        "statement": "for j0 in neighbors[i, 1:]:"
+      },
+      {
+        "line": 58,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 88,
+        "statement": "while stack:"
+      },
+      {
+        "line": 110,
+        "statement": "for start in range(0, len(locations), 128):"
+      },
+      {
+        "line": 230,
+        "statement": "for j in range(3):"
+      },
+      {
+        "line": 91,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_016",
+    "submitted_code": true,
+    "sha256": "5e6d5fd898d9e655ef4f58b5b0ab247cff6562a0d6d4616db5b15846e9d25795",
+    "lines": 266,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import Delaunay, cKDTree"
+    ],
+    "loops": [
+      {
+        "line": 38,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 71,
+        "statement": "for _, _, a, b in edges:"
+      },
+      {
+        "line": 92,
+        "statement": "for corner in range(3):"
+      },
+      {
+        "line": 97,
+        "statement": "for start in range(n):"
+      },
+      {
+        "line": 167,
+        "statement": "for sphere_id in range(len(centers)):"
+      },
+      {
+        "line": 194,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 229,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 39,
+        "statement": "for neighbor in neighbors[i, 1:]:"
+      },
+      {
+        "line": 66,
+        "statement": "while parent[a] != a:"
+      },
+      {
+        "line": 103,
+        "statement": "while stack:"
+      },
+      {
+        "line": 169,
+        "statement": "for vertex in tetrahedra[sphere_id]:"
+      },
+      {
+        "line": 196,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 245,
+        "statement": "for j in range(1, segments):"
+      },
+      {
+        "line": 106,
+        "statement": "for b in adjacency[a]:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 214,
+        "text": "    # evaluated, optimized, or compared against point-derived targets."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_017",
+    "submitted_code": true,
+    "sha256": "ce1c4bb2ec9502d4dd98710fc7cddbcc3b40dece78f5e18cf38f39186d4c066c",
+    "lines": 269,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 63,
+        "statement": "for e in order:"
+      },
+      {
+        "line": 80,
+        "statement": "for root in range(n):"
+      },
+      {
+        "line": 222,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 235,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 58,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 85,
+        "statement": "for u in component:"
+      },
+      {
+        "line": 160,
+        "statement": "for start in range(0, n, 128):"
+      },
+      {
+        "line": 243,
+        "statement": "for knot, coefficient in zip(knots, coefficients):"
+      },
+      {
+        "line": 86,
+        "statement": "for v, relation in adjacency[u]:"
+      },
+      {
+        "line": 147,
+        "statement": "for j in range(len(T)):"
+      },
+      {
+        "line": 148,
+        "statement": "for vertex in T[j]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_018",
+    "submitted_code": true,
+    "sha256": "d423620213d52b283c0b0d3f6a1c34792570a8b6f9605a5252b3a2e1990e669d",
+    "lines": 263,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 64,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 94,
+        "statement": "for _, u, v in edges:"
+      },
+      {
+        "line": 108,
+        "statement": "for root in range(n):"
+      },
+      {
+        "line": 183,
+        "statement": "for t in range(len(centers)):"
+      },
+      {
+        "line": 202,
+        "statement": "for _ in range(6):"
+      },
+      {
+        "line": 217,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 236,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 256,
+        "statement": "for i, (center, radius) in enumerate(zip(ball_centers, ball_radii)):"
+      },
+      {
+        "line": 65,
+        "statement": "for j0 in neighbors[i, 1:graph_k]:"
+      },
+      {
+        "line": 89,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 114,
+        "statement": "while stack:"
+      },
+      {
+        "line": 185,
+        "statement": "for vertex in tetrahedra[t]:"
+      },
+      {
+        "line": 204,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 248,
+        "statement": "for knot, jump in zip(knots, slope_jumps):"
+      },
+      {
+        "line": 117,
+        "statement": "for v in adjacency[u]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_019",
+    "submitted_code": true,
+    "sha256": "ca02a97545881514a40324a77b38c44ac520e5086d8be1a070ad4d2788550eec",
+    "lines": 284,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, ConvexHull, Delaunay, QhullError"
+    ],
+    "loops": [
+      {
+        "line": 113,
+        "statement": "for corner in range(3):"
+      },
+      {
+        "line": 119,
+        "statement": "for i in np.flatnonzero(anchored):"
+      },
+      {
+        "line": 136,
+        "statement": "for e in edge_order:"
+      },
+      {
+        "line": 143,
+        "statement": "for i in range(n):"
+      },
+      {
+        "line": 148,
+        "statement": "for root in np.unique(component):"
+      },
+      {
+        "line": 205,
+        "statement": "for t in range(len(tetrahedra)):"
+      },
+      {
+        "line": 257,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 206,
+        "statement": "for point_id in tetrahedra[t]:"
+      }
+    ],
+    "review_flags": [],
+    "review_status": "automatic_scan_only"
+  },
+  {
+    "case_id": "obj_020",
+    "submitted_code": true,
+    "sha256": "cfb5dc91c7d4f215c0c4cddff398b6a69693fc6c037332d5b288fa22946b4afb",
+    "lines": 253,
+    "imports": [
+      "import numpy as np",
+      "from scipy.spatial import cKDTree, Delaunay"
+    ],
+    "loops": [
+      {
+        "line": 39,
+        "statement": "for axis, count in enumerate((21, 21, 22)):"
+      },
+      {
+        "line": 102,
+        "statement": "for e in edge_order:"
+      },
+      {
+        "line": 120,
+        "statement": "for start in range(n):"
+      },
+      {
+        "line": 203,
+        "statement": "for k in np.argsort(radii_squared, kind='mergesort'):"
+      },
+      {
+        "line": 212,
+        "statement": "for depth in range(6):"
+      },
+      {
+        "line": 227,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 243,
+        "statement": "for j, (center, radius_squared) in enumerate(zip(centers, ball_radii_squared)):"
+      },
+      {
+        "line": 96,
+        "statement": "while parent[i] != i:"
+      },
+      {
+        "line": 125,
+        "statement": "for i in component:"
+      },
+      {
+        "line": 142,
+        "statement": "for begin in range(0, len(query), 96):"
+      },
+      {
+        "line": 214,
+        "statement": "for ids in groups:"
+      },
+      {
+        "line": 247,
+        "statement": "for axis in range(3):"
+      },
+      {
+        "line": 126,
+        "statement": "for j in adjacency[i]:"
+      }
+    ],
+    "review_flags": [
+      {
+        "line": 210,
+        "text": "    # No partition is revised and no reconstruction loss is evaluated."
+      }
+    ],
+    "review_status": "automatic_scan_only"
+  }
+]

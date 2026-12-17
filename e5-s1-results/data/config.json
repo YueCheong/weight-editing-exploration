@@ -1,0 +1,59 @@
+{
+  "run": "left_outer_wing_delete_astra_xhigh_20261208",
+  "case_id": "obj_010",
+  "source_run": "e1_s1_astra_xhigh_20261206",
+  "source_object_id": "29374d5ffdb23451e1f2a1daf140ac9f",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "xhigh",
+  "task": "Delete only the left main-wing portion with x < -0.14 and -0.22 <= z <= 0.13; preserve all other geometry.",
+  "inputs_to_llm": [
+    "architecture",
+    "coordinate conventions",
+    "original 2048 input points",
+    "edit instruction"
+  ],
+  "not_given_to_llm": [
+    "raw weights",
+    "original construction code",
+    "metrics",
+    "target weights",
+    "evaluation results"
+  ],
+  "program_inputs": [
+    "original_weights.npz",
+    "points.npy"
+  ],
+  "method": "one-shot parameter edit, static tensor and geometric analysis permitted; no neural weight fitting, gradients, network forward queries, search or feedback",
+  "evaluation": {
+    "grid": 128,
+    "bounds": [
+      -0.5,
+      0.5
+    ],
+    "target": "Original occupied volume minus the predefined deletion box x < -0.14, z in [-0.22,0.13]. No target derived from the model response.",
+    "report": [
+      "target_iou",
+      "target_removal_recall",
+      "removal_precision",
+      "protected_existing_loss",
+      "unintended_additions",
+      "target_change_voxels",
+      "actual_change_voxels"
+    ],
+    "note": "new single-case pilot; no claim of superiority over past different-shape experiments"
+  },
+  "timeout_seconds": 3600,
+  "max_transport_attempts": 3,
+  "execution_timeout_seconds": 180,
+  "sha256": {
+    "points.npy": "256ce06ba51210d6e7fe6b578c65fdcbe150cdba5f96f2a206fb23058fa8a9cc",
+    "original_weights.npz": "76a35a718a010da87e0708f27ca18b059975d81f18081e2642bb324a55c76bb7",
+    "original_constructor_for_audit.py": "9bd43678dbb5c3fbc8786d1750f5d4a72d8bff8520724dc90f983375ff1c0e2f",
+    "original_config.json": "66d07d645fff05e28e8a42958e7231b0972a19cc41163d835581af1f6a8bf203"
+  },
+  "deletion_region": {
+    "x_less_than": -0.14,
+    "z_min": -0.22,
+    "z_max": 0.13
+  }
+}

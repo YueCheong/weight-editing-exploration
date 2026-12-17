@@ -1,0 +1,513 @@
+{
+  "title": "实验 6 距离容差敏感性分析",
+  "case_count": 20,
+  "threshold_unit": "fraction_of_source_bbox_diagonal",
+  "surface_samples": 8192,
+  "reference_points": 14336,
+  "sampling_seed": 20261207,
+  "method": "Resample saved prediction.ply and baseline.ply with the original area-weighted sampler. Compare against the original held-out points. No weights, geometry or official metrics changed. Mesh serialization can cause small differences from the original evaluation.",
+  "mean": [
+    {
+      "tolerance": 0.01,
+      "astra_fscore": 0.3681087741906658,
+      "convex_hull_fscore": 0.32223965831581164
+    },
+    {
+      "tolerance": 0.02,
+      "astra_fscore": 0.673506522345079,
+      "convex_hull_fscore": 0.5038895393024424
+    },
+    {
+      "tolerance": 0.03,
+      "astra_fscore": 0.8118213747794062,
+      "convex_hull_fscore": 0.6191013681359293
+    },
+    {
+      "tolerance": 0.05,
+      "astra_fscore": 0.925563541843902,
+      "convex_hull_fscore": 0.7787695452633032
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "obj_001",
+      "tolerance": 0.01,
+      "astra_fscore": 0.2689121177955525,
+      "convex_hull_fscore": 0.26133154633531813
+    },
+    {
+      "case_id": "obj_001",
+      "tolerance": 0.02,
+      "astra_fscore": 0.5954925521626078,
+      "convex_hull_fscore": 0.4430001366493577
+    },
+    {
+      "case_id": "obj_001",
+      "tolerance": 0.03,
+      "astra_fscore": 0.7809271537816835,
+      "convex_hull_fscore": 0.5711360359754024
+    },
+    {
+      "case_id": "obj_001",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9267484304047906,
+      "convex_hull_fscore": 0.7741779011794238
+    },
+    {
+      "case_id": "obj_002",
+      "tolerance": 0.01,
+      "astra_fscore": 0.33119378671071953,
+      "convex_hull_fscore": 0.3936935183517891
+    },
+    {
+      "case_id": "obj_002",
+      "tolerance": 0.02,
+      "astra_fscore": 0.6621801766843327,
+      "convex_hull_fscore": 0.5891804636983672
+    },
+    {
+      "case_id": "obj_002",
+      "tolerance": 0.03,
+      "astra_fscore": 0.8142313190063091,
+      "convex_hull_fscore": 0.6869986597997624
+    },
+    {
+      "case_id": "obj_002",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9476282283674143,
+      "convex_hull_fscore": 0.8235463139349036
+    },
+    {
+      "case_id": "obj_003",
+      "tolerance": 0.01,
+      "astra_fscore": 0.5725461159617078,
+      "convex_hull_fscore": 0.29260720337196855
+    },
+    {
+      "case_id": "obj_003",
+      "tolerance": 0.02,
+      "astra_fscore": 0.8632828073744638,
+      "convex_hull_fscore": 0.4771935191423589
+    },
+    {
+      "case_id": "obj_003",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9456411559473009,
+      "convex_hull_fscore": 0.595362399091186
+    },
+    {
+      "case_id": "obj_003",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9915298802465309,
+      "convex_hull_fscore": 0.7679303595090509
+    },
+    {
+      "case_id": "obj_004",
+      "tolerance": 0.01,
+      "astra_fscore": 0.03532575197238658,
+      "convex_hull_fscore": 0.23048296931877274
+    },
+    {
+      "case_id": "obj_004",
+      "tolerance": 0.02,
+      "astra_fscore": 0.12411879754495159,
+      "convex_hull_fscore": 0.38693042191969923
+    },
+    {
+      "case_id": "obj_004",
+      "tolerance": 0.03,
+      "astra_fscore": 0.2596289537143381,
+      "convex_hull_fscore": 0.5041170697900795
+    },
+    {
+      "case_id": "obj_004",
+      "tolerance": 0.05,
+      "astra_fscore": 0.5208310899354631,
+      "convex_hull_fscore": 0.7000686047998248
+    },
+    {
+      "case_id": "obj_005",
+      "tolerance": 0.01,
+      "astra_fscore": 0.049683085542378796,
+      "convex_hull_fscore": 0.29143291241534
+    },
+    {
+      "case_id": "obj_005",
+      "tolerance": 0.02,
+      "astra_fscore": 0.2018685761789601,
+      "convex_hull_fscore": 0.468464778730662
+    },
+    {
+      "case_id": "obj_005",
+      "tolerance": 0.03,
+      "astra_fscore": 0.39258846392603486,
+      "convex_hull_fscore": 0.5804454235481094
+    },
+    {
+      "case_id": "obj_005",
+      "tolerance": 0.05,
+      "astra_fscore": 0.6737941130366769,
+      "convex_hull_fscore": 0.7494999418357808
+    },
+    {
+      "case_id": "obj_006",
+      "tolerance": 0.01,
+      "astra_fscore": 0.2901144896812423,
+      "convex_hull_fscore": 0.292981154015473
+    },
+    {
+      "case_id": "obj_006",
+      "tolerance": 0.02,
+      "astra_fscore": 0.6340863254596285,
+      "convex_hull_fscore": 0.4891311192759363
+    },
+    {
+      "case_id": "obj_006",
+      "tolerance": 0.03,
+      "astra_fscore": 0.8203659426962746,
+      "convex_hull_fscore": 0.6140198963852421
+    },
+    {
+      "case_id": "obj_006",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9303383594500733,
+      "convex_hull_fscore": 0.7969763048991008
+    },
+    {
+      "case_id": "obj_007",
+      "tolerance": 0.01,
+      "astra_fscore": 0.2351903047047536,
+      "convex_hull_fscore": 0.24018924689440993
+    },
+    {
+      "case_id": "obj_007",
+      "tolerance": 0.02,
+      "astra_fscore": 0.5697689386845367,
+      "convex_hull_fscore": 0.42502576553239524
+    },
+    {
+      "case_id": "obj_007",
+      "tolerance": 0.03,
+      "astra_fscore": 0.7600012674029318,
+      "convex_hull_fscore": 0.5537758466627553
+    },
+    {
+      "case_id": "obj_007",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9165565850275895,
+      "convex_hull_fscore": 0.7316300601830265
+    },
+    {
+      "case_id": "obj_008",
+      "tolerance": 0.01,
+      "astra_fscore": 0.10264874856736565,
+      "convex_hull_fscore": 0.3700364330737993
+    },
+    {
+      "case_id": "obj_008",
+      "tolerance": 0.02,
+      "astra_fscore": 0.4053506858520352,
+      "convex_hull_fscore": 0.5415944180671427
+    },
+    {
+      "case_id": "obj_008",
+      "tolerance": 0.03,
+      "astra_fscore": 0.6527776161824348,
+      "convex_hull_fscore": 0.6528532970065295
+    },
+    {
+      "case_id": "obj_008",
+      "tolerance": 0.05,
+      "astra_fscore": 0.8997092037438958,
+      "convex_hull_fscore": 0.7920550512874504
+    },
+    {
+      "case_id": "obj_009",
+      "tolerance": 0.01,
+      "astra_fscore": 0.4235089355488702,
+      "convex_hull_fscore": 0.2403730824306084
+    },
+    {
+      "case_id": "obj_009",
+      "tolerance": 0.02,
+      "astra_fscore": 0.7468407288894336,
+      "convex_hull_fscore": 0.425463249449945
+    },
+    {
+      "case_id": "obj_009",
+      "tolerance": 0.03,
+      "astra_fscore": 0.8782103390970644,
+      "convex_hull_fscore": 0.5467353932137193
+    },
+    {
+      "case_id": "obj_009",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9795260026531942,
+      "convex_hull_fscore": 0.7340670054992022
+    },
+    {
+      "case_id": "obj_010",
+      "tolerance": 0.01,
+      "astra_fscore": 0.5832942820697133,
+      "convex_hull_fscore": 0.48961493203730916
+    },
+    {
+      "case_id": "obj_010",
+      "tolerance": 0.02,
+      "astra_fscore": 0.9296693576771496,
+      "convex_hull_fscore": 0.6713609410670739
+    },
+    {
+      "case_id": "obj_010",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9893617744557075,
+      "convex_hull_fscore": 0.7404241067489913
+    },
+    {
+      "case_id": "obj_010",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9998779147845196,
+      "convex_hull_fscore": 0.8286012863610336
+    },
+    {
+      "case_id": "obj_011",
+      "tolerance": 0.01,
+      "astra_fscore": 0.34590220008756567,
+      "convex_hull_fscore": 0.27395291556129575
+    },
+    {
+      "case_id": "obj_011",
+      "tolerance": 0.02,
+      "astra_fscore": 0.713372944395556,
+      "convex_hull_fscore": 0.4557662637532567
+    },
+    {
+      "case_id": "obj_011",
+      "tolerance": 0.03,
+      "astra_fscore": 0.8729180875586825,
+      "convex_hull_fscore": 0.569233526890167
+    },
+    {
+      "case_id": "obj_011",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9755971608516092,
+      "convex_hull_fscore": 0.7231132052093491
+    },
+    {
+      "case_id": "obj_012",
+      "tolerance": 0.01,
+      "astra_fscore": 0.2622065795559667,
+      "convex_hull_fscore": 0.2591126060342575
+    },
+    {
+      "case_id": "obj_012",
+      "tolerance": 0.02,
+      "astra_fscore": 0.5239381176140995,
+      "convex_hull_fscore": 0.46124776728244077
+    },
+    {
+      "case_id": "obj_012",
+      "tolerance": 0.03,
+      "astra_fscore": 0.6798401781712237,
+      "convex_hull_fscore": 0.6044342137940201
+    },
+    {
+      "case_id": "obj_012",
+      "tolerance": 0.05,
+      "astra_fscore": 0.8557026288571924,
+      "convex_hull_fscore": 0.7825372068678422
+    },
+    {
+      "case_id": "obj_013",
+      "tolerance": 0.01,
+      "astra_fscore": 0.3762233313058048,
+      "convex_hull_fscore": 0.20553927285375234
+    },
+    {
+      "case_id": "obj_013",
+      "tolerance": 0.02,
+      "astra_fscore": 0.7082435717879518,
+      "convex_hull_fscore": 0.40954791398459206
+    },
+    {
+      "case_id": "obj_013",
+      "tolerance": 0.03,
+      "astra_fscore": 0.8589823230440796,
+      "convex_hull_fscore": 0.5663960813528436
+    },
+    {
+      "case_id": "obj_013",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9792952195440623,
+      "convex_hull_fscore": 0.746436372793086
+    },
+    {
+      "case_id": "obj_014",
+      "tolerance": 0.01,
+      "astra_fscore": 0.3656230779932053,
+      "convex_hull_fscore": 0.2139935494780414
+    },
+    {
+      "case_id": "obj_014",
+      "tolerance": 0.02,
+      "astra_fscore": 0.7022985774565509,
+      "convex_hull_fscore": 0.3674798518607525
+    },
+    {
+      "case_id": "obj_014",
+      "tolerance": 0.03,
+      "astra_fscore": 0.8529657160194175,
+      "convex_hull_fscore": 0.4954745506776665
+    },
+    {
+      "case_id": "obj_014",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9558922238531106,
+      "convex_hull_fscore": 0.7146062142419289
+    },
+    {
+      "case_id": "obj_015",
+      "tolerance": 0.01,
+      "astra_fscore": 0.32963108849534234,
+      "convex_hull_fscore": 0.41199066847961924
+    },
+    {
+      "case_id": "obj_015",
+      "tolerance": 0.02,
+      "astra_fscore": 0.7443254455817956,
+      "convex_hull_fscore": 0.5948664812596347
+    },
+    {
+      "case_id": "obj_015",
+      "tolerance": 0.03,
+      "astra_fscore": 0.903054220639762,
+      "convex_hull_fscore": 0.6758243338232476
+    },
+    {
+      "case_id": "obj_015",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9864146370602404,
+      "convex_hull_fscore": 0.7883976441465484
+    },
+    {
+      "case_id": "obj_016",
+      "tolerance": 0.01,
+      "astra_fscore": 0.684708198779553,
+      "convex_hull_fscore": 0.42045000789549986
+    },
+    {
+      "case_id": "obj_016",
+      "tolerance": 0.02,
+      "astra_fscore": 0.9075212077803316,
+      "convex_hull_fscore": 0.5751145935983929
+    },
+    {
+      "case_id": "obj_016",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9679646050456691,
+      "convex_hull_fscore": 0.66576859761487
+    },
+    {
+      "case_id": "obj_016",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9993983122889748,
+      "convex_hull_fscore": 0.7926707268809638
+    },
+    {
+      "case_id": "obj_017",
+      "tolerance": 0.01,
+      "astra_fscore": 0.33977203182374544,
+      "convex_hull_fscore": 0.3141460452419157
+    },
+    {
+      "case_id": "obj_017",
+      "tolerance": 0.02,
+      "astra_fscore": 0.7481615025380414,
+      "convex_hull_fscore": 0.5095015979604697
+    },
+    {
+      "case_id": "obj_017",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9108742062884903,
+      "convex_hull_fscore": 0.6363338279394699
+    },
+    {
+      "case_id": "obj_017",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9890271843041966,
+      "convex_hull_fscore": 0.7961368028344485
+    },
+    {
+      "case_id": "obj_018",
+      "tolerance": 0.01,
+      "astra_fscore": 0.5937660585817061,
+      "convex_hull_fscore": 0.3821989213485693
+    },
+    {
+      "case_id": "obj_018",
+      "tolerance": 0.02,
+      "astra_fscore": 0.9002149918743229,
+      "convex_hull_fscore": 0.5682727832512315
+    },
+    {
+      "case_id": "obj_018",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9690504510454137,
+      "convex_hull_fscore": 0.6959591358159569
+    },
+    {
+      "case_id": "obj_018",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9953397105714986,
+      "convex_hull_fscore": 0.8587459732804152
+    },
+    {
+      "case_id": "obj_019",
+      "tolerance": 0.01,
+      "astra_fscore": 0.5928028784293528,
+      "convex_hull_fscore": 0.35819771444847137
+    },
+    {
+      "case_id": "obj_019",
+      "tolerance": 0.02,
+      "astra_fscore": 0.8981444620635148,
+      "convex_hull_fscore": 0.5399430956533633
+    },
+    {
+      "case_id": "obj_019",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9666998757451347,
+      "convex_hull_fscore": 0.64545584384174
+    },
+    {
+      "case_id": "obj_019",
+      "tolerance": 0.05,
+      "astra_fscore": 0.9974886636800699,
+      "convex_hull_fscore": 0.7962322630292015
+    },
+    {
+      "case_id": "obj_020",
+      "tolerance": 0.01,
+      "astra_fscore": 0.5791224202063835,
+      "convex_hull_fscore": 0.5024684667300215
+    },
+    {
+      "case_id": "obj_020",
+      "tolerance": 0.02,
+      "astra_fscore": 0.8912506793013145,
+      "convex_hull_fscore": 0.678705623911777
+    },
+    {
+      "case_id": "obj_020",
+      "tolerance": 0.03,
+      "astra_fscore": 0.9603438458201696,
+      "convex_hull_fscore": 0.7812791227468271
+    },
+    {
+      "case_id": "obj_020",
+      "tolerance": 0.05,
+      "astra_fscore": 0.990575288216939,
+      "convex_hull_fscore": 0.8779616664934835
+    }
+  ]
+}

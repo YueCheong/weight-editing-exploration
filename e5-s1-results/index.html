@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验 5 · 设置 1 · 局部编辑结果</title><link rel="stylesheet" href="results.css"></head>
+<body><header class="wrap"><a href="../#direction-5-experiment-5">← 返回实验 5</a><h1>设置 1 · 局部编辑结果</h1><p>obj_010 · 删除左侧外机翼 <span class="badge">已完成 1 例</span></p></header>
+<main class="wrap">
+<p class="note">删除范围：x &lt; −0.14，−0.22 ≤ z ≤ 0.13。目标由原模型与预先固定的删除区域定义。</p>
+<div class="toolbar" aria-label="同步视角控制"><button data-view="oblique" aria-pressed="true">斜视</button><button data-view="top" aria-pressed="false">俯视</button><button data-view="front" aria-pressed="false">正视</button><button id="zoom-in" aria-label="放大">＋</button><button id="zoom-out" aria-label="缩小">−</button><button id="reset">重置视角</button><span class="hint">拖动旋转 · 滚轮缩放 · 六图同步</span></div>
+<p id="load-status" role="status">正在加载点云与表面…</p><button id="retry" hidden>重新加载</button>
+<h2>点云 <span>从对应表面采样，各 8,192 点</span></h2>
+<div class="panels" aria-label="点云对照">
+<section class="panel original"><h3>编辑前</h3><div class="canvas-box"><canvas data-cloud="original" tabindex="0" aria-label="编辑前点云，方向键旋转，加减键缩放"></canvas><p class="canvas-notice" id="cloud-original-notice">正在加载…</p></div></section>
+<section class="panel target"><h3>编辑目标</h3><div class="canvas-box"><canvas data-cloud="target" tabindex="0" aria-label="编辑目标点云，方向键旋转，加减键缩放"></canvas><p class="canvas-notice" id="cloud-target-notice">正在加载…</p></div></section>
+<section class="panel edited"><h3>编辑后</h3><div class="canvas-box"><canvas data-cloud="edited" tabindex="0" aria-label="编辑后点云，方向键旋转，加减键缩放"></canvas><p class="canvas-notice" id="cloud-edited-notice">正在加载…</p></div></section>
+</div>
+<h2>表面 <span>原实验保存的 128³ 网格提面结果</span></h2>
+<div class="panels" aria-label="表面对照">
+<section class="panel original"><h3>编辑前</h3><div class="canvas-box"><canvas data-mesh="original" tabindex="0" aria-label="编辑前表面，方向键旋转，加减键缩放"></canvas><p class="canvas-notice" id="mesh-original-notice">正在加载…</p></div></section>
+<section class="panel target"><h3>编辑目标</h3><div class="canvas-box"><canvas data-mesh="target" tabindex="0" aria-label="编辑目标表面，方向键旋转，加减键缩放"></canvas><p class="canvas-notice" id="mesh-target-notice">正在加载…</p></div></section>
+<section class="panel edited"><h3>编辑后</h3><div class="canvas-box"><canvas data-mesh="edited" tabindex="0" aria-label="编辑后表面，方向键旋转，加减键缩放"></canvas><p class="canvas-notice" id="mesh-edited-notice">正在加载…</p></div></section>
+</div>
+<div class="table-wrap"><table aria-label="编辑结果指标"><thead><tr><th>目标 IoU ↑</th><th>删除召回率 ↑</th><th>删除精确率 ↑</th><th>保护区损失 ↓</th><th>表面 F-score ↑</th></tr></thead><tbody><tr><td>1.000000</td><td>100%</td><td>100%</td><td>0%</td><td>0.998596</td></tr></tbody></table></div>
+<p class="note">删除目标体素 352 / 352；非目标删除与意外新增均为 0。F-score 容差为 0.01。结果来自单个模型的指定区域编辑。</p>
+<footer><span>2026-12-08 · Astra xhigh · 直接参数编辑</span><a href="data/evaluation.json" download>原始指标</a><a href="data/result_audit.json" download>核验记录</a></footer>
+</main><script type="module" src="viewer.js"></script></body></html>

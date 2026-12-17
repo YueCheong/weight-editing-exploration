@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全参数编辑 · 2D 对照</title><meta name="description" content="24 个形状 MLP、8 类局部编辑任务：原始、目标、一次全参数求解与20次迭代拟合的真实输出对照。"><link rel="stylesheet" href="assets/full-parameter-viewer.css?v=1"></head>
 <body data-dimension="2d">
-<header><div class="wrap"><div class="eyebrow">方向 2 · 数值基线与诊断对照</div><h1>全参数编辑 · 2D 对照</h1><p class="lead">同一个模型、同一个目标、同一数值求解器：比较一次全参数求解与 20 次全参数迭代拟合。覆盖全部 24 个模型 × 8 类任务，展示保存的真实输出。</p><nav aria-label="页面导航"><a href="index.html#direction-2">返回方向 2</a><a id="other-view" href="full-parameter-edit-3d.html">切换到 3D 对照</a></nav></div></header>
+<header><div class="wrap"><div class="eyebrow">方向 4 · 数值基线与诊断对照</div><h1>全参数编辑 · 2D 对照</h1><p class="lead">同一个模型、同一个目标、同一数值求解器：比较一次全参数求解与 20 次全参数迭代拟合。覆盖全部 24 个模型 × 8 类任务，展示保存的真实输出。</p><nav aria-label="页面导航"><a href="index.html#direction-4">返回方向 4</a><a id="other-view" href="full-parameter-edit-3d.html">切换到 3D 对照</a></nav></div></header>
 <main class="wrap">
   <section class="controls" aria-label="选择对照案例"><div class="control"><label for="instances">模型（24 个）</label><div class="instance-picker"><button id="prev" type="button" aria-label="上一个模型">上个</button><select id="instances"></select><button id="next" type="button" aria-label="下一个模型">下个</button></div></div><div class="control"><label for="tasks">局部编辑任务（8 类）</label><select id="tasks"></select></div><div class="control"><label for="methods">查看方法</label><select id="methods"><option value="both">两种方法并排比较</option><option value="full_one_step">一次全参数求解</option><option value="full_iterative">全参数迭代拟合（20 次）</option></select></div></section>
   <p id="status" class="status" role="status" aria-live="polite">正在加载…</p>
@@ -12,4 +12,4 @@
   <p class="footnote">三个标准视角均使用相同坐标范围。2D 展示沿视线方向的占据投影，内部变化可能被遮挡，请结合 3D 和完整体素指标判断。</p>
   <section class="metrics-section"><h2>本例的完整体素评价</h2><div class="table-wrap"><table><thead><tr><th>方法</th><th>目标完成率</th><th>修改精度</th><th>保护区实体损伤</th><th>误新增／原体积</th><th>目标 IoU 增益</th><th>连通体变化</th><th>全部条件</th></tr></thead><tbody id="metric-body"></tbody></table></div><div id="method-notes" class="notes"></div><p id="target-warning" class="warning" hidden></p></section>
   <details><summary>这两组实验如何比较</summary><div class="detail-body"><p>全部 36,737 个参数可编辑，不冻结层、不限制更新矩阵的秩。两组第 1 步完全相同；一次组到此停止，迭代组重新计算当前误差和参数导数，重复到 20 次。</p><p>共同设置在 4 个验证实例上选择并在测试前冻结。每例最多 4,096 个拟合点，最终在独立 80³ 网格评价。通用程序由 LLM 设计实现，逐实例运行采用固定数值规则；这两组属于数值基线与诊断对照。</p><p>可视化从已保存且完成审计的输出场导出，没有重新生成或挑选模型。2D 投影、3D 表面点云与指标使用同一案例的输出。<a href="assets/full-parameter-edit/visualization-audit.json">查看可视化数据核验记录</a></p></div></details>
-</main><script src="assets/full-parameter-viewer.js?v=1"></script></body></html>
+</main><script src="assets/full-parameter-viewer.js?v=20261208-lossless"></script></body></html>

@@ -1,0 +1,609 @@
+{
+  "experiment": 7,
+  "setting": 7,
+  "revision": 1,
+  "is_final": false,
+  "updated_at": "2026-12-12T08:18:04.965099+00:00",
+  "execution_notice": "GPU评测尚未运行：自动审批服务返回502并拒绝启动，等待明确授权；这不属于重建方法失败。",
+  "model": "gpt-6-astra",
+  "summary": {
+    "planned": 10,
+    "completed": 0,
+    "constructed": 3,
+    "failed": 7,
+    "pending": 3,
+    "failure_counts": {
+      "model_failed": 7
+    },
+    "failure_stages": {
+      "模型输出": 7
+    },
+    "mean": null,
+    "reference_mean": null,
+    "paired_count": 0,
+    "paired_mean": null,
+    "paired_baseline_mean": null,
+    "paired_delta": null
+  },
+  "assessment": {
+    "baseline_completed_count": 7,
+    "paired_complete": false,
+    "numerical_pass": false,
+    "visual_review": null,
+    "accepted": false,
+    "status": "生成与构造已结束，GPU评测待授权"
+  },
+  "scenes": [
+    {
+      "scene_index": 1,
+      "scene": "scene0610_00",
+      "case_id": "s7_scene_001",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 29.25512363498848,
+        "ssim": 0.8484182357788086,
+        "mse": 0.001472037923533463
+      },
+      "baseline_state": "model_failed",
+      "baseline_mean": null,
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_001_truth_000.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_001_truth_133.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_001_truth_266.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_001_truth_399.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_001_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 2,
+      "scene": "scene0629_00",
+      "case_id": "s7_scene_002",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 26.704683179320206,
+        "ssim": 0.7962234318256378,
+        "mse": 0.003147236725811126
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 12.091533124244227,
+        "ssim": 0.25065693631768227,
+        "mse": 0.07148704379403276
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_002_truth_000.jpg",
+          "baseline": "images/scene_002_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_002_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_002_truth_133.jpg",
+          "baseline": "images/scene_002_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_002_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_002_truth_266.jpg",
+          "baseline": "images/scene_002_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_002_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_002_truth_399.jpg",
+          "baseline": "images/scene_002_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_002_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 3,
+      "scene": "scene0575_00",
+      "case_id": "s7_scene_003",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 21.57000512607822,
+        "ssim": 0.7319311201572418,
+        "mse": 0.007195964125583415
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 10.606949956964145,
+        "ssim": 0.41956645995378494,
+        "mse": 0.08776303027910604
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_003_truth_000.jpg",
+          "baseline": "images/scene_003_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_003_truth_133.jpg",
+          "baseline": "images/scene_003_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_003_truth_266.jpg",
+          "baseline": "images/scene_003_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_003_truth_399.jpg",
+          "baseline": "images/scene_003_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_003_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 4,
+      "scene": "scene0220_00",
+      "case_id": "s7_scene_004",
+      "state": "constructed",
+      "status": "待评价",
+      "failure_note": "",
+      "failure_stage": "",
+      "diagnostics": {},
+      "reviewed_method_summary": "固定经典特征匹配与闭式双射线三角化；Delaunay 深度插值和一次几何一致性检查恢复表面点，再按空间层次划分有色体素盒，解析写入四组网络门控。",
+      "construction_description": "Use fixed handcrafted image descriptors, calibrated epipolar matching, analytic closest-ray triangulation, and median depth consolidation. Delaunay barycentric transforms interpolate geometric inverse depth; a single cross-camera depth-consistency pass rejects unsupported surfaces. Triangle normals determine scene axes. A deterministic spatial partition converts the reconstructed surfaces into colored cuboids. Colors are copied from fixed low-pass photograph samples, not estimated by network regression. All neural coefficients are then assigned by explicit halfspace, ReLU, and inverse-sigmoid formulas. No network evaluation, rendering, optimization, or coefficient fitting is performed.",
+      "capacity_description": "Four two-layer construction banks implement at most 984 cuboids. Each bank uses at most 230 shared coordinate hinges, followed by at most 246 cuboid gates. Six signed-coordinate channels and four nonnegative accumulation channels fit the remaining width. The layer-5 encoded-position-first skip is handled explicitly. The feature and color heads decode accumulated RGB logits; direction and appearance inputs are unused. All 24 tensors have the required shapes and total 590212 finite float32 parameters. Density is expressed in original world-distance units, with an empty-space preactivation of -8.",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 22.56853032991866,
+        "ssim": 0.7461639642715454,
+        "mse": 0.006549428570986988
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 11.201742255004493,
+        "ssim": 0.25722334906458855,
+        "mse": 0.07816155703416529
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_004_truth_000.jpg",
+          "baseline": "images/scene_004_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_004_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_004_truth_133.jpg",
+          "baseline": "images/scene_004_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_004_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_004_truth_266.jpg",
+          "baseline": "images/scene_004_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_004_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_004_truth_399.jpg",
+          "baseline": "images/scene_004_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_004_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 5,
+      "scene": "scene0151_00",
+      "case_id": "s7_scene_005",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 19.130195832561622,
+        "ssim": 0.6212764829397202,
+        "mse": 0.01746422885966823
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 11.044352927948363,
+        "ssim": 0.45523081719875336,
+        "mse": 0.1013287394399349
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_005_truth_000.jpg",
+          "baseline": "images/scene_005_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_005_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_005_truth_133.jpg",
+          "baseline": "images/scene_005_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_005_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_005_truth_266.jpg",
+          "baseline": "images/scene_005_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_005_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_005_truth_399.jpg",
+          "baseline": "images/scene_005_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_005_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 6,
+      "scene": "scene0092_00",
+      "case_id": "s7_scene_006",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 23.143478619555403,
+        "ssim": 0.7913401871919632,
+        "mse": 0.0063825554490757625
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 14.4158316668263,
+        "ssim": 0.5162770599126816,
+        "mse": 0.038009271522440734
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_006_truth_000.jpg",
+          "baseline": "images/scene_006_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_006_truth_133.jpg",
+          "baseline": "images/scene_006_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_006_truth_266.jpg",
+          "baseline": "images/scene_006_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_006_truth_399.jpg",
+          "baseline": "images/scene_006_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_006_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 7,
+      "scene": "scene0550_00",
+      "case_id": "s7_scene_007",
+      "state": "constructed",
+      "status": "待评价",
+      "failure_note": "",
+      "failure_stage": "",
+      "diagnostics": {},
+      "reviewed_method_summary": "相机包围盒加固定尺寸的浴室语义代理，共21个有色长方体；以距离面的嵌套最小值解析构造网络。构造程序不进行训练图像匹配，几何与颜色主要为手设近似。",
+      "construction_description": "Use camera-center coordinate extrema with fixed padding to define a coarse axis-aligned bathroom enclosure. The 21 cuboids encode visible room elements with fixed material colors. The trunk analytically computes each cuboid's interior margin as nested minima of distances to its faces; these geometric margins drive density and color. The only data-derived calculation is the camera-center bounding box; no numerical solve estimates network coefficients.",
+      "capacity_description": "The constructor returns the exact 24 float32 tensors with the specified shapes and 590,212 parameters. A 21-box scene circuit uses at most 252 hidden channels in the interval stage; the remaining trunk channels are zero. Density is view independent, and RGB uses the fixed box colors.",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 24.3845471170037,
+        "ssim": 0.7539351135492325,
+        "mse": 0.003972197342814156
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 10.199304516861158,
+        "ssim": 0.5248042643070221,
+        "mse": 0.0967700317863521
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_007_truth_000.jpg",
+          "baseline": "images/scene_007_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_007_truth_133.jpg",
+          "baseline": "images/scene_007_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_007_truth_266.jpg",
+          "baseline": "images/scene_007_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_007_truth_399.jpg",
+          "baseline": "images/scene_007_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_007_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 8,
+      "scene": "scene0208_00",
+      "case_id": "s7_scene_008",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 18.899723259362077,
+        "ssim": 0.5643435791134834,
+        "mse": 0.01576347235619639
+      },
+      "baseline_state": "completed",
+      "baseline_mean": {
+        "psnr": 9.084567669934478,
+        "ssim": 0.2012532651424408,
+        "mse": 0.13086800278834607
+      },
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_008_truth_000.jpg",
+          "baseline": "images/scene_008_baseline_000.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_008_truth_133.jpg",
+          "baseline": "images/scene_008_baseline_133.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_008_truth_266.jpg",
+          "baseline": "images/scene_008_baseline_266.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_008_truth_399.jpg",
+          "baseline": "images/scene_008_baseline_399.jpg",
+          "astra": null,
+          "reference": "images/scene_008_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 9,
+      "scene": "scene0002_00",
+      "case_id": "s7_scene_009",
+      "state": "constructed",
+      "status": "待评价",
+      "failure_note": "",
+      "failure_stage": "",
+      "diagnostics": {},
+      "reviewed_method_summary": "用相机光轴的闭式交会估计场景中心，相机分布确定房间范围，再放置固定尺寸与配色的房间和家具代理；半空间交集解析写入网络，构造时不匹配图像。",
+      "construction_description": "Use the least-squares intersection of calibrated camera optical axes only to estimate a scene anchor, and camera spread only to set room extents. The fixed ReLU circuit represents a coarse room and furniture proxy as half-space intersections with a hand-set palette. These geometric quantities are converted directly to plane and occupancy channels; no network coefficients are fitted from images or targets.",
+      "capacity_description": "The exact trunk widths, skip input and head shapes produce 24 float32 tensors totaling 590,212 parameters. The scene is encoded in those tensors as fixed ReLU circuits for geometric solids and their colors.",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 19.097704723794806,
+        "ssim": 0.5855527594685555,
+        "mse": 0.017505268683341936
+      },
+      "baseline_state": "model_ready",
+      "baseline_mean": null,
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_009_truth_000.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_009_truth_133.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_009_truth_266.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_009_truth_399.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_009_reference_399.jpg"
+        }
+      ]
+    },
+    {
+      "scene_index": 10,
+      "scene": "scene0046_00",
+      "case_id": "s7_scene_010",
+      "state": "model_failed",
+      "status": "模型输出失败",
+      "failure_note": "模型输出不完整或无法解析，未修补或重新提交。",
+      "failure_stage": "模型输出",
+      "diagnostics": {},
+      "reviewed_method_summary": "",
+      "construction_description": "",
+      "capacity_description": "",
+      "mean": null,
+      "reference_mean": {
+        "psnr": 21.78737010009017,
+        "ssim": 0.7171775847673416,
+        "mse": 0.009437313515985167
+      },
+      "baseline_state": "blocked_proxy_service",
+      "baseline_mean": null,
+      "views": [
+        {
+          "index": 0,
+          "truth": "images/scene_010_truth_000.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_000.jpg"
+        },
+        {
+          "index": 133,
+          "truth": "images/scene_010_truth_133.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_133.jpg"
+        },
+        {
+          "index": 266,
+          "truth": "images/scene_010_truth_266.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_266.jpg"
+        },
+        {
+          "index": 399,
+          "truth": "images/scene_010_truth_399.jpg",
+          "baseline": null,
+          "astra": null,
+          "reference": "images/scene_010_reference_399.jpg"
+        }
+      ]
+    }
+  ],
+  "method": "Astra independently chooses reconstruction strategy, geometry representation, density/color rules and analytic network realization. No prescribed primitive count or compiler. Original inputs, network, single construction, no fitting, iteration, search, pretrained models or evaluation feedback remain fixed.",
+  "evaluation": {
+    "gpus": [
+      1,
+      2
+    ],
+    "test_frame_indices": [
+      0,
+      133,
+      266,
+      399
+    ],
+    "selection": "four evenly spaced held-out views, fixed before model calls",
+    "size": [
+      312,
+      234
+    ],
+    "rgb_resize": "PIL LANCZOS",
+    "samples": 256,
+    "sampling": "uniform near-to-far, deterministic, same for constructed and reference networks",
+    "near_far": "dataset test metadata in original world units",
+    "background": "black",
+    "camera_embedding": "zero for all models",
+    "primary_reference": "held-out real RGB images",
+    "metrics": [
+      "psnr",
+      "ssim",
+      "mse"
+    ],
+    "aggregation": "arithmetic mean over four views per scene, then equal-weight mean over scenes with all four valid views; report failures separately",
+    "secondary_reference": "original fitted checkpoint, not ground truth",
+    "random_seed": 20261209
+  }
+}

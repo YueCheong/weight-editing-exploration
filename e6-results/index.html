@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验 6 · 随机点云到 MLP</title><meta name="description" content="逐个查看 20 个随机点云的输入、凸包与 Astra MLP，支持同步旋转和指标对照。"><link rel="stylesheet" href="results.css?v=twenty-cases-1"></head>
+<body>
+<header class="wrap"><a class="back" href="../point-cloud-to-neural-field.html#direction-5-experiment-6">返回实验设置</a><h1>实验 6 · 随机点云到 MLP</h1><p class="sub">20 个无语义点云 · Astra xhigh · 20 个模型已生成表面</p></header>
+<main class="wrap">
+<section id="comparison" aria-label="逐物体对照">
+<div class="controls"><label for="objects">物体</label><button id="previous" type="button" disabled>上一个</button><select id="objects" aria-label="选择物体" disabled><option>加载中…</option></select><button id="next" type="button" disabled>下一个</button><span id="position" class="note" aria-live="polite"></span></div>
+<div class="case-heading"><h2 id="case-title">正在加载案例…</h2><div class="view-tabs" role="group" aria-label="对比方式"><button type="button" data-mode="2d" aria-pressed="false">2D 固定投影</button><button type="button" data-mode="3d" aria-pressed="true">3D 自由旋转</button></div></div>
+<div class="toolbar" aria-label="同步视角"><button type="button" data-view="oblique">斜视</button><button type="button" data-view="front">正视</button><button type="button" data-view="top">俯视</button><button type="button" data-view="side">侧视</button><span class="toolbar-spacer"></span><button id="zoom-out" type="button">缩小</button><button id="zoom-in" type="button">放大</button><button id="reset" type="button">重置</button></div>
+<p id="load-status" class="notice" role="status" aria-live="polite">正在加载对照数据…</p><button id="retry" type="button" hidden>重新加载</button>
+<h3 class="row-title">点云对照</h3>
+<div class="panels point-panels">
+<article class="panel input"><div class="panel-head"><h3>输入点云</h3><p>2,048 个 XYZ 点</p></div><div class="canvas-box"><canvas id="input-canvas" data-cloud="input" tabindex="0" aria-label="输入点云；拖动旋转，方向键调整视角，加减键缩放"></canvas></div></article>
+<article class="panel hull"><div class="panel-head"><h3>同输入凸包</h3><p>表面采样点云</p></div><div class="canvas-box"><canvas data-cloud="hull" tabindex="0" aria-label="凸包表面采样点云；与全部窗口同步视角"></canvas></div></article>
+<article class="panel astra"><div class="panel-head"><h3>Astra MLP</h3><p>表面采样点云</p></div><div class="canvas-box"><canvas data-cloud="astra" tabindex="0" aria-label="Astra 表面采样点云；与全部窗口同步视角"></canvas></div></article>
+</div>
+<h3 class="row-title">表面对照</h3>
+<div class="panels mesh-panels">
+<aside class="mesh-explainer"><strong>输入只有点云</strong><p>右侧对应上排的凸包与 Astra，显示同一几何的实体表面。</p></aside>
+<article class="panel hull"><div class="panel-head"><h3>同输入凸包</h3><p>几何基线</p></div><div class="canvas-box"><canvas data-mesh="hull" tabindex="0" aria-label="凸包基线；与其他窗口同步旋转和缩放"></canvas><p id="hull-notice" class="canvas-notice">正在加载…</p></div><p id="hull-metric" class="metric">F-score — · 距离 —</p></article>
+<article class="panel astra"><div class="panel-head"><h3>Astra MLP</h3><p>直接构造的网络表面</p></div><div class="canvas-box"><canvas data-mesh="astra" tabindex="0" aria-label="Astra MLP 表面；与其他窗口同步旋转和缩放"></canvas><p id="astra-notice" class="canvas-notice">正在加载…</p></div><p id="astra-metric" class="metric">F-score — · 距离 —</p></article>
+</div>
+<p id="view-help" class="note">拖动旋转，滚轮或双指缩放；两排窗口同步。</p>
+<p class="note metric-note">F-score 越大越好，距离（Chamfer L1）越小越好；均与 14,336 个留出点比较。</p>
+<div id="fallback" hidden><p class="note">交互视图暂不可用，可先查看保存的三维对照。</p><img id="fallback-image" alt="当前物体的原始三维对照"></div>
+<noscript><p>启用 JavaScript 可逐个切换物体并旋转查看。<a href="all_20_3d.png">查看全部三维对照</a>，或<a href="reviewed_results.csv">下载逐物体指标</a>。</p></noscript>
+</section>
+<details id="all-results"><summary>全部 20 个物体的指标</summary><div class="table-wrap"><table><thead><tr><th scope="col">物体</th><th scope="col">Astra F-score ↑</th><th scope="col">凸包 F-score ↑</th><th scope="col">Astra 距离 ↓</th><th scope="col">凸包 距离 ↓</th></tr></thead><tbody id="all-metrics"></tbody><tfoot id="mean-metrics"></tfoot></table></div><p class="note">Astra 的 F-score 在 13/20 例高于凸包，距离在 18/20 例低于凸包。生成有效模型不等于重建准确。</p><a href="reviewed_results.csv" download>下载指标 CSV</a></details>
+<details id="distance-tolerance"><summary>不同距离容差下的 F-score</summary><p class="note">同一批 20 个物体，比较不同距离容差下的平均 F-score；容差按原始点云包围盒对角线的比例计算。</p><div class="table-wrap"><table aria-label="不同距离容差下的平均 F-score"><thead><tr><th scope="col">距离容差</th><th scope="col">Astra ↑</th><th scope="col">凸包 ↑</th></tr></thead><tbody><tr><td>1%（原容差）</td><td>0.368</td><td>0.322</td></tr><tr><td>2%</td><td>0.674</td><td>0.504</td></tr><tr><td>3%</td><td>0.812</td><td>0.619</td></tr><tr><td>5%</td><td>0.926</td><td>0.779</td></tr></tbody></table></div><p class="note">原正式指标仍采用 1%（0.01）容差。2%、3%、5% 仅作为敏感性分析；容差越宽，匹配条件越宽松，不代表重建几何发生改善。</p><p class="note">从已保存的表面重新采样 8,192 点，与原 14,336 个留出点比较，沿用原采样方法和随机种子。网格保存精度可造成极小复算差异，因此此表保留三位小数；未重新生成模型或更改正式指标。</p><div class="downloads"><a href="tolerance_results.csv" download>下载逐物体容差指标 CSV</a><a href="tolerance_results.json" download>下载容差分析数据</a></div></details>
+<details class="overview"><summary>全部物体的二维总览</summary><p class="note">固定 XZ 投影：深蓝为输入点云，青绿为 Astra 输出。</p><a href="all_20.png" target="_blank" rel="noreferrer"><img loading="lazy" src="all_20.png" alt="20 个随机点云的二维对照"></a></details>
+<details id="saved-views"><summary>当前物体的原始对照图</summary><p class="note">依次为输入点云、生成参考曲面、同输入凸包和 Astra 输出。参考曲面仅用于展示；指标按留出点计算。</p><a id="original-link" href="obj_001_3d.png" target="_blank" rel="noreferrer"><img id="original-image" loading="lazy" src="obj_001_3d.png" alt="当前物体的输入、参考曲面、凸包和 Astra 原始对照"></a><div class="downloads"><a id="projection-link" href="obj_001.png" target="_blank" rel="noreferrer">二维原图</a><a href="all_20_3d.png" target="_blank" rel="noreferrer">全部三维对照</a><a href="metrics_comparison.png" target="_blank" rel="noreferrer">指标对比图</a></div></details>
+<details><summary>实验说明与下载</summary><div class="detail-body"><p>每例输入 2,048 个 XYZ 点，另有 14,336 个留出点评价。点云按包围盒中心平移、对角线归一化为 1，保持朝向。</p><p>Astra 直接构造 3 → 64 → 64 → 1 的 ReLU MLP，共 4,481 个参数。每个物体调用一次，不提供评价反馈，不迭代拟合。</p><p>表面提取分辨率为 128³，F-score 容差为 0.01。交互视图读取已有权重的零水平面；凸包和 Astra 的点云视图各采样 4,096 点，仅供展示，不改变评价指标。</p><p>20 份原始构造程序已逐行审查，未发现网络权重拟合。被拦截循环用于几何图算法，经源码哈希核验后放行；未修改提交或增加模型调用。</p><p>前 10 例完整保留；新增 obj_011–obj_020 沿用原随机序列、提示词和评价设置，通过用户指定的 ccgoai 服务调用其标识为 gpt-6-astra 的模型（xhigh）；后端模型身份无法独立核验。</p><h3>当前物体</h3><div class="downloads"><a id="source-link" href="source/obj_001.py" download>构造代码</a><a id="weights-link" href="weights/obj_001.npz" download>网络权重</a><a id="input-link" href="inputs/obj_001.npy" download>输入点云</a></div><h3>完整数据</h3><div class="downloads"><a href="e6_reviewed_results.zip" download>完整结果包</a><a href="final_reviewed_summary.json" download>核验汇总</a><a href="method_compliance_review.json" download>方法审查</a><a href="objects.csv" download>原始指标 CSV</a><a href="summary.json" download>原始汇总</a></div></div></details>
+</main><footer class="wrap">方向 5 · 实验 6</footer><script src="viewer.js?v=twenty-cases-1" defer></script>
+</body></html>

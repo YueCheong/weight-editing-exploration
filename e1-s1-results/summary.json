@@ -1,0 +1,92 @@
+{
+  "planned": 100,
+  "terminal": 100,
+  "completed": 99,
+  "failed": 1,
+  "valid_weights": 99,
+  "surface_exists": 99,
+  "metrics": {
+    "astra_vs_reference_surface_chamfer_l1": {
+      "n": 99,
+      "mean": 0.010537699211977884,
+      "median": 0.007606251837283731
+    },
+    "astra_vs_reference_surface_chamfer_l2_squared": {
+      "n": 99,
+      "mean": 0.0004751914779612913,
+      "median": 0.0001048437630490881
+    },
+    "astra_vs_reference_surface_fscore": {
+      "n": 99,
+      "mean": 0.7462505768800385,
+      "median": 0.8075744906690666
+    },
+    "astra_vs_input_points_chamfer_l1": {
+      "n": 99,
+      "mean": 0.009241004523943988,
+      "median": 0.00845703415277888
+    },
+    "astra_vs_input_points_chamfer_l2_squared": {
+      "n": 99,
+      "mean": 0.00017431742746256023,
+      "median": 0.0001109323890402163
+    },
+    "astra_vs_input_points_fscore": {
+      "n": 99,
+      "mean": 0.6818536285522343,
+      "median": 0.7163365161088808
+    },
+    "astra_reference_iou": {
+      "n": 99,
+      "mean": 0.6258789348435634,
+      "median": 0.7049742710120068
+    },
+    "baseline_vs_reference_surface_chamfer_l1": {
+      "n": 100,
+      "mean": 0.04764612371615893,
+      "median": 0.04967994592934726
+    },
+    "baseline_vs_reference_surface_chamfer_l2_squared": {
+      "n": 100,
+      "mean": 0.0036875555859017793,
+      "median": 0.0036253824996411313
+    },
+    "baseline_vs_reference_surface_fscore": {
+      "n": 100,
+      "mean": 0.10754079051354978,
+      "median": 0.08165371497534593
+    },
+    "baseline_vs_input_points_chamfer_l1": {
+      "n": 100,
+      "mean": 0.04392555804251232,
+      "median": 0.04678609487776708
+    },
+    "baseline_vs_input_points_chamfer_l2_squared": {
+      "n": 100,
+      "mean": 0.00306233817307263,
+      "median": 0.0032399963756705565
+    },
+    "baseline_vs_input_points_fscore": {
+      "n": 100,
+      "mean": 0.10720813762158944,
+      "median": 0.07875984430213206
+    },
+    "baseline_reference_iou": {
+      "n": 100,
+      "mean": 0.13039016823211602,
+      "median": 0.12452368848748688
+    },
+    "astra_end_to_end_reference_fscore": {
+      "n": 100,
+      "mean": 0.738788071111238,
+      "median": 0.8067381218751513
+    }
+  },
+  "reference": "Original fitted MLP, not ground-truth mesh",
+  "missing_distances": "Undefined surface distances are null; counts shown for every aggregate. Do not interpret valid-only averages as all-case success.",
+  "coordinate_rule": "source[:, :3] / 2; no recentering or rotation; query/evaluation [-0.5,0.5]^3",
+  "input_tokens": 5139955,
+  "output_tokens": 2146612,
+  "nonzero_pe_weight_cases": 50,
+  "end_to_end_fscore_definition": "Counts invalid or empty predicted fields as zero when a reference surface exists; evaluation failures stay undefined."
+}
