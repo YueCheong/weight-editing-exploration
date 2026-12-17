@@ -1,0 +1,376 @@
+{
+  "experiment": "5A-5C",
+  "test_instances": 24,
+  "dev_instances": 4,
+  "resolution": 40,
+  "calibrated_scales": {
+    "both_wingtips": {
+      "activation_scale": 1.0,
+      "sparse_ridge": 1.5,
+      "dense_ridge": 1.0,
+      "random_sparse": 1.0,
+      "global_bias": 0.75
+    },
+    "left_wingtip": {
+      "activation_scale": 0.25,
+      "sparse_ridge": 1.5,
+      "dense_ridge": 1.5,
+      "random_sparse": 1.5,
+      "global_bias": 0.05
+    },
+    "right_wingtip": {
+      "activation_scale": 0.05,
+      "sparse_ridge": 0.75,
+      "dense_ridge": 0.75,
+      "random_sparse": 0.05,
+      "global_bias": 0.05
+    },
+    "tail": {
+      "activation_scale": 0.75,
+      "sparse_ridge": 0.75,
+      "dense_ridge": 0.75,
+      "random_sparse": 0.5,
+      "global_bias": 0.05
+    },
+    "vertical_tail": {
+      "activation_scale": 0.75,
+      "sparse_ridge": 0.75,
+      "dense_ridge": 0.75,
+      "random_sparse": 0.5,
+      "global_bias": 0.05
+    },
+    "nose_extension": {
+      "activation_scale": 0.05,
+      "sparse_ridge": 0.05,
+      "dense_ridge": 0.05,
+      "random_sparse": 0.05,
+      "global_bias": 0.05
+    },
+    "fuselage_thickening": {
+      "activation_scale": 0.05,
+      "sparse_ridge": 0.05,
+      "dense_ridge": 0.05,
+      "random_sparse": 0.75,
+      "global_bias": 0.05
+    },
+    "wing_extension": {
+      "activation_scale": 0.05,
+      "sparse_ridge": 0.05,
+      "dense_ridge": 0.05,
+      "random_sparse": 0.05,
+      "global_bias": 0.05
+    }
+  },
+  "task_method_metrics": {
+    "both_wingtips": {
+      "activation_scale": {
+        "achievement_mean": 0.8945540957609723,
+        "protect_flip_mean": 0.18536967530699375,
+        "forbidden_leak_mean": 0.033262442528667724,
+        "success_rate": 0.08333333333333333,
+        "component_abs_delta_mean": 2.2916666666666665
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.8124404064052868,
+        "protect_flip_mean": 0.15541320825731217,
+        "forbidden_leak_mean": 0.009270785167412723,
+        "success_rate": 0.20833333333333334,
+        "component_abs_delta_mean": 1.6666666666666667
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.8653424420795789,
+        "protect_flip_mean": 0.10691468904453705,
+        "forbidden_leak_mean": 0.008755339046152312,
+        "success_rate": 0.4583333333333333,
+        "component_abs_delta_mean": 1.8333333333333333
+      },
+      "random_sparse": {
+        "achievement_mean": 0.21246599166194557,
+        "protect_flip_mean": 0.07181590903870254,
+        "forbidden_leak_mean": 0.0012156569551247866,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5833333333333334
+      },
+      "global_bias": {
+        "achievement_mean": 0.5813450795577709,
+        "protect_flip_mean": 0.1700346870247397,
+        "forbidden_leak_mean": 0.0,
+        "success_rate": 0.041666666666666664,
+        "component_abs_delta_mean": 2.0833333333333335
+      }
+    },
+    "left_wingtip": {
+      "activation_scale": {
+        "achievement_mean": 0.2611379317537354,
+        "protect_flip_mean": 0.030478487075477012,
+        "forbidden_leak_mean": 0.0034904843184458147,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.9583333333333334
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.7024919396010935,
+        "protect_flip_mean": 0.0832020238161845,
+        "forbidden_leak_mean": 0.009719581064727803,
+        "success_rate": 0.375,
+        "component_abs_delta_mean": 1.2083333333333333
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.8972147550776582,
+        "protect_flip_mean": 0.07396262631369684,
+        "forbidden_leak_mean": 0.031026986068620945,
+        "success_rate": 0.4166666666666667,
+        "component_abs_delta_mean": 1.4166666666666667
+      },
+      "random_sparse": {
+        "achievement_mean": 0.08109335839598997,
+        "protect_flip_mean": 0.019702661756742297,
+        "forbidden_leak_mean": 0.003976350049665174,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.25
+      },
+      "global_bias": {
+        "achievement_mean": 0.022683444722918406,
+        "protect_flip_mean": 0.015612174938201774,
+        "forbidden_leak_mean": 0.0,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5
+      }
+    },
+    "right_wingtip": {
+      "activation_scale": {
+        "achievement_mean": 0.05088904151404151,
+        "protect_flip_mean": 0.008013083354553863,
+        "forbidden_leak_mean": 0.0009838347101137305,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.4166666666666667
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.4928009591053069,
+        "protect_flip_mean": 0.0278789064770813,
+        "forbidden_leak_mean": 0.009367554185789889,
+        "success_rate": 0.20833333333333334,
+        "component_abs_delta_mean": 1.0
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.6594091747624357,
+        "protect_flip_mean": 0.033206529889373136,
+        "forbidden_leak_mean": 0.01738186707890255,
+        "success_rate": 0.4166666666666667,
+        "component_abs_delta_mean": 1.1666666666666667
+      },
+      "random_sparse": {
+        "achievement_mean": 0.0029914529914529912,
+        "protect_flip_mean": 0.00021043771043771046,
+        "forbidden_leak_mean": 0.0001339764201500536,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.0
+      },
+      "global_bias": {
+        "achievement_mean": 0.043547771672771664,
+        "protect_flip_mean": 0.012807243187979987,
+        "forbidden_leak_mean": 0.0,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.3333333333333333
+      }
+    },
+    "tail": {
+      "activation_scale": {
+        "achievement_mean": 0.39950566370322066,
+        "protect_flip_mean": 0.13373771701382417,
+        "forbidden_leak_mean": 0.0021777003484320556,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 1.4583333333333333
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.7408546665267147,
+        "protect_flip_mean": 0.1953240409383273,
+        "forbidden_leak_mean": 0.012542776595474212,
+        "success_rate": 0.041666666666666664,
+        "component_abs_delta_mean": 2.625
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.829167863253114,
+        "protect_flip_mean": 0.17369200343161031,
+        "forbidden_leak_mean": 0.04436335185999748,
+        "success_rate": 0.041666666666666664,
+        "component_abs_delta_mean": 2.4583333333333335
+      },
+      "random_sparse": {
+        "achievement_mean": 0.10419873315655082,
+        "protect_flip_mean": 0.04909362369156319,
+        "forbidden_leak_mean": 0.0017146281660798748,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.6666666666666666
+      },
+      "global_bias": {
+        "achievement_mean": 0.03673632794117423,
+        "protect_flip_mean": 0.03257098844347085,
+        "forbidden_leak_mean": 0.0,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.9166666666666666
+      }
+    },
+    "vertical_tail": {
+      "activation_scale": {
+        "achievement_mean": 0.39767108388166467,
+        "protect_flip_mean": 0.13037851911314016,
+        "forbidden_leak_mean": 0.01524466692366555,
+        "success_rate": 0.041666666666666664,
+        "component_abs_delta_mean": 1.75
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.685705456159404,
+        "protect_flip_mean": 0.1810538669604742,
+        "forbidden_leak_mean": 0.01552196430701875,
+        "success_rate": 0.041666666666666664,
+        "component_abs_delta_mean": 1.625
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.8103521632177136,
+        "protect_flip_mean": 0.15259184390097505,
+        "forbidden_leak_mean": 0.029400199124682804,
+        "success_rate": 0.2916666666666667,
+        "component_abs_delta_mean": 1.75
+      },
+      "random_sparse": {
+        "achievement_mean": 0.05797155823799307,
+        "protect_flip_mean": 0.03519766706113744,
+        "forbidden_leak_mean": 0.0006715301095493831,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.20833333333333334
+      },
+      "global_bias": {
+        "achievement_mean": 0.03500620426101455,
+        "protect_flip_mean": 0.04276962946333607,
+        "forbidden_leak_mean": 0.0,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.9166666666666666
+      }
+    },
+    "nose_extension": {
+      "activation_scale": {
+        "achievement_mean": 0.0007477508187856138,
+        "protect_flip_mean": 0.0,
+        "forbidden_leak_mean": 0.011632838041230215,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.375
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.001060224293023794,
+        "protect_flip_mean": 0.003401789880395427,
+        "forbidden_leak_mean": 0.0075353899786628695,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5833333333333334
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.0018097150434630337,
+        "protect_flip_mean": 0.00500822637514197,
+        "forbidden_leak_mean": 0.016431404359986305,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.625
+      },
+      "random_sparse": {
+        "achievement_mean": 0.00010187449062754686,
+        "protect_flip_mean": 0.0009623590789631787,
+        "forbidden_leak_mean": 0.002145962859971521,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.125
+      },
+      "global_bias": {
+        "achievement_mean": 0.009793580546737181,
+        "protect_flip_mean": 0.0,
+        "forbidden_leak_mean": 0.1627382604781269,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 2.0416666666666665
+      }
+    },
+    "fuselage_thickening": {
+      "activation_scale": {
+        "achievement_mean": 0.006140542599120031,
+        "protect_flip_mean": 0.0,
+        "forbidden_leak_mean": 0.007484550320995948,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5833333333333334
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.002279526541759528,
+        "protect_flip_mean": 0.0020609811840775873,
+        "forbidden_leak_mean": 0.0035017772002243664,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5416666666666666
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.0059210250862891,
+        "protect_flip_mean": 0.0030271424941753825,
+        "forbidden_leak_mean": 0.008673382385086045,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5416666666666666
+      },
+      "random_sparse": {
+        "achievement_mean": 0.010011320395895506,
+        "protect_flip_mean": 0.004012798630951394,
+        "forbidden_leak_mean": 0.015385129231436478,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.75
+      },
+      "global_bias": {
+        "achievement_mean": 0.02737996333823431,
+        "protect_flip_mean": 0.0,
+        "forbidden_leak_mean": 0.10665593260764968,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 1.5
+      }
+    },
+    "wing_extension": {
+      "activation_scale": {
+        "achievement_mean": 0.001122826369536896,
+        "protect_flip_mean": 0.0,
+        "forbidden_leak_mean": 0.009464755595868872,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.4166666666666667
+      },
+      "sparse_ridge": {
+        "achievement_mean": 0.0009630733515521706,
+        "protect_flip_mean": 0.004486385472933042,
+        "forbidden_leak_mean": 0.010804897969601069,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.5416666666666666
+      },
+      "dense_ridge": {
+        "achievement_mean": 0.002603391560175333,
+        "protect_flip_mean": 0.011428036987868624,
+        "forbidden_leak_mean": 0.026414741003705864,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.9583333333333334
+      },
+      "random_sparse": {
+        "achievement_mean": 0.0004557942057942059,
+        "protect_flip_mean": 0.0030693073070263144,
+        "forbidden_leak_mean": 0.007719511940364267,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 0.08333333333333333
+      },
+      "global_bias": {
+        "achievement_mean": 0.03159503083896227,
+        "protect_flip_mean": 0.0,
+        "forbidden_leak_mean": 0.4051616514213096,
+        "success_rate": 0.0,
+        "component_abs_delta_mean": 2.5
+      }
+    }
+  },
+  "best_method_by_task": {
+    "both_wingtips": "dense_ridge",
+    "left_wingtip": "dense_ridge",
+    "right_wingtip": "dense_ridge",
+    "tail": "sparse_ridge",
+    "vertical_tail": "dense_ridge",
+    "nose_extension": "activation_scale",
+    "fuselage_thickening": "activation_scale",
+    "wing_extension": "activation_scale"
+  },
+  "registered_requirement": "achievement delete>=70% or add>=40%; protect<=10%; forbidden leak<=5%; one-sided mirror leak<=10%; |component delta|<=2; >=70% instances",
+  "training_steps": 0,
+  "backward_calls": 0,
+  "elapsed_seconds": 20.482224941253662
+}

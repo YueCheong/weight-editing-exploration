@@ -24,7 +24,11 @@ class CloudView{
   render(pose){const rect=this.canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));this.renderer.setSize(rect.width,rect.height,false);updateCamera(this.camera,pose,rect.width,rect.height,true);this.renderer.render(this.scene,this.camera);}
 }
 let manifest,currentBatch,cache=new Map();
-async function json(path){const response=await fetch(path,{signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error('HTTP '+response.status);return response.json();}
+async function json(path){const zipped=path.startsWith('data/geometry/');
+ const response=await fetch(zipped ? path+'.gz' : path,{signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error('HTTP '+response.status);if(!zipped)return response.json();
+ const bytes=await response.arrayBuffer();
+ if(new Uint8Array(bytes)[0]!==31)return JSON.parse(new TextDecoder().decode(bytes));
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();}
 async function geometry(path){if(!path)return null;if(!cache.has(path)){cache.set(path,json('data/'+path));if(cache.size>24)cache.delete(cache.keys().next().value);}try{const raw=await cache.get(path);return {positions:Float32Array.from(raw.p,x=>x/raw.scale),triangles:Uint32Array.from(raw.i),cloud:Float32Array.from(raw.c,x=>x/raw.scale)};}catch(e){cache.delete(path);throw e;}}
 function options(id,entries,value){$(id).replaceChildren(...entries.map(([key,label])=>{const o=document.createElement('option');o.value=key;o.textContent=label;return o}));if(entries.some(x=>String(x[0])===String(value)))$(id).value=value;}
 function chooseBatch(){currentBatch=manifest.batches.find(b=>b.id===$('batch').value);options('object',Array.from({length:24},(_,i)=>[i+1,'物体 '+String(i+1).padStart(2,'0')]),$('object').value);options('task',[...new Set(currentBatch.cases.map(c=>c.task))].map(t=>[t,manifest.tasks[t]]),$('task').value);options('method',currentBatch.methods.map(m=>[m.id,m.label]),$('method').value);$('batch-note').textContent=currentBatch.note+(currentBatch.id==='5e'?' 此页展示主方法；全部 6 种方法见本批完整指标。':'');$('surface-note').textContent=currentBatch.resolution+'³ · 从已保存场数据提取的零等值面';$('download-metrics').href='data/records/'+currentBatch.id+'-metrics.csv';$('download-summary').href='data/records/'+currentBatch.id+'-summary.json';load();}

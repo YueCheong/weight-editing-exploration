@@ -1,0 +1,64 @@
+{
+  "experiment": 5,
+  "task": "remove outer 32% wing-tip occupancy while protecting central 45% span",
+  "resolution": 64,
+  "dev_ids": [
+    "14453b29e139d81f6d07c55cf995503e",
+    "5fc63354b0156d113136bac5fdb5050a"
+  ],
+  "test_ids": [
+    "351c9235749e398162147e00e97e28b5",
+    "42b464affaa4b3f985e0a2007a11e92f",
+    "641af2da275049936cc53f9d72e7fec3",
+    "645cccbc057c79cdcc57882dfaef8a57",
+    "76811819fc2bf7fbdbe9ce60b93b8bd5",
+    "9052a53f45d5f8487d64cad20089f027"
+  ],
+  "closed_form_scale": 1.0,
+  "calibration_scores": {
+    "0.25": [
+      0.016467371863661907,
+      -0.016282225237449117
+    ],
+    "0.5": [
+      0.12597092339925392,
+      -0.04341926729986431
+    ],
+    "1.0": [
+      0.528400694234957,
+      -0.09769335142469471
+    ]
+  },
+  "methods": {
+    "closed_form": {
+      "target_removal_rate": 0.7242379177967987,
+      "protect_flip_rate": 0.24804514758156818,
+      "new_occupancy_rate": 0.011207447157912153,
+      "iou_to_base": 0.7105129679313004,
+      "component_delta": 1.3333333333333333
+    },
+    "localized_neurons": {
+      "target_removal_rate": 0.7558885551202721,
+      "protect_flip_rate": 0.18154338480134333,
+      "new_occupancy_rate": 0.0,
+      "iou_to_base": 0.7498655817183232,
+      "component_delta": -0.6666666666666666
+    },
+    "random_neurons": {
+      "target_removal_rate": 0.23620599291549194,
+      "protect_flip_rate": 0.11830480991863124,
+      "new_occupancy_rate": 0.0,
+      "iou_to_base": 0.8586792757077473,
+      "component_delta": 0.0
+    },
+    "global_bias": {
+      "target_removal_rate": 0.504800500191494,
+      "protect_flip_rate": 0.3318956924485663,
+      "new_occupancy_rate": 0.0,
+      "iou_to_base": 0.658710067630262,
+      "component_delta": -2.5
+    }
+  },
+  "training_steps_for_edit": 0,
+  "backward_calls_for_edit": 0
+}

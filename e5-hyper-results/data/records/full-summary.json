@@ -1,0 +1,658 @@
+{
+  "overall": {
+    "no_edit": {
+      "count": 192,
+      "success_count": 0,
+      "success": 0.0,
+      "achievement": 0.0,
+      "precision": 0.0,
+      "protect": 0.0,
+      "leak": 0.0,
+      "target_iou_gain": 0.0,
+      "field_rmse": 22.97631062346045,
+      "relative_weight_l2": 0.0,
+      "fit_seconds": 0.0
+    },
+    "full_one_step": {
+      "count": 192,
+      "success_count": 50,
+      "success": 0.2604166666666667,
+      "achievement": 0.6830254315312411,
+      "precision": 0.6905076272192785,
+      "protect": 0.01317975981445417,
+      "leak": 0.022251565506622068,
+      "target_iou_gain": 0.01898349019591605,
+      "field_rmse": 41.56547456110517,
+      "relative_weight_l2": 0.03494955104542896,
+      "fit_seconds": 0.0494162804922477
+    },
+    "full_iterative": {
+      "count": 192,
+      "success_count": 58,
+      "success": 0.3020833333333333,
+      "achievement": 0.9263891747846124,
+      "precision": 0.727529609605961,
+      "protect": 0.014173203339573106,
+      "leak": 0.12497844140897874,
+      "target_iou_gain": 0.01004168999589721,
+      "field_rmse": 74.0689339786768,
+      "relative_weight_l2": 0.0982164706219919,
+      "fit_seconds": 1.015690647336669
+    }
+  },
+  "per_task": {
+    "both_wingtips": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 32.87389534711838,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 6,
+        "success": 0.25,
+        "achievement": 0.7096696723883649,
+        "precision": 0.8001078443604545,
+        "protect": 0.010149353425450758,
+        "leak": 0.01693551391492422,
+        "target_iou_gain": 0.029722799956713068,
+        "field_rmse": 43.03201301892599,
+        "relative_weight_l2": 0.029592495411634445,
+        "fit_seconds": 0.053025855115265585
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 6,
+        "success": 0.25,
+        "achievement": 0.9224559892509724,
+        "precision": 0.8417246069119728,
+        "protect": 0.010294413123411719,
+        "leak": 0.11258751675793799,
+        "target_iou_gain": 0.029815401513628048,
+        "field_rmse": 83.00329128901164,
+        "relative_weight_l2": 0.10279050360744198,
+        "fit_seconds": 1.0949020453699632
+      }
+    },
+    "left_wingtip": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 22.83516800403595,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 9,
+        "success": 0.375,
+        "achievement": 0.7426724761705715,
+        "precision": 0.7032897698025066,
+        "protect": 0.007918657637496065,
+        "leak": 0.009169818490048843,
+        "target_iou_gain": 0.01279723815725281,
+        "field_rmse": 37.77617327372233,
+        "relative_weight_l2": 0.02880146897708376,
+        "fit_seconds": 0.046830040844118535
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 9,
+        "success": 0.375,
+        "achievement": 0.9366622058763284,
+        "precision": 0.7416935953695291,
+        "protect": 0.012493908320299932,
+        "leak": 0.05507780576345043,
+        "target_iou_gain": 0.001253602952753526,
+        "field_rmse": 75.00288502375285,
+        "relative_weight_l2": 0.09119885368272662,
+        "fit_seconds": 0.9611020275769988
+      }
+    },
+    "right_wingtip": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 21.845822036266327,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 5,
+        "success": 0.20833333333333334,
+        "achievement": 0.7502254013648063,
+        "precision": 0.7073642044147724,
+        "protect": 0.012793608202554025,
+        "leak": 0.018283561449067873,
+        "target_iou_gain": 0.004192940834382426,
+        "field_rmse": 37.895719369252525,
+        "relative_weight_l2": 0.029178800527006388,
+        "fit_seconds": 0.04856329470931087
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 9,
+        "success": 0.375,
+        "achievement": 0.9355014636988525,
+        "precision": 0.7375485916191499,
+        "protect": 0.014679169367492218,
+        "leak": 0.08949406965903652,
+        "target_iou_gain": -0.007141158672417884,
+        "field_rmse": 75.10131009419759,
+        "relative_weight_l2": 0.09341741198052962,
+        "fit_seconds": 0.9940046947400939
+      }
+    },
+    "tail": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 28.869005123774212,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 11,
+        "success": 0.4583333333333333,
+        "achievement": 0.8556991016277996,
+        "precision": 0.7245878138122683,
+        "protect": 0.02020054750347623,
+        "leak": 0.023252777740912303,
+        "target_iou_gain": 0.03040637473979071,
+        "field_rmse": 63.78204584121704,
+        "relative_weight_l2": 0.06407904838367055,
+        "fit_seconds": 0.05321548606540697
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 5,
+        "success": 0.20833333333333334,
+        "achievement": 0.9375182788535659,
+        "precision": 0.8283338915467536,
+        "protect": 0.012901580067879045,
+        "leak": 0.11969077449749217,
+        "target_iou_gain": 0.04952753829801532,
+        "field_rmse": 82.69392156600952,
+        "relative_weight_l2": 0.12856106250546873,
+        "fit_seconds": 1.0880782279758325
+      }
+    },
+    "vertical_tail": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 44.62454533576965,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 2,
+        "success": 0.08333333333333333,
+        "achievement": 0.5214480247715261,
+        "precision": 0.6030271954213268,
+        "protect": 0.010602960409158464,
+        "leak": 0.017057258975727695,
+        "target_iou_gain": -0.009729160170629391,
+        "field_rmse": 55.07328510284424,
+        "relative_weight_l2": 0.029999998630955815,
+        "fit_seconds": 0.04351453363293937
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 1,
+        "success": 0.041666666666666664,
+        "achievement": 0.914672433241896,
+        "precision": 0.5791782724382187,
+        "protect": 0.022217513448296897,
+        "leak": 0.46912111204242013,
+        "target_iou_gain": -0.12832782068273474,
+        "field_rmse": 131.76946894327799,
+        "relative_weight_l2": 0.14865317661315203,
+        "fit_seconds": 0.8859033533760036
+      }
+    },
+    "nose_extension": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 7.257882575194041,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 6,
+        "success": 0.25,
+        "achievement": 0.6472894845890927,
+        "precision": 0.6197334415879859,
+        "protect": 0.007054092172831978,
+        "leak": 0.011437315234025858,
+        "target_iou_gain": 3.6093786703994546e-05,
+        "field_rmse": 23.96622833609581,
+        "relative_weight_l2": 0.024992799444589764,
+        "fit_seconds": 0.04195761707766602
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 6,
+        "success": 0.25,
+        "achievement": 0.9310142359454364,
+        "precision": 0.6601379026841407,
+        "protect": 0.008192961069357825,
+        "leak": 0.01731991817845992,
+        "target_iou_gain": 0.0027215236880985907,
+        "field_rmse": 40.701009472211204,
+        "relative_weight_l2": 0.05335782243249317,
+        "fit_seconds": 0.8724534591165138
+      }
+    },
+    "fuselage_thickening": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 3.352947237280508,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 6,
+        "success": 0.25,
+        "achievement": 0.8106256333492438,
+        "precision": 0.6863989000046025,
+        "protect": 0.02568320080913471,
+        "leak": 0.04974012603179761,
+        "target_iou_gain": 0.06614120212667804,
+        "field_rmse": 29.6327565908432,
+        "relative_weight_l2": 0.044835910065254815,
+        "fit_seconds": 0.055921262624906376
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 13,
+        "success": 0.5416666666666666,
+        "achievement": 0.9549607249376182,
+        "precision": 0.7511914229236561,
+        "protect": 0.02260689500023082,
+        "leak": 0.045554464160979836,
+        "target_iou_gain": 0.09079127043968703,
+        "field_rmse": 43.95742758115133,
+        "relative_weight_l2": 0.09982550578812759,
+        "fit_seconds": 1.1471344441330682
+      }
+    },
+    "wing_extension": {
+      "no_edit": {
+        "count": 24,
+        "success_count": 0,
+        "success": 0.0,
+        "achievement": 0.0,
+        "precision": 0.0,
+        "protect": 0.0,
+        "leak": 0.0,
+        "target_iou_gain": 0.0,
+        "field_rmse": 22.151219328244526,
+        "relative_weight_l2": 0.0,
+        "fit_seconds": 0.0
+      },
+      "full_one_step": {
+        "count": 24,
+        "success_count": 5,
+        "success": 0.20833333333333334,
+        "achievement": 0.42657365798852265,
+        "precision": 0.6795518483503113,
+        "protect": 0.011035658355531145,
+        "leak": 0.03213615221647215,
+        "target_iou_gain": 0.018300432136436753,
+        "field_rmse": 41.36557495594025,
+        "relative_weight_l2": 0.02811588692323615,
+        "fit_seconds": 0.052302153868367895
+      },
+      "full_iterative": {
+        "count": 24,
+        "success_count": 9,
+        "success": 0.375,
+        "achievement": 0.8783280664722284,
+        "precision": 0.6804285933542688,
+        "protect": 0.00999918631961638,
+        "leak": 0.0909818702120531,
+        "target_iou_gain": 0.04169316243014781,
+        "field_rmse": 60.322157859802246,
+        "relative_weight_l2": 0.06792742836599548,
+        "fit_seconds": 1.0819469264048773
+      }
+    }
+  },
+  "completed_utc": "2026-12-04T08:30:37.255504+00:00",
+  "protocol": {
+    "experiment": "full_parameter_1_vs_iterative",
+    "created_utc": "2026-12-04T08:19:52.285093+00:00",
+    "smoke_validation_only": false,
+    "dev_ids": [
+      "14453b29e139d81f6d07c55cf995503e",
+      "5fc63354b0156d113136bac5fdb5050a",
+      "750000e25d4078f64e61a0c2eaaabe87",
+      "b3dd0a06e7f727449a55c6af6f4b2bb3"
+    ],
+    "test_ids": [
+      "18cd9dc7631ef3064c41882468413db8",
+      "23616b4d03c5bac61232236eecec447b",
+      "34da5dbfb4bead034c3a35cee92bb95b",
+      "34ddff243ac3783521b85e5214b0d6a7",
+      "4204361e3781952a8e951223a21e1fc1",
+      "4470a28f2dd0cca9d9fba06863881b8d",
+      "52ca6970fb09b561f9f7510373841dd9",
+      "61330ac001ced49f64801ad2940cdd5",
+      "62c875c3db8bbc512842bbbd2f23c97c",
+      "7385f1416e93f1c14ba2821676102936",
+      "78feacec03272b28854fbae23376cbfe",
+      "8ba22e93df58242b61c0a7e9e23d6288",
+      "8d54e30dea0e2508bbf3143b1cb6076a",
+      "98b163efbbdf20c898dc7d57268f30d4",
+      "a4cbb0489a3a680eca8607f540cc62ba",
+      "af3863d4ce7dd92ac6f6da58b133bae0",
+      "b59a7cab8e95f6eaf3a7414a84b5637",
+      "b9f486be9d0160349a6e43b878d5b335",
+      "bc33901245943313d6d949577c389a84",
+      "bc86e4461bd4c955a34fb3db6a11a22d",
+      "bd298d2907400418df8fc3a07f996293",
+      "cbabb37711c06d4046ed10e8f7fe336e",
+      "e5af05179ffeb8fcbd46d022fd7d80aa",
+      "eb4396ab17012b3c9a6e43b878d5b335"
+    ],
+    "tasks": [
+      "both_wingtips",
+      "left_wingtip",
+      "right_wingtip",
+      "tail",
+      "vertical_tail",
+      "nose_extension",
+      "fuselage_thickening",
+      "wing_extension"
+    ],
+    "parameter_count": 36737,
+    "editable": "all four affine layers, all weights and biases",
+    "rank_constraint": null,
+    "methods": [
+      "no_edit",
+      "full_one_step",
+      "full_iterative"
+    ],
+    "nonlinear_updates": [
+      1,
+      20
+    ],
+    "solver": "exact full-parameter ReLU Jacobian; full ridge solution via dual Cholesky and float64 residual refinement; no rank truncation",
+    "linear_normal_residual_max": 0.0001,
+    "ridge_fraction_of_mean_jacobian_gram_diagonal": 0.01,
+    "candidates": [
+      [
+        0.3,
+        0.03
+      ],
+      [
+        0.3,
+        0.1
+      ],
+      [
+        3.0,
+        0.03
+      ],
+      [
+        3.0,
+        0.1
+      ],
+      [
+        30.0,
+        0.03
+      ],
+      [
+        30.0,
+        0.1
+      ]
+    ],
+    "shared_config_selection": "mean of 1-step and final-step score across four dev instances, separately per task",
+    "objective": "edit_weight*(f-target)^2 + lambda*protect_weight*(f-original)^2; target equals original outside edit support",
+    "trust_radius": "per-step global L2 norm relative to original whole-model norm; no low-rank or mask constraint",
+    "fit_points_max": 4096,
+    "fit_sampling": "stratified 6 groups from original 5E random/surface cloud; shared by both methods",
+    "targets": "f_original(warp(x)); exact same eight inverse-warp tasks as 5E; supervised target field values, not human labels",
+    "iteration_semantics": "one_step applies only the first update; iterative recomputes full Jacobian and residual after each update; linear residual refinement never changes model parameters",
+    "llm_runtime": false,
+    "analytic_derivatives": true,
+    "test_hyperparameter_selection": false,
+    "resolution": 80,
+    "bounds": [
+      [
+        -0.6499999761581421,
+        -0.550000011920929,
+        -0.6499999761581421
+      ],
+      [
+        0.6499999761581421,
+        0.550000011920929,
+        0.6499999761581421
+      ]
+    ],
+    "seed": 20261204,
+    "success_rule": "unchanged from original 5E metrics()",
+    "reference_sha256": "d5dc43998201679c3ad8c3a1ad4efbe5d91827a758ea3d35af6f1788196d613f",
+    "script_sha256": "936c990de0de06517e149c1c0211b3e8ce50c032b8e15bf91b7baea606285fa0",
+    "source_manifest_sha256": "7f2629e310a673816b64701006b0472d402d5b457409857645f23a7cfcefa3f0",
+    "checkpoint_sha256": {
+      "14453b29e139d81f6d07c55cf995503e": "995f24eee12f18a0f57a1d87b788262ea920f424ae9b7cc683843a94a0010e23",
+      "5fc63354b0156d113136bac5fdb5050a": "37f05317573a58ad0df175e7edbf4cdc8a5d43c4a6db9105a803b15a0295e856",
+      "750000e25d4078f64e61a0c2eaaabe87": "db24cf744b74f22fa0f5b96641023027d089b4f547be221ac24455861584bd78",
+      "b3dd0a06e7f727449a55c6af6f4b2bb3": "84ca373c9083b7ce84e62d7a58c0b141a2a9f9d312ed2236284cf2be72e3ec4b",
+      "18cd9dc7631ef3064c41882468413db8": "ee153f6ceb23785c29573393a63d37b7ae0f044ff074c88aa5f30bfb44923b0a",
+      "23616b4d03c5bac61232236eecec447b": "18c8949dd25b6f7381990653cee97c4a93c2ee696fea516d0a4a529be5d187a5",
+      "34da5dbfb4bead034c3a35cee92bb95b": "cfe5733b34ec84907b8d70a999aa8880081c1ea57a21c87fb34593374387365a",
+      "34ddff243ac3783521b85e5214b0d6a7": "7a699d035dff368f8af765a0bbedc0b4ad89e4a4cd465fb36e89487dc9927dc0",
+      "4204361e3781952a8e951223a21e1fc1": "351c91df904c938f64a26cbae5e70478d01134eda1818f002e5a5750a7c485d5",
+      "4470a28f2dd0cca9d9fba06863881b8d": "41eabf04c83e21cd59d8edb6113a235daf9fd2b4256826cfe11ddfa752dac0ac",
+      "52ca6970fb09b561f9f7510373841dd9": "2250d5f6da4c9028e4a60fb73ae8e06cb657a995175c9e9e416719246d5f4523",
+      "61330ac001ced49f64801ad2940cdd5": "4198c3b400fac66a04409a3b677970338157329d0cc1be5ee62e88f9e6373340",
+      "62c875c3db8bbc512842bbbd2f23c97c": "c274a66a98481ff61eef25e9c4928aa16e284e2670fa82c51578753dd5842aa3",
+      "7385f1416e93f1c14ba2821676102936": "35893bda033d54d07972d055814f1e35c1976f121a636abb76060a73c777933c",
+      "78feacec03272b28854fbae23376cbfe": "a946e84331b482758bdf80e14fce7fc5a29c86a78cca02afcc30fc0c5e605255",
+      "8ba22e93df58242b61c0a7e9e23d6288": "35e50cc2d34fdb2d03975ce435aa301aa6f894ce46d0465fa71ee2d7507d9fe5",
+      "8d54e30dea0e2508bbf3143b1cb6076a": "b48f38d80a1e066c118b26120f31d5a36e8aaaf8d010c75d18ee942605c4c4dd",
+      "98b163efbbdf20c898dc7d57268f30d4": "959ab52b0d7479beacc9a06bd9a25cbfc6b0e8554a05d68f845d89b0bc0bc6a1",
+      "a4cbb0489a3a680eca8607f540cc62ba": "108e164484da0f97445aaf706f64c60383d9df0b5a50b29b246191a1b1d0c34f",
+      "af3863d4ce7dd92ac6f6da58b133bae0": "f47f12237ff5a2738e28bc58028757ceaa4a4c78a92c64b2a56b3565e676e9ed",
+      "b59a7cab8e95f6eaf3a7414a84b5637": "4d65f9fc1d74741bf98b0d6f4fcad85c0677f070049575d552468d7a0a27ed60",
+      "b9f486be9d0160349a6e43b878d5b335": "41dc1f2d1d2c6ac75db4f0b14addca79a6d86d28ecd9aecf6028e2c6b283e0b9",
+      "bc33901245943313d6d949577c389a84": "5fdf0c6d62a976b23bdbcfc5e8b8b583fee76d1e97458d8b726482f9865b630f",
+      "bc86e4461bd4c955a34fb3db6a11a22d": "89b16c9a2394b70ca03982f33a4d3e2fd4916499a81174ae2254e468fa939f0b",
+      "bd298d2907400418df8fc3a07f996293": "b25f81568fe2c195f01395f0841e35188c0781f8c8d17c78b13ec4d6e4e7e4d3",
+      "cbabb37711c06d4046ed10e8f7fe336e": "fb4a1238d340cd02b0df1fcaeb5ad6b08decf3b2216066ef4002468bf6adcf44",
+      "e5af05179ffeb8fcbd46d022fd7d80aa": "6f4782ad206b733e3e7c1f316f64a6ff4c9a54b2430508ba473c067a04b1f835",
+      "eb4396ab17012b3c9a6e43b878d5b335": "da2be41ac5413f8ba8d202adcff2d862570cb2a066e65391147222de07526288"
+    }
+  },
+  "elapsed_seconds": 644.9704813957214,
+  "selected_hyperparameters": {
+    "both_wingtips": {
+      "config": [
+        30.0,
+        0.03
+      ],
+      "config_index": 4,
+      "dev_scores": [
+        0.42052640236053623,
+        0.23933246225510846,
+        0.5149307239317191,
+        0.3782907520427731,
+        0.6782077488972715,
+        0.5696788914869289
+      ]
+    },
+    "left_wingtip": {
+      "config": [
+        30.0,
+        0.03
+      ],
+      "config_index": 4,
+      "dev_scores": [
+        0.4539585900505535,
+        0.4853861667526801,
+        0.6352124049342716,
+        0.3513827667032784,
+        0.7363182178192675,
+        0.7183608661400374
+      ]
+    },
+    "right_wingtip": {
+      "config": [
+        30.0,
+        0.03
+      ],
+      "config_index": 4,
+      "dev_scores": [
+        0.39017177810459747,
+        0.33292639121379214,
+        0.5149234151643216,
+        0.28030845363669715,
+        0.6257995121289215,
+        0.36648626312152993
+      ]
+    },
+    "tail": {
+      "config": [
+        30.0,
+        0.1
+      ],
+      "config_index": 5,
+      "dev_scores": [
+        0.2705282939023148,
+        0.4415530669881783,
+        0.42756520618028243,
+        0.5097755400973076,
+        0.6663366015836232,
+        0.7395816270741729
+      ]
+    },
+    "vertical_tail": {
+      "config": [
+        30.0,
+        0.03
+      ],
+      "config_index": 4,
+      "dev_scores": [
+        0.2931648978244232,
+        0.16009067641584934,
+        0.3491953919606313,
+        0.2530101490371638,
+        0.5138730470817954,
+        0.21576894621002446
+      ]
+    },
+    "nose_extension": {
+      "config": [
+        30.0,
+        0.03
+      ],
+      "config_index": 4,
+      "dev_scores": [
+        0.34321657696284197,
+        0.3207093219560723,
+        0.4424048675533738,
+        0.4274806974646401,
+        0.659719572103965,
+        0.6203773488858146
+      ]
+    },
+    "fuselage_thickening": {
+      "config": [
+        30.0,
+        0.1
+      ],
+      "config_index": 5,
+      "dev_scores": [
+        0.39747479701760946,
+        0.5501187739658862,
+        0.49843665940784065,
+        0.6156879288828098,
+        0.7742294883080993,
+        0.7789884292840106
+      ]
+    },
+    "wing_extension": {
+      "config": [
+        30.0,
+        0.03
+      ],
+      "config_index": 4,
+      "dev_scores": [
+        0.33330034044512036,
+        0.2550158621006332,
+        0.47321103084995664,
+        0.4302859672284066,
+        0.5943220146675057,
+        0.5920151673271721
+      ]
+    }
+  },
+  "derivative_audit": {
+    "points": 12,
+    "parameter_count": 36737,
+    "max_absolute_autograd_error": 0.0,
+    "parameter_names": [
+      "layers.0.weight",
+      "layers.0.bias",
+      "layers.1.weight",
+      "layers.1.bias",
+      "layers.2.weight",
+      "layers.2.bias",
+      "layers.3.weight",
+      "layers.3.bias"
+    ]
+  }
+}
