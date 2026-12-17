@@ -1,3 +1,4 @@
+const binaryRoot = 'https://raw.githubusercontent.com/YueCheong/weight-editing-exploration/experiment-data/d6-e1-s2-results/';
 import * as T from './three.module.js';
 import {decodeMotion,nearestFrame} from './data.js';
 const $=id=>document.getElementById(id),modes=['truth-points','astra-points','truth-mesh','astra-mesh'];
@@ -8,7 +9,7 @@ let pose={yaw:.65,pitch:.36,zoom:1};const loaded=new Map(),pending=new Map(),fai
 const available=c=>c.available!==false&&!!c.all,frameOf=c=>c.times?.length?nearestFrame(c.times,progress):0,observed=(c,j)=>c.observed_indices?.includes(j);
 const stateLabel=c=>available(c)?'已完成':({calling:'处理中',evaluating:'评价中',awaiting_publication:'待发布',failed_transport:'连接失败',failed_submission_or_evaluation:'输出或评价失败'}[c.state]||'待完成');
 const strongCase=c=>available(c)&&Number.isFinite(c.all.mean_fscore)&&c.all.mean_fscore>=0.80;
-async function fetchOK(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r;}
+async function fetchOK(url,signal){const r=await fetch(url.endsWith('.gz') ? binaryRoot + url : url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r;}
 function visibleCases(){if(!data||!$('all-comparison').open)return [];const root=$('all-scroll').getBoundingClientRect();return data.cases.filter(c=>{const b=$('all-stage').querySelector('[data-case="'+c.id+'"]').getBoundingClientRect();return b.bottom>root.top&&b.top<root.bottom&&b.right>root.left&&b.left<root.right;});}
 function wantedIDs(){return new Set([data.cases[index],...visibleCases()].filter(available).map(c=>c.id));}
 function columnStatus(id,state){const el=$('all-stage').querySelector('[data-case="'+id+'"]');if(!el)return;el.dataset.state=state;for(const n of el.querySelectorAll('.empty-note'))n.textContent=state==='error'?'加载失败，可重试':state==='loading'?'正在加载…':'滚动到此行加载';}

@@ -1,3 +1,4 @@
+const binaryRoot = 'https://raw.githubusercontent.com/YueCheong/weight-editing-exploration/experiment-data/d6-e5-results/';
 import * as T from './three.module.js';
 const $=id=>document.getElementById(id),modes=['truth-points','astra-points','truth-mesh','astra-mesh'];
 const ops={transfer_a:'动作 A 迁移',transfer_b:'动作 B 迁移',combine:'A＋B 组合'};
@@ -10,7 +11,7 @@ const available=c=>!!c?.available&&!!c.assets?.geometry,frameOf=()=>Math.max(0,M
 const stateLabel=c=>available(c)?'已发布':({completed:'已完成，待本批发布',calling:'处理中',evaluating:'评价中',retrying_transport:'连接恢复中',retry_response_pending_review:'连接恢复核验中',failed_transport:'连接失败',failed_complete_output:'输出无效',failed_evaluation:'评价失败'}[c.state]||'待完成');
 const refFrame=(c,fd)=>({points:fd[refMode],mesh:fd[refMode+'Mesh']});
 const leftName=()=>({target:'目标运动参照',source:'源动作 A',source_b:'源动作 B（组合任务）',static:'目标静态形状'}[refMode]);
-async function fetchJSON(url,signal,refresh=false){const r=await fetch(url,{signal,cache:refresh?'no-store':'default'});if(!r.ok)throw Error('HTTP '+r.status);let b=await r.arrayBuffer();const a=new Uint8Array(b);if(a[0]===31&&a[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return JSON.parse(new TextDecoder().decode(b));}
+async function fetchJSON(url,signal,refresh=false){const r=await fetch(url.endsWith('.gz') ? binaryRoot + url : url,{signal,cache:refresh?'no-store':'default'});if(!r.ok)throw Error('HTTP '+r.status);let b=await r.arrayBuffer();const a=new Uint8Array(b);if(a[0]===31&&a[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return JSON.parse(new TextDecoder().decode(b));}
 function visibleCases(){if(!data||!$('all-comparison').open)return [];const root=$('all-scroll').getBoundingClientRect();return data.cases.filter(c=>{const row=$('all-stage').querySelector('[data-case="'+c.id+'"]');if(!row)return false;const b=row.getBoundingClientRect();return b.bottom>root.top&&b.top<root.bottom&&b.right>root.left&&b.left<root.right;});}
 function wantedIDs(){return new Set([data?.cases[index],...visibleCases()].filter(available).map(c=>c.id));}
 function columnStatus(id,state){const el=$('all-stage').querySelector('[data-case="'+id+'"]');if(!el)return;el.dataset.state=state;for(const n of el.querySelectorAll('.empty-note'))n.textContent=state==='error'?'加载失败，可重试':state==='loading'?'正在加载…':'滚动到此行加载';}

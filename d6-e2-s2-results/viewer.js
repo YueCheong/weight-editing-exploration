@@ -1,3 +1,4 @@
+const binaryRoot = 'https://raw.githubusercontent.com/YueCheong/weight-editing-exploration/experiment-data/d6-e2-s2-results/';
 import * as T from './three.module.js';
 import {decodeMotion,nearestFrame} from './data.js';
 const $=id=>document.getElementById(id),modes=['truth-points','astra-points','truth-mesh','astra-mesh'];
@@ -6,7 +7,7 @@ const label=c=>names[Number(c.id.slice(4))-1]||c.kind,fmt=(v,n=4)=>v==null?'—'
 let data,index=0,progress=0,playing=false,last=0,dirty=true,single,overview,epoch=0,loadEpoch=0,schedule;
 let pose={yaw:.65,pitch:.36,zoom:1};const loaded=new Map(),pending=new Map(),failed=new Map();
 const frameOf=c=>nearestFrame(c.times,progress),observed=(c,j)=>c.observed_indices.includes(j);
-async function fetchOK(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r;}
+async function fetchOK(url,signal){const r=await fetch(url.endsWith('.gz') ? binaryRoot + url : url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r;}
 function visibleCases(){if(!data||!$('all-comparison').open)return [];const root=$('all-scroll').getBoundingClientRect();return data.cases.filter(c=>{const b=$('all-stage').querySelector('[data-case="'+c.id+'"]').getBoundingClientRect();return b.bottom>root.top&&b.top<root.bottom&&b.right>root.left&&b.left<root.right;});}
 function wantedIDs(){return new Set([data.cases[index].id,...visibleCases().map(c=>c.id)]);}
 function rowStatus(id,state){const el=$('all-stage').querySelector('[data-case="'+id+'"]');if(!el)return;el.dataset.state=state;for(const n of el.querySelectorAll('.empty-note'))n.textContent=state==='error'?'加载失败，可重试':state==='loading'?'正在加载…':'滚动到此行加载';}

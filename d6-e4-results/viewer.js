@@ -1,3 +1,4 @@
+const binaryRoot = 'https://raw.githubusercontent.com/YueCheong/weight-editing-exploration/experiment-data/d6-e4-results/';
 import * as T from './three.module.js';
 const $=id=>document.getElementById(id),modes=['truth-points','astra-points','truth-mesh','astra-mesh'];
 const ops={reverse:'倒放',half_speed:'半速',freeze:'中间姿态定格',half_amplitude:'局部幅度减半',freeze_part:'局部定格'};
@@ -10,7 +11,7 @@ const available=c=>!!c?.available&&!!c.assets?.geometry,frameOf=()=>Math.max(0,M
 const stateLabel=c=>!c?'待完成':available(c)?'已发布':({completed:'已完成，待本批发布',calling:'处理中',evaluating:'评价中',retrying_transport:'连接恢复中',retry_response_pending_review:'连接恢复核验中',failed_transport:'连接失败',failed_complete_output:'输出无效',failed_evaluation:'评价失败'}[c.state]||'待完成');
 const refFrame=(c,fd)=>refMode==='target'&&setting==='s1'?{points:fd.target,mesh:fd.targetMesh}:{points:fd.source,mesh:fd.sourceMesh};
 const leftName=()=>refMode==='target'&&setting==='s1'?'时间编辑参照':'原动态 MLP';
-async function fetchJSON(url,signal,refresh=false){const r=await fetch(url,{signal,cache:refresh?'no-store':'default'});if(!r.ok)throw Error('HTTP '+r.status);let b=await r.arrayBuffer();const a=new Uint8Array(b);if(a[0]===31&&a[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return JSON.parse(new TextDecoder().decode(b));}
+async function fetchJSON(url,signal,refresh=false){const r=await fetch(url.endsWith('.gz') ? binaryRoot + url : url,{signal,cache:refresh?'no-store':'default'});if(!r.ok)throw Error('HTTP '+r.status);let b=await r.arrayBuffer();const a=new Uint8Array(b);if(a[0]===31&&a[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return JSON.parse(new TextDecoder().decode(b));}
 function visibleCases(){return [...new Map(visibleRows().flatMap(r=>r.columns.map(x=>x.c)).filter(Boolean).map(c=>[c.id,c])).values()];}
 function wantedIDs(){return new Set([data?.cases[index],...visibleCases()].filter(available).map(c=>c.id));}
 function columnStatus(id,state){for(const el of $('all-stage').querySelectorAll('[data-edit-id="'+id+'"]')){el.dataset.state=state;const n=el.querySelector('.empty-note');if(n)n.textContent=state==='error'?'加载失败，可重试':state==='loading'?'正在加载…':'滚动到此行加载';}}

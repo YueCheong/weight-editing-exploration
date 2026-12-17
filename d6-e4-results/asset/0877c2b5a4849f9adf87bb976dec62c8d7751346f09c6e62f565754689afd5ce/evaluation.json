@@ -1,0 +1,1752 @@
+{
+  "case_id": "seq_009_half_amplitude_points",
+  "source_case_id": "seq_009",
+  "operation": "half_amplitude",
+  "condition": "weights_points",
+  "reference": "original dynamic MLP; not original ground truth",
+  "frames": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.002978987383811218,
+        "fscore": 0.9997558444701999,
+        "precision": 0.9998779296875,
+        "recall": 0.9996337890625,
+        "centroid_error": 0.003159150834003768
+      },
+      "adjacent_chamfer": null,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.967687880491557,
+          "pivot": [
+            0.000463729515904051,
+            0.05209036955025738,
+            0.009846216355565436
+          ],
+          "tip": [
+            -0.3417899963590372,
+            -0.19702086708499492,
+            -0.05030335349114978
+          ],
+          "wing_point_fraction": 0.228759765625,
+          "wing_extent": 0.34225372587494124
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.505021996335532,
+          "pivot": [
+            0.006550664678522259,
+            0.04792635208064254,
+            0.00937406115906797
+          ],
+          "tip": [
+            -0.3420350230754959,
+            -0.19766682482533293,
+            -0.04899058705484787
+          ],
+          "wing_point_fraction": 0.2342529296875,
+          "wing_extent": 0.34858568775401816
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0029905733730040403,
+          "fscore": 0.9999136218363998,
+          "precision": 1.0,
+          "recall": 0.999827258593885,
+          "centroid_error": 0.0053443727816051894
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 1,
+      "time": 0.03333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0029822638518662743,
+        "fscore": 0.9996337741558798,
+        "precision": 0.999755859375,
+        "recall": 0.99951171875,
+        "centroid_error": 0.004011036002311309
+      },
+      "adjacent_chamfer": 0.003069634107477213,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.294670515047866,
+          "pivot": [
+            0.0027782508468742707,
+            0.05567940812558319,
+            0.012489155737255096
+          ],
+          "tip": [
+            -0.34116189026780175,
+            -0.1960336290573954,
+            -0.04998231295969472
+          ],
+          "wing_point_fraction": 0.2347412109375,
+          "wing_extent": 0.343940141114676
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.8301795982027,
+          "pivot": [
+            0.0031296787973911565,
+            0.05267429330144829,
+            0.00953801850587253
+          ],
+          "tip": [
+            -0.34680899343423716,
+            -0.19917374112514974,
+            -0.05109672691184783
+          ],
+          "wing_point_fraction": 0.2349853515625,
+          "wing_extent": 0.34993867223162833
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0029817447006156516,
+          "fscore": 0.9994751528078866,
+          "precision": 0.9994735918582207,
+          "recall": 0.9994767137624281,
+          "centroid_error": 0.0032178904553332144
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 2,
+      "time": 0.06666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003012901757018658,
+        "fscore": 0.9996947906809024,
+        "precision": 0.99951171875,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.002701857190116877
+      },
+      "adjacent_chamfer": 0.0030453776610268827,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.90385182588869,
+          "pivot": [
+            0.010885703941107211,
+            0.0490477878843384,
+            0.011865213518385766
+          ],
+          "tip": [
+            -0.337974951834494,
+            -0.19408978976989882,
+            -0.04904488522418009
+          ],
+          "wing_point_fraction": 0.232666015625,
+          "wing_extent": 0.3488606557756012
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.07221863314195,
+          "pivot": [
+            -0.0006868399256453243,
+            0.046459690789119115,
+            0.009607147151279213
+          ],
+          "tip": [
+            -0.3466731598202605,
+            -0.1980722236529256,
+            -0.05184933452819904
+          ],
+          "wing_point_fraction": 0.2286376953125,
+          "wing_extent": 0.34598631989461515
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030055571946436856,
+          "fscore": 0.999824634809257,
+          "precision": 0.9998254189944135,
+          "recall": 0.9998238506253303,
+          "centroid_error": 0.0026394663987834356
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 3,
+      "time": 0.1,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030669971298241255,
+        "fscore": 0.9996947906809024,
+        "precision": 0.9998779296875,
+        "recall": 0.99951171875,
+        "centroid_error": 0.004091820114798597
+      },
+      "adjacent_chamfer": 0.003067866046022768,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.884431408477994,
+          "pivot": [
+            0.010957391868104759,
+            0.04978192736995769,
+            0.012226220078168933
+          ],
+          "tip": [
+            -0.34070979683763364,
+            -0.1943190363406901,
+            -0.04905106744310466
+          ],
+          "wing_point_fraction": 0.2298583984375,
+          "wing_extent": 0.3516671887057384
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.519308712495302,
+          "pivot": [
+            0.0016492464167636761,
+            0.04919746236963718,
+            0.012557954820460576
+          ],
+          "tip": [
+            -0.3478540800929814,
+            -0.19844857459017815,
+            -0.052340494269461836
+          ],
+          "wing_point_fraction": 0.22802734375,
+          "wing_extent": 0.3495033265097451
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030167371455315966,
+          "fscore": 0.9996528982992017,
+          "precision": 1.0,
+          "recall": 0.9993060374739764,
+          "centroid_error": 0.0014983161687886117
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 4,
+      "time": 0.13333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030947325930069693,
+        "fscore": 0.9998168908052775,
+        "precision": 0.999755859375,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.0037972417071954045
+      },
+      "adjacent_chamfer": 0.0030552216466265764,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.7066856954236,
+          "pivot": [
+            -0.009945973295109744,
+            0.04870482220040261,
+            0.01068932417925185
+          ],
+          "tip": [
+            -0.3446108982837568,
+            -0.1945733400752531,
+            -0.05258671618048134
+          ],
+          "wing_point_fraction": 0.231201171875,
+          "wing_extent": 0.33466492498864703
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.424750236454535,
+          "pivot": [
+            -0.00043016163457426095,
+            0.05000319749919678,
+            0.012844613235312403
+          ],
+          "tip": [
+            -0.3441134895092261,
+            -0.19648529910921025,
+            -0.05038655614706666
+          ],
+          "wing_point_fraction": 0.2266845703125,
+          "wing_extent": 0.34368332787465183
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030321531362824195,
+          "fscore": 0.9997415352804343,
+          "precision": 0.999483204134367,
+          "recall": 1.0,
+          "centroid_error": 0.0016968132813618248
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 5,
+      "time": 0.16666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003142849179077472,
+        "fscore": 0.9992675632129169,
+        "precision": 0.9991455078125,
+        "recall": 0.9993896484375,
+        "centroid_error": 0.004537814470599042
+      },
+      "adjacent_chamfer": 0.0030773433015112064,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.269888883259606,
+          "pivot": [
+            0.00012567335213731516,
+            0.05602593951607619,
+            0.012813183085797463
+          ],
+          "tip": [
+            -0.33905040769587824,
+            -0.19227023462619428,
+            -0.04864143819276152
+          ],
+          "wing_point_fraction": 0.22509765625,
+          "wing_extent": 0.33917608104801555
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.499743594448946,
+          "pivot": [
+            0.0034247313827595934,
+            0.051462217044574585,
+            0.012026724727375208
+          ],
+          "tip": [
+            -0.34471987375114244,
+            -0.19606761591079955,
+            -0.0524964523804753
+          ],
+          "wing_point_fraction": 0.231201171875,
+          "wing_extent": 0.34814460513390205
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003022761997909391,
+          "fscore": 0.9996515919443152,
+          "precision": 0.9996501049685095,
+          "recall": 0.9996530789245447,
+          "centroid_error": 0.003617645847636558
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 6,
+      "time": 0.2,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0031865341566267437,
+        "fscore": 0.998596008610415,
+        "precision": 0.9981689453125,
+        "recall": 0.9990234375,
+        "centroid_error": 0.0025622382702606495
+      },
+      "adjacent_chamfer": 0.003070797606944662,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.52311496294801,
+          "pivot": [
+            0.007810226364998929,
+            0.05068273519039025,
+            0.010281172134543558
+          ],
+          "tip": [
+            -0.3423657921564145,
+            -0.19277687230920504,
+            -0.04846343466603066
+          ],
+          "wing_point_fraction": 0.2266845703125,
+          "wing_extent": 0.35017601852141345
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.99906913623491,
+          "pivot": [
+            0.005054880864698843,
+            0.05291585140588969,
+            0.010685805624568638
+          ],
+          "tip": [
+            -0.34373777031948755,
+            -0.19513385127928698,
+            -0.05080990657621134
+          ],
+          "wing_point_fraction": 0.2294921875,
+          "wing_extent": 0.3487926511841864
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030318407565254695,
+          "fscore": 0.9996505939902166,
+          "precision": 0.9993014320642682,
+          "recall": 1.0,
+          "centroid_error": 0.0008472583203870322
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 7,
+      "time": 0.23333333333333334,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003229145668166778,
+        "fscore": 0.9992675184766675,
+        "precision": 0.9990234375,
+        "recall": 0.99951171875,
+        "centroid_error": 0.000892146949811155
+      },
+      "adjacent_chamfer": 0.0030701769472777397,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.56053432141668,
+          "pivot": [
+            -0.00259343019605358,
+            0.05022972363666357,
+            0.008851969563595507
+          ],
+          "tip": [
+            -0.3408899708789369,
+            -0.19136608539304753,
+            -0.04812694843417426
+          ],
+          "wing_point_fraction": 0.2301025390625,
+          "wing_extent": 0.33829654068288334
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.891445977208226,
+          "pivot": [
+            0.0024415854833444396,
+            0.052162891076213566,
+            0.009475808461910581
+          ],
+          "tip": [
+            -0.3459217243065027,
+            -0.19621185286681567,
+            -0.0512697299771883
+          ],
+          "wing_point_fraction": 0.22998046875,
+          "wing_extent": 0.34836330978984714
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003027617577903695,
+          "fscore": 0.9998258446534308,
+          "precision": 0.9996517499564688,
+          "recall": 1.0,
+          "centroid_error": 0.0018487898139847795
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 8,
+      "time": 0.26666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003270943328810459,
+        "fscore": 0.9985336639478912,
+        "precision": 0.997314453125,
+        "recall": 0.999755859375,
+        "centroid_error": 0.0030364284865460264
+      },
+      "adjacent_chamfer": 0.0030459991261712034,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.227360815330957,
+          "pivot": [
+            -0.0004910171138015151,
+            0.04675199288207025,
+            0.0072047034490617555
+          ],
+          "tip": [
+            -0.34088204534492744,
+            -0.19082642524787483,
+            -0.04809343913533128
+          ],
+          "wing_point_fraction": 0.224609375,
+          "wing_extent": 0.34039102823112594
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.55119212742865,
+          "pivot": [
+            -5.6492584900057425e-05,
+            0.04639047942968837,
+            0.010029380173493432
+          ],
+          "tip": [
+            -0.3433220300256708,
+            -0.19548675149927178,
+            -0.04772890419242214
+          ],
+          "wing_point_fraction": 0.22509765625,
+          "wing_extent": 0.34326553744077076
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003016777998626135,
+          "fscore": 0.9998269896193771,
+          "precision": 1.0,
+          "recall": 0.9996540390935824,
+          "centroid_error": 0.0032835895042680457
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 9,
+      "time": 0.3,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0033281983500389072,
+        "fscore": 0.9988400299324015,
+        "precision": 0.998291015625,
+        "recall": 0.9993896484375,
+        "centroid_error": 0.001457320638662861
+      },
+      "adjacent_chamfer": 0.003057463552700382,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.747907185830442,
+          "pivot": [
+            0.0024889624273962754,
+            0.04690399902782265,
+            0.00999390700782853
+          ],
+          "tip": [
+            -0.3404566640977256,
+            -0.18911638861796057,
+            -0.04892203294040439
+          ],
+          "wing_point_fraction": 0.2332763671875,
+          "wing_extent": 0.3429456265251219
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.03716985649366,
+          "pivot": [
+            0.0005363998669689099,
+            0.05510549778764343,
+            0.010269598824818357
+          ],
+          "tip": [
+            -0.3443906227764146,
+            -0.19466287054593404,
+            -0.05078109195431419
+          ],
+          "wing_point_fraction": 0.2320556640625,
+          "wing_extent": 0.3449270226433835
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030402922091540344,
+          "fscore": 0.9993871770298158,
+          "precision": 0.9992973827507465,
+          "recall": 0.9994769874476988,
+          "centroid_error": 0.0019062115001774827
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 10,
+      "time": 0.3333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003349093657225858,
+        "fscore": 0.9993895142451448,
+        "precision": 0.9990234375,
+        "recall": 0.999755859375,
+        "centroid_error": 0.004760128311330222
+      },
+      "adjacent_chamfer": 0.0030677896176794237,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.341149469425805,
+          "pivot": [
+            -0.0046712936992856745,
+            0.0528127590758068,
+            0.011828474535946612
+          ],
+          "tip": [
+            -0.33860536425116,
+            -0.1876330303498551,
+            -0.04910541363630528
+          ],
+          "wing_point_fraction": 0.229736328125,
+          "wing_extent": 0.33393407055187435
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.006334351130063,
+          "pivot": [
+            0.006608469880960417,
+            0.0470423635770142,
+            0.011629915952986895
+          ],
+          "tip": [
+            -0.34026102617666004,
+            -0.19191161073675608,
+            -0.04957207630649952
+          ],
+          "wing_point_fraction": 0.2298583984375,
+          "wing_extent": 0.34686949605762046
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003031798686132767,
+          "fscore": 0.9993089149965445,
+          "precision": 0.9986187845303868,
+          "recall": 1.0,
+          "centroid_error": 0.004961143690365588
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 11,
+      "time": 0.36666666666666664,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0034388107343043166,
+        "fscore": 0.998411877025003,
+        "precision": 0.997314453125,
+        "recall": 0.99951171875,
+        "centroid_error": 0.0016559791715375686
+      },
+      "adjacent_chamfer": 0.003055410619569347,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.664424057052807,
+          "pivot": [
+            -0.0002539385452727766,
+            0.045294083823706165,
+            0.014113958842135399
+          ],
+          "tip": [
+            -0.33566685244734934,
+            -0.1850418332273341,
+            -0.04904729515650089
+          ],
+          "wing_point_fraction": 0.2314453125,
+          "wing_extent": 0.33541291390207656
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.132924147964712,
+          "pivot": [
+            -0.0036397849642216245,
+            0.05417090043942107,
+            0.010312650111833643
+          ],
+          "tip": [
+            -0.34093727852955924,
+            -0.1923102016390173,
+            -0.0499691776553559
+          ],
+          "wing_point_fraction": 0.22119140625,
+          "wing_extent": 0.3372974935653376
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030784879247075523,
+          "fscore": 0.9994782539066877,
+          "precision": 0.9994801594177786,
+          "recall": 0.9994763484028626,
+          "centroid_error": 0.0016153391090444871
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 12,
+      "time": 0.4,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0034262274545644646,
+        "fscore": 0.9996337294360194,
+        "precision": 0.9993896484375,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.005886082471182685
+      },
+      "adjacent_chamfer": 0.0031029031955497307,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.8856549237348,
+          "pivot": [
+            0.0007475864341529698,
+            0.05416260129720565,
+            0.012158511259185826
+          ],
+          "tip": [
+            -0.3433571997260726,
+            -0.18873090438923573,
+            -0.04780861437990322
+          ],
+          "wing_point_fraction": 0.2242431640625,
+          "wing_extent": 0.34410478616022555
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.229046408022322,
+          "pivot": [
+            0.004745061986484988,
+            0.048110594471139044,
+            0.01270871168896582
+          ],
+          "tip": [
+            -0.3415293248565031,
+            -0.1917565063357792,
+            -0.049777129841019625
+          ],
+          "wing_point_fraction": 0.232177734375,
+          "wing_extent": 0.3462743868429881
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030373889532359674,
+          "fscore": 0.99965546569613,
+          "precision": 0.9998267198059262,
+          "recall": 0.999484270242393,
+          "centroid_error": 0.007005226947571165
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 13,
+      "time": 0.43333333333333335,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003451926416474862,
+        "fscore": 0.99859535203762,
+        "precision": 0.9976806640625,
+        "recall": 0.99951171875,
+        "centroid_error": 0.0053998196692155295
+      },
+      "adjacent_chamfer": 0.0030254331477604693,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.931659435529617,
+          "pivot": [
+            -0.004487321735578545,
+            0.04963663197489047,
+            0.015192194614397948
+          ],
+          "tip": [
+            -0.3415635280412384,
+            -0.18749550231296483,
+            -0.049911634345398095
+          ],
+          "wing_point_fraction": 0.2288818359375,
+          "wing_extent": 0.3370762063056599
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.617122409741018,
+          "pivot": [
+            -0.0004002086685179796,
+            0.05692345374953628,
+            0.010382198741330761
+          ],
+          "tip": [
+            -0.3402366635112671,
+            -0.19198568024687138,
+            -0.04720130331707466
+          ],
+          "wing_point_fraction": 0.2188720703125,
+          "wing_extent": 0.3398364548427491
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030447879276127975,
+          "fscore": 0.9993127271107688,
+          "precision": 0.9989724267854084,
+          "recall": 0.9996532593619972,
+          "centroid_error": 0.00467635829136894
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 14,
+      "time": 0.4666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003403258841004777,
+        "fscore": 0.9987182579886787,
+        "precision": 0.9986572265625,
+        "recall": 0.998779296875,
+        "centroid_error": 0.0035440566742963057
+      },
+      "adjacent_chamfer": 0.00308939703586413,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.305015178494353,
+          "pivot": [
+            0.006839764867139461,
+            0.05811748977529155,
+            0.012932744637329067
+          ],
+          "tip": [
+            -0.3381678612063417,
+            -0.18627835447187277,
+            -0.0497969641212602
+          ],
+          "wing_point_fraction": 0.2279052734375,
+          "wing_extent": 0.3450076260734811
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.494731242241178,
+          "pivot": [
+            0.0034850544107699936,
+            0.052367963015099446,
+            0.014304327773419407
+          ],
+          "tip": [
+            -0.3413726008986467,
+            -0.19222813374553313,
+            -0.049578459794113836
+          ],
+          "wing_point_fraction": 0.230224609375,
+          "wing_extent": 0.3448576553094167
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030608252081157803,
+          "fscore": 0.9994750191832308,
+          "precision": 0.9998245614035087,
+          "recall": 0.999125721279944,
+          "centroid_error": 0.0023226036682844472
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 15,
+      "time": 0.5,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0033592594543282814,
+        "fscore": 0.9992060918506811,
+        "precision": 0.99853515625,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.0008447260649032258
+      },
+      "adjacent_chamfer": 0.003124738626022725,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.479487956605455,
+          "pivot": [
+            -0.006052221158997536,
+            0.04733027219902511,
+            0.012704809342745448
+          ],
+          "tip": [
+            -0.34216481190350123,
+            -0.18908418126273197,
+            -0.04946552287891052
+          ],
+          "wing_point_fraction": 0.2232666015625,
+          "wing_extent": 0.33611259074450367
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.457353844500952,
+          "pivot": [
+            -0.00019457194498881495,
+            0.04881853075279268,
+            0.011913151314450157
+          ],
+          "tip": [
+            -0.34096318279533916,
+            -0.19297800462856776,
+            -0.0509822615728867
+          ],
+          "wing_point_fraction": 0.224609375,
+          "wing_extent": 0.3407686108503503
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030471882018285644,
+          "fscore": 0.9998279706417041,
+          "precision": 0.9998284145504461,
+          "recall": 0.9998275267333563,
+          "centroid_error": 0.0015920268558906317
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 16,
+      "time": 0.5333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003310304428434072,
+        "fscore": 0.9992063602845733,
+        "precision": 0.998779296875,
+        "recall": 0.9996337890625,
+        "centroid_error": 0.0036090516988081796
+      },
+      "adjacent_chamfer": 0.0030822262628175,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.450361608497749,
+          "pivot": [
+            0.002931296646756682,
+            0.05378427625093395,
+            0.014122452959387102
+          ],
+          "tip": [
+            -0.33701519828155646,
+            -0.1879474572337703,
+            -0.048578324064039086
+          ],
+          "wing_point_fraction": 0.22021484375,
+          "wing_extent": 0.33994649492831314
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.11605184145233,
+          "pivot": [
+            0.006791227363374765,
+            0.058299066812097095,
+            0.012884051139376787
+          ],
+          "tip": [
+            -0.34393473400894403,
+            -0.19507432183942075,
+            -0.04969113907194937
+          ],
+          "wing_point_fraction": 0.23291015625,
+          "wing_extent": 0.3507259613723188
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030287476736143137,
+          "fscore": 0.9994830388258195,
+          "precision": 0.9991379310344828,
+          "recall": 0.999828385103827,
+          "centroid_error": 0.0026794792919687237
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 17,
+      "time": 0.5666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003256403151261417,
+        "fscore": 0.9992063602845733,
+        "precision": 0.998779296875,
+        "recall": 0.9996337890625,
+        "centroid_error": 0.002507055869713205
+      },
+      "adjacent_chamfer": 0.0031109004788523274,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.171474683701621,
+          "pivot": [
+            -0.004683999268849678,
+            0.04940851975273075,
+            0.012381052845240315
+          ],
+          "tip": [
+            -0.3393527677568233,
+            -0.19065049572898654,
+            -0.04766336578388593
+          ],
+          "wing_point_fraction": 0.226318359375,
+          "wing_extent": 0.33466876848797367
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.908296286280502,
+          "pivot": [
+            0.0038415142102367524,
+            0.050787865532243355,
+            0.012505960938671758
+          ],
+          "tip": [
+            -0.34281500460441944,
+            -0.19528300419117622,
+            -0.04804701204287077
+          ],
+          "wing_point_fraction": 0.2264404296875,
+          "wing_extent": 0.3466565188146562
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003057032345971696,
+          "fscore": 0.9998273475515552,
+          "precision": 0.9998276456394347,
+          "recall": 0.9998270494638534,
+          "centroid_error": 0.0012297200970251135
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 18,
+      "time": 0.6,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003195629231133391,
+        "fscore": 0.9985961578315048,
+        "precision": 0.9984130859375,
+        "recall": 0.998779296875,
+        "centroid_error": 0.003449022884629922
+      },
+      "adjacent_chamfer": 0.003095919836790439,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.254654849724838,
+          "pivot": [
+            8.92355074710088e-05,
+            0.05817993320479832,
+            0.011838559180941541
+          ],
+          "tip": [
+            -0.33676530687698814,
+            -0.1894653078157648,
+            -0.049102927144165344
+          ],
+          "wing_point_fraction": 0.2237548828125,
+          "wing_extent": 0.33685454238445917
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.86568212477502,
+          "pivot": [
+            -0.0015234536518059219,
+            0.056469071725457204,
+            0.01262581454615062
+          ],
+          "tip": [
+            -0.345167766735858,
+            -0.19535298789277517,
+            -0.05333621227591043
+          ],
+          "wing_point_fraction": 0.2257080078125,
+          "wing_extent": 0.3436443130840521
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003039588366710839,
+          "fscore": 0.9989622942662896,
+          "precision": 0.9989606790230383,
+          "recall": 0.9989639095147643,
+          "centroid_error": 0.0025437632802360727
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 19,
+      "time": 0.6333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0031544658440181995,
+        "fscore": 0.9990840214830625,
+        "precision": 0.9984130859375,
+        "recall": 0.999755859375,
+        "centroid_error": 0.003263081450936206
+      },
+      "adjacent_chamfer": 0.003097838204070058,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.472930597047393,
+          "pivot": [
+            -0.0037055243210851792,
+            0.05627428489523162,
+            0.012505184065511835
+          ],
+          "tip": [
+            -0.3414826709446349,
+            -0.1928102035461835,
+            -0.0499330594846239
+          ],
+          "wing_point_fraction": 0.2279052734375,
+          "wing_extent": 0.33777714662354974
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.246711932185853,
+          "pivot": [
+            -0.005936174098859334,
+            0.052318092930427974,
+            0.011383906579434982
+          ],
+          "tip": [
+            -0.34629239138022727,
+            -0.19764624059133765,
+            -0.05014235282421248
+          ],
+          "wing_point_fraction": 0.2244873046875,
+          "wing_extent": 0.34035621728136795
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030549415107606007,
+          "fscore": 0.9993918549880585,
+          "precision": 0.9991320951223746,
+          "recall": 0.9996517499564688,
+          "centroid_error": 0.003489528907131438
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 20,
+      "time": 0.6666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030865675258859196,
+        "fscore": 0.9989623091147584,
+        "precision": 0.9986572265625,
+        "recall": 0.999267578125,
+        "centroid_error": 0.004072720633495208
+      },
+      "adjacent_chamfer": 0.003078099137410198,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.241915120005896,
+          "pivot": [
+            -0.0039716082726807276,
+            0.05204416696504334,
+            0.011333573280864338
+          ],
+          "tip": [
+            -0.3408510032465572,
+            -0.19397461653280162,
+            -0.049535055488445036
+          ],
+          "wing_point_fraction": 0.225341796875,
+          "wing_extent": 0.3368793949738765
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.573702376897318,
+          "pivot": [
+            -0.012842660467553248,
+            0.04959889502489928,
+            0.013314207284253999
+          ],
+          "tip": [
+            -0.34632592111297117,
+            -0.19852530022247974,
+            -0.04893707927003998
+          ],
+          "wing_point_fraction": 0.2313232421875,
+          "wing_extent": 0.33348326064541794
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030321423807266722,
+          "fscore": 0.9995650815197562,
+          "precision": 0.9993028929940746,
+          "recall": 0.9998274076630997,
+          "centroid_error": 0.004233575740714093
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 21,
+      "time": 0.7,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.00304839723634522,
+        "fscore": 0.99951171875,
+        "precision": 0.99951171875,
+        "recall": 0.99951171875,
+        "centroid_error": 0.002685237636385845
+      },
+      "adjacent_chamfer": 0.003071800775192213,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.70064240819933,
+          "pivot": [
+            -0.00571177651238126,
+            0.05250117792080992,
+            0.013916182488114309
+          ],
+          "tip": [
+            -0.3416493050340471,
+            -0.19533748599858256,
+            -0.04956377355993268
+          ],
+          "wing_point_fraction": 0.2176513671875,
+          "wing_extent": 0.33593752852166586
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.359898164827646,
+          "pivot": [
+            0.0035361591023534288,
+            0.057982234732647076,
+            0.012814703691369328
+          ],
+          "tip": [
+            -0.3448910663042257,
+            -0.19750218494008193,
+            -0.050881609087520915
+          ],
+          "wing_point_fraction": 0.220458984375,
+          "wing_extent": 0.34842722540657917
+        },
+        "protected_region": {
+          "chamfer_l1": 0.002998523063415301,
+          "fscore": 0.9996552012125548,
+          "precision": 0.9996557659208262,
+          "recall": 0.9996546365049215,
+          "centroid_error": 0.0035217959428598907
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 22,
+      "time": 0.7333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030382069491700367,
+        "fscore": 0.9993892756809576,
+        "precision": 0.998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0041398953727005685
+      },
+      "adjacent_chamfer": 0.0030778815951597966,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.981648756499697,
+          "pivot": [
+            0.0008939505710171768,
+            0.04609983606865174,
+            0.010921474133829358
+          ],
+          "tip": [
+            -0.33966449887273165,
+            -0.19510069740268138,
+            -0.04901570667647503
+          ],
+          "wing_point_fraction": 0.219970703125,
+          "wing_extent": 0.3405584494437488
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.09015157896201,
+          "pivot": [
+            0.007325429631252271,
+            0.04644971346691099,
+            0.012422478025224299
+          ],
+          "tip": [
+            -0.343831549052581,
+            -0.19786476680137696,
+            -0.05006583412066187
+          ],
+          "wing_point_fraction": 0.2279052734375,
+          "wing_extent": 0.3511569786838333
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003063927472348096,
+          "fscore": 0.9991373360938579,
+          "precision": 0.9982761592828823,
+          "recall": 1.0,
+          "centroid_error": 0.005191532247193446
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 23,
+      "time": 0.7666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003006032163754235,
+        "fscore": 0.9995727203643067,
+        "precision": 0.9993896484375,
+        "recall": 0.999755859375,
+        "centroid_error": 0.004795238589572294
+      },
+      "adjacent_chamfer": 0.003077603255499279,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -9.899886338673689,
+          "pivot": [
+            0.0006903368000507734,
+            0.050563008520657024,
+            0.011742783943289115
+          ],
+          "tip": [
+            -0.3386167846567194,
+            -0.1962312982667374,
+            -0.047475095008810086
+          ],
+          "wing_point_fraction": 0.2210693359375,
+          "wing_extent": 0.33930712145677017
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -9.814381793345992,
+          "pivot": [
+            0.0018334862791569483,
+            0.0517367938155287,
+            0.011900385726109523
+          ],
+          "tip": [
+            -0.3442847256422447,
+            -0.19915642564778713,
+            -0.04797408549447029
+          ],
+          "wing_point_fraction": 0.232666015625,
+          "wing_extent": 0.3461182119214017
+        },
+        "protected_region": {
+          "chamfer_l1": 0.003025131847990292,
+          "fscore": 0.9996523470548442,
+          "precision": 0.999650655021834,
+          "recall": 0.9996540390935824,
+          "centroid_error": 0.0027962577410385876
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030236869105178593,
+        "fscore": 0.9993895887964532,
+        "precision": 0.9991455078125,
+        "recall": 0.9996337890625,
+        "centroid_error": 0.00472338222785849
+      },
+      "adjacent_chamfer": 0.0030860816362880536,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.395331467265894,
+          "pivot": [
+            -0.0070963460857551754,
+            0.05001782988756181,
+            0.012914419607254597
+          ],
+          "tip": [
+            -0.34002338033188395,
+            -0.19786338339265871,
+            -0.04816108474133195
+          ],
+          "wing_point_fraction": 0.2191162109375,
+          "wing_extent": 0.3329270342461288
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.702240191000808,
+          "pivot": [
+            0.005840389932626673,
+            0.05109721572025514,
+            0.01373302013267027
+          ],
+          "tip": [
+            -0.3413042500939453,
+            -0.19622357910735694,
+            -0.05187469815657041
+          ],
+          "wing_point_fraction": 0.2322998046875,
+          "wing_extent": 0.347144640026572
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030202135377656713,
+          "fscore": 0.9993079952225615,
+          "precision": 0.9991328477280611,
+          "recall": 0.999483204134367,
+          "centroid_error": 0.007503776240167227
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 25,
+      "time": 0.8333333333333334,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030261730020079937,
+        "fscore": 0.9996947906809024,
+        "precision": 0.9998779296875,
+        "recall": 0.99951171875,
+        "centroid_error": 0.004318399926884356
+      },
+      "adjacent_chamfer": 0.0030612792422294323,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.29305243091199,
+          "pivot": [
+            -0.0011966815318466817,
+            0.058485021539670876,
+            0.012245381157107611
+          ],
+          "tip": [
+            -0.34267548652316643,
+            -0.19977747648870645,
+            -0.049769061688272755
+          ],
+          "wing_point_fraction": 0.220703125,
+          "wing_extent": 0.3414788049913198
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.719621234381744,
+          "pivot": [
+            0.005482425258190674,
+            0.06383715764646682,
+            0.015207611315360869
+          ],
+          "tip": [
+            -0.3438353248350441,
+            -0.19851309569256387,
+            -0.05092056744008835
+          ],
+          "wing_point_fraction": 0.2401123046875,
+          "wing_extent": 0.34931775009323474
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030122694692806136,
+          "fscore": 0.9996548153261995,
+          "precision": 1.0,
+          "recall": 0.9993098688750862,
+          "centroid_error": 0.007604743470564853
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 26,
+      "time": 0.8666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.00307578696172825,
+        "fscore": 0.9995726607341852,
+        "precision": 0.9998779296875,
+        "recall": 0.999267578125,
+        "centroid_error": 0.006809806464219047
+      },
+      "adjacent_chamfer": 0.003068499055125685,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -11.39207250657898,
+          "pivot": [
+            -0.004214075066760048,
+            0.060718621991024825,
+            0.015431450639388403
+          ],
+          "tip": [
+            -0.3408212225469342,
+            -0.19901130565428124,
+            -0.05239199045217792
+          ],
+          "wing_point_fraction": 0.22216796875,
+          "wing_extent": 0.3366071474801742
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.665181244939989,
+          "pivot": [
+            0.0014770705027084491,
+            0.06667736319464673,
+            0.012879932821708007
+          ],
+          "tip": [
+            -0.341508775516155,
+            -0.19785382494999948,
+            -0.05171206552559471
+          ],
+          "wing_point_fraction": 0.2276611328125,
+          "wing_extent": 0.34298584601886345
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030167680025666365,
+          "fscore": 0.9997412230131614,
+          "precision": 0.9998272884283247,
+          "recall": 0.9996551724137931,
+          "centroid_error": 0.01027672264923944
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 27,
+      "time": 0.9,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030599363204314852,
+        "fscore": 0.9995116591162372,
+        "precision": 0.999267578125,
+        "recall": 0.999755859375,
+        "centroid_error": 0.0011321861980327073
+      },
+      "adjacent_chamfer": 0.002988372233144968,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.551677269627028,
+          "pivot": [
+            -0.00241882728504169,
+            0.06226881607568325,
+            0.012350836146456282
+          ],
+          "tip": [
+            -0.33560947129471497,
+            -0.19677520290834527,
+            -0.049713292063583686
+          ],
+          "wing_point_fraction": 0.2308349609375,
+          "wing_extent": 0.3331906440096733
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.853765574757183,
+          "pivot": [
+            0.0017013495750751945,
+            0.06796818103686188,
+            0.012498832626103011
+          ],
+          "tip": [
+            -0.34677290063320243,
+            -0.20020699063498507,
+            -0.05431514952922579
+          ],
+          "wing_point_fraction": 0.2313232421875,
+          "wing_extent": 0.3484742502082776
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030188826523845956,
+          "fscore": 0.9995659645843493,
+          "precision": 0.9993055555555556,
+          "recall": 0.9998265093684942,
+          "centroid_error": 0.0028650655026644725
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 28,
+      "time": 0.9333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003049767146899779,
+        "fscore": 0.9996337294360194,
+        "precision": 0.9998779296875,
+        "recall": 0.9993896484375,
+        "centroid_error": 0.0025812656652638905
+      },
+      "adjacent_chamfer": 0.003030892597162431,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.541915270528552,
+          "pivot": [
+            0.001072286549265965,
+            0.05757264504154437,
+            0.012470916663327683
+          ],
+          "tip": [
+            -0.34047084367630054,
+            -0.19861563799234783,
+            -0.05108883790251718
+          ],
+          "wing_point_fraction": 0.220703125,
+          "wing_extent": 0.3415431302255665
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.11514101935402,
+          "pivot": [
+            0.002286307506121579,
+            0.055421713827758304,
+            0.011394736358956242
+          ],
+          "tip": [
+            -0.34369090440929895,
+            -0.1990098610602717,
+            -0.050327525054940724
+          ],
+          "wing_point_fraction": 0.2235107421875,
+          "wing_extent": 0.3459772119154205
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030078646982523304,
+          "fscore": 0.9995702447213438,
+          "precision": 0.9998271988940729,
+          "recall": 0.9993134225883968,
+          "centroid_error": 0.002246626505495696
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 29,
+      "time": 0.9666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.003017165613036714,
+        "fscore": 0.9994506798664122,
+        "precision": 0.9993896484375,
+        "recall": 0.99951171875,
+        "centroid_error": 0.006210678251731446
+      },
+      "adjacent_chamfer": 0.0030593792395936397,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.891083825919207,
+          "pivot": [
+            -0.01065202181635809,
+            0.0608686091470927,
+            0.012910446351484712
+          ],
+          "tip": [
+            -0.3410250264686368,
+            -0.19869299655575492,
+            -0.05065605021793406
+          ],
+          "wing_point_fraction": 0.221923828125,
+          "wing_extent": 0.3303730046522787
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.98475160689966,
+          "pivot": [
+            -0.0066236591471981274,
+            0.058052198417295,
+            0.0126614623243953
+          ],
+          "tip": [
+            -0.3454024680358606,
+            -0.19916012781133424,
+            -0.053096904721243315
+          ],
+          "wing_point_fraction": 0.2393798828125,
+          "wing_extent": 0.33877880888866246
+        },
+        "protected_region": {
+          "chamfer_l1": 0.0030057861315105783,
+          "fscore": 0.9992103956726759,
+          "precision": 0.9991123735132257,
+          "recall": 0.9993084370677732,
+          "centroid_error": 0.004096498565906337
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    },
+    {
+      "frame": 30,
+      "time": 1.0,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0030032879283970484,
+        "fscore": 0.9995727203643067,
+        "precision": 0.9993896484375,
+        "recall": 0.999755859375,
+        "centroid_error": 0.0019746463814594114
+      },
+      "adjacent_chamfer": 0.003049851433449622,
+      "semantic_part_metrics": null,
+      "part_proxy": {
+        "source_wing_axis": {
+          "angle_degrees": -10.510202738686342,
+          "pivot": [
+            0.004990201426240032,
+            0.06026637752062819,
+            0.011900459703880935
+          ],
+          "tip": [
+            -0.33885051322624665,
+            -0.19621465279376155,
+            -0.05188998346357219
+          ],
+          "wing_point_fraction": 0.22265625,
+          "wing_extent": 0.34384071465248667
+        },
+        "edited_wing_axis": {
+          "angle_degrees": -10.413522680246427,
+          "pivot": [
+            0.0014178561207155204,
+            0.0652564965632712,
+            0.012297545109581096
+          ],
+          "tip": [
+            -0.3468663083793983,
+            -0.1997150638533509,
+            -0.0517095337321798
+          ],
+          "wing_point_fraction": 0.2286376953125,
+          "wing_extent": 0.34828416450011385
+        },
+        "protected_region": {
+          "chamfer_l1": 0.002956117114460653,
+          "fscore": 0.9997396652709036,
+          "precision": 0.9996533795493934,
+          "recall": 0.9998259658893143,
+          "centroid_error": 0.001114813833826591
+        },
+        "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+        "region_convention": "negative-x wing in source initial pose; source reviewed for little whole-body rotation"
+      }
+    }
+  ],
+  "surface_frames": 31,
+  "total_frames": 31,
+  "postprocessing": "none",
+  "completed_at_utc": "2026-12-15T11:08:18.757368+00:00",
+  "semantic_evaluation_state": "source_reviewed_quantitative_limits_recorded",
+  "semantic_metrics": null,
+  "part_annotation": {
+    "target_part": "右翼",
+    "source_sha256": "2fabbec852d857f6e1560299fc6d7e4acfa6212b54c864507ce56ab234470c20",
+    "source_only_review": true,
+    "review_images": [
+      "seq_009.png"
+    ],
+    "reviewed_times": [
+      0,
+      0.5333333333333333,
+      1
+    ],
+    "anatomical_joint_correspondences_available": false,
+    "proxy_available": true,
+    "limitation": "解剖关节角不可可靠量化；提供经源网络核验的翼轴几何代理与保护区指标，不作为语义成功判定。"
+  },
+  "part_proxy": {
+    "available": true,
+    "metric_kind": "projected wing-axis geometric proxy, not anatomical joint angle",
+    "source_angle_range_degrees": 2.164711691248023,
+    "edited_angle_range_degrees": 1.479729610564128,
+    "angle_target_mae_degrees": 0.2896754262978747,
+    "amplitude_ratio": null,
+    "source_motion_resolved": false,
+    "protected_region_mean_fscore": 0.9995636515203011,
+    "min_wing_extent_ratio": 0.989918842235151,
+    "success": null,
+    "note": "No automatic semantic-success label. Check geometry, source motion magnitude and retained part separately."
+  },
+  "semantic_evaluation_note": "解剖关节角不可可靠量化；提供经源网络核验的翼轴几何代理与保护区指标，不作为语义成功判定。",
+  "mean_source_fscore": 0.9992713048498341,
+  "metric_note": "Global source similarity is not local-edit success. Geometric proxies are separate from anatomical joint metrics; unavailable metrics remain null, all cases retained."
+}

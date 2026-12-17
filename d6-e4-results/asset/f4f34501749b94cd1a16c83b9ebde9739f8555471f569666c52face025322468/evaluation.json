@@ -1,0 +1,884 @@
+{
+  "case_id": "seq_010_freeze",
+  "source_case_id": "seq_010",
+  "operation": "freeze",
+  "condition": "weights_only",
+  "reference": "original dynamic MLP; not original ground truth",
+  "frames": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.06705023536734203,
+        "fscore": 0.12440039314083298,
+        "precision": 0.1923828125,
+        "recall": 0.0919189453125,
+        "centroid_error": 0.14842459021102636
+      },
+      "adjacent_chamfer": null,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002588006549337412,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0010756451645547148
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.06721011822747297,
+        "fscore": 0.12542857691588286,
+        "precision": 0.093017578125,
+        "recall": 0.1925048828125,
+        "centroid_error": 0.1473536013201578
+      }
+    },
+    {
+      "frame": 1,
+      "time": 0.03333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.06475051802319746,
+        "fscore": 0.13589101361226713,
+        "precision": 0.206787109375,
+        "recall": 0.1011962890625,
+        "centroid_error": 0.13883215084604839
+      },
+      "adjacent_chamfer": 0.0026020967464613254,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0026213029650232027,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0005492542007633031
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.06504796845535454,
+        "fscore": 0.13459659703419574,
+        "precision": 0.1004638671875,
+        "recall": 0.203857421875,
+        "centroid_error": 0.13874391540200998
+      }
+    },
+    {
+      "frame": 2,
+      "time": 0.06666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.06285673155189289,
+        "fscore": 0.1610448007052733,
+        "precision": 0.2437744140625,
+        "recall": 0.1202392578125,
+        "centroid_error": 0.13631909168668327
+      },
+      "adjacent_chamfer": 0.002633273948237402,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002625248467652643,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.002630792215913825
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.06289857245420943,
+        "fscore": 0.16186628426852465,
+        "precision": 0.119873046875,
+        "recall": 0.2491455078125,
+        "centroid_error": 0.13653626237103034
+      }
+    },
+    {
+      "frame": 3,
+      "time": 0.1,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.056852794412281624,
+        "fscore": 0.1949927496803181,
+        "precision": 0.2882080078125,
+        "recall": 0.1473388671875,
+        "centroid_error": 0.1291496844570228
+      },
+      "adjacent_chamfer": 0.0026310828492212587,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002609680124952992,
+        "fscore": 0.9999389611182323,
+        "precision": 1.0,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.0007715881632557275
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.057394558014230705,
+        "fscore": 0.19548966037538376,
+        "precision": 0.1474609375,
+        "recall": 0.2899169921875,
+        "centroid_error": 0.12919338436480604
+      }
+    },
+    {
+      "frame": 4,
+      "time": 0.13333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.051857481781588416,
+        "fscore": 0.20943379304846937,
+        "precision": 0.32373046875,
+        "recall": 0.15478515625,
+        "centroid_error": 0.12546332895086312
+      },
+      "adjacent_chamfer": 0.0026094012291236193,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002615945853670221,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0004543649154831111
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.0521880483801741,
+        "fscore": 0.20981169890967968,
+        "precision": 0.1553955078125,
+        "recall": 0.3228759765625,
+        "centroid_error": 0.12505537624861843
+      }
+    },
+    {
+      "frame": 5,
+      "time": 0.16666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.04873411212213966,
+        "fscore": 0.23380608832388378,
+        "precision": 0.3380126953125,
+        "recall": 0.1787109375,
+        "centroid_error": 0.11301607429162311
+      },
+      "adjacent_chamfer": 0.002593796229116124,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025747973351301495,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0002454874564361807
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.04897912697684981,
+        "fscore": 0.23178927103678384,
+        "precision": 0.1759033203125,
+        "recall": 0.3397216796875,
+        "centroid_error": 0.11286348606350745
+      }
+    },
+    {
+      "frame": 6,
+      "time": 0.2,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.046541367300427836,
+        "fscore": 0.25946092522950065,
+        "precision": 0.3609619140625,
+        "recall": 0.2025146484375,
+        "centroid_error": 0.10985917747324903
+      },
+      "adjacent_chamfer": 0.0025876786529943747,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002598507379861615,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.00419539001258796
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.04673312057117616,
+        "fscore": 0.2624871663031661,
+        "precision": 0.2025146484375,
+        "recall": 0.3729248046875,
+        "centroid_error": 0.10877339424393892
+      }
+    },
+    {
+      "frame": 7,
+      "time": 0.23333333333333334,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.043618701846598884,
+        "fscore": 0.2793174736337488,
+        "precision": 0.4296875,
+        "recall": 0.2069091796875,
+        "centroid_error": 0.09714787094580239
+      },
+      "adjacent_chamfer": 0.002568538133909029,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002606523265687528,
+        "fscore": 0.999755859375,
+        "precision": 0.999755859375,
+        "recall": 0.999755859375,
+        "centroid_error": 0.0006191805856218537
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.04383089308214325,
+        "fscore": 0.2789815305709112,
+        "precision": 0.205322265625,
+        "recall": 0.43505859375,
+        "centroid_error": 0.09686744908793789
+      }
+    },
+    {
+      "frame": 8,
+      "time": 0.26666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.04210696037257854,
+        "fscore": 0.2952743596905704,
+        "precision": 0.4515380859375,
+        "recall": 0.2193603515625,
+        "centroid_error": 0.08586632157845797
+      },
+      "adjacent_chamfer": 0.0025963916987495487,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002587080937521304,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0012734152263352736
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.0421707216690818,
+        "fscore": 0.2964787906035107,
+        "precision": 0.219970703125,
+        "recall": 0.45458984375,
+        "centroid_error": 0.08587821097643179
+      }
+    },
+    {
+      "frame": 9,
+      "time": 0.3,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.04465083490200639,
+        "fscore": 0.24785722677228786,
+        "precision": 0.3856201171875,
+        "recall": 0.1826171875,
+        "centroid_error": 0.08184247959251728
+      },
+      "adjacent_chamfer": 0.0025973829051997785,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025783537247075572,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0017497230783956432
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.044940690021361085,
+        "fscore": 0.24659272161817838,
+        "precision": 0.1815185546875,
+        "recall": 0.3843994140625,
+        "centroid_error": 0.08316054625637297
+      }
+    },
+    {
+      "frame": 10,
+      "time": 0.3333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.045749445250381264,
+        "fscore": 0.2388066214253798,
+        "precision": 0.3701171875,
+        "recall": 0.17626953125,
+        "centroid_error": 0.07791092706866733
+      },
+      "adjacent_chamfer": 0.0025778275906320307,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025642504538299664,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0010127214829196173
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.045956118949832606,
+        "fscore": 0.24037752724367822,
+        "precision": 0.1766357421875,
+        "recall": 0.3760986328125,
+        "centroid_error": 0.0782751567977261
+      }
+    },
+    {
+      "frame": 11,
+      "time": 0.36666666666666664,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.04507577112437107,
+        "fscore": 0.24390457139659802,
+        "precision": 0.361328125,
+        "recall": 0.18408203125,
+        "centroid_error": 0.07292408704451413
+      },
+      "adjacent_chamfer": 0.0025794781447753827,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025917850735840417,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0033127146709516745
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.045416277777068664,
+        "fscore": 0.24260681747336205,
+        "precision": 0.1845703125,
+        "recall": 0.3538818359375,
+        "centroid_error": 0.07392129985352505
+      }
+    },
+    {
+      "frame": 12,
+      "time": 0.4,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.04171763302785447,
+        "fscore": 0.29793629175161196,
+        "precision": 0.4095458984375,
+        "recall": 0.234130859375,
+        "centroid_error": 0.08654584226287657
+      },
+      "adjacent_chamfer": 0.0026109242110988603,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002625424519358544,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.00212063620665901
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.04204566384351764,
+        "fscore": 0.294390551753093,
+        "precision": 0.233642578125,
+        "recall": 0.3978271484375,
+        "centroid_error": 0.08739263657399414
+      }
+    },
+    {
+      "frame": 13,
+      "time": 0.43333333333333335,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.026645184621049298,
+        "fscore": 0.41864632869112317,
+        "precision": 0.530029296875,
+        "recall": 0.345947265625,
+        "centroid_error": 0.06107934171147689
+      },
+      "adjacent_chamfer": 0.0025914801336249112,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002597089248997785,
+        "fscore": 0.9999389611182323,
+        "precision": 1.0,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.0011912988943147864
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.0268363332847784,
+        "fscore": 0.4152697162133596,
+        "precision": 0.34521484375,
+        "recall": 0.52099609375,
+        "centroid_error": 0.05993312532320325
+      }
+    },
+    {
+      "frame": 14,
+      "time": 0.4666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.015135823905067465,
+        "fscore": 0.5633976982574338,
+        "precision": 0.7296142578125,
+        "recall": 0.4588623046875,
+        "centroid_error": 0.05224135156513126
+      },
+      "adjacent_chamfer": 0.00259887343798634,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025923675523541433,
+        "fscore": 0.9998779147845196,
+        "precision": 0.999755859375,
+        "recall": 1.0,
+        "centroid_error": 0.0015071231636374662
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.01519394556966924,
+        "fscore": 0.5618249977828302,
+        "precision": 0.4591064453125,
+        "recall": 0.7237548828125,
+        "centroid_error": 0.053464325466902614
+      }
+    },
+    {
+      "frame": 15,
+      "time": 0.5,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0025946443227617497,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.001665130479792108
+      },
+      "adjacent_chamfer": 0.0026060142640992427,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025946443227617497,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.001665130479792108
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.0,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0
+      }
+    },
+    {
+      "frame": 16,
+      "time": 0.5333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.010850075517739331,
+        "fscore": 0.814791364157041,
+        "precision": 0.8001708984375,
+        "recall": 0.8299560546875,
+        "centroid_error": 0.008236034328935556
+      },
+      "adjacent_chamfer": 0.002589706988743515,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002610640025024389,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0008585068901571735
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.010905471391037987,
+        "fscore": 0.8114807587817199,
+        "precision": 0.8270263671875,
+        "recall": 0.7965087890625,
+        "centroid_error": 0.0077420693691813095
+      }
+    },
+    {
+      "frame": 17,
+      "time": 0.5666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.014340052153527044,
+        "fscore": 0.7447657466003113,
+        "precision": 0.759765625,
+        "recall": 0.7303466796875,
+        "centroid_error": 0.017717220992888742
+      },
+      "adjacent_chamfer": 0.002595556802171382,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0026042338526125514,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0010985736626921232
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.014176769628621884,
+        "fscore": 0.7472091950108172,
+        "precision": 0.7301025390625,
+        "recall": 0.76513671875,
+        "centroid_error": 0.016946696253300413
+      }
+    },
+    {
+      "frame": 18,
+      "time": 0.6,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.017278190214419335,
+        "fscore": 0.6762706324706811,
+        "precision": 0.69091796875,
+        "recall": 0.6622314453125,
+        "centroid_error": 0.025883414606808614
+      },
+      "adjacent_chamfer": 0.0026146229045987,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0026125550229210964,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0012651367795659054
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.017580346796485263,
+        "fscore": 0.6727695696889738,
+        "precision": 0.6612548828125,
+        "recall": 0.6846923828125,
+        "centroid_error": 0.02528922116881738
+      }
+    },
+    {
+      "frame": 19,
+      "time": 0.6333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.017941450192994948,
+        "fscore": 0.6932400307169861,
+        "precision": 0.668212890625,
+        "recall": 0.72021484375,
+        "centroid_error": 0.036991619877771775
+      },
+      "adjacent_chamfer": 0.002620859423713394,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002575302039537917,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0007740876886426656
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.017903986745224743,
+        "fscore": 0.69244022196493,
+        "precision": 0.72119140625,
+        "recall": 0.6658935546875,
+        "centroid_error": 0.036762397395859917
+      }
+    },
+    {
+      "frame": 20,
+      "time": 0.6666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.017703613801216097,
+        "fscore": 0.6944346390265836,
+        "precision": 0.666259765625,
+        "recall": 0.72509765625,
+        "centroid_error": 0.034629421760703806
+      },
+      "adjacent_chamfer": 0.002587022536268145,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025890726692357627,
+        "fscore": 0.9998779147845196,
+        "precision": 0.999755859375,
+        "recall": 1.0,
+        "centroid_error": 0.0015713823627917357
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.017760387211705097,
+        "fscore": 0.6945921341877905,
+        "precision": 0.7255859375,
+        "recall": 0.6661376953125,
+        "centroid_error": 0.03463926136935853
+      }
+    },
+    {
+      "frame": 21,
+      "time": 0.7,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.018277670733001877,
+        "fscore": 0.6884974770981905,
+        "precision": 0.6710205078125,
+        "recall": 0.7069091796875,
+        "centroid_error": 0.03351813891337089
+      },
+      "adjacent_chamfer": 0.0026199726381267024,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025977448378508555,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0020296876436349393
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.0184204408396226,
+        "fscore": 0.6862486409874033,
+        "precision": 0.706787109375,
+        "recall": 0.6668701171875,
+        "centroid_error": 0.03461381696535019
+      }
+    },
+    {
+      "frame": 22,
+      "time": 0.7333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.0182785336890774,
+        "fscore": 0.6937687731132957,
+        "precision": 0.6766357421875,
+        "recall": 0.7117919921875,
+        "centroid_error": 0.03328089724653466
+      },
+      "adjacent_chamfer": 0.0026154626789994897,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002602947827023483,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0022695739562453754
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.01824105994697773,
+        "fscore": 0.6899925340472298,
+        "precision": 0.71337890625,
+        "recall": 0.6680908203125,
+        "centroid_error": 0.03330445739279474
+      }
+    },
+    {
+      "frame": 23,
+      "time": 0.7666666666666666,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.01780279934458888,
+        "fscore": 0.6973191095253718,
+        "precision": 0.682861328125,
+        "recall": 0.71240234375,
+        "centroid_error": 0.032466345539238044
+      },
+      "adjacent_chamfer": 0.002595682099976598,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0026103475043913883,
+        "fscore": 0.9998779296875,
+        "precision": 0.9998779296875,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.0014533673667642263
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.018343108624251574,
+        "fscore": 0.6893448436117868,
+        "precision": 0.7113037109375,
+        "recall": 0.668701171875,
+        "centroid_error": 0.03268835101318451
+      }
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.01869881266076129,
+        "fscore": 0.6846711186709213,
+        "precision": 0.6700439453125,
+        "recall": 0.699951171875,
+        "centroid_error": 0.03458265779237087
+      },
+      "adjacent_chamfer": 0.0025905864874683207,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0026000726303616996,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0016402817255279807
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.018493444738046334,
+        "fscore": 0.6843131791888595,
+        "precision": 0.7008056640625,
+        "recall": 0.6685791015625,
+        "centroid_error": 0.03337940023295045
+      }
+    },
+    {
+      "frame": 25,
+      "time": 0.8333333333333334,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.01826968431120439,
+        "fscore": 0.6904550617266902,
+        "precision": 0.68017578125,
+        "recall": 0.7010498046875,
+        "centroid_error": 0.03361773623559237
+      },
+      "adjacent_chamfer": 0.002605512489993734,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002593162203447805,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.0009093095921687278
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.018504412049569374,
+        "fscore": 0.6844935086138713,
+        "precision": 0.7010498046875,
+        "recall": 0.668701171875,
+        "centroid_error": 0.03353881227949059
+      }
+    },
+    {
+      "frame": 26,
+      "time": 0.8666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.018040373867070022,
+        "fscore": 0.6916346013998258,
+        "precision": 0.6820068359375,
+        "recall": 0.7015380859375,
+        "centroid_error": 0.032978150566279896
+      },
+      "adjacent_chamfer": 0.0025826672496021027,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.00260916349719235,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0012692963166605123
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.018362010664533218,
+        "fscore": 0.684735972362942,
+        "precision": 0.703857421875,
+        "recall": 0.6666259765625,
+        "centroid_error": 0.03331373564605502
+      }
+    },
+    {
+      "frame": 27,
+      "time": 0.9,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.01776231494997524,
+        "fscore": 0.6904587297696642,
+        "precision": 0.6802978515625,
+        "recall": 0.700927734375,
+        "centroid_error": 0.03225838222660109
+      },
+      "adjacent_chamfer": 0.002599722137361268,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.002603589493643892,
+        "fscore": 0.9998779296875,
+        "precision": 0.9998779296875,
+        "recall": 0.9998779296875,
+        "centroid_error": 0.0013949916190938013
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.01831097807320082,
+        "fscore": 0.6849864385643922,
+        "precision": 0.7027587890625,
+        "recall": 0.6680908203125,
+        "centroid_error": 0.03303776956258322
+      }
+    },
+    {
+      "frame": 28,
+      "time": 0.9333333333333333,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.01806157980530585,
+        "fscore": 0.6923794141898291,
+        "precision": 0.675537109375,
+        "recall": 0.7100830078125,
+        "centroid_error": 0.03159595746232277
+      },
+      "adjacent_chamfer": 0.0026052504351594154,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0026150414740324767,
+        "fscore": 0.9996948204923225,
+        "precision": 0.999755859375,
+        "recall": 0.9996337890625,
+        "centroid_error": 0.002124251821851068
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.01840973369881921,
+        "fscore": 0.6874622333466383,
+        "precision": 0.709228515625,
+        "recall": 0.6669921875,
+        "centroid_error": 0.0329838483550643
+      }
+    },
+    {
+      "frame": 29,
+      "time": 0.9666666666666667,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.018790497374833674,
+        "fscore": 0.6790654610876594,
+        "precision": 0.6611328125,
+        "recall": 0.697998046875,
+        "centroid_error": 0.03447509025322903
+      },
+      "adjacent_chamfer": 0.0026273400592805958,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025985325111258315,
+        "fscore": 0.9999389611182323,
+        "precision": 0.9998779296875,
+        "recall": 1.0,
+        "centroid_error": 0.0031348249379407824
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.018409904393191564,
+        "fscore": 0.6845161847264303,
+        "precision": 0.701904296875,
+        "recall": 0.66796875,
+        "centroid_error": 0.03358783518306444
+      }
+    },
+    {
+      "frame": 30,
+      "time": 1.0,
+      "surface_exists": true,
+      "vs_source": {
+        "chamfer_l1": 0.017849726076410655,
+        "fscore": 0.6944216998295305,
+        "precision": 0.6781005859375,
+        "recall": 0.7115478515625,
+        "centroid_error": 0.03318625782449606
+      },
+      "adjacent_chamfer": 0.002573848835368679,
+      "reference_time": 0.5,
+      "vs_edit_target": {
+        "chamfer_l1": 0.0025954919221099094,
+        "fscore": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "centroid_error": 0.001344858798745332
+      },
+      "unchanged_baseline": {
+        "chamfer_l1": 0.01816751025390373,
+        "fscore": 0.6895196597427934,
+        "precision": 0.712646484375,
+        "recall": 0.6678466796875,
+        "centroid_error": 0.034019063511443945
+      }
+    }
+  ],
+  "surface_frames": 31,
+  "total_frames": 31,
+  "postprocessing": "none",
+  "completed_at_utc": "2026-12-15T10:58:15.440289+00:00",
+  "mean_fscore": 0.9999468380643124,
+  "mean_chamfer_l1": 0.00259964210596588,
+  "unchanged_baseline_fscore": 0.49619667686868113
+}

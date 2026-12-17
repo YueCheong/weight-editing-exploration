@@ -1,0 +1,1072 @@
+{
+  "run_id": "e01_s01_astra63_xhigh_20261215_r03_long",
+  "source_runs": [
+    "e01_s01_astra63_xhigh_20261215_r01",
+    "e01_s01_astra63_xhigh_20261215_r03_long",
+    "e01_s01_astra63_xhigh_20261215_r04_long_transport_retry"
+  ],
+  "planned": 40,
+  "pipeline_completed": 35,
+  "pipeline_failed": 5,
+  "total_frames": 1240,
+  "finished_at_utc": "2026-12-14T21:11:09.028667+00:00",
+  "cases": [
+    {
+      "case_id": "seq_001",
+      "kind": "line",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9170844444350251,
+        "mean_chamfer_l1_valid_frames": 0.006054681304614486,
+        "mean_centroid_error_valid_frames": 0.003700021635985845
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9166287148801162,
+        "mean_chamfer_l1_valid_frames": 0.006064482918229778,
+        "mean_centroid_error_valid_frames": 0.003912950750837149
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9175705559602608,
+        "mean_chamfer_l1_valid_frames": 0.0060442262500915046,
+        "mean_centroid_error_valid_frames": 0.0034728972468111223
+      }
+    },
+    {
+      "case_id": "seq_002",
+      "kind": "line",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9362097210888297,
+        "mean_chamfer_l1_valid_frames": 0.005690322467513343,
+        "mean_centroid_error_valid_frames": 0.003005085597333653
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.936051629988849,
+        "mean_chamfer_l1_valid_frames": 0.005695069946473486,
+        "mean_centroid_error_valid_frames": 0.003099855648590949
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9363783515954759,
+        "mean_chamfer_l1_valid_frames": 0.005685258489955854,
+        "mean_centroid_error_valid_frames": 0.0029039975426592033
+      }
+    },
+    {
+      "case_id": "seq_003",
+      "kind": "line",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9283333591961419,
+        "mean_chamfer_l1_valid_frames": 0.005859948230726565,
+        "mean_centroid_error_valid_frames": 0.0035697196953318896
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9292542206687278,
+        "mean_chamfer_l1_valid_frames": 0.005851249339322819,
+        "mean_centroid_error_valid_frames": 0.003998103316941299
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9273511069587168,
+        "mean_chamfer_l1_valid_frames": 0.005869227048223896,
+        "mean_centroid_error_valid_frames": 0.003112777165615187
+      }
+    },
+    {
+      "case_id": "seq_004",
+      "kind": "line",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.8818118864142124,
+        "mean_chamfer_l1_valid_frames": 0.006559482138268263,
+        "mean_centroid_error_valid_frames": 0.004001820719235242
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.8819490372481732,
+        "mean_chamfer_l1_valid_frames": 0.006563316888691738,
+        "mean_centroid_error_valid_frames": 0.0038379341647499406
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8816655921913207,
+        "mean_chamfer_l1_valid_frames": 0.006555391737816555,
+        "mean_centroid_error_valid_frames": 0.004176633044019562
+      }
+    },
+    {
+      "case_id": "seq_005",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.8969985602079266,
+        "mean_chamfer_l1_valid_frames": 0.0062584728881110874,
+        "mean_centroid_error_valid_frames": 0.005562944617894141
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.8958362648132805,
+        "mean_chamfer_l1_valid_frames": 0.006271821149632844,
+        "mean_centroid_error_valid_frames": 0.005715619356253023
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8982383419622156,
+        "mean_chamfer_l1_valid_frames": 0.006244234742487877,
+        "mean_centroid_error_valid_frames": 0.005400091563644669
+      }
+    },
+    {
+      "case_id": "seq_006",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9236466758759432,
+        "mean_chamfer_l1_valid_frames": 0.006013542961983745,
+        "mean_centroid_error_valid_frames": 0.0032350604530857123
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9242968539061889,
+        "mean_chamfer_l1_valid_frames": 0.00600219155219058,
+        "mean_centroid_error_valid_frames": 0.0034817731227696717
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9229531526436809,
+        "mean_chamfer_l1_valid_frames": 0.006025651132429785,
+        "mean_centroid_error_valid_frames": 0.002971900272089491
+      }
+    },
+    {
+      "case_id": "seq_007",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9251847343860932,
+        "mean_chamfer_l1_valid_frames": 0.005874104613214115,
+        "mean_centroid_error_valid_frames": 0.003634301477782866
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9257077185934914,
+        "mean_chamfer_l1_valid_frames": 0.005868753315920518,
+        "mean_centroid_error_valid_frames": 0.003809185485949411
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9246268845648683,
+        "mean_chamfer_l1_valid_frames": 0.005879812663660617,
+        "mean_centroid_error_valid_frames": 0.0034477585357385525
+      }
+    },
+    {
+      "case_id": "seq_008",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9329893682863809,
+        "mean_chamfer_l1_valid_frames": 0.0057577181528648555,
+        "mean_centroid_error_valid_frames": 0.003915144419585062
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9327383400624862,
+        "mean_chamfer_l1_valid_frames": 0.005771033445605091,
+        "mean_centroid_error_valid_frames": 0.004096426115475166
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9332571317252021,
+        "mean_chamfer_l1_valid_frames": 0.0057435151739419375,
+        "mean_centroid_error_valid_frames": 0.003721777277302287
+      }
+    },
+    {
+      "case_id": "seq_009",
+      "kind": "s_curve",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9266687329195463,
+        "mean_chamfer_l1_valid_frames": 0.0058227438055107345,
+        "mean_centroid_error_valid_frames": 0.0036111790905653625
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9289993974601772,
+        "mean_chamfer_l1_valid_frames": 0.005776580070126535,
+        "mean_centroid_error_valid_frames": 0.0031455200458557764
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9241826907428738,
+        "mean_chamfer_l1_valid_frames": 0.005871985123253879,
+        "mean_centroid_error_valid_frames": 0.004107882071588922
+      }
+    },
+    {
+      "case_id": "seq_010",
+      "kind": "s_curve",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9175855935082915,
+        "mean_chamfer_l1_valid_frames": 0.006011354959080716,
+        "mean_centroid_error_valid_frames": 0.003562965717264519
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9221818530181292,
+        "mean_chamfer_l1_valid_frames": 0.005949367297739216,
+        "mean_centroid_error_valid_frames": 0.0034895940387210207
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9126829166977978,
+        "mean_chamfer_l1_valid_frames": 0.006077475131178317,
+        "mean_centroid_error_valid_frames": 0.0036412288410442514
+      }
+    },
+    {
+      "case_id": "seq_011",
+      "kind": "s_curve",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.932858346110309,
+        "mean_chamfer_l1_valid_frames": 0.005759339494766249,
+        "mean_centroid_error_valid_frames": 0.0034287820088524943
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9345687743268656,
+        "mean_chamfer_l1_valid_frames": 0.005703158465996658,
+        "mean_centroid_error_valid_frames": 0.0034664487085412895
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9310338893459823,
+        "mean_chamfer_l1_valid_frames": 0.005819265925453811,
+        "mean_centroid_error_valid_frames": 0.003388604195851112
+      }
+    },
+    {
+      "case_id": "seq_012",
+      "kind": "helix",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9117836705602886,
+        "mean_chamfer_l1_valid_frames": 0.006122804286660665,
+        "mean_centroid_error_valid_frames": 0.004228221160144389
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9161044708263298,
+        "mean_chamfer_l1_valid_frames": 0.006074618575949247,
+        "mean_centroid_error_valid_frames": 0.0039935411333158425
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9071748169431779,
+        "mean_chamfer_l1_valid_frames": 0.006174202378086176,
+        "mean_centroid_error_valid_frames": 0.004478546522094839
+      }
+    },
+    {
+      "case_id": "seq_013",
+      "kind": "helix",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.6491365980770616,
+        "mean_chamfer_l1_valid_frames": 0.023041324802828094,
+        "mean_centroid_error_valid_frames": 0.03941497952031523
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.6429479122529701,
+        "mean_chamfer_l1_valid_frames": 0.024692583348827343,
+        "mean_centroid_error_valid_frames": 0.04239589094197452
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.6557378629560925,
+        "mean_chamfer_l1_valid_frames": 0.021279982353762224,
+        "mean_centroid_error_valid_frames": 0.03623534067054533
+      }
+    },
+    {
+      "case_id": "seq_014",
+      "kind": "helix",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9179854720897676,
+        "mean_chamfer_l1_valid_frames": 0.005987248474041886,
+        "mean_centroid_error_valid_frames": 0.00477639064452707
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9328496795776625,
+        "mean_chamfer_l1_valid_frames": 0.00574633518579666,
+        "mean_centroid_error_valid_frames": 0.004530897629004206
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9021303174360128,
+        "mean_chamfer_l1_valid_frames": 0.006244222648170125,
+        "mean_centroid_error_valid_frames": 0.005038249861084791
+      }
+    },
+    {
+      "case_id": "seq_015",
+      "kind": "back_forth",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9355262561362772,
+        "mean_chamfer_l1_valid_frames": 0.005678654795025615,
+        "mean_centroid_error_valid_frames": 0.003045060801682065
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9365268256405199,
+        "mean_chamfer_l1_valid_frames": 0.005651012255250155,
+        "mean_centroid_error_valid_frames": 0.00307009546951664
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.934458981998418,
+        "mean_chamfer_l1_valid_frames": 0.005708140170786105,
+        "mean_centroid_error_valid_frames": 0.0030183571559918502
+      }
+    },
+    {
+      "case_id": "seq_016",
+      "kind": "back_forth",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9345276711006028,
+        "mean_chamfer_l1_valid_frames": 0.005650592293596196,
+        "mean_centroid_error_valid_frames": 0.003446042948728947
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9348188506737416,
+        "mean_chamfer_l1_valid_frames": 0.005651729010965757,
+        "mean_centroid_error_valid_frames": 0.0034599268029066946
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9342170795559213,
+        "mean_chamfer_l1_valid_frames": 0.005649379795068668,
+        "mean_centroid_error_valid_frames": 0.0034312335042726828
+      }
+    },
+    {
+      "case_id": "seq_017",
+      "kind": "back_forth",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9076188732111161,
+        "mean_chamfer_l1_valid_frames": 0.006108135590897617,
+        "mean_centroid_error_valid_frames": 0.004957967747289758
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9320167387163296,
+        "mean_chamfer_l1_valid_frames": 0.005781002537627685,
+        "mean_centroid_error_valid_frames": 0.003516786324707007
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8815944833388882,
+        "mean_chamfer_l1_valid_frames": 0.0064570775143855405,
+        "mean_centroid_error_valid_frames": 0.006495227931378025
+      }
+    },
+    {
+      "case_id": "seq_018",
+      "kind": "rolling",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9186988095760237,
+        "mean_chamfer_l1_valid_frames": 0.006149978888880388,
+        "mean_centroid_error_valid_frames": 0.003149344953913804
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9185257887355495,
+        "mean_chamfer_l1_valid_frames": 0.0061520493404622284,
+        "mean_centroid_error_valid_frames": 0.003074354872286479
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9188833651391963,
+        "mean_chamfer_l1_valid_frames": 0.006147770407193094,
+        "mean_centroid_error_valid_frames": 0.0032293343743162836
+      }
+    },
+    {
+      "case_id": "seq_019",
+      "kind": "rolling",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.86055169281365,
+        "mean_chamfer_l1_valid_frames": 0.006646494099094717,
+        "mean_centroid_error_valid_frames": 0.003703763980272721
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.8594820599595265,
+        "mean_chamfer_l1_valid_frames": 0.006657744439284125,
+        "mean_centroid_error_valid_frames": 0.004059951536527608
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8616926345247151,
+        "mean_chamfer_l1_valid_frames": 0.006634493736226014,
+        "mean_centroid_error_valid_frames": 0.0033238305869341747
+      }
+    },
+    {
+      "case_id": "seq_020",
+      "kind": "rolling",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9269501834744557,
+        "mean_chamfer_l1_valid_frames": 0.005922412955592489,
+        "mean_centroid_error_valid_frames": 0.0035055228176727364
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9265934145196913,
+        "mean_chamfer_l1_valid_frames": 0.005925388760382978,
+        "mean_centroid_error_valid_frames": 0.0032122581806899443
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9273307370262046,
+        "mean_chamfer_l1_valid_frames": 0.005919238763815967,
+        "mean_centroid_error_valid_frames": 0.0038183384304543823
+      }
+    },
+    {
+      "case_id": "seq_021",
+      "kind": "line",
+      "state": "failed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      }
+    },
+    {
+      "case_id": "seq_022",
+      "kind": "line",
+      "state": "failed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      }
+    },
+    {
+      "case_id": "seq_023",
+      "kind": "line",
+      "state": "failed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      }
+    },
+    {
+      "case_id": "seq_024",
+      "kind": "line",
+      "state": "failed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      }
+    },
+    {
+      "case_id": "seq_025",
+      "kind": "arc",
+      "state": "failed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 0,
+        "mean_fscore": null,
+        "mean_chamfer_l1_valid_frames": null,
+        "mean_centroid_error_valid_frames": null
+      }
+    },
+    {
+      "case_id": "seq_026",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9258074252490343,
+        "mean_chamfer_l1_valid_frames": 0.005870787082920428,
+        "mean_centroid_error_valid_frames": 0.0037770407220698737
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9315953703443552,
+        "mean_chamfer_l1_valid_frames": 0.005762570782238822,
+        "mean_centroid_error_valid_frames": 0.003566654772321692
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9196336171473587,
+        "mean_chamfer_l1_valid_frames": 0.005986217803647475,
+        "mean_centroid_error_valid_frames": 0.0040014524018012676
+      }
+    },
+    {
+      "case_id": "seq_027",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9236049127419068,
+        "mean_chamfer_l1_valid_frames": 0.0059451110405846,
+        "mean_centroid_error_valid_frames": 0.004269700824271423
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9232220631081284,
+        "mean_chamfer_l1_valid_frames": 0.005953576389612173,
+        "mean_centroid_error_valid_frames": 0.004348815188540817
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9240132856846038,
+        "mean_chamfer_l1_valid_frames": 0.0059360813349551905,
+        "mean_centroid_error_valid_frames": 0.004185312169050737
+      }
+    },
+    {
+      "case_id": "seq_028",
+      "kind": "arc",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.926572264194306,
+        "mean_chamfer_l1_valid_frames": 0.005878009595663451,
+        "mean_centroid_error_valid_frames": 0.004468666952942934
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9295034781916851,
+        "mean_chamfer_l1_valid_frames": 0.005821786757741012,
+        "mean_centroid_error_valid_frames": 0.00453109876718738
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.923445635930435,
+        "mean_chamfer_l1_valid_frames": 0.00593798062278072,
+        "mean_centroid_error_valid_frames": 0.004402073017748858
+      }
+    },
+    {
+      "case_id": "seq_029",
+      "kind": "s_curve",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9317974671188409,
+        "mean_chamfer_l1_valid_frames": 0.0057573615198083464,
+        "mean_centroid_error_valid_frames": 0.003335861178989058
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9341797637344571,
+        "mean_chamfer_l1_valid_frames": 0.005718893776602501,
+        "mean_centroid_error_valid_frames": 0.00331148133530523
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9292563507288504,
+        "mean_chamfer_l1_valid_frames": 0.005798393779227913,
+        "mean_centroid_error_valid_frames": 0.003361866345585143
+      }
+    },
+    {
+      "case_id": "seq_030",
+      "kind": "s_curve",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.8878257600788201,
+        "mean_chamfer_l1_valid_frames": 0.00639770591747126,
+        "mean_centroid_error_valid_frames": 0.005424215317008648
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9095043743977005,
+        "mean_chamfer_l1_valid_frames": 0.006152634131777607,
+        "mean_centroid_error_valid_frames": 0.00408017793260625
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8647019048053478,
+        "mean_chamfer_l1_valid_frames": 0.006659115822211158,
+        "mean_centroid_error_valid_frames": 0.006857855193704538
+      }
+    },
+    {
+      "case_id": "seq_031",
+      "kind": "s_curve",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.793211089224233,
+        "mean_chamfer_l1_valid_frames": 0.007394263244612009,
+        "mean_centroid_error_valid_frames": 0.0083308406551765
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.8068468059946705,
+        "mean_chamfer_l1_valid_frames": 0.007239013535222391,
+        "mean_centroid_error_valid_frames": 0.008067647127344122
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.7786663246690992,
+        "mean_chamfer_l1_valid_frames": 0.007559862934627603,
+        "mean_centroid_error_valid_frames": 0.008611580418197703
+      }
+    },
+    {
+      "case_id": "seq_032",
+      "kind": "helix",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9092477537754199,
+        "mean_chamfer_l1_valid_frames": 0.006125384711391889,
+        "mean_centroid_error_valid_frames": 0.0037627986946905056
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9153155011185269,
+        "mean_chamfer_l1_valid_frames": 0.0060236553037381815,
+        "mean_centroid_error_valid_frames": 0.0030983285327843097
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9027754899427727,
+        "mean_chamfer_l1_valid_frames": 0.006233896079555843,
+        "mean_centroid_error_valid_frames": 0.0044715668673904465
+      }
+    },
+    {
+      "case_id": "seq_033",
+      "kind": "helix",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9018737756623219,
+        "mean_chamfer_l1_valid_frames": 0.0063583310536070355,
+        "mean_centroid_error_valid_frames": 0.0046004680102214555
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9125203810845735,
+        "mean_chamfer_l1_valid_frames": 0.0061866311308939066,
+        "mean_centroid_error_valid_frames": 0.004277091801965182
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8905173965452534,
+        "mean_chamfer_l1_valid_frames": 0.006541477637834375,
+        "mean_centroid_error_valid_frames": 0.004945402632361482
+      }
+    },
+    {
+      "case_id": "seq_034",
+      "kind": "helix",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.7971734835864199,
+        "mean_chamfer_l1_valid_frames": 0.0074290637501362,
+        "mean_centroid_error_valid_frames": 0.007537317244126368
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.7891527218653567,
+        "mean_chamfer_l1_valid_frames": 0.007506923593974094,
+        "mean_centroid_error_valid_frames": 0.007693895649878687
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8057289627555541,
+        "mean_chamfer_l1_valid_frames": 0.007346013250042446,
+        "mean_centroid_error_valid_frames": 0.00737030027799056
+      }
+    },
+    {
+      "case_id": "seq_035",
+      "kind": "back_forth",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9292626853375264,
+        "mean_chamfer_l1_valid_frames": 0.005915651886797483,
+        "mean_centroid_error_valid_frames": 0.0038952389628126275
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9324296507309405,
+        "mean_chamfer_l1_valid_frames": 0.005835675208913271,
+        "mean_centroid_error_valid_frames": 0.003916956066508874
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9258845889178852,
+        "mean_chamfer_l1_valid_frames": 0.006000960343207308,
+        "mean_centroid_error_valid_frames": 0.003872074052203299
+      }
+    },
+    {
+      "case_id": "seq_036",
+      "kind": "back_forth",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9333167444246719,
+        "mean_chamfer_l1_valid_frames": 0.005676146769805276,
+        "mean_centroid_error_valid_frames": 0.0033291187575587846
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9332063044111888,
+        "mean_chamfer_l1_valid_frames": 0.005675702302082497,
+        "mean_centroid_error_valid_frames": 0.0034699163000351855
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9334345471057204,
+        "mean_chamfer_l1_valid_frames": 0.00567662086870957,
+        "mean_centroid_error_valid_frames": 0.0031789347122506213
+      }
+    },
+    {
+      "case_id": "seq_037",
+      "kind": "back_forth",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9316461458295683,
+        "mean_chamfer_l1_valid_frames": 0.005708850311528975,
+        "mean_centroid_error_valid_frames": 0.0031388193112733736
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9355253629434686,
+        "mean_chamfer_l1_valid_frames": 0.005627931879441765,
+        "mean_centroid_error_valid_frames": 0.0027886771643950018
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9275083142414082,
+        "mean_chamfer_l1_valid_frames": 0.005795163305755333,
+        "mean_centroid_error_valid_frames": 0.0035123042679436373
+      }
+    },
+    {
+      "case_id": "seq_038",
+      "kind": "rolling",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9221129459135343,
+        "mean_chamfer_l1_valid_frames": 0.006057947268135359,
+        "mean_centroid_error_valid_frames": 0.0038006970298806973
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9211068437417715,
+        "mean_chamfer_l1_valid_frames": 0.006072114021538283,
+        "mean_centroid_error_valid_frames": 0.003752420371527987
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9231861215634151,
+        "mean_chamfer_l1_valid_frames": 0.0060428360645055764,
+        "mean_centroid_error_valid_frames": 0.003852192132123587
+      }
+    },
+    {
+      "case_id": "seq_039",
+      "kind": "rolling",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.883765062891768,
+        "mean_chamfer_l1_valid_frames": 0.006630921505550039,
+        "mean_centroid_error_valid_frames": 0.003426478788438645
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.883454163750542,
+        "mean_chamfer_l1_valid_frames": 0.006646388693161843,
+        "mean_centroid_error_valid_frames": 0.0034032009959555475
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.8840966886424088,
+        "mean_chamfer_l1_valid_frames": 0.0066144231720974495,
+        "mean_centroid_error_valid_frames": 0.0034513084337539513
+      }
+    },
+    {
+      "case_id": "seq_040",
+      "kind": "rolling",
+      "state": "completed",
+      "metrics": {
+        "frames": 31,
+        "surface_frames": 31,
+        "mean_fscore": 0.9118971333537021,
+        "mean_chamfer_l1_valid_frames": 0.006190242265767005,
+        "mean_centroid_error_valid_frames": 0.0038542789863928425
+      },
+      "observed": {
+        "frames": 16,
+        "surface_frames": 16,
+        "mean_fscore": 0.9105710544428762,
+        "mean_chamfer_l1_valid_frames": 0.0062108037195379474,
+        "mean_centroid_error_valid_frames": 0.004009910399222585
+      },
+      "intermediate": {
+        "frames": 15,
+        "surface_frames": 15,
+        "mean_fscore": 0.9133116175252497,
+        "mean_chamfer_l1_valid_frames": 0.006168310048411335,
+        "mean_centroid_error_valid_frames": 0.0036882721460411174
+      }
+    }
+  ],
+  "mean_fscore": 0.9026075799671432,
+  "mean_chamfer_l1": 0.006580146717915749,
+  "surface_frames": 1085,
+  "observed": {
+    "cases": 35,
+    "mean_fscore": 0.905606068163687,
+    "mean_chamfer_l1": 0.006579536830598621,
+    "surface_frames": 560
+  },
+  "intermediate": {
+    "cases": 35,
+    "mean_fscore": 0.8994091925574967,
+    "mean_chamfer_l1": 0.006580797264387349,
+    "surface_frames": 525
+  },
+  "networks_created": 35,
+  "transport_retry_cases": 13
+}

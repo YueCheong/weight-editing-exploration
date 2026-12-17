@@ -1,0 +1,134 @@
+{
+  "experiment_id": "e02_s02_local_recovery",
+  "run_id": "e02_s02_astra63_xhigh_20261215_r03",
+  "created_at_utc": "2026-12-15T10:04:56.054579+00:00",
+  "client_date": "2026-12-15",
+  "coordinates": {
+    "normalization": "one full-sequence bbox center and bbox diagonal, fixed for all frames",
+    "domain": [
+      -0.6,
+      0.6
+    ],
+    "time_domain": [
+      0,
+      1
+    ],
+    "per_frame_centering": false
+  },
+  "network": {
+    "dimensions": [
+      4,
+      32,
+      32,
+      1
+    ],
+    "activation": "relu_hidden_linear_output",
+    "parameters": 1249,
+    "output": "positive_inside_zero_surface_negative_outside"
+  },
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "workers": 4,
+    "calls_per_case": 1,
+    "timeout_seconds": 2700,
+    "feedback": false,
+    "tools": false,
+    "provider": "motion_e02_s02",
+    "transport": "supervised SSH loopback proxy; readiness gate; isolated durable WebSocket relay",
+    "cli_version": "0.177.4",
+    "unbounded_connection_retries": false,
+    "transport_retries": 0,
+    "response_capture": "durable same response.completed, no resubmission",
+    "max_transport_attempts_per_case": 5
+  },
+  "data": {
+    "cases": 20,
+    "input_frames": 2,
+    "points_per_frame": 512,
+    "reference_points": 8192,
+    "sampling": "independent area-weighted surface samples each frame, no input correspondences",
+    "seed": 20261215,
+    "decimal_places": 5
+  },
+  "evaluation": {
+    "gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mesh_resolution": 128,
+    "surface_samples": 8192,
+    "fscore_distance": 0.01,
+    "frame_count": "up to 31 original frames per sequence",
+    "observed_indices": "first and last original frame only, per case",
+    "centroid_metric": "point-sampled surface centroid, not material-point tracking",
+    "volume_iou": null,
+    "volume_iou_reason": "No inside/outside ground truth used; surface and spatial-region recall only",
+    "hidden_indices": "all selected original interior frames, per case",
+    "max_concurrent_evaluations": 4,
+    "nearest_endpoint_baseline": "512 observed points, not a reconstructed surface"
+  },
+  "method_limits": [
+    "no_gradient_descent",
+    "no_iterative_solver",
+    "no_data_fitting",
+    "no_closed_form_solver",
+    "no_tools",
+    "numeric_tensors_only",
+    "no_feedback",
+    "no_candidate_selection",
+    "no_external_warp_or_animation_in_prediction"
+  ],
+  "dataset": "DeformingThings4D",
+  "selection": [
+    "tigerD8H_Run0",
+    "rabbit7L6_WalkLRM",
+    "moose1DOG_eat1",
+    "bear3EP_CrouchleftRM",
+    "foxWDFS_Trot1",
+    "raccoonVGG_Climb11",
+    "procySTEM_Sneak2",
+    "doggieMN5_Attack3",
+    "ravenOL_act1",
+    "dragonOF2_act11",
+    "chickenDC_act6",
+    "elephantLN0_act6",
+    "clarie_WavingGesture",
+    "pearl_StandingClap",
+    "markerman_IdleToPushUp",
+    "douglas_TwistDance",
+    "kaya_JumpingDown",
+    "jolleen_Climbing",
+    "Xbot_SambaDancing",
+    "knight_JumpOver"
+  ],
+  "source_run": "motion-understanding/experiments/e01_s02_local_motion/runs/e01_s02_astra63_xhigh_20261215_r01",
+  "identifiability_note": "Endpoints do not uniquely determine local, periodic or returning motions; agreement with hidden real frames is distinct from plausible interpolation.",
+  "coordinate_provenance": "Exactly reuse experiment 1 fixed full-sequence normalization as required by published setting; not endpoint-only normalization. Normalization constants are not separately supplied to the editor.",
+  "previous_run": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+  "continuation_authorization": "User requested continue until all tasks complete and publish every 10 completed cases. Preserve 11 complete responses. New run only for remaining cases after supervised proxy repair.",
+  "accepted_source_runs": {
+    "seq_001": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_002": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_003": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_004": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_005": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_006": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_007": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_008": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_009": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_010": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_011": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_012": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r02",
+    "seq_013": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_014": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_015": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_016": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_017": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_018": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_019": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03",
+    "seq_020": "motion-understanding/experiments/e02_s02_local_recovery/runs/e02_s02_astra63_xhigh_20261215_r03"
+  }
+}

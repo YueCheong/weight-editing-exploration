@@ -1,3 +1,4 @@
+const binaryRoot = 'https://raw.githubusercontent.com/YueCheong/weight-editing-exploration/experiment-data/d6-e2-s1-results/';
 import * as T from './three.module.js';
 const $=id=>document.getElementById(id), labels={line:'直线',arc:'圆弧',s_curve:'S 形',helix:'螺旋',back_forth:'往返',rolling:'滚动'};
 const modes=['truth-points','astra-points','truth-mesh','astra-mesh'];
@@ -5,7 +6,7 @@ let data,reference,index=0,frame=0,playing=false,last=0,dirty=true,single,overvi
 let pose={yaw:.65,pitch:.36,zoom:1};
 const loaded=new Map(),pending=new Map(),failed=new Set();
 const fmt=(x,n=4)=>Number(x).toFixed(n);
-async function fetchOK(url){const r=await fetch(url,{signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('HTTP '+r.status);return r;}
+async function fetchOK(url){const r=await fetch(url.endsWith('.gz') ? binaryRoot + url : url,{signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('HTTP '+r.status);return r;}
 function reader(buffer){let o=0;const d=new DataView(buffer);return {u(){const n=d.getUint32(o,true);o+=4;return n;},f(n){const a=new Float32Array(buffer,o,n);o+=n*4;return a;},i(n){const a=new Uint32Array(buffer,o,n);o+=n*4;return a;},done(){if(o!==buffer.byteLength)throw Error('数据长度不匹配');}};}
 function mesh(r){const nv=r.u(),nf=r.u();if(nv>200000||nf>400000)throw Error('网格数据异常');return {v:r.f(nv*3),f:r.i(nf*3)};}
 function decode(buffer){const r=reader(buffer);if(r.u()!==1||r.u()!==31)throw Error('不支持的数据版本');const frames=[];for(let j=0;j<31;j++){const nt=r.u(),np=r.u();if(nt!==1024||np!==1024)throw Error('点数不匹配');frames.push({truth:r.f(nt*3),pred:r.f(np*3),mesh:mesh(r)});}r.done();return frames;}
