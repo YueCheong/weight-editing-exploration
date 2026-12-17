@@ -1,10 +1,12 @@
-const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3", "direction-4", "direction-5"]);
+const validRoutes = new Set(["home", "direction-1", "direction-2", "direction-3", "direction-4", "direction-5", "direction-6", "direction-6-extension", "direction-7", "direction-8", "direction-9"]);
 const views = [...document.querySelectorAll("[data-view]")];
 const routeLinks = [...document.querySelectorAll("[data-route]")];
 
 function currentRoute() {
   const route = window.location.hash.slice(1);
-  return validRoutes.has(route) ? route : "home";
+  if (validRoutes.has(route)) return route;
+  const targetRoute = document.getElementById(route)?.closest("[data-view]")?.dataset.view;
+  return validRoutes.has(targetRoute) ? targetRoute : "home";
 }
 
 function showRoute(route, updateHash = false) {
@@ -26,7 +28,12 @@ function showRoute(route, updateHash = false) {
     history.pushState(null, "", `#${nextRoute}`);
   }
 
-  window.scrollTo({ top: 0, behavior: "auto" });
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (target?.closest("[data-view]")?.dataset.view === nextRoute) {
+    target.scrollIntoView({ block: "start", behavior: "auto" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
 }
 
 routeLinks.forEach((link) => {

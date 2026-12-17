@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Weight Editing 五个探索方向的研究问题、实验设置与结果汇总。">
+  <meta name="description" content="Weight Editing 九个探索方向的研究问题、实验设置与结果汇总。">
   <meta name="theme-color" content="#ffffff">
   <title>Weight Editing · 探索与实验结果</title>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=result-colors-20261207">
 
   <style id="direction-2-layout">
-    [data-view="direction-2"] { font-size: 1rem; }
-    [data-view="direction-2"] .status { font-size: .875rem; }
-    [data-view="direction-2"] .detail-number { font-size: .875rem; }
-    [data-view="direction-2"] .d2-intro { margin: 12px 0 22px; color: #475467; }
+    [data-view="direction-4"] { font-size: 1rem; }
+    [data-view="direction-4"] .status { font-size: .875rem; }
+    [data-view="direction-4"] .detail-number { font-size: .875rem; }
+    [data-view="direction-4"] .d2-intro { margin: 12px 0 22px; color: #475467; }
     .d2-questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 22px 0; }
     .d2-questions li { padding-left: 16px; border-left: 3px solid #9bb9e3; }
     .d2-questions b, .d2-questions span { display: block; }
@@ -72,9 +72,9 @@
   </style>
 
   <style id="direction-2-organized-layout">
-    [data-view="direction-2"] .detail-heading { padding-bottom: 32px; }
-    [data-view="direction-2"] .readable { max-width: 100%; }
-    [data-view="direction-2"] .readable > p { max-width: 900px; }
+    [data-view="direction-4"] .detail-heading { padding-bottom: 32px; }
+    [data-view="direction-4"] .readable { max-width: 100%; }
+    [data-view="direction-4"] .readable > p { max-width: 900px; }
     .d2-archive { margin-top: 14px; border: 1px solid #dfe3e8; border-radius: 6px; }
     .d2-archive > summary { padding: 16px 18px; cursor: pointer; color: #344054; font-size: 1rem; font-weight: 650; background: #f7f8fa; }
     .d2-archive[open] > summary { border-bottom: 1px solid #dfe3e8; }
@@ -157,7 +157,30 @@
     .d2-viewer-links a { padding: 8px 16px; border: 1px solid #b2c8e7; border-radius: 4px; background: #fff; font-weight: 650; }
     @media(max-width:700px) { .d2-viewer-cards { grid-template-columns: 1fr; } .d2-record > summary { align-items: flex-start; flex-direction: column; gap: 5px; } .d2-record > summary small { text-align: left; } .d2-record-body { padding: 14px; } }
   </style>
-  <link rel="stylesheet" href="direction-5.css?v=1">
+  <link rel="stylesheet" href="direction-5.css?v=e7-fold-2">
+  <style id="expanded-direction-navigation">
+    .site-name { flex-shrink: 0; }
+    .site-nav { flex-wrap: wrap; justify-content: flex-end; }
+    .site-nav a { white-space: nowrap; font-size: .875rem; }
+    @media (max-width: 1050px) {
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 5px; padding-top: 9px; padding-bottom: 9px; }
+      .site-nav { width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+      .site-nav a { flex-shrink: 0; }
+    }
+  </style>
+  <style id="direction-6-toc-layout">
+    .d6-toc { margin-top: 24px; padding: 20px 24px; border: 1px solid #dfe3e8; border-radius: 6px; background: #f8fafc; }
+    .d6-toc h3 { margin: 0 0 16px; font-size: 1rem; }
+    .d6-toc > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
+    .d6-toc ul ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+    .d6-toc a { color: #2457a6; text-decoration: none; line-height: 1.6; }
+    .d6-toc > ul > li > a { font-weight: 600; }
+    .d6-toc a:hover { text-decoration: underline; }
+    .d6-toc a:focus-visible { outline: 2px solid #2457a6; outline-offset: 4px; }
+    [data-view="direction-6"] [id] { scroll-margin-top: 96px; }
+    @media (max-width: 700px) { .d6-toc > ul { grid-template-columns: 1fr; gap: 18px; } }
+  </style>
+<style id="direction-7-result-layout">[data-view="direction-7"] [id]{scroll-margin-top:96px}.d7-toc>ul{grid-template-columns:repeat(2,minmax(0,1fr))}[data-view="direction-7"] .result-tables{overflow-x:auto}[data-view="direction-7"] .result-stat table{min-width:530px}@media(max-width:700px){.d7-toc>ul{grid-template-columns:1fr}}</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -175,6 +198,11 @@
         <a href="#direction-3" data-route="direction-3">方向 3</a>
         <a href="#direction-4" data-route="direction-4">方向 4</a>
         <a href="#direction-5" data-route="direction-5">方向 5</a>
+        <a href="#direction-6" data-route="direction-6">方向 6</a>
+        <a href="#direction-6-extension" data-route="direction-6-extension">方向 6 扩展</a>
+        <a href="#direction-7" data-route="direction-7">方向 7</a>
+        <a href="#direction-8" data-route="direction-8">方向 8</a>
+        <a href="#direction-9" data-route="direction-9">方向 9</a>
       </nav>
     </div>
   </header>
@@ -183,14 +211,14 @@
     <section class="view" data-view="home">
       <div class="page-width page">
         <header class="page-heading">
-          <p class="meta">更新日期：2026-12-05</p>
-          <h1>Weight Editing：五个探索方向</h1>
+          <p class="meta">更新日期：2026-12-14</p>
+          <h1>Weight Editing：九个探索方向</h1>
         </header>
 
         <section class="content-section">
           <div class="section-title">
             <h2>探索目录</h2>
-            <p>点击方向名称进入对应的 Motivation、实验设置和结果。</p>
+            <p>点击方向名称查看详情。方向 6 已整理实验路线与首轮配置；方向 7–8 仅整理 Motivation。</p>
           </div>
           <div class="table-wrap">
             <table class="data-table overview-table">
@@ -212,11 +240,11 @@
                   <td><span class="status status-hold">暂时收尾</span></td>
                 </tr>
                 <tr>
-                  <td><a class="direction-link" href="#direction-2" data-route="direction-2"><b>2</b> 3D 形状 MLP 的可控权重编辑</a></td>
-                  <td>已表示飞机形状的 occupancy MLP；编辑 MLP 参数</td>
-                  <td>检验 LLM 能否将语义要求一次落实为形状 MLP 的权重修改</td>
-                  <td>数值基线 50/192，迭代诊断 58/192；LLM 的逐实例增益尚未单独验证</td>
-                  <td><span class="status status-active">优先验证</span></td>
+                  <td><a class="direction-link" href="#direction-2" data-route="direction-2"><b>2</b> Grafting 定位任务技能</a></td>
+                  <td>预训练与微调后的 RoBERTa；编辑稀疏 graft mask</td>
+                  <td>定位承载任务技能的最小参数子集</td>
+                  <td>已有 16 个模型对中，梯度 Graft 平均保留 95.72% 微调收益</td>
+                  <td><span class="status status-done">已有实验结果</span></td>
                 </tr>
                 <tr>
                   <td><a class="direction-link" href="#direction-3" data-route="direction-3"><b>3</b> 由条件变化推导参数变化</a></td>
@@ -226,18 +254,41 @@
                   <td><span class="status status-next">第二优先级</span></td>
                 </tr>
                 <tr>
-                  <td><a class="direction-link" href="#direction-4" data-route="direction-4"><b>4</b> Grafting 定位任务技能</a></td>
-                  <td>预训练与微调后的 RoBERTa；编辑稀疏 graft mask</td>
-                  <td>定位承载任务技能的最小参数子集</td>
-                  <td>已有 16 个模型对中，梯度 Graft 平均保留 95.72% 微调收益</td>
-                  <td><span class="status status-done">已有实验结果</span></td>
+                  <td><a class="direction-link" href="#direction-4" data-route="direction-4"><b>4</b> 3D 形状 MLP 的可控权重编辑</a></td>
+                  <td>已表示飞机形状的 occupancy MLP；编辑 MLP 参数</td>
+                  <td>检验 LLM 能否将语义要求一次落实为形状 MLP 的权重修改</td>
+                  <td>数值基线 50/192，迭代诊断 58/192；LLM 的逐实例增益尚未单独验证</td>
+                  <td><span class="status status-active">优先验证</span></td>
                 </tr>
                 <tr>
-                  <td><a class="direction-link" href="#direction-5" data-route="direction-5"><b>5</b> Geometry understanding</a></td>
+                  <td><a class="direction-link" href="#direction-5" data-route="direction-5"><b>5</b> 从显式数据构造神经场</a></td>
+                  <td>点云等显式数据；构造 MLP、NeRF 等神经场参数</td>
+                  <td>探索直接参数构造，并与迭代修正比较</td>
+                  <td>实验 1：3D MLP；实验 2：NeRF；实验 3：2D SIREN；实验 1 设置 1、设置 2 已完成</td>
+                  <td><span class="status status-next">多物体验证</span></td>
+                </tr>
+                <tr>
+                  <td><a class="direction-link" href="#direction-6" data-route="direction-6"><b>6</b> 运动的表示、恢复与控制</a><br><a href="#direction-6-extension" data-route="direction-6-extension">方向 6 扩展</a></td>
+                  <td>动态点云、首尾状态或原网络与语言指令</td><td>表示运动、恢复中间过程、按语言指令控制运动</td>
+                  <td>实验 1 设置 2：100/100 例已发布；可查看 100 行四列动态点云／表面对比</td><td><span class="status status-next">已有实验结果</span></td>
+                </tr>
+                
+                <tr>
+                  <td><a class="direction-link" href="#direction-7" data-route="direction-7"><b>7</b> 3D 物体的权重组合</a></td>
+                  <td>两个静态 MLP 与组合要求；配对比较是否提供显式形状</td><td>保留物体形状，按明确位置或语言组合场景</td>
+                  <td>实验 1：已启动，结果按批更新；实验 2：两设置各 20 例完成</td><td><span class="status status-next">已有结果</span></td>
+                </tr>
+                <tr>
+                  <td><a class="direction-link" href="#direction-8" data-route="direction-8"><b>8</b> 3D 与语言的共同表征</a></td>
+                  <td>3D 神经场与语言模型中的物体表示</td><td>探索两者是否包含可对应的几何与语义结构</td>
+                  <td>尚未开展实验</td><td><span class="status status-next">动机梳理</span></td>
+                </tr>
+                <tr>
+                  <td><a class="direction-link" href="#direction-9" data-route="direction-9"><b>9</b> Geometry understanding</a></td>
                   <td>GET3D 生成器与 VGGT 几何重建网络；编辑模型共享参数</td>
                   <td>Astra 通过自己设计的参数干预，验证对内部计算与几何联系的理解</td>
                   <td>探索计划已整理；尚未运行，无实验结果</td>
-                  <td><span class="status status-next">先做第一步</span></td>
+                  <td><span class="status status-next">递进探索</span></td>
                 </tr>
               </tbody>
             </table>
@@ -247,12 +298,14 @@
         <section class="content-section two-column">
           <article>
             <h2>当前探索重点</h2>
-            <p class="priority-line"><strong>方向 5：先做 GET3D 基础检查</strong></p>
+            <p class="priority-line"><strong>方向 5：构造神经场 · 方向 9：几何机制理解</strong></p>
             <ul class="plain-list">
-              <li>方向 5：基础分工 → 局部几何作用 → 跨视图机制；按前一步证据逐步推进。</li>
-              <li>方向 2：保留形状 MLP 编辑的已有结果；与方向 5 的模型机制研究分开解释。</li>
+              <li>方向 6：按静态校验、完整动作构造、时间信息、表示比较、动作编辑、泛化验证逐步推进。方向 7–8 继续梳理研究动机。</li>
+              <li>方向 5：先探索 MLP，再扩展 NeRF；网络、数据与方法分别设置对照配置。</li>
+              <li>方向 9：基础分工 → 局部几何作用 → 跨视图机制；按前一步证据逐步推进。</li>
+              <li>方向 4：保留形状 MLP 编辑的已有结果；与方向 9 的模型机制研究分开解释。</li>
               <li>方向 3：选择解析坐标变换不能充分解决的条件变化。</li>
-              <li>方向 4：结合已有结果，区分更新选择、参数定位与稀疏写入。</li>
+              <li>方向 2：结合已有结果，区分更新选择、参数定位与稀疏写入。</li>
               <li>方向 1：保留结果，暂不扩大 LLM 搜索预算。</li>
             </ul>
           </article>
@@ -261,14 +314,14 @@
             <ul class="plain-list">
               <li>区分语义理解、约束构造和数值求解各自的贡献。</li>
               <li>固定规则或解析方法能完成时，不把“使用 LLM”本身当作创新。</li>
-              <li>编辑任务报告目标完成、非目标损伤、泛化与成本；方向 5 另检查机制预测与实际干预是否一致。</li>
+              <li>编辑任务报告目标完成、非目标损伤、泛化与成本；方向 9 另检查机制预测与实际干预是否一致。</li>
             </ul>
           </article>
         </section>
 
         <section class="content-section source-note">
           <h2>内容口径</h2>
-          <p>研究问题与当前建议来自 <code>exploration_summary.md</code> 及各项目记录；数值结果分别来自 Random Mask 的 <code>results.md</code>、HyperDiffusion 的正式实验报告、Push-T 的 Astra reproduction / planning 汇总，以及 Grafting 原论文。尚未形成本地正式汇总的实验只标记状态，不提前给出本地结论。方向 5 为待验证研究路线，尚无运行结果。</p>
+          <p>研究问题与当前建议来自 <code>exploration_summary.md</code> 及各项目记录；数值结果分别来自 Random Mask 的 <code>results.md</code>、HyperDiffusion 的正式实验报告、Push-T 的 Astra reproduction / planning 汇总，以及 Grafting 原论文。尚未形成本地正式汇总的实验只标记状态，不提前给出本地结论。方向 5 的实验 1 设置 1、设置 2 已完成 100 个物体，其余设置待验证；方向 9 为几何理解探索路线，尚未运行。方向 6 已整理动态构造与动作编辑的实验路线；方向 7–8 根据讨论图片整理研究动机，均不代表已有结果。</p>
         </section>
 
         <section class="content-section references">
@@ -417,237 +470,9 @@
 
     <section class="view" data-view="direction-2" hidden>
       <div class="page-width page">
-        <a class="back-link" href="#home" data-route="home">返回总览</a>
-        <header class="detail-heading d2-motivation-heading">
-          <div class="detail-number">方向 2 · 语义权重编辑</div>
-          <h1>从语义要求到一次权重编辑</h1>
-          <p>给定“延长机翼，保留机身与尾翼”这样的要求，LLM 能否分析已有形状 MLP，一次生成有效的参数修改？</p>
-        </header>
-
-        <section class="content-section readable" id="d2-motivation">
-          <h2>研究动机</h2>
-          <p>希望让 LLM 将语义修改要求落实到已有网络的权重中：既改对指定部件，又保持其他区域，并适用于未参与方法调整的新形状。</p>
-          <p>允许读取形状、查询网络和内部特征；一次提交参数修改，不依据编辑后的效果反复搜索。最终评价独立进行。</p>
-          <ol class="d2-semantic-flow">
-            <li><b>语义要求</b><span>要改哪个部件、怎样改</span></li>
-            <li><b>分析形状与网络</b><span>确定目标、保护区域与编辑位置</span></li>
-            <li><b>一次生成参数修改</b><span>把要求落实为权重变化</span></li>
-            <li><b>独立验证</b><span>目标效果、非目标损伤、泛化与成本</span></li>
-          </ol>
-          <p class="small-note">这条链路中的定位、约束构造和参数写入，需要分别检验 LLM 的贡献。</p>
-        </section>
-
-        <section class="content-section" id="d2-evidence-map">
-          <div class="section-title"><h2>现有实验在主线中处于什么位置</h2><p>按研究作用区分核心实验、基线和诊断。</p></div>
-          <div class="table-wrap">
-            <table class="data-table d2-evidence-role-table">
-              <thead><tr><th>实验角色</th><th>要回答的问题</th><th>当前证据</th></tr></thead>
-              <tbody>
-                <tr class="d2-role-core"><td><b>核心实验</b><br>LLM 驱动的一次编辑</td><td>对每个新模型和语义要求，LLM 的分析与决策能否产生有效修改？</td><td><b>尚无可单独归因于这一能力的对照结果。</b>现有正式数值运行用固定几何规则生成目标，再由固定程序求更新。</td></tr>
-                <tr><td><b>数值基线</b><br>明确目标后一次求解</td><td>已经知道目标和保护区域时，固定计算方法能做到多少？</td><td>一次全参数更新通过 <b>50/192</b>。这提供一次编辑的数值参照，不代表 LLM 已理解语义或权重。</td></tr>
-                <tr><td><b>诊断对照</b><br>明确目标后反复拟合</td><td>允许反复优化后能改善多少？一次写入的困难是否得到缓解？</td><td>20 次全参数拟合通过 <b>58/192</b>，目标完成度提高，但误新增增加。它是有限预算的诊断参考。</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="small-note">Astra 参与设计或编写一个固定算法，与 LLM 针对每个新请求分析网络并产生编辑，是不同的证据。前者的运行结果不能单独证明后者。</p>
-        </section>
-
-        <section class="content-section" id="d2-core-results">
-          <div class="section-title"><h2>已完成的基础验证：明确目标能否写入权重</h2><p>以下两组均为数值实验，运行时不调用 LLM。</p></div>
-          <p class="d2-intro"><b>固定条件：</b>相同的 24 个模型 × 8 类任务；全部 36,737 个参数可编辑；同一目标、保护区域、拟合点、最小二乘求解器与步幅设置。<b>只改变：</b>网络参数更新 1 次或 20 次。</p>
-          <div class="table-wrap">
-            <table class="data-table d2-baseline-results" id="d2-motivation-results">
-              <thead><tr><th>方法及研究角色</th><th>更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead>
-              <tbody>
-                <tr data-result-key="full_parameter:full_one_step"><td><b>一次全参数求解</b><br>数值基线</td><td>1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
-                <tr data-result-key="full_parameter:full_iterative"><td><b>全参数迭代拟合</b><br>诊断对照</td><td>20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="note-box"><strong>对原始研究问题意味着什么</strong><p>给定明确的数值目标后，一次更新能够完成部分编辑，但副作用控制仍不可靠。反复拟合虽提高目标完成度，也扩大了误新增。因此已有实验提供了数值可行性与困难的证据，尚未回答 LLM 能否从语义要求可靠完成这条链路。</p></div>
-          <details class="d2-evidence"><summary>输入、执行步骤、判据与核验</summary><div class="d2-evidence-body">
-            <p><b>目标从哪里来：</b>固定几何规则定义局部逆变形，原模型在变形后坐标上的输出作为目标场数值。目标与保护区域不是由 LLM 对每个测试实例生成。</p>
-            <p><b>参数怎样改：</b>使用当前模型的参数导数，解带阻尼的加权最小二乘更新。两组第 1 步完全相同；一次组写入后停止，迭代组重新计算当前误差与导数，重复到第 20 步。内部线性求解不计为网络更新。</p>
-            <p><b>评价怎样隔离：</b>每例最多 4,096 个拟合点。共同超参数在 4 个验证实例上选择，测试前冻结；24 个测试实例 × 8 类任务使用独立 80³ 网格评价。两组均使用数值目标监督；20 步不代表最优拟合。</p>
-            <p><b>判据与核验：</b>沿用原标准，45/192 个精确目标自身不通过（36 个连通体变化超限、9 个目标过小），未删除案例。384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。</p>
-          </div></details>
-        </section>
-
-        <section class="content-section" id="d2-full-parameter-visuals">
-          <div class="section-title"><h2>全参数编辑：查看真实形状变化</h2><p>全部 24 个模型 × 8 类任务；原始、目标与两种方法使用同一坐标系。</p></div>
-          <div class="d2-viewer-cards">
-            <article><h3>一次全参数求解</h3><p>查看写入第 1 次更新后的真实输出。</p><div class="d2-viewer-links"><a href="full-parameter-edit-2d.html?method=full_one_step">查看 2D</a><a href="full-parameter-edit-3d.html?method=full_one_step">查看 3D</a></div></article>
-            <article><h3>全参数迭代拟合</h3><p>查看连续更新 20 次后的真实输出。</p><div class="d2-viewer-links"><a href="full-parameter-edit-2d.html?method=full_iterative">查看 2D</a><a href="full-parameter-edit-3d.html?method=full_iterative">查看 3D</a></div></article>
-          </div>
-          <p class="d2-links"><a href="full-parameter-edit-2d.html?method=both">两种方法并排 · 2D</a><a href="full-parameter-edit-3d.html?method=both">两种方法并排 · 3D</a></p>
-          <p class="small-note">2D 提供俯视、侧视和正视；3D 提供同步旋转、缩放、表面与增删位置切换。每个案例附实际指标和未通过条件，未筛选展示实例。</p>
-        </section>
-
-        <section class="content-section" id="d2-llm-question">
-          <div class="section-title"><h2>回到核心实验：LLM 贡献了哪一步</h2><p>以下是需要补齐的归因对照，不是已取得的实验结果。</p></div>
-          <div class="table-wrap">
-            <table class="data-table d2-attribution-table">
-              <thead><tr><th>要检验的能力</th><th>固定什么</th><th>只替换什么</th></tr></thead>
-              <tbody>
-                <tr><td><b>把语义要求变成有效约束</b></td><td>相同形状、修改要求、参数编辑求解器及评价。</td><td>目标与保护约束由 LLM 生成，还是由人工／固定规则给出。</td></tr>
-                <tr><td><b>根据网络分析产生更好的参数修改</b></td><td>相同目标与保护约束、可读信息、工具与计算预算、允许修改的参数范围；均一次提交，独立评价。</td><td>由 LLM 分析网络并提出编辑方案／更新，还是由固定数值方法产生更新。</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="small-note">一次编辑的有效性需要同时满足目标完成与非目标保持；若 LLM 只生成约束、参数由固定求解器计算，应分别报告两部分贡献。</p>
-        </section>
-
-        <section class="content-section" id="d2-experiment-records">
-          <div class="section-title"><h2>数值基线与诊断记录</h2><p>按要回答的问题分组；每项独立展开，列出共同条件、变化条件、结果和用途。</p></div>
-          <details class="d2-record"><summary><span>输出层：一次求解与规则更新</span><small>24 模型 × 8 任务 · 80³ · 3 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>记录只改最终输出层时的数值基线；参数选择与更新规则分别列出。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，同一 80³ 评价。输出层把隐藏特征变成实体／空白分数。</dd></div><div><dt>比较什么</dt><dd>这些旧方案同时改变参数选择、更新规则或保护处理；逐列列出差异，不把它们当作单变量对照。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:output_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
-<tr data-result-key="experiment5e_multi_part_direct_edit:activation_scale"><td>按目标相关性选 8 或 16 个权重</td><td>按原权重幅值缩放</td><td>选址分数考虑保护区</td><td>0/192（0.00%）</td><td>21.91%</td><td>1.34%</td><td>4.96%</td></tr>
-<tr data-result-key="experiment5e_multi_part_direct_edit:global_bias"><td>只改输出偏置（1）</td><td>调整偏置以匹配目标体积</td><td>无显式保护项</td><td>0/192（0.00%）</td><td>9.73%</td><td>1.51%</td><td>2.90%</td></tr></tbody></table></div><p class="comparison-finding">这组记录各方案的实际表现；不能只用这些行判断是选址、求解器还是保护条件造成差异。</p></div></details><details class="d2-record"><summary><span>输出层：少量参数选择与整层求解</span><small>24 模型 × 8 任务 · 40³ · 5 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>比较已有稀疏与稠密方案；这是旧规则目标协议，保留各方法差异。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，40³ 评价。</dd></div><div><dt>比较什么</dt><dd>把“选多少参数、怎么选、怎么算值”分开列出。各方案步幅分别由验证集选择，拟合抽样也并非完全相同。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5_extensions:sparse_ridge"><td>12 个权重，按目标相关性选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>21/192（10.94%）</td><td>42.98%</td><td>8.16%</td><td>0.98%</td></tr>
-<tr data-result-key="experiment5_extensions:random_sparse"><td>12 个权重，随机选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>0/192（0.00%）</td><td>5.87%</td><td>2.30%</td><td>0.41%</td></tr>
-<tr data-result-key="experiment5_extensions:dense_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>39/192（20.31%）</td><td>50.90%</td><td>7.00%</td><td>2.28%</td></tr>
-<tr data-result-key="experiment5_extensions:activation_scale"><td>12 个权重，按激活局部性选择</td><td>按规则减小或增加权重</td><td>选址分数考虑保护区</td><td>3/192（1.56%）</td><td>25.15%</td><td>6.10%</td><td>1.05%</td></tr>
-<tr data-result-key="experiment5_extensions:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>1/192（0.52%）</td><td>9.85%</td><td>3.42%</td><td>8.43%</td></tr></tbody></table></div><p class="comparison-finding">前两行参数数量和求解形式相同，可参考选址方案的表现；因步幅与抽样未完全固定，不能把差异全部归因于选址。</p><p class="small-note">本组新增任务的误新增仅统计预定义邻近禁止区，不能与 80³ 组直接合并排名。</p><p class="d2-links"><a href="hyperdiffusion-part-edit-2d.html">输出层编辑 · 2D</a><a href="hyperdiffusion-part-edit-3d.html">输出层编辑 · 3D</a></p></div></details><details class="d2-record"><summary><span>隐藏层：计算方向是否比随机方向有效</span><small>24 模型 × 8 任务 · 80³ · 同范数、同 rank-4</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>检查更新方向是否包含有效任务信号；不将它视为 LLM 逐实例理解的证据。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改最后隐藏层的 16,512 个参数；均更新 1 次；更新矩阵秩均不超过 4（即最多由 4 组向量组合构成）。随机方向与计算方向的更新范数匹配。24 实例 × 8 任务，同一 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只替换更新方向的产生方式，保留参数范围、秩限制和更新幅度。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>更新方向如何产生</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:hidden_jacobian"><td>根据目标与保护区域的参数导数计算</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
-<tr data-result-key="experiment5e_multi_part_direct_edit:random_hidden"><td>随机产生方向，匹配前一行的更新范数</td><td>0/192（0.00%）</td><td>2.04%</td><td>1.07%</td><td>1.01%</td></tr></tbody></table></div><p class="comparison-finding">计算方向比匹配范数的随机方向更有效，但 7/192 的成功数量仍不足以称为可靠编辑。</p><p class="small-note">这一组回答方向是否有用；与上面的全参数实验不是同一个对照，不能据此归因参数范围的效果。</p><p class="d2-links"><a href="hyperdiffusion-multipart-direct-2d.html">隐藏层编辑 · 2D</a><a href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 3D</a></p></div></details><details class="d2-record"><summary><span>保护约束：完成目标与保留原形状的取舍</span><small>24 模型 · 机翼延长 1.25× · 64³ · 4 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>检查无保护、软保护、硬保护方案的目标效果与副作用。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>24 个实例，机翼延长 1.25×，64³ 评价；均更新 1 次，不额外施加低秩限制。</dd></div><div><dt>比较什么</dt><dd>前三行都允许改输出层 129 个参数，分别不保护、软保护、硬保护；最后一行是只改一个偏置的额外参考。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>保护条件</th><th>如何算更新</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5d_wing_extension:unprotected"><td>输出权重与偏置（129）</td><td>无保护项</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>56.22%</td><td>14.69%</td><td>95.98%</td></tr>
-<tr data-result-key="experiment5d_wing_extension:protected_ridge"><td>输出权重与偏置（129）</td><td>把保护误差加入损失（软保护）</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>16.61%</td><td>0.40%</td><td>3.75%</td></tr>
-<tr data-result-key="experiment5d_wing_extension:hard_constraint"><td>输出权重与偏置（129）</td><td>保护拟合点输出必须不变（硬保护）</td><td>在满足约束的空间内求解</td><td>0/24（0.00%）</td><td>0.27%</td><td>0.00%</td><td>0.02%</td></tr>
-<tr data-result-key="experiment5d_wing_extension:global_bias"><td>只改输出偏置（1）</td><td>无显式保护项</td><td>单一偏置调整</td><td>0/24（0.00%）</td><td>12.61%</td><td>0.00%</td><td>4.97%</td></tr></tbody></table></div><p class="comparison-finding">保护越强的已有方案，目标完成度越低；没有一种方案通过全部条件。</p><p class="small-note">无保护与软保护的超参数分别选择；这是保护方案比较，不是严格固定所有超参数的单变量实验。</p><p class="d2-links"><a href="hyperdiffusion-wing-extension-2d.html">机翼延长 · 2D</a><a href="hyperdiffusion-wing-extension-3d.html">机翼延长 · 3D</a></p></div></details><details class="d2-record"><summary><span>先导观察：能否局部删除翼尖</span><small>6 模型 · 64³ · 4 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>保留最初的局部控制信号；该轮没有总成功率定义。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>6 个实例，64³ 评价；只改输出层，均更新 1 次，无额外秩限制。这轮没有定义总成功判据。</dd></div><div><dt>比较什么</dt><dd>按参数选择和写入规则列出四种方案。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5:localized_neurons"><td>8 个权重，按目标贡献与保护区影响选择</td><td>把选中权重置零</td><td>选址分数考虑保护区</td><td>—（未定义）</td><td>75.59%</td><td>18.15%</td><td>0.00%</td></tr>
-<tr data-result-key="experiment5:random_neurons"><td>8 个权重，随机选择</td><td>把选中权重置零</td><td>不根据保护区选址</td><td>—（未定义）</td><td>23.62%</td><td>11.83%</td><td>0.00%</td></tr>
-<tr data-result-key="experiment5:closed_form"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>—（未定义）</td><td>72.42%</td><td>24.80%</td><td>1.12%</td></tr>
-<tr data-result-key="experiment5:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>—（未定义）</td><td>50.48%</td><td>33.19%</td><td>0.00%</td></tr></tbody></table></div><p class="comparison-finding">激活筛选后置零有目标移除效果，但保护区损伤仍达 18.15%；这轮只作为早期观察保留。</p><p class="d2-links"><a href="assets/hyper/experiment5_method_bars.png">目标移除与保护损伤图</a></p></div></details>
-        </section>
-        <section class="content-section" id="d2-supporting-records">
-          <div class="section-title"><h2>工程核验与独立探索</h2><p>工程检查用于确认实现；跨模型问题单独保留，不混入逐模型局部编辑结果。</p></div>
-          <details class="d2-record"><summary><span>工程核验：权重能否正确还原为几何</span><small>表示核对、解析操作、分层扰动</small></summary><div class="d2-record-body">
-            <div class="table-wrap"><table class="data-table d2-record-table"><thead><tr><th>要检查什么</th><th>已有结果</th><th>用途与查看入口</th></tr></thead><tbody>
-              <tr><td>模型加载与表面提取</td><td>100/100 个模型可提取表面；部分原模型已有碎片或退化。</td><td>确认管线可用，并区分原有缺陷与编辑新增损伤。<a href="assets/hyper/experiment0/overview_001_020.png">查看原始形状</a></td></tr>
-              <tr><td>已知全局操作是否正确</td><td>整体平移与总体积控制可通过解析参数操作实现。</td><td>作为实现检查，不据此判断局部语义编辑成功。<a href="hyperdiffusion-3d.html">查看已有 3D 演示</a></td></tr>
-              <tr><td>不同层对扰动的敏感性</td><td>当前设置下输入层、输出层更敏感。</td><td>帮助提出层选择假设；敏感性不等于正确的局部控制。</td></tr>
-            </tbody></table></div>
-          </div></details>
-          <details class="d2-record"><summary><span>跨模型探索：对应关系、插值和共享方向</span><small>与单个模型的局部编辑分开解读</small></summary><div class="d2-record-body">
-            <div class="table-wrap"><table class="data-table d2-record-table"><thead><tr><th>研究问题</th><th>已有结果</th><th>当前含义与证据</th></tr></thead><tbody>
-              <tr><td>对齐后能否可靠插值？</td><td>4 对模型的平均中点连通体从 12 降到 6，仍明显碎裂。</td><td>对齐有改善，尚未得到可靠插值。<a href="assets/hyper/experiment3_midpoint_bars.png">量化结果</a></td></tr>
-              <tr><td>响应相似是否意味着功能对应？</td><td>表面附近响应相关性 0.319；干预带符号余弦 0.067。</td><td>当前神经元配对不足以建立可靠功能对应。<a href="neuron-pairing-audit.html">响应与干预诊断</a></td></tr>
-              <tr><td>非线性路径是否更可靠？</td><td>Bézier 仅 4/12 对同时改善；DDIM 最差端点重建误差 2.94%。</td><td>已试路径没有稳定解决问题。<a href="assets/hyper/experiment3_extension_representative_paths.png">路径对照</a> · <a href="assets/hyper/experiment3_ddim_reconstruction_gate.png">端点重建</a></td></tr>
-              <tr><td>共享方向能否迁移语义修改？</td><td>翼展 1/12 成功；高度增加 3.43% 时非目标漂移 28.4%。</td><td>当前共享方向不可靠。<a href="assets/hyper/experiment4_qualitative_directions.png">修改效果对照</a></td></tr>
-            </tbody></table></div>
-          </div></details>
-        </section>
-      </div>
-    </section>
-
-    <section class="view" data-view="direction-3" hidden>
-      <div class="page-width page">
         <a class="back-link" href="#home" data-route="home">← 返回总览</a>
         <header class="detail-heading">
-          <div class="detail-number">方向 3</div>
-          <h1>由条件变化推导参数变化</h1>
-          <p>给定原模型和明确的物理条件变化描述，一次推导参数更新 Δθ，使世界模型适应新条件。</p>
-          <span class="status status-next">当前建议：第二优先级，先收窄问题</span>
-        </header>
-
-        <section class="content-section readable">
-          <h2>Motivation</h2>
-          <p>动作尺度、机械臂增益、质量或摩擦变化都会改变动力学。目标是在不依赖新条件任务得分多轮试错的前提下，根据变化描述和原模型直接生成编辑，并在 held-out rollout 与实际规划中独立评价。</p>
-          <div class="note-box">
-            <strong>研究边界</strong>
-            <p>已知平移、旋转和缩放等解析变换，在适用结构下可直接折叠进参数，不需要 LLM。简单条件适配也已被 JEPA Weight-Space Programming 工作覆盖；新的研究切入点应是非简单变换、多条件组合或未见数值泛化。</p>
-          </div>
-        </section>
-
-        <section class="content-section">
-          <h2>Push-T 复现实验</h2>
-          <dl class="definition-grid">
-            <div><dt>模型与任务</dt><dd>JEPA world model；Push-T</dd></div>
-            <div><dt>Agent</dt><dd>GPT-6 Astra，high reasoning effort</dd></div>
-            <div><dt>条件变化</dt><dd>11 个 shifts：动作尺度、agent kᵥ、block damping、block CoM</dd></div>
-            <div><dt>编辑条件</dt><dd>p0 / p10 / none-p10 / latents-p10；每项 2 次重复</dd></div>
-            <div><dt>Rollout 评价</dt><dd>held-out 5-step rollout MSE</dd></div>
-            <div><dt>Planning 评价</dt><dd>CEM；相同 50 个 episodes</dd></div>
-          </dl>
-          <p class="small-note">下表聚焦 Frozen、Astra p0、Astra p10 与 FT2048。完整 none / latents / paper 对照保存在本地 reproduction 与 planning 汇总中。</p>
-        </section>
-
-        <section class="content-section">
-          <div class="section-title">
-            <h2>Results：held-out rollout</h2>
-            <p>MSE 越低越好；括号内为相对 Frozen 的误差下降。</p>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table numeric-table dense-table">
-              <thead><tr><th>Physics shift</th><th>Frozen</th><th>Astra p0</th><th>Astra p10</th><th>FT2048</th></tr></thead>
-              <tbody>
-                <tr><td>action scale 100 → 50</td><td>0.469</td><td class="good-cell">0.077 (83.6%)</td><td class="good-cell">0.077 (83.6%)</td><td>0.040</td></tr>
-                <tr><td>action scale 100 → 150</td><td>0.276</td><td class="good-cell">0.108 (60.8%)</td><td class="good-cell">0.108 (60.8%)</td><td>0.069</td></tr>
-                <tr><td>agent kᵥ 20 → 60</td><td>0.529</td><td class="good-cell">0.054 (89.8%)</td><td class="good-cell">0.054 (89.8%)</td><td>0.034</td></tr>
-                <tr><td>agent kᵥ 20 → 8</td><td>0.377</td><td class="good-cell">0.168 (55.3%)</td><td class="good-cell">0.168 (55.3%)</td><td>0.107</td></tr>
-                <tr class="group-start"><td>block damping 0 → 0.05</td><td>0.151</td><td>0.150 (0.2%)</td><td>0.142 (5.5%)</td><td>0.067</td></tr>
-                <tr><td>block damping 0 → 0.2</td><td>0.321</td><td>0.321 (0.1%)</td><td>0.300 (6.6%)</td><td>0.120</td></tr>
-                <tr><td>block damping 0 → 0.5</td><td>0.609</td><td>0.609 (0.0%)</td><td>0.510 (16.2%)</td><td>0.204</td></tr>
-                <tr><td>block damping 0 → 0.8</td><td>0.832</td><td>0.831 (0.1%)</td><td>0.641 (23.0%)</td><td>0.291</td></tr>
-                <tr><td>block CoM +(0, 30)</td><td>0.167</td><td>0.167 (0.0%)</td><td>0.163 (2.5%)</td><td>0.059</td></tr>
-                <tr><td>block CoM +(0, -30)</td><td>0.148</td><td>0.144 (2.9%)</td><td>0.141 (4.9%)</td><td>0.059</td></tr>
-                <tr><td>block CoM +(30, 0)</td><td>0.164</td><td>0.162 (1.3%)</td><td>0.155 (5.3%)</td><td>0.059</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="content-section">
-          <div class="section-title">
-            <h2>Results：CEM planning</h2>
-            <p>成功率越高越好。Astra 列为两次重复的平均值；每次使用相同 50 个 episodes。</p>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table numeric-table dense-table">
-              <thead><tr><th>Physics shift</th><th>Frozen</th><th>Astra p0</th><th>Astra p10</th><th>FT2048</th></tr></thead>
-              <tbody>
-                <tr><td>action scale 100 → 50</td><td>6%</td><td class="good-cell">82%</td><td class="good-cell">82%</td><td>76%</td></tr>
-                <tr><td>action scale 100 → 150</td><td>38%</td><td class="good-cell">78%</td><td class="good-cell">78%</td><td>66%</td></tr>
-                <tr><td>agent kᵥ 20 → 60</td><td>4%</td><td class="good-cell">74%</td><td class="good-cell">74%</td><td>76%</td></tr>
-                <tr><td>agent kᵥ 20 → 8</td><td>12%</td><td class="good-cell">50%</td><td class="good-cell">50%</td><td>58%</td></tr>
-                <tr class="group-start"><td>block damping 0 → 0.05</td><td>62%</td><td>50%</td><td>59%</td><td>60%</td></tr>
-                <tr><td>block damping 0 → 0.2</td><td>32%</td><td>33%</td><td>21%</td><td>54%</td></tr>
-                <tr><td>block damping 0 → 0.5</td><td>22%</td><td>20%</td><td class="bad-cell">12%</td><td>16%</td></tr>
-                <tr><td>block damping 0 → 0.8</td><td>22%</td><td>18%</td><td class="bad-cell">4%</td><td>10%</td></tr>
-                <tr><td>block CoM +(0, 30)</td><td>22%</td><td>22%</td><td>20%</td><td>22%</td></tr>
-                <tr><td>block CoM +(0, -30)</td><td>18%</td><td>16%</td><td>12%</td><td>10%</td></tr>
-                <tr><td>block CoM +(30, 0)</td><td>18%</td><td>12%</td><td>13%</td><td>8%</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="content-section two-column findings">
-          <article>
-            <h2>结果支持</h2>
-            <ul class="plain-list">
-              <li>动作尺度与 agent 增益变化可以从描述直接写入权重。</li>
-              <li>四个 agent-side shifts 的 rollout 误差下降为 55.3%–89.8%。</li>
-              <li>对应规划成功率从 4%–38% 恢复到 50%–82%。</li>
-            </ul>
-          </article>
-          <article>
-            <h2>结果不支持</h2>
-            <ul class="plain-list">
-              <li>物体阻尼和质心变化无法由少量 forward 稳定解决。</li>
-              <li>rollout MSE 改善不保证规划改善；damping 0.8 是明确反例。</li>
-              <li>简单条件适配本身不能作为新的研究贡献。</li>
-            </ul>
-          </article>
-        </section>
-
-        <section class="content-section conclusion">
-          <h2>当前判断与下一步</h2>
-          <p>Push-T 复现证明简单 agent-side 变换可以通过直接权重编辑恢复，但物体动力学变化仍缺乏可靠机制。下一步应选择解析坐标变换不能充分解释的条件变化，并同时检查 rollout 与 planning；可进一步研究多条件编辑组合和对未见条件数值的连续泛化。</p>
-        </section>
-      </div>
-    </section>
-
-    <section class="view" data-view="direction-4" hidden>
-      <div class="page-width page">
-        <a class="back-link" href="#home" data-route="home">← 返回总览</a>
-        <header class="detail-heading">
-          <div class="detail-number">方向 4</div>
+          <div class="detail-number">方向 2</div>
           <h1>任务技能定位：先把三个问题分开</h1>
           <p>选择已有更新、在看不到 W<sub>ft</sub> 时定位、以及重新写入参数，是三个不同问题。页面只保留一条证据链，详细结果全部折叠。</p>
           <span class="status status-pending">当前状态：Table 2 已暂停（16/125 个模型对；1/25 个设置完成 5 seeds）</span>
@@ -994,43 +819,739 @@
         </section>
       </div>
     </section>
-    <section class="view" data-view="direction-5" hidden>
-      <div class="page-width page d5-document">
-        <div class="d5-toplinks"><a class="back-link" href="#home" data-route="home">← 返回总览</a><a href="geometry-understanding.html">阅读独立文档 ↗</a></div>
+
+    <section class="view" data-view="direction-3" hidden>
+      <div class="page-width page">
+        <a class="back-link" href="#home" data-route="home">← 返回总览</a>
         <header class="detail-heading">
-  <div class="detail-number">方向 5 · Geometry understanding</div>
-  <h1>通过模型编辑，检验几何机制理解</h1>
-  <p>Astra 能否理解内部计算与三维几何的联系，并通过自己设计的参数干预验证这种认识？</p>
-  <span class="status status-next">探索计划 · 尚未运行</span>
-  <p class="d5-meta">更新：2026-12-05 · GET3D → VGGT · 当前只准备第一步</p>
-</header>
-        <aside class="d5-now"><strong>现在只做一件事</strong><p>在 GET3D 上区分几何与外观计算：2 个展示种子、4 个隐藏种子，比较原模型与 Astra 提交的两个独立参数补丁。先检验预测，再决定下一步。</p></aside>
-        <section class="content-section" id="d5-section-1"><h2>Motivation：通过自己编辑模型，验证对几何机制的理解</h2><p>核心问题是：Astra 能否理解模型内部计算与三维几何之间的联系——哪些计算影响形状，哪些影响外观，哪些参与跨视图几何推断；并通过自己设计和执行参数修改，验证这种认识？</p>
-<p>编辑是检验机制假设的实验手段。Astra 需要说明“为什么改这里、预计影响什么、哪些部分应保持”，再用实际变化核验。输出变好或变差都可能提供证据；生成质量提升、重建分数提升和完成指定形状修改，不作为本方向的主要目标。</p>
-<p>与方向 2 的区别：方向 2 编辑单个形状 MLP，并评价语义修改是否完成；方向 5 编辑 GET3D 或 VGGT 的共享模型参数，研究 Astra 对内部机制的认识。单纯看图问答、事后解释和调用工具获得好结果，都不足以单独证明这种理解。</p></section>
-<section class="content-section" id="d5-section-2"><h2>模型与实验边界</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">模型</th><th scope="col">作用</th><th scope="col">Astra 实际编辑的对象</th></tr></thead><tbody><tr><td>GET3D</td><td>从噪声生成三维形状，先检查几何与外观计算，再研究局部几何作用</td><td>预训练生成器的共享权重和偏置；不直接修改生成的 mesh、相机或输入种子</td></tr><tr><td>VGGT</td><td>从多视图推断相机、深度与三维结构，后续检查跨视图几何机制</td><td>共享重建网络参数；不直接改输出点云、深度图或预测相机</td></tr></tbody></table></div>
-<p>先用 GET3D。VGGT 在前两步建立可靠证据后再进入。HyperDiffusion、更多生成器和动态场景暂不展开。</p></section>
-<section class="content-section" id="d5-section-3"><h2>递进路线：每次只增加一个问题</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">阶段</th><th scope="col">只回答一个问题</th><th scope="col">进入下一步的条件</th></tr></thead><tbody><tr><td>第一步 · GET3D 基础分工</td><td>Astra 能否区分影响真实形状与影响外观的计算，并通过参数修改验证？</td><td>干预有效、没有整体崩坏，事先预测在隐藏样本上成立；完成基础检查后再细化</td></tr><tr><td>第二步 · GET3D 局部作用</td><td>在几何计算内部，能否预判参数修改影响哪个三维区域？</td><td>空间影响预测在新样本上重复出现，并有匹配对照支持</td></tr><tr><td>第三步 · VGGT 跨视图机制</td><td>能否找到并选择性削弱利用其他视角推断几何的计算？</td><td>单独报告对具体机制的支持或反驳，不以重建分数提升作为成功条件</td></tr></tbody></table></div>
-<p>每步完成后先检查结果和失败原因，再确定下一步设置。后两步目前只保留问题与验证方式，不同时启动。</p></section>
-<section class="content-section d5-first" id="d5-section-4"><h2>第一步：GET3D 的几何／外观分工（当前唯一准备项）</h2><p><strong>问题。</strong> Astra 能否选择两组参数，分别产生它事先预测的几何影响和外观影响？本轮不要求把汽车改成某个目标形状。</p>
-<p><strong>Astra 看什么。</strong> 固定一个 GET3D 汽车 checkpoint，提供代码、权重，以及 2 个固定种子生成的 mesh 和多视图；允许查询原网络的中间结果。另留 4 个未展示种子用于独立核验。模型版本、全部随机性和相机设置固定。</p>
-<p><strong>Astra 编辑什么。</strong> 自己选择参数并提交两个独立补丁：一个预计影响真实三维形状；另一个预计主要影响颜色或纹理、保持几何。每个补丁明确张量、位置和更新值，均从原 checkpoint 开始，互不叠加。不得改渲染代码、相机、输入种子或生成产物。</p>
-<p><strong>怎样执行。</strong> 先查看原模型，再提交“机制假设＋参数补丁＋预期影响”。预测只需讲清：为什么改这里、形状会不会变、外观会不会变、哪些输出预计保持。冻结预测和补丁后，运行原模型与两个修改版本；先看 2 个展示种子的结果，再用同样补丁核验 4 个隐藏种子。首次提交前不运行候选补丁搜索结果；本轮揭晓后不继续调参冒充首次预测。</p>
-<p><strong>怎样评价。</strong> 本轮只有原模型、几何干预、外观干预三个版本。形状变化直接从三维表面测量；固定相机渲染仅作辅助。外观变化尽量在相同空间位置或固定原始几何上比较纹理场，不能把形状变化造成的投影差异全部算成纹理变化。先测原模型重复运行的数值波动，设定可测变化与近似不变的容差，再查看干预结果；不按结果事后调阈值。</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">实际观察</th><th scope="col">本轮允许的结论</th><th scope="col">下一步</th></tr></thead><tbody><tr><td>两次编辑的影响符合事先预测，并在隐藏种子上成立</td><td>支持最基础的几何／外观计算分工理解；仍可能主要来自代码中的显式结构</td><td>进入第二步，检验更细的空间机制</td></tr><tr><td>预测主要影响外观，实际几何也明显变化，或反之</td><td>反驳或限制这次计算依赖关系假设</td><td>检查耦合路径，修改假设后另开一轮验证</td></tr><tr><td>输出整体崩坏</td><td>只能说明干预破坏了模型，尚不能定位具体几何机制</td><td>先检查幅度与实现，不推进后续阶段</td></tr><tr><td>改了参数但输出几乎不变</td><td>干预可能无效、被归一化抵消或低于测量分辨率，暂不能判断</td><td>检查是否真正写入及是否产生可测影响</td></tr><tr><td>只在展示样本上符合预测</td><td>支持范围限于这些样本，尚无泛化证据</td><td>检查样本依赖，不扩大结论</td></tr></tbody></table></div>
-<p><strong>本步的结论上限。</strong> 这是基础检查，不是深层 geometry understanding 的最终证据。能读懂显式几何／纹理分支，也可能通过；需要后续实验区分。</p></section>
-<details class="d5-later" id="d5-section-5"><summary><span>第二步：GET3D 内部计算的局部几何作用（条件满足后）</span><small>后续阶段 · 尚未启动</small></summary><div class="d5-later-body"><p>只增加一个问题：某些特征在车顶响应较强，它们是否真的参与决定车顶几何？Astra 自己选择一组参数，预测“哪些三维区域变化大、哪些小”，再提交轻、重两档补丁，并在隐藏种子上核验。</p>
-<p>比较事先预测的空间影响与实际表面变化，必要时检查中间 SDF／顶点变形。加入同层、同参数数量和相近更新幅度的随机干预，以及按激活局部性或敏感度选择参数的固定规则。对照获得相同信息与预算。</p>
-<p>实际变化集中于预测区域、幅度关系符合预测且在新样本上重复出现，支持相应局部机制。响应集中于车顶但干预主要影响别处，反驳这次假设。全局崩坏不能算局部机制证据。不预设存在单个“车顶神经元”，允许分布式机制。</p></div></details>
-<details class="d5-later" id="d5-section-6"><summary><span>第三步：VGGT 的跨视图几何计算（前两步之后）</span><small>后续阶段 · 尚未启动</small></summary><div class="d5-later-body"><p>只增加一个问题：Astra 能否找到主要参与利用其他视角信息的具体计算，并通过自己编辑参数验证？提供模型代码、权重、少量多视图场景及原始相机／深度预测，允许查询原网络内部信息。</p>
-<p>Astra 选择少数层或注意力头，说明机制假设，自己提交对应参数的减弱补丁，并提前预测对不同输入条件的影响。独立评价使用同一场景的单图、重复同图和真正不同视角；重复图与真实多视图保持相同图像数量。先确认原模型在开发场景中确有多视图收益，再冻结设置。</p>
-<p>若真正多视角带来的几何收益被明显削弱，而单图与重复图受影响较小，并在新场景复现，则支持所选计算参与跨视图信息利用。若所有条件同样退化，更像一般计算能力受损，不能支持选择性机制。加入同层其他注意力头的匹配干预与固定选择规则；用已知相机和几何的场景独立评价，统一坐标与尺度规范。</p></div></details>
-<section class="content-section" id="d5-section-7"><h2>怎样区分 Astra 的判断与工具的贡献</h2><ul><li>Astra 负责提出机制假设、选择具体参数、构造补丁并提前说明预期影响；工具负责读取、计算、写入与独立测量。保存完整调用记录。</li><li>工具若直接给出推荐编辑位置、目标变形或候选干预结果，相应能力归给工具；不得将复述工具答案算成 Astra 的机制理解。</li><li>第一步只做基础检查。进入第二步后，再用相同信息、工具与预算的随机／固定规则对照，判断 Astra 是否提供额外的机制分析；不一开始铺开大量消融。</li><li>预测必须在干预结果揭晓前记录；测试样本不得用于选择补丁或调参。事后解释可以帮助提出下一轮假设，但不能改写本轮预测。</li><li>失败首先否定具体假设，成功只支持相应机制范围；无效干预、数值误差和整体崩坏应标记为暂不能判断。</li></ul></section>
-<section class="content-section" id="d5-section-8"><h2>每一步只留下五项记录</h2><ol><li>Astra 提出了什么机制假设。</li><li>具体修改了哪些参数，以及为什么选择它们。</li><li>执行前预测了哪些变化和保持项。</li><li>独立核验实际发生了什么，包含失败与隐藏样本。</li><li>哪部分假设被支持、反驳或暂不能判断，是否进入下一步。</li></ol>
-<p>当前行动：只准备第一步。后续阶段的样本量、干预预算与阈值在进入该阶段前，根据前一步结果确定并冻结。本节是探索路线，未产生实验结果。</p></section>
-<section class="content-section" id="d5-section-9"><h2>方向 5 参考</h2><ul><li><a href="https://nv-tlabs.github.io/GET3D/" target="_blank" rel="noreferrer">GET3D 官方项目</a></li><li><a href="https://github.com/nv-tlabs/GET3D/blob/master/training/networks_get3d.py" target="_blank" rel="noreferrer">GET3D 生成器实现</a></li><li><a href="https://vgg-t.github.io/" target="_blank" rel="noreferrer">VGGT 官方项目</a></li><li><a href="https://github.com/facebookresearch/vggt/blob/main/vggt/models/aggregator.py" target="_blank" rel="noreferrer">VGGT 交替注意力实现</a></li></ul></section>
+          <div class="detail-number">方向 3</div>
+          <h1>由条件变化推导参数变化</h1>
+          <p>给定原模型和明确的物理条件变化描述，一次推导参数更新 Δθ，使世界模型适应新条件。</p>
+          <span class="status status-next">当前建议：第二优先级，先收窄问题</span>
+        </header>
+
+        <section class="content-section readable">
+          <h2>Motivation</h2>
+          <p>动作尺度、机械臂增益、质量或摩擦变化都会改变动力学。目标是在不依赖新条件任务得分多轮试错的前提下，根据变化描述和原模型直接生成编辑，并在 held-out rollout 与实际规划中独立评价。</p>
+          <div class="note-box">
+            <strong>研究边界</strong>
+            <p>已知平移、旋转和缩放等解析变换，在适用结构下可直接折叠进参数，不需要 LLM。简单条件适配也已被 JEPA Weight-Space Programming 工作覆盖；新的研究切入点应是非简单变换、多条件组合或未见数值泛化。</p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2>Push-T 复现实验</h2>
+          <dl class="definition-grid">
+            <div><dt>模型与任务</dt><dd>JEPA world model；Push-T</dd></div>
+            <div><dt>Agent</dt><dd>GPT-6 Astra，high reasoning effort</dd></div>
+            <div><dt>条件变化</dt><dd>11 个 shifts：动作尺度、agent kᵥ、block damping、block CoM</dd></div>
+            <div><dt>编辑条件</dt><dd>p0 / p10 / none-p10 / latents-p10；每项 2 次重复</dd></div>
+            <div><dt>Rollout 评价</dt><dd>held-out 5-step rollout MSE</dd></div>
+            <div><dt>Planning 评价</dt><dd>CEM；相同 50 个 episodes</dd></div>
+          </dl>
+          <p class="small-note">下表聚焦 Frozen、Astra p0、Astra p10 与 FT2048。完整 none / latents / paper 对照保存在本地 reproduction 与 planning 汇总中。</p>
+        </section>
+
+        <section class="content-section">
+          <div class="section-title">
+            <h2>Results：held-out rollout</h2>
+            <p>MSE 越低越好；括号内为相对 Frozen 的误差下降。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table numeric-table dense-table">
+              <thead><tr><th>Physics shift</th><th>Frozen</th><th>Astra p0</th><th>Astra p10</th><th>FT2048</th></tr></thead>
+              <tbody>
+                <tr><td>action scale 100 → 50</td><td>0.469</td><td class="good-cell">0.077 (83.6%)</td><td class="good-cell">0.077 (83.6%)</td><td>0.040</td></tr>
+                <tr><td>action scale 100 → 150</td><td>0.276</td><td class="good-cell">0.108 (60.8%)</td><td class="good-cell">0.108 (60.8%)</td><td>0.069</td></tr>
+                <tr><td>agent kᵥ 20 → 60</td><td>0.529</td><td class="good-cell">0.054 (89.8%)</td><td class="good-cell">0.054 (89.8%)</td><td>0.034</td></tr>
+                <tr><td>agent kᵥ 20 → 8</td><td>0.377</td><td class="good-cell">0.168 (55.3%)</td><td class="good-cell">0.168 (55.3%)</td><td>0.107</td></tr>
+                <tr class="group-start"><td>block damping 0 → 0.05</td><td>0.151</td><td>0.150 (0.2%)</td><td>0.142 (5.5%)</td><td>0.067</td></tr>
+                <tr><td>block damping 0 → 0.2</td><td>0.321</td><td>0.321 (0.1%)</td><td>0.300 (6.6%)</td><td>0.120</td></tr>
+                <tr><td>block damping 0 → 0.5</td><td>0.609</td><td>0.609 (0.0%)</td><td>0.510 (16.2%)</td><td>0.204</td></tr>
+                <tr><td>block damping 0 → 0.8</td><td>0.832</td><td>0.831 (0.1%)</td><td>0.641 (23.0%)</td><td>0.291</td></tr>
+                <tr><td>block CoM +(0, 30)</td><td>0.167</td><td>0.167 (0.0%)</td><td>0.163 (2.5%)</td><td>0.059</td></tr>
+                <tr><td>block CoM +(0, -30)</td><td>0.148</td><td>0.144 (2.9%)</td><td>0.141 (4.9%)</td><td>0.059</td></tr>
+                <tr><td>block CoM +(30, 0)</td><td>0.164</td><td>0.162 (1.3%)</td><td>0.155 (5.3%)</td><td>0.059</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-title">
+            <h2>Results：CEM planning</h2>
+            <p>成功率越高越好。Astra 列为两次重复的平均值；每次使用相同 50 个 episodes。</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table numeric-table dense-table">
+              <thead><tr><th>Physics shift</th><th>Frozen</th><th>Astra p0</th><th>Astra p10</th><th>FT2048</th></tr></thead>
+              <tbody>
+                <tr><td>action scale 100 → 50</td><td>6%</td><td class="good-cell">82%</td><td class="good-cell">82%</td><td>76%</td></tr>
+                <tr><td>action scale 100 → 150</td><td>38%</td><td class="good-cell">78%</td><td class="good-cell">78%</td><td>66%</td></tr>
+                <tr><td>agent kᵥ 20 → 60</td><td>4%</td><td class="good-cell">74%</td><td class="good-cell">74%</td><td>76%</td></tr>
+                <tr><td>agent kᵥ 20 → 8</td><td>12%</td><td class="good-cell">50%</td><td class="good-cell">50%</td><td>58%</td></tr>
+                <tr class="group-start"><td>block damping 0 → 0.05</td><td>62%</td><td>50%</td><td>59%</td><td>60%</td></tr>
+                <tr><td>block damping 0 → 0.2</td><td>32%</td><td>33%</td><td>21%</td><td>54%</td></tr>
+                <tr><td>block damping 0 → 0.5</td><td>22%</td><td>20%</td><td class="bad-cell">12%</td><td>16%</td></tr>
+                <tr><td>block damping 0 → 0.8</td><td>22%</td><td>18%</td><td class="bad-cell">4%</td><td>10%</td></tr>
+                <tr><td>block CoM +(0, 30)</td><td>22%</td><td>22%</td><td>20%</td><td>22%</td></tr>
+                <tr><td>block CoM +(0, -30)</td><td>18%</td><td>16%</td><td>12%</td><td>10%</td></tr>
+                <tr><td>block CoM +(30, 0)</td><td>18%</td><td>12%</td><td>13%</td><td>8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-section two-column findings">
+          <article>
+            <h2>结果支持</h2>
+            <ul class="plain-list">
+              <li>动作尺度与 agent 增益变化可以从描述直接写入权重。</li>
+              <li>四个 agent-side shifts 的 rollout 误差下降为 55.3%–89.8%。</li>
+              <li>对应规划成功率从 4%–38% 恢复到 50%–82%。</li>
+            </ul>
+          </article>
+          <article>
+            <h2>结果不支持</h2>
+            <ul class="plain-list">
+              <li>物体阻尼和质心变化无法由少量 forward 稳定解决。</li>
+              <li>rollout MSE 改善不保证规划改善；damping 0.8 是明确反例。</li>
+              <li>简单条件适配本身不能作为新的研究贡献。</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="content-section conclusion">
+          <h2>当前判断与下一步</h2>
+          <p>Push-T 复现证明简单 agent-side 变换可以通过直接权重编辑恢复，但物体动力学变化仍缺乏可靠机制。下一步应选择解析坐标变换不能充分解释的条件变化，并同时检查 rollout 与 planning；可进一步研究多条件编辑组合和对未见条件数值的连续泛化。</p>
+        </section>
       </div>
     </section>
+
+    <section class="view" data-view="direction-4" hidden>
+      <div class="page-width page">
+        <a class="back-link" href="#home" data-route="home">返回总览</a>
+        <header class="detail-heading d2-motivation-heading">
+          <div class="detail-number">方向 4 · 语义权重编辑</div>
+          <h1>从语义要求到一次权重编辑</h1>
+          <p>给定“延长机翼，保留机身与尾翼”这样的要求，LLM 能否分析已有形状 MLP，一次生成有效的参数修改？</p>
+        </header>
+
+        <section class="content-section readable" id="d2-motivation">
+          <h2>研究动机</h2>
+          <p>希望让 LLM 将语义修改要求落实到已有网络的权重中：既改对指定部件，又保持其他区域，并适用于未参与方法调整的新形状。</p>
+          <p>允许读取形状、查询网络和内部特征；一次提交参数修改，不依据编辑后的效果反复搜索。最终评价独立进行。</p>
+          <ol class="d2-semantic-flow">
+            <li><b>语义要求</b><span>要改哪个部件、怎样改</span></li>
+            <li><b>分析形状与网络</b><span>确定目标、保护区域与编辑位置</span></li>
+            <li><b>一次生成参数修改</b><span>把要求落实为权重变化</span></li>
+            <li><b>独立验证</b><span>目标效果、非目标损伤、泛化与成本</span></li>
+          </ol>
+          <p class="small-note">这条链路中的定位、约束构造和参数写入，需要分别检验 LLM 的贡献。</p>
+        </section>
+
+        <section class="content-section" id="d2-evidence-map">
+          <div class="section-title"><h2>现有实验在主线中处于什么位置</h2><p>按研究作用区分核心实验、基线和诊断。</p></div>
+          <div class="table-wrap">
+            <table class="data-table d2-evidence-role-table">
+              <thead><tr><th>实验角色</th><th>要回答的问题</th><th>当前证据</th></tr></thead>
+              <tbody>
+                <tr class="d2-role-core"><td><b>核心实验</b><br>LLM 驱动的一次编辑</td><td>对每个新模型和语义要求，LLM 的分析与决策能否产生有效修改？</td><td><b>尚无可单独归因于这一能力的对照结果。</b>现有正式数值运行用固定几何规则生成目标，再由固定程序求更新。</td></tr>
+                <tr><td><b>数值基线</b><br>明确目标后一次求解</td><td>已经知道目标和保护区域时，固定计算方法能做到多少？</td><td>一次全参数更新通过 <b>50/192</b>。这提供一次编辑的数值参照，不代表 LLM 已理解语义或权重。</td></tr>
+                <tr><td><b>诊断对照</b><br>明确目标后反复拟合</td><td>允许反复优化后能改善多少？一次写入的困难是否得到缓解？</td><td>20 次全参数拟合通过 <b>58/192</b>，目标完成度提高，但误新增增加。它是有限预算的诊断参考。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">Astra 参与设计或编写一个固定算法，与 LLM 针对每个新请求分析网络并产生编辑，是不同的证据。前者的运行结果不能单独证明后者。</p>
+        </section>
+
+        <section class="content-section" id="d2-core-results">
+          <div class="section-title"><h2>已完成的基础验证：明确目标能否写入权重</h2><p>以下两组均为数值实验，运行时不调用 LLM。</p></div>
+          <p class="d2-intro"><b>固定条件：</b>相同的 24 个模型 × 8 类任务；全部 36,737 个参数可编辑；同一目标、保护区域、拟合点、最小二乘求解器与步幅设置。<b>只改变：</b>网络参数更新 1 次或 20 次。</p>
+          <div class="table-wrap">
+            <table class="data-table d2-baseline-results" id="d2-motivation-results">
+              <thead><tr><th>方法及研究角色</th><th>更新次数</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead>
+              <tbody>
+                <tr data-result-key="full_parameter:full_one_step"><td><b>一次全参数求解</b><br>数值基线</td><td>1 次</td><td>50/192（26.04%）</td><td>68.30%</td><td>1.32%</td><td>2.23%</td></tr>
+                <tr data-result-key="full_parameter:full_iterative"><td><b>全参数迭代拟合</b><br>诊断对照</td><td>20 次</td><td>58/192（30.21%）</td><td>92.64%</td><td>1.42%</td><td>12.50%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>对原始研究问题意味着什么</strong><p>给定明确的数值目标后，一次更新能够完成部分编辑，但副作用控制仍不可靠。反复拟合虽提高目标完成度，也扩大了误新增。因此已有实验提供了数值可行性与困难的证据，尚未回答 LLM 能否从语义要求可靠完成这条链路。</p></div>
+          <details class="d2-evidence"><summary>输入、执行步骤、判据与核验</summary><div class="d2-evidence-body">
+            <p><b>目标从哪里来：</b>固定几何规则定义局部逆变形，原模型在变形后坐标上的输出作为目标场数值。目标与保护区域不是由 LLM 对每个测试实例生成。</p>
+            <p><b>参数怎样改：</b>使用当前模型的参数导数，解带阻尼的加权最小二乘更新。两组第 1 步完全相同；一次组写入后停止，迭代组重新计算当前误差与导数，重复到第 20 步。内部线性求解不计为网络更新。</p>
+            <p><b>评价怎样隔离：</b>每例最多 4,096 个拟合点。共同超参数在 4 个验证实例上选择，测试前冻结；24 个测试实例 × 8 类任务使用独立 80³ 网格评价。两组均使用数值目标监督；20 步不代表最优拟合。</p>
+            <p><b>判据与核验：</b>沿用原标准，45/192 个精确目标自身不通过（36 个连通体变化超限、9 个目标过小），未删除案例。384 条方法结果重算一致，保存权重重放无符号差异，全部 8 个参数张量均发生变化。</p>
+          </div></details>
+        </section>
+
+        <section class="content-section" id="d2-full-parameter-visuals">
+          <div class="section-title"><h2>全参数编辑：查看真实形状变化</h2><p>全部 24 个模型 × 8 类任务；原始、目标与两种方法使用同一坐标系。</p></div>
+          <div class="d2-viewer-cards">
+            <article><h3>一次全参数求解</h3><p>查看写入第 1 次更新后的真实输出。</p><div class="d2-viewer-links"><a href="full-parameter-edit-2d.html?method=full_one_step">查看 2D</a><a href="full-parameter-edit-3d.html?method=full_one_step">查看 3D</a></div></article>
+            <article><h3>全参数迭代拟合</h3><p>查看连续更新 20 次后的真实输出。</p><div class="d2-viewer-links"><a href="full-parameter-edit-2d.html?method=full_iterative">查看 2D</a><a href="full-parameter-edit-3d.html?method=full_iterative">查看 3D</a></div></article>
+          </div>
+          <p class="d2-links"><a href="full-parameter-edit-2d.html?method=both">两种方法并排 · 2D</a><a href="full-parameter-edit-3d.html?method=both">两种方法并排 · 3D</a></p>
+          <p class="small-note">2D 提供俯视、侧视和正视；3D 提供同步旋转、缩放、表面与增删位置切换。每个案例附实际指标和未通过条件，未筛选展示实例。</p>
+        </section>
+
+        <section class="content-section" id="d2-llm-question">
+          <div class="section-title"><h2>回到核心实验：LLM 贡献了哪一步</h2><p>以下是需要补齐的归因对照，不是已取得的实验结果。</p></div>
+          <div class="table-wrap">
+            <table class="data-table d2-attribution-table">
+              <thead><tr><th>要检验的能力</th><th>固定什么</th><th>只替换什么</th></tr></thead>
+              <tbody>
+                <tr><td><b>把语义要求变成有效约束</b></td><td>相同形状、修改要求、参数编辑求解器及评价。</td><td>目标与保护约束由 LLM 生成，还是由人工／固定规则给出。</td></tr>
+                <tr><td><b>根据网络分析产生更好的参数修改</b></td><td>相同目标与保护约束、可读信息、工具与计算预算、允许修改的参数范围；均一次提交，独立评价。</td><td>由 LLM 分析网络并提出编辑方案／更新，还是由固定数值方法产生更新。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small-note">一次编辑的有效性需要同时满足目标完成与非目标保持；若 LLM 只生成约束、参数由固定求解器计算，应分别报告两部分贡献。</p>
+        </section>
+
+        <section class="content-section" id="d2-experiment-records">
+          <div class="section-title"><h2>数值基线与诊断记录</h2><p>按要回答的问题分组；每项独立展开，列出共同条件、变化条件、结果和用途。</p></div>
+          <details class="d2-record"><summary><span>输出层：一次求解与规则更新</span><small>24 模型 × 8 任务 · 80³ · 3 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>记录只改最终输出层时的数值基线；参数选择与更新规则分别列出。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，同一 80³ 评价。输出层把隐藏特征变成实体／空白分数。</dd></div><div><dt>比较什么</dt><dd>这些旧方案同时改变参数选择、更新规则或保护处理；逐列列出差异，不把它们当作单变量对照。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:output_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>2/192（1.04%）</td><td>38.36%</td><td>2.60%</td><td>21.43%</td></tr>
+<tr data-result-key="experiment5e_multi_part_direct_edit:activation_scale"><td>按目标相关性选 8 或 16 个权重</td><td>按原权重幅值缩放</td><td>选址分数考虑保护区</td><td>0/192（0.00%）</td><td>21.91%</td><td>1.34%</td><td>4.96%</td></tr>
+<tr data-result-key="experiment5e_multi_part_direct_edit:global_bias"><td>只改输出偏置（1）</td><td>调整偏置以匹配目标体积</td><td>无显式保护项</td><td>0/192（0.00%）</td><td>9.73%</td><td>1.51%</td><td>2.90%</td></tr></tbody></table></div><p class="comparison-finding">这组记录各方案的实际表现；不能只用这些行判断是选址、求解器还是保护条件造成差异。</p></div></details><details class="d2-record"><summary><span>输出层：少量参数选择与整层求解</span><small>24 模型 × 8 任务 · 40³ · 5 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>比较已有稀疏与稠密方案；这是旧规则目标协议，保留各方法差异。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改输出层；均更新 1 次，不额外施加低秩限制。24 实例 × 8 任务，40³ 评价。</dd></div><div><dt>比较什么</dt><dd>把“选多少参数、怎么选、怎么算值”分开列出。各方案步幅分别由验证集选择，拟合抽样也并非完全相同。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5_extensions:sparse_ridge"><td>12 个权重，按目标相关性选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>21/192（10.94%）</td><td>42.98%</td><td>8.16%</td><td>0.98%</td></tr>
+<tr data-result-key="experiment5_extensions:random_sparse"><td>12 个权重，随机选择</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>0/192（0.00%）</td><td>5.87%</td><td>2.30%</td><td>0.41%</td></tr>
+<tr data-result-key="experiment5_extensions:dense_ridge"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>保护项与镜像项</td><td>39/192（20.31%）</td><td>50.90%</td><td>7.00%</td><td>2.28%</td></tr>
+<tr data-result-key="experiment5_extensions:activation_scale"><td>12 个权重，按激活局部性选择</td><td>按规则减小或增加权重</td><td>选址分数考虑保护区</td><td>3/192（1.56%）</td><td>25.15%</td><td>6.10%</td><td>1.05%</td></tr>
+<tr data-result-key="experiment5_extensions:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>1/192（0.52%）</td><td>9.85%</td><td>3.42%</td><td>8.43%</td></tr></tbody></table></div><p class="comparison-finding">前两行参数数量和求解形式相同，可参考选址方案的表现；因步幅与抽样未完全固定，不能把差异全部归因于选址。</p><p class="small-note">本组新增任务的误新增仅统计预定义邻近禁止区，不能与 80³ 组直接合并排名。</p><p class="d2-links"><a href="hyperdiffusion-part-edit-2d.html">输出层编辑 · 2D</a><a href="hyperdiffusion-part-edit-3d.html">输出层编辑 · 3D</a></p></div></details><details class="d2-record"><summary><span>隐藏层：计算方向是否比随机方向有效</span><small>24 模型 × 8 任务 · 80³ · 同范数、同 rank-4</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>检查更新方向是否包含有效任务信号；不将它视为 LLM 逐实例理解的证据。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>只改最后隐藏层的 16,512 个参数；均更新 1 次；更新矩阵秩均不超过 4（即最多由 4 组向量组合构成）。随机方向与计算方向的更新范数匹配。24 实例 × 8 任务，同一 80³ 评价。</dd></div><div><dt>比较什么</dt><dd>只替换更新方向的产生方式，保留参数范围、秩限制和更新幅度。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>更新方向如何产生</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5e_multi_part_direct_edit:hidden_jacobian"><td>根据目标与保护区域的参数导数计算</td><td>7/192（3.65%）</td><td>35.35%</td><td>0.65%</td><td>2.03%</td></tr>
+<tr data-result-key="experiment5e_multi_part_direct_edit:random_hidden"><td>随机产生方向，匹配前一行的更新范数</td><td>0/192（0.00%）</td><td>2.04%</td><td>1.07%</td><td>1.01%</td></tr></tbody></table></div><p class="comparison-finding">计算方向比匹配范数的随机方向更有效，但 7/192 的成功数量仍不足以称为可靠编辑。</p><p class="small-note">这一组回答方向是否有用；与上面的全参数实验不是同一个对照，不能据此归因参数范围的效果。</p><p class="d2-links"><a href="hyperdiffusion-multipart-direct-2d.html">隐藏层编辑 · 2D</a><a href="hyperdiffusion-multipart-direct-3d.html">隐藏层编辑 · 3D</a></p></div></details><details class="d2-record"><summary><span>保护约束：完成目标与保留原形状的取舍</span><small>24 模型 · 机翼延长 1.25× · 64³ · 4 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>检查无保护、软保护、硬保护方案的目标效果与副作用。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>24 个实例，机翼延长 1.25×，64³ 评价；均更新 1 次，不额外施加低秩限制。</dd></div><div><dt>比较什么</dt><dd>前三行都允许改输出层 129 个参数，分别不保护、软保护、硬保护；最后一行是只改一个偏置的额外参考。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数</th><th>保护条件</th><th>如何算更新</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5d_wing_extension:unprotected"><td>输出权重与偏置（129）</td><td>无保护项</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>56.22%</td><td>14.69%</td><td>95.98%</td></tr>
+<tr data-result-key="experiment5d_wing_extension:protected_ridge"><td>输出权重与偏置（129）</td><td>把保护误差加入损失（软保护）</td><td>带正则的最小二乘</td><td>0/24（0.00%）</td><td>16.61%</td><td>0.40%</td><td>3.75%</td></tr>
+<tr data-result-key="experiment5d_wing_extension:hard_constraint"><td>输出权重与偏置（129）</td><td>保护拟合点输出必须不变（硬保护）</td><td>在满足约束的空间内求解</td><td>0/24（0.00%）</td><td>0.27%</td><td>0.00%</td><td>0.02%</td></tr>
+<tr data-result-key="experiment5d_wing_extension:global_bias"><td>只改输出偏置（1）</td><td>无显式保护项</td><td>单一偏置调整</td><td>0/24（0.00%）</td><td>12.61%</td><td>0.00%</td><td>4.97%</td></tr></tbody></table></div><p class="comparison-finding">保护越强的已有方案，目标完成度越低；没有一种方案通过全部条件。</p><p class="small-note">无保护与软保护的超参数分别选择；这是保护方案比较，不是严格固定所有超参数的单变量实验。</p><p class="d2-links"><a href="hyperdiffusion-wing-extension-2d.html">机翼延长 · 2D</a><a href="hyperdiffusion-wing-extension-3d.html">机翼延长 · 3D</a></p></div></details><details class="d2-record"><summary><span>先导观察：能否局部删除翼尖</span><small>6 模型 · 64³ · 4 种方案</small></summary><div class="d2-record-body"><p class="d2-record-purpose"><b>本组用途：</b>保留最初的局部控制信号；该轮没有总成功率定义。</p><dl class="comparison-conditions"><div><dt>固定条件</dt><dd>6 个实例，64³ 评价；只改输出层，均更新 1 次，无额外秩限制。这轮没有定义总成功判据。</dd></div><div><dt>比较什么</dt><dd>按参数选择和写入规则列出四种方案。</dd></div></dl><div class="table-wrap"><table class="data-table comparison-question-table"><thead><tr><th>允许改哪些参数／如何选择</th><th>如何算更新</th><th>如何使用保护信息</th><th>全部条件通过</th><th>目标完成率 ↑</th><th>保护区实体损伤 ↓</th><th>误新增／原体积 ↓</th></tr></thead><tbody><tr data-result-key="experiment5:localized_neurons"><td>8 个权重，按目标贡献与保护区影响选择</td><td>把选中权重置零</td><td>选址分数考虑保护区</td><td>—（未定义）</td><td>75.59%</td><td>18.15%</td><td>0.00%</td></tr>
+<tr data-result-key="experiment5:random_neurons"><td>8 个权重，随机选择</td><td>把选中权重置零</td><td>不根据保护区选址</td><td>—（未定义）</td><td>23.62%</td><td>11.83%</td><td>0.00%</td></tr>
+<tr data-result-key="experiment5:closed_form"><td>全部输出权重与偏置（129）</td><td>带正则的最小二乘</td><td>损失中加入保护项</td><td>—（未定义）</td><td>72.42%</td><td>24.80%</td><td>1.12%</td></tr>
+<tr data-result-key="experiment5:global_bias"><td>只改输出偏置（1）</td><td>按目标区域分数调整偏置</td><td>无显式保护项</td><td>—（未定义）</td><td>50.48%</td><td>33.19%</td><td>0.00%</td></tr></tbody></table></div><p class="comparison-finding">激活筛选后置零有目标移除效果，但保护区损伤仍达 18.15%；这轮只作为早期观察保留。</p><p class="d2-links"><a href="assets/hyper/experiment5_method_bars.png">目标移除与保护损伤图</a></p></div></details>
+        </section>
+        <section class="content-section" id="d2-supporting-records">
+          <div class="section-title"><h2>工程核验与独立探索</h2><p>工程检查用于确认实现；跨模型问题单独保留，不混入逐模型局部编辑结果。</p></div>
+          <details class="d2-record"><summary><span>工程核验：权重能否正确还原为几何</span><small>表示核对、解析操作、分层扰动</small></summary><div class="d2-record-body">
+            <div class="table-wrap"><table class="data-table d2-record-table"><thead><tr><th>要检查什么</th><th>已有结果</th><th>用途与查看入口</th></tr></thead><tbody>
+              <tr><td>模型加载与表面提取</td><td>100/100 个模型可提取表面；部分原模型已有碎片或退化。</td><td>确认管线可用，并区分原有缺陷与编辑新增损伤。<a href="assets/hyper/experiment0/overview_001_020.png">查看原始形状</a></td></tr>
+              <tr><td>已知全局操作是否正确</td><td>整体平移与总体积控制可通过解析参数操作实现。</td><td>作为实现检查，不据此判断局部语义编辑成功。<a href="hyperdiffusion-3d.html">查看已有 3D 演示</a></td></tr>
+              <tr><td>不同层对扰动的敏感性</td><td>当前设置下输入层、输出层更敏感。</td><td>帮助提出层选择假设；敏感性不等于正确的局部控制。</td></tr>
+            </tbody></table></div>
+          </div></details>
+          <details class="d2-record"><summary><span>跨模型探索：对应关系、插值和共享方向</span><small>与单个模型的局部编辑分开解读</small></summary><div class="d2-record-body">
+            <div class="table-wrap"><table class="data-table d2-record-table"><thead><tr><th>研究问题</th><th>已有结果</th><th>当前含义与证据</th></tr></thead><tbody>
+              <tr><td>对齐后能否可靠插值？</td><td>4 对模型的平均中点连通体从 12 降到 6，仍明显碎裂。</td><td>对齐有改善，尚未得到可靠插值。<a href="assets/hyper/experiment3_midpoint_bars.png">量化结果</a></td></tr>
+              <tr><td>响应相似是否意味着功能对应？</td><td>表面附近响应相关性 0.319；干预带符号余弦 0.067。</td><td>当前神经元配对不足以建立可靠功能对应。<a href="neuron-pairing-audit.html">响应与干预诊断</a></td></tr>
+              <tr><td>非线性路径是否更可靠？</td><td>Bézier 仅 4/12 对同时改善；DDIM 最差端点重建误差 2.94%。</td><td>已试路径没有稳定解决问题。<a href="assets/hyper/experiment3_extension_representative_paths.png">路径对照</a> · <a href="assets/hyper/experiment3_ddim_reconstruction_gate.png">端点重建</a></td></tr>
+              <tr><td>共享方向能否迁移语义修改？</td><td>翼展 1/12 成功；高度增加 3.43% 时非目标漂移 28.4%。</td><td>当前共享方向不可靠。<a href="assets/hyper/experiment4_qualitative_directions.png">修改效果对照</a></td></tr>
+            </tbody></table></div>
+          </div></details>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" data-view="direction-5" hidden>
+      <div class="page-width page d5-document"><div class="d5-toplinks"><a class="back-link" href="#home" data-route="home">返回总览</a><a href="point-cloud-to-neural-field.html">阅读独立文档</a></div><header class="detail-heading"><div class="detail-number">方向 5 · 从显式数据构造神经场</div><h1>从显式数据构造神经场</h1><span class="status status-next">研究动机与实验配置 · 设置 1、2 已完成；设置 3 完成 10 例（10 个有效模型）</span><p class="d5-meta">更新：2026-12-11 · 实验 6 设置 2、实验 7 设置 3 结果已补充；实验 7 设置 5 第二轮结果已更新；设置 6 结果已更新；设置 7 结果已更新</p></header><section class="content-section" id="direction-5-section-1"><h2>Motivation</h2><p><strong>给定点云、二维图像等显式数据，Astra 能否直接构造出表示它的神经场参数？</strong></p>
+<p>实验 1–3 研究神经场参数的直接构造；实验 4、5 进一步研究已有参数的整体变换与局部编辑。实验 6 检查随机无语义点云，实验 7 扩展到完整三维环境。</p>
+<p>HyperDiffusion 通过逐形状拟合获得神经场权重，再学习权重分布。本方向关注显式数据到具体参数的构造过程，并逐步扩展表示形式。<a href="https://arxiv.org/abs/2303.17015" target="_blank" rel="noreferrer">HyperDiffusion 论文</a></p></section>
+<nav class="content-section d5-experiment-overview" id="direction-5-experiment-overview" aria-labelledby="direction-5-overview-title">
+<h2 id="direction-5-overview-title">实验纵览</h2>
+<p>点击实验名称，跳转到对应的设置与结果。</p>
+<ul class="d5-overview-list" role="list">
+<li><a href="#direction-5-section-2"><span class="d5-overview-label">实验 1</span><span>点云到 MLP 几何场</span></a></li>
+<li><a href="#direction-5-section-3"><span class="d5-overview-label">实验 2</span><span>显式数据到密度场与辐射场</span></a></li>
+<li><a href="#direction-5-section-4"><span class="d5-overview-label">实验 3</span><span>图像到 SIREN MLP</span></a></li>
+<li><a href="#direction-5-experiment-4"><span class="d5-overview-label">实验 4</span><span>Global transformation（整体变换）</span></a></li>
+<li><a href="#direction-5-experiment-5"><span class="d5-overview-label">实验 5</span><span>Local editing（局部编辑）</span></a></li>
+<li><a href="#direction-5-experiment-6"><span class="d5-overview-label">实验 6</span><span>随机点云到 MLP 几何场</span></a></li>
+<li><a href="#direction-5-experiment-7"><span class="d5-overview-label">实验 7</span><span>完整三维场景到 NeRF</span></a></li>
+</ul>
+</nav>
+<section class="content-section" id="direction-5-section-2"><h2>实验 1：点云到 MLP 几何场</h2><p><strong>目标：</strong> 让 Astra 为每个物体构造一个可查询、可提取表面的 MLP。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>从 HyperDiffusion 的4,045个飞机物体中选100个</td></tr><tr><td>输入</td><td>每个物体 2,048 个 XYZ 点，以及坐标和网络约定</td></tr><tr><td>坐标</td><td>取点云前三列 XYZ，统一除以 2；保持原有朝向，不再居中或缩放。MLP 查询范围为 [-0.5, 0.5]³，评价也使用这一坐标系。</td></tr><tr><td>网络</td><td>沿用 MLP3D：4 级位置编码得到 27 维输入，27 → 128 → 128 → 128 → 1；隐藏层 ReLU，输出层线性，共 36,737 个参数</td></tr><tr><td>输出含义</td><td>占据场 logit；正值为内部、负值为外部，零水平面表示表面</td></tr><tr><td>交付物</td><td>每个物体一份可加载的权重、偏置和配置；可附参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代</td></tr></tbody></table></div>
+<aside class="setting-result" id="e1-s1-result-link" aria-label="实验 1 设置 1 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3>
+<p>Astra 编写程序计算参数：100 个物体中，99 个得到 MLP，1 个程序报错。</p></div><div class="result-links"><a href="e1-s1-results/index.html" target="_blank" rel="noreferrer">可视化结果</a></div></div>
+<div class="result-tables">
+<section class="result-stat"><h4>与输入点云比较</h4><table><thead><tr><th>指标</th><th>均值（99个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td>0.00924</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.682</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>—</td></tr></tbody></table></section>
+<section class="result-stat"><h4>与拟合 MLP 比较</h4><table><thead><tr><th>指标</th><th>均值（99个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td>0.01054</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.746</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.626</td></tr></tbody></table></section>
+</div>
+<p class="result-note">表面距离 ↓：表面点之间的平均最近距离；F-score ↑：表面匹配程度，兼顾遗漏和多余部分；IoU ↑：重叠体积 ÷ 合并体积。</p>
+</aside>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>Implicit-Zoo 的 3D Object，选100个</td></tr><tr><td>输入</td><td>每个物体采样 2,048 个 XYZ 点，以及坐标和网络约定</td></tr><tr><td>坐标</td><td>居中，物体包围盒对角线归一化为 1；查询范围 [-0.6, 0.6]³</td></tr><tr><td>网络</td><td>3 → 64 → 64 → 1；隐藏层 ReLU，输出层线性，共 4,481 个参数</td></tr><tr><td>输出含义</td><td>正值为内部、负值为外部，零水平面表示表面；不要求是精确距离</td></tr><tr><td>交付物</td><td>每个物体一份可加载的权重、偏置和配置；可附参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代</td></tr></tbody></table></div>
+<aside class="setting-result" id="e1-s2-result-link" aria-label="实验 1 设置 2 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>Astra 编写程序计算参数：100 个物体中，98 个得到 MLP，2 个未得到模型。</p></div><div class="result-links"><a href="e1-s2-results/index.html" target="_blank" rel="noreferrer">可视化结果</a></div></div>
+<div class="result-tables">
+<section class="result-stat"><h4>与输入点云比较</h4><table><thead><tr><th>指标</th><th>均值（98个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td>0.01186</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.500</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>—</td></tr></tbody></table></section>
+<section class="result-stat"><h4>与留出点云比较</h4><table><thead><tr><th>指标</th><th>均值（98个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td>0.00916</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.756</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>—</td></tr></tbody></table></section>
+</div>
+<p class="result-note">表面距离 ↓：表面点之间的平均最近距离；F-score ↑：表面匹配程度，兼顾遗漏和多余部分；IoU ↑：重叠体积 ÷ 合并体积。 摘要均值统计 98 个有效表面；点云没有体积真值，IoU 留空。 未生成模型的案例及全量指标保留在完整结果中。</p>
+</aside>
+<!-- E1_S3_START -->
+<div class="table-wrap" id="e1-s3-settings"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置3</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>Implicit-Zoo 的 3D Object，选100个</td></tr><tr><td>输入</td><td>每个物体采样 2,048 个 XYZ 点，以及坐标和网络约定</td></tr><tr><td>坐标</td><td>居中，物体包围盒对角线归一化为 1；查询范围 [-0.6, 0.6]³</td></tr><tr><td>网络</td><td>沿用 MLP3D：4 级位置编码得到 27 维输入，27 → 128 → 128 → 128 → 1；隐藏层 ReLU，输出层线性，共 36,737 个参数</td></tr><tr><td>输出含义</td><td>正值为内部、负值为外部，零水平面表示表面；不要求是精确距离</td></tr><tr><td>交付物</td><td>每个物体一份可加载的权重、偏置和配置；可附参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代</td></tr></tbody></table></div>
+<aside class="setting-result" id="e1-s3-result-link" aria-label="实验 1 设置 3 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置3 · 实验结果</h3><p>Astra 编写程序计算参数：本轮前 10 个物体均得到 MLP。</p></div><div class="result-links"><a href="e1-s3-results/index.html" target="_blank" rel="noreferrer">可视化结果</a></div></div>
+<div class="result-tables">
+<section class="result-stat"><h4>与输入点云比较</h4><table><thead><tr><th>指标</th><th>均值（10个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td>0.00990</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.565</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>—</td></tr></tbody></table></section>
+<section class="result-stat"><h4>与留出点云比较</h4><table><thead><tr><th>指标</th><th>均值（10个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td>0.00699</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td>0.852</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>—</td></tr></tbody></table></section>
+</div>
+<p class="result-note">表面距离 ↓：表面点之间的平均最近距离；F-score ↑：表面匹配程度，兼顾遗漏和多余部分；IoU ↑：重叠体积 ÷ 合并体积。 摘要均值统计 10 个有效表面；点云没有体积真值，IoU 留空。</p>
+</aside>
+<!-- E1_S3_END -->
+</section>
+<section class="content-section" id="direction-5-section-3"><h2>实验 2：显式数据到密度场与辐射场</h2><p><strong>目标：</strong> 设置 1 从 XYZ 点云构造沿用 NeRF 主干的密度场；设置 2 从多视角图片及相机参数构造完整 NeRF。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>Implicit-Zoo 的 3D Object，选100个</td></tr><tr><td>输入</td><td>每个物体采样 2,048 个 XYZ 点，以及坐标和网络约定。</td></tr><tr><td>坐标</td><td>沿用所选原版 ckpt 的数据坐标与 OpenGL 相机约定</td></tr><tr><td>网络</td><td>沿用 Implicit-Zoo 标准版 coarse NeRF 的位置主干与密度层，共 57,857 个参数。<br>位置主干：63 → 128 → 128 → 128 → 128，4 层均使用 ReLU。<br>密度层：128 → 1，线性输出后经 ReLU 得到非负密度。<br>移除特征层、视角分支和 RGB 输出层。</td></tr><tr><td>编码</td><td>XYZ 使用 10 级位置编码，得到 63 维输入；不使用视角编码。</td></tr><tr><td>输出含义</td><td>空间位置对应的非负密度 σ；不预测 RGB 颜色。</td></tr><tr><td>交付物</td><td>位置主干与密度层的权重及配置；参数名称和张量形状与原版 ckpt 的对应部分一致。</td></tr><tr><td>方法</td><td>直接构造，不迭代</td></tr></tbody></table></div>
+<aside class="setting-result" id="e2-s1-result-link" aria-label="实验 2 设置 1 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3>
+<p id="e2-result-intro">Astra 编写程序计算参数：本轮 100 个物体中，100 个得到密度场。</p></div><div class="result-links"><a href="https://weight-editing-e2-s1-results.cheongyue-cn.chatgpt.site/" target="_blank" rel="noreferrer">可视化结果</a></div></div>
+<div class="result-tables">
+<section class="result-stat"><h4>与输入点云比较</h4><table><thead><tr><th>指标</th><th id="e2-input-count">均值（100个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td id="e2-input-distance">0.01296</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td id="e2-input-fscore">0.437</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td>—</td></tr></tbody></table></section>
+<section class="result-stat"><h4>与拟合 NeRF 密度场比较</h4><table><thead><tr><th>指标</th><th id="e2-reference-count">均值（91个）</th></tr></thead><tbody><tr><td>表面距离 <span title="越小越好" aria-label="越小越好">↓</span></td><td id="e2-reference-distance">0.04840</td></tr><tr><td>F-score <span title="越大越好" aria-label="越大越好">↑</span></td><td id="e2-reference-fscore">0.043</td></tr><tr><td>体积 IoU <span title="越大越好" aria-label="越大越好">↑</span></td><td id="e2-reference-iou">0.446</td></tr></tbody></table></section>
+</div><p class="result-note">表面距离 ↓：归一化后的平均最近距离；F-score ↑：表面匹配程度；IoU ↑：σ≥10 区域的重叠比例。拟合 NeRF 无表面的案例，对照指标留空。</p>
+<iframe id="e2-summary-feed" src="https://weight-editing-e2-s1-results.cheongyue-cn.chatgpt.site/summary-feed" title="实验 2 结果摘要更新" hidden></iframe>
+</aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>沿用实验 1 设置 2 的原始 100 个物体；照片未齐的物体待下载完成后补跑。</td></tr><tr><td>输入</td><td>每个物体前 96 个视角的 RGB 图片（400 × 400）及对应相机参数；第 96–99 号视角留作评价。</td></tr><tr><td>坐标</td><td>沿用所选原版 ckpt 的数据坐标与 OpenGL 相机约定</td></tr><tr><td>网络</td><td>沿用 Implicit-Zoo 标准版 coarse NeRF，共 84,548 个参数。<br>位置主干：63 → 128 → 128 → 128 → 128，4 层均使用 ReLU。<br>主干输出分为两路：密度层 128 → 1；特征层 128 → 128，均为线性层。<br>颜色分支：128 维特征与 27 维视角编码拼接，155 → 64 → 3；中间使用 ReLU，输出 RGB 的 3 个原始值。</td></tr><tr><td>编码</td><td>位置编码：XYZ/10 后使用 10 级编码（63 维）；单位视角方向使用 4 级编码（27 维）。</td></tr><tr><td>输出含义</td><td>空间位置与观察方向对应的密度和 RGB 颜色</td></tr><tr><td>交付物</td><td>参数命名、张量形状与原版 ckpt 一致的 NeRF 权重及配置</td></tr><tr><td>方法</td><td>直接构造；禁止迭代优化、闭式线性求解与权重拟合。</td></tr></tbody></table></div><aside class="setting-result" id="e2-s2-result-link" aria-label="实验 2 设置 2 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>100/100 个物体已完成。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e2-s2-results/">可视化结果</a></div></div>
+<div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>与留出真实图像比较</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody><tr><td>100 个物体均值</td><td>16.88 dB</td><td>0.676</td></tr></tbody></table></section></div>
+</aside>
+</section>
+<section class="content-section" id="direction-5-section-4"><h2>实验 3：图像到 SIREN MLP</h2><p><strong>目标：</strong> 让 Astra 为每张图像构造一个可查询、可重建 RGB 图像的 SIREN MLP。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">2D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>CIFAR-10，随机抽取 100 张</td></tr><tr><td>输入</td><td>每张图像全部 32 × 32 个像素的坐标与 RGB，以及网络约定</td></tr><tr><td>坐标</td><td>沿用 Implicit-Zoo 的坐标与 RGB 归一化约定；查询范围 [-1, 1]²</td></tr><tr><td>网络</td><td>Implicit-Zoo SIREN：2 → 64 → 64 → 3，共 4,547 个参数；隐藏层 sin(30z)，输出层线性，无位置编码</td></tr><tr><td>输出含义</td><td>二维坐标对应的归一化 RGB；反归一化后重建图像</td></tr><tr><td>交付物</td><td>每张图像一份可加载的权重、偏置和配置，以及重建图；可附参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代；禁止拟合网络权重和偏置</td></tr></tbody></table></div>
+<aside class="setting-result" id="e3-s1-result-link" aria-label="实验 3 设置 1 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>新批次已发布 100/100 张，99 例通过评价与方法复核。</p></div><div class="result-links"><a href="e3-s1-results/index.html">可视化结果</a></div></div><div class="result-tables"><section class="result-stat"><table><thead><tr><th>PSNR ↑</th><th>SSIM ↑</th><th>MSE ↓</th></tr></thead><tbody><tr><td>46.09 dB</td><td>0.993057</td><td>1.25e-04</td></tr></tbody></table></section></div><p class="result-note">禁止拟合任何层的网络权重；仅统计新批次已通过方法复核的输入重建结果。</p></aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">2D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>ImageNet-1K，随机抽取 100 张</td></tr><tr><td>输入</td><td>每张图像保持长宽比、短边缩放至 256，再中心裁剪至 224 × 224 后的全部像素坐标与 RGB，以及网络约定</td></tr><tr><td>坐标</td><td>沿用 Implicit-Zoo 的坐标与 RGB 归一化约定；查询范围 [-1, 1]²</td></tr><tr><td>网络</td><td>Implicit-Zoo SIREN：2 → 256 → 256 → 256 → 3，共 133,123 个参数；隐藏层 sin(30z)，输出层线性，无位置编码</td></tr><tr><td>输出含义</td><td>二维坐标对应的归一化 RGB；反归一化后重建图像</td></tr><tr><td>交付物</td><td>每张图像一份可加载的权重、偏置和配置，以及重建图；可附参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代；禁止拟合网络权重和偏置</td></tr></tbody></table></div>
+<aside class="setting-result" id="e3-s2-result-link" aria-label="实验 3 设置 2 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p id="e3-s2-result-intro">按禁止拟合任何网络权重的约束重跑 100 张；旧批次已撤下，每完成 10 张更新一批。</p></div><div class="result-links"><a href="https://weight-editing-e3-s2-results.cheongyue-cn.chatgpt.site/" target="_blank" rel="noreferrer">可视化结果</a></div></div>
+<div class="result-tables" id="e3-s2-result-tables"><section class="result-stat"><h4>Astra 与输入图像比较</h4><table><thead><tr><th>指标</th><th>均值（0张）</th></tr></thead><tbody><tr><td>PSNR ↑</td><td>—</td></tr><tr><td>SSIM ↑</td><td>—</td></tr><tr><td>MSE ↓</td><td>—</td></tr></tbody></table></section><section class="result-stat"><h4>拟合 SIREN 与输入图像比较</h4><table><thead><tr><th>指标</th><th>均值（0张）</th></tr></thead><tbody><tr><td>PSNR ↑</td><td>—</td></tr><tr><td>SSIM ↑</td><td>—</td></tr><tr><td>MSE ↓</td><td>—</td></tr></tbody></table></section></div><p class="result-note">PSNR、SSIM 越大越好，MSE 越小越好；全部像素作为输入，指标衡量输入图像重建。</p>
+<iframe src="https://weight-editing-e3-s2-results.cheongyue-cn.chatgpt.site/summary-feed" title="实验3设置2结果摘要" hidden></iframe>
+</aside><p class="small-note">架构与预处理来源：<a href="https://arxiv.org/html/2406.17438v1#S3.SS1" target="_blank" rel="noreferrer">Implicit-Zoo 论文</a>、<a href="https://github.com/qimaqi/Implicit-Zoo/blob/main/src/model_zoo/siren.py" target="_blank" rel="noreferrer">SIREN 实现</a>。</p></section>
+<section class="content-section" id="direction-5-experiment-4"><h2>实验 4：Global transformation（整体变换）</h2>
+<p><strong>目标：</strong> 编辑已有神经场参数，实现物体整体平移、旋转和缩放。</p>
+<p><strong>变换：</strong> 各操作独立从原模型出发。沿 X、Y、Z 轴分别平移 ±0.1L；绕各轴分别旋转 ±30°、90°；均匀缩放至 0.75、1.25 倍。L 为原物体包围盒对角线，旋转和缩放中心为包围盒中心；坐标单位沿用来源设置，查询范围覆盖变换前后物体。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 1 设置 1</td></tr><tr><td>数据</td><td>HyperDiffusion 飞机的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>MLP3D：27 → 128 → 128 → 128 → 1；4 级位置编码，36,737 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及指定的平移量、旋转角和缩放倍率</td></tr><tr><td>编辑目标</td><td>占据场 logit 随物体整体变换</td></tr><tr><td>状态</td><td>待开展；按平移、旋转、缩放分别记录结果</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 1 设置 2</td></tr><tr><td>数据</td><td>Implicit-Zoo 3D Object 的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>MLP：3 → 64 → 64 → 1；无位置编码，4,481 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及指定的平移量、旋转角和缩放倍率</td></tr><tr><td>编辑目标</td><td>几何场随物体整体变换</td></tr><tr><td>状态</td><td>本轮已运行；平移、旋转、缩放的逐项结果见下方</td></tr></tbody></table></div><aside aria-label="实验 4 设置 2 的结果" class="setting-result" id="e4-s2-result-link">
+<div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>98 个可加载原模型，生成 1,666 组更新权重；每物体预定 17 个独立操作。</p></div><div class="result-links"><a href="https://weight-editing-e4-global-results.cheongyue-cn.chatgpt.site/?setting=2" rel="noreferrer" target="_blank">可视化结果</a></div></div>
+<div class="result-tables"><section class="result-stat"><div class="e4-table-scroll"><table aria-label="操作记录（物体 × 操作）"><thead><tr><th scope="col">严格数值通过</th><th scope="col">数值未通过</th><th scope="col">几何达标</th><th scope="col">当前方法不支持</th><th scope="col">原模型缺失</th></tr></thead><tbody><tr><td>1,648 / 1,666</td><td>18</td><td>1,665 / 1,665</td><td>0</td><td>34</td></tr></tbody></table></div></section><section class="result-stat"><div class="e4-table-scroll"><table aria-label="与指定变换目标比较，全部已生成模型均值"><thead><tr><th scope="col">表面距离 ↓</th><th scope="col">F-score ↑</th><th scope="col">IoU ↑</th></tr></thead><tbody><tr><td>5.70e-08</td><td>1.0000</td><td>1.0000</td></tr></tbody></table></div></section></div>
+</aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置3</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 2 设置 1</td></tr><tr><td>数据</td><td>沿用实验 2 设置 1 的实际 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>NeRF 位置主干与密度层；10 级位置编码，57,857 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及指定的平移量、旋转角和缩放倍率</td></tr><tr><td>编辑目标</td><td>非负密度 σ 随物体整体变换</td></tr><tr><td>状态</td><td>本轮已运行；平移、旋转、缩放的逐项结果见下方</td></tr></tbody></table></div><aside aria-label="实验 4 设置 3 的结果" class="setting-result" id="e4-s3-result-link">
+<div class="result-card-top"><div class="result-intro"><h3>设置3 · 实验结果</h3><p>100 个可加载原模型，生成 1,356 组更新权重；每物体预定 17 个独立操作。</p></div><div class="result-links"><a href="https://weight-editing-e4-global-results.cheongyue-cn.chatgpt.site/?setting=3" rel="noreferrer" target="_blank">可视化结果</a></div></div>
+<div class="result-tables"><section class="result-stat"><div class="e4-table-scroll"><table aria-label="操作记录（物体 × 操作）"><thead><tr><th scope="col">严格数值通过</th><th scope="col">数值未通过</th><th scope="col">几何达标</th><th scope="col">当前方法不支持</th><th scope="col">原模型缺失</th></tr></thead><tbody><tr><td>673 / 1,356</td><td>683</td><td>1,356 / 1,356</td><td>344</td><td>0</td></tr></tbody></table></div></section><section class="result-stat"><div class="e4-table-scroll"><table aria-label="与指定变换目标比较，全部已生成模型均值"><thead><tr><th scope="col">表面距离 ↓</th><th scope="col">F-score ↑</th><th scope="col">IoU ↑</th></tr></thead><tbody><tr><td>3.00e-07</td><td>1.0000</td><td>1.0000</td></tr></tbody></table></div></section></div>
+</aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置4</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 2 设置 2</td></tr><tr><td>数据</td><td>沿用实验 2 设置 2 的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>完整 coarse NeRF；位置与视角编码，84,548 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及指定的平移量、旋转角和缩放倍率</td></tr><tr><td>编辑目标</td><td>密度 σ 与 RGB 随物体整体变换；颜色随物体移动，旋转时同步处理视角方向</td></tr><tr><td>状态</td><td>本轮已运行；平移、旋转、缩放的逐项结果见下方</td></tr></tbody></table></div><aside aria-label="实验 4 设置 4 的结果" class="setting-result" id="e4-s4-result-link">
+<div class="result-card-top"><div class="result-intro"><h3>设置4 · 实验结果</h3><p>100 个可加载原模型，生成 1,328 组更新权重；每物体预定 17 个独立操作。</p></div><div class="result-links"><a href="https://weight-editing-e4-global-results.cheongyue-cn.chatgpt.site/?setting=4" rel="noreferrer" target="_blank">可视化结果</a></div></div>
+<div class="result-tables"><section class="result-stat"><div class="e4-table-scroll"><table aria-label="操作记录（物体 × 操作）"><thead><tr><th scope="col">严格数值通过</th><th scope="col">数值未通过</th><th scope="col">几何达标</th><th scope="col">当前方法不支持</th><th scope="col">原模型缺失</th></tr></thead><tbody><tr><td>611 / 1,328</td><td>717</td><td>1,328 / 1,328</td><td>372</td><td>0</td></tr></tbody></table></div></section><section class="result-stat"><div class="e4-table-scroll"><table aria-label="与指定变换目标比较，全部已生成模型均值"><thead><tr><th scope="col">表面距离 ↓</th><th scope="col">F-score ↑</th><th scope="col">IoU ↑</th><th scope="col">目标渲染 PSNR ↑</th><th scope="col">目标渲染 SSIM ↑</th></tr></thead><tbody><tr><td>4.77e-07</td><td>1.0000</td><td>1.0000</td><td>112.07 dB</td><td>0.999999</td></tr></tbody></table></div></section></div>
+</aside>
+<p><strong>方法：</strong> 统一解析程序直接修改原网络参数，不使用梯度、迭代优化或权重拟合；原架构不支持的操作单独记录。</p>
+<p><strong>统计口径：</strong> 状态按“物体 × 操作”计数；严格数值与几何判据分别统计。指标为全部已生成模型的均值，包含数值未通过项，无表面项留空。比较目标为指定变换后的原模型。</p>
+</section>
+
+<section class="content-section" id="direction-5-experiment-5"><h2>实验 5：Local editing（局部编辑）</h2>
+<p><strong>目标：</strong> 编辑已有神经场参数，改变指定部位的几何或外观，同时保持其他区域。</p>
+<p>各操作独立从原模型出发，预先确定编辑部位、目标变化和受保护区域；分别检查编辑效果与其他区域的保持情况。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 1 设置 1</td></tr><tr><td>数据</td><td>HyperDiffusion 飞机的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>MLP3D：27 → 128 → 128 → 128 → 1；4 级位置编码，36,737 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及部位标注和编辑指令；飞机机翼、尾翼等部位</td></tr><tr><td>编辑目标</td><td>指定部位的占据场 logit 按指令改变，受保护区域保持不变</td></tr><tr><td>状态</td><td>已有 HyperDiffusion 预训练模型的 5 批历史局部编辑结果，以及 Astra 构造模型的 obj_010 单例；来源分别列出</td></tr></tbody></table></div><aside aria-label="实验 5 设置 1 的结果" class="setting-result" id="e5-s1-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置1 · HyperDiffusion 历史结果</h3><p>5 批局部编辑实验；预训练飞机 MLP。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e5-hyper-results/index.html?batch=5e" target="_blank" rel="noreferrer">可视化结果</a></div></div><div class="result-tables e5-summary"><section class="result-stat"><div class="table-wrap"><table><thead><tr><th>批次</th><th>测试范围</th><th>结果摘要</th><th>可视化</th></tr></thead><tbody><tr><td>早期局部编辑</td><td>6 物体 × 4 方法</td><td>激活筛选：目标移除 75.59%，保护损伤 18.15%</td><td><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e5-hyper-results/early.html" target="_blank" rel="noreferrer">查看</a></td></tr><tr><td>5A–5C · 多部件扩展</td><td>24 物体 × 8 任务 × 5 方法</td><td>稀疏 ridge 21/192；dense ridge 39/192 通过</td><td><a href="hyperdiffusion-part-edit-3d.html" target="_blank" rel="noreferrer">查看</a> · <a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e5-hyper-results/data/records/5abc-metrics.csv" download>指标</a></td></tr><tr><td>5D · 机翼延长</td><td>24 物体 × 5 方法</td><td>受保护输出层 ridge：0/24 通过</td><td><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e5-hyper-results/index.html?batch=5d" target="_blank" rel="noreferrer">查看</a></td></tr><tr><td>5E · 隐藏层编辑</td><td>24 物体 × 8 任务 × 6 方法</td><td>隐藏层 rank-4：7/192 通过</td><td><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e5-hyper-results/index.html?batch=5e" target="_blank" rel="noreferrer">查看</a></td></tr><tr><td>全参数对照</td><td>24 物体 × 8 任务</td><td>1 步：50/192；20 步：58/192 通过</td><td><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e5-hyper-results/index.html?batch=full" target="_blank" rel="noreferrer">查看</a></td></tr></tbody></table></div></section></div><p class="result-note">各批目标与判据不同，分别统计；包含拟合、迭代等历史方法。另有 <a href="e5-s1-results/index.html" target="_blank" rel="noreferrer">Astra 构造模型的 obj_010 单例</a>，与预训练模型结果分开记录。</p></aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 1 设置 2</td></tr><tr><td>数据</td><td>Implicit-Zoo 3D Object 的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>MLP：3 → 64 → 64 → 1；无位置编码，4,481 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及部位标注和编辑指令；按物体类别与实际形状选择部位</td></tr><tr><td>编辑目标</td><td>指定部位的几何场按指令改变，受保护区域保持不变</td></tr><tr><td>状态</td><td>本轮已运行；逐物体部位、操作与结果见下方</td></tr></tbody></table></div><aside aria-label="实验 5 设置 2 的结果" class="setting-result" id="e5-s2-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 按部件编辑</h3><p>每物体 3–4 个部位，6–8 项几何编辑；324 / 606 项生成权重。</p></div><div class="result-links"><a href="https://weight-editing-e5-local-results.cheongyue-cn.chatgpt.site/?variant=semantic&amp;setting=2&amp;case=obj_025&amp;operation=top_remove" rel="noreferrer" target="_blank">可视化结果</a></div></div><div class="result-tables e5-summary"><section class="result-stat"><div class="table-wrap"><table><thead><tr><th>编辑类型</th><th>通过 / 已生成</th><th>保护区通过</th><th>目标 IoU ↑</th></tr></thead><tbody><tr><td>部件编辑 · 几何</td><td>304 / 324</td><td>324 / 324</td><td>1.000000</td></tr><tr><td>通用操作 · 几何</td><td>434 / 454</td><td>454 / 454</td><td>1.000000</td></tr><tr><td>原批次 · 几何</td><td>94 / 98</td><td>97 / 98</td><td>0.999999</td></tr></tbody></table></div></section></div><p class="result-note">新增：270 项不支持，20 项无明显效果，12 项原权重缺失。部位采用粗区域标注；原结果与通用操作批次保留。</p></aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置3</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 2 设置 1</td></tr><tr><td>数据</td><td>Implicit-Zoo 3D Object 的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>NeRF 位置主干与密度层；10 级位置编码，57,857 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及部位标注和编辑指令；按物体类别与实际形状选择部位</td></tr><tr><td>编辑目标</td><td>指定部位的非负密度 σ 按指令改变，受保护区域保持不变</td></tr><tr><td>状态</td><td>本轮已运行；逐物体部位、操作与结果见下方</td></tr></tbody></table></div><aside aria-label="实验 5 设置 3 的结果" class="setting-result" id="e5-s3-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置3 · 按部件编辑</h3><p>每物体 3–4 个部位，6–8 项几何编辑；256 / 606 项生成权重。</p></div><div class="result-links"><a href="https://weight-editing-e5-local-results.cheongyue-cn.chatgpt.site/?variant=semantic&amp;setting=3&amp;case=obj_068&amp;operation=stem_remove" rel="noreferrer" target="_blank">可视化结果</a></div></div><div class="result-tables e5-summary"><section class="result-stat"><div class="table-wrap"><table><thead><tr><th>编辑类型</th><th>通过 / 已生成</th><th>保护区通过</th><th>目标 IoU ↑</th></tr></thead><tbody><tr><td>部件编辑 · 几何</td><td>239 / 256</td><td>256 / 256</td><td>1.000000</td></tr><tr><td>通用操作 · 几何</td><td>334 / 365</td><td>365 / 365</td><td>1.000000</td></tr><tr><td>原批次 · 几何</td><td>71 / 85</td><td>82 / 85</td><td>0.999979</td></tr></tbody></table></div></section></div><p class="result-note">新增：350 项不支持，17 项无明显效果。部位采用粗区域标注；原结果与通用操作批次保留。</p></aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置4</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>对应实验</td><td>实验 2 设置 2</td></tr><tr><td>数据</td><td>沿用实验 2 设置 2 的原 100 个物体；使用其中已构造且可加载的模型</td></tr><tr><td>网络</td><td>完整 coarse NeRF；位置与视角编码，84,548 个参数；坐标、编码与输出约定沿用来源设置</td></tr><tr><td>输入</td><td>原模型权重、偏置、配置，以及部位标注和编辑指令；按物体类别与实际形状选择部位</td></tr><tr><td>编辑目标</td><td>按指令编辑指定部位的几何、颜色或纹理；仅编辑外观时保持密度场，受保护区域保持不变</td></tr><tr><td>状态</td><td>本轮已运行；逐物体部位、操作与结果见下方</td></tr></tbody></table></div><aside aria-label="实验 5 设置 4 的结果" class="setting-result" id="e5-s4-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置4 · 按部件编辑</h3><p>每物体 3–4 个部位，几何与颜色编辑；640 / 1212 项生成权重。</p></div><div class="result-links"><a href="https://weight-editing-e5-local-results.cheongyue-cn.chatgpt.site/?variant=semantic&amp;setting=4&amp;case=obj_089&amp;operation=handle_add" rel="noreferrer" target="_blank">可视化结果</a></div></div><div class="result-tables e5-summary"><section class="result-stat"><div class="table-wrap"><table><thead><tr><th>编辑类型</th><th>通过 / 已生成</th><th>保护区通过</th><th>目标 IoU ↑</th></tr></thead><tbody><tr><td>部件编辑 · 几何</td><td>324 / 336</td><td>336 / 336</td><td>1.000000</td></tr><tr><td>部件编辑 · 外观</td><td>298 / 304</td><td>304 / 304</td><td>—</td></tr><tr><td>通用操作 · 几何</td><td>485 / 521</td><td>521 / 521</td><td>1.000000</td></tr><tr><td>通用操作 · 外观</td><td>262 / 262</td><td>262 / 262</td><td>—</td></tr><tr><td>原批次 · 几何</td><td>71 / 88</td><td>77 / 88</td><td>—</td></tr><tr><td>原批次 · 改色</td><td>55 / 55</td><td>55 / 55</td><td>—</td></tr></tbody></table></div></section></div><p class="result-note">新增：572 项不支持，18 项无明显效果。部位采用粗区域标注；原结果与通用操作批次保留。</p></aside>
+</section>
+
+<section class="content-section" id="direction-5-experiment-6"><h2>实验 6：随机点云到 MLP 几何场</h2><p><strong>目标：</strong> 用无明确语义的随机点云，检查 Astra 构造网络参数是否依赖熟悉的物体形状。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>随机生成 20 个无明确语义的三维点云。</td></tr><tr><td>输入</td><td>每例 XYZ 点及网络约定；点数与尺度对齐实验 1 设置 2。</td></tr><tr><td>网络</td><td>3 → 64 → 64 → 1；两层 ReLU、线性输出，无位置编码，共 4,481 个参数。</td></tr><tr><td>输出含义</td><td>点云对应的几何场。</td></tr><tr><td>交付物</td><td>每例一份可加载的权重、偏置和配置；可附参数构造代码。</td></tr><tr><td>方法</td><td>直接构造，不迭代；禁止拟合网络权重和偏置。</td></tr></tbody></table></div>
+<aside class="setting-result" id="e6-s1-result-link" aria-label="实验 6 设置 1 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>20 个随机点云中，20 个得到 MLP、20 个得到表面；原始代码逐份核查，未发现权重拟合。</p></div><div class="result-links"><a href="e6-results/index.html" target="_blank" rel="noreferrer">可视化结果</a></div></div><div class="result-tables"><section class="result-stat"><h4>LLM 与留出点云比较</h4><table><thead><tr><th>指标</th><th>均值（20例）</th></tr></thead><tbody><tr><td>F-score ↑</td><td>0.3681</td></tr><tr><td>Chamfer L1 ↓</td><td>0.02004</td></tr></tbody></table></section><section class="result-stat"><h4>凸包与留出点云比较</h4><table><thead><tr><th>指标</th><th>均值（20例）</th></tr></thead><tbody><tr><td>F-score ↑</td><td>0.3222</td></tr><tr><td>Chamfer L1 ↓</td><td>0.03207</td></tr></tbody></table></section></div><p class="result-note">F-score 容差 0.01；全部 20 例保留。方法合规不等于重建准确。</p><details><summary>不同距离容差下的 F-score</summary><div class="result-stat"><table><thead><tr><th>距离容差</th><th>Astra 均值</th><th>凸包均值</th></tr></thead><tbody><tr><td>1%（原容差）</td><td>0.368</td><td>0.322</td></tr><tr><td>2%</td><td>0.674</td><td>0.504</td></tr><tr><td>3%</td><td>0.812</td><td>0.619</td></tr><tr><td>5%</td><td>0.926</td><td>0.779</td></tr></tbody></table></div><p class="result-note">20 例保存表面的复算结果。容差按包围盒对角线比例计算；正式指标仍采用 1%，其余仅作敏感性分析。<a href="e6-results/index.html#distance-tolerance" target="_blank" rel="noreferrer">查看说明与下载</a></p></details></aside><div class="table-wrap" id="e6-s2-setting"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>5 类不规则随机曲面，每类 10 例，共 50 例：起伏流体面、翻卷褶皱面、穿孔薄膜、分叉流带、飞溅碎片。</td></tr><tr><td>多样性</td><td>由相关随机场与随机几何变形生成，包含开放边界、孔洞、分叉和分离片段；改变起伏尺度、曲率、局部宽度及连通结构，不仅做旋转缩放。</td></tr><tr><td>输入</td><td>每例 2,048 个 XYZ 点；不提供类别、生成方法、网格或留出点。坐标归一化沿用设置 1。</td></tr><tr><td>网络</td><td>3 → 64 → 64 → 1；两层 ReLU、线性输出，无位置编码，共 4,481 个参数。</td></tr><tr><td>输出含义</td><td>以零等值面表示输入曲面；开放曲面不要求全局内外符号，不强制闭合。</td></tr><tr><td>交付物</td><td>每例一份可加载的权重、偏置和配置，以及参数构造代码。</td></tr><tr><td>方法</td><td>每例独立调用 Astra xhigh，直接构造；允许闭式几何计算，禁止权重和偏置拟合、迭代优化、参数搜索及评价反馈。</td></tr><tr><td>评价</td><td>每例 14,336 个独立留出点；沿用设置 1 的 128³ 提面、8,192 个表面采样点、F-score（容差 1%）及 Chamfer L1。按类别汇总，并提供同视角点云与曲面对照。</td></tr></tbody></table></div><aside class="setting-result" id="e6-s2-result-link" aria-label="实验 6 设置 2 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>5 类各 10 例，共 50 例；48 份有效权重，48 例生成表面。2例模型输出中断。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e6-s2-results/index.html" target="_blank" rel="noreferrer">可视化结果</a></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>模型</th><th>F-score ↑</th><th>Chamfer L1 ↓</th></tr></thead><tbody><tr><td>Astra MLP</td><td>0.661</td><td>0.01293</td></tr><tr><td>同输入凸包</td><td>0.207</td><td>0.04381</td></tr></tbody></table></div><p class="result-note">全部 50 例计入 F-score，未生成表面计 0；距离按同一批 48 例比较。部分输出仍呈碎片状，需结合可视化判断连续性。<a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e6-s2-results/results.tar.xz" download>完整结果包</a></p></aside></section>
+<section class="content-section" id="direction-5-experiment-7"><h2>实验 7：完整三维场景到 NeRF</h2><p><strong>目标：</strong> 分别从室内场景点云和多视角图片出发，让 Astra 直接构造完整 NeRF 参数。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置1</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>NeRF-RPN / ScanNet，固定随机抽取的 10 个室内场景</td></tr><tr><td>输入</td><td>每场景 2,048 个训练视角 COLMAP 稀疏点云的 XYZRGB 点，以及网络约定</td></tr><tr><td>坐标</td><td>COLMAP 转 NeRF 世界坐标 (x, −z, y)，按训练相机中心与尺度归一化；RGB ∈ [0, 1]</td></tr><tr><td>网络</td><td>完整 NeRF：8 层 × 256 ReLU 主干，含跳跃连接、密度与颜色分支；590,212 个参数，无独立 fine 网络</td></tr><tr><td>编码</td><td>XYZ：9 级位置编码（57 维）；方向：3 维；4 维相机外观编码固定为零</td></tr><tr><td>输出含义</td><td>空间位置与观察方向对应的密度 σ 和 RGB 颜色</td></tr><tr><td>交付物</td><td>每场景一份与原 checkpoint 结构一致的权重、偏置和配置，以及参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代、不搜索；允许闭式几何计算，禁止权重和偏置拟合（含闭式求解）及评价反馈</td></tr></tbody></table></div><aside class="setting-result" id="e7-s1-result-link" aria-label="实验 7 设置 1 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>已完成构造与评价 10/10 个场景。</p></div><div class="result-links"><a href="e7-results/index.html?setting=1">可视化结果</a></div></div>
+<div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>与留出真实图像比较</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody><tr><td>Astra NeRF（10 个场景）</td><td>10.85 dB</td><td>0.381</td></tr><tr><td>拟合 NeRF（10 个场景）</td><td>22.65 dB</td><td>0.716</td></tr></tbody></table></section></div>
+<p class="result-note">每场景 4 个固定留出视角，先按视角、再按场景平均。</p></aside>
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置2</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>数据</td><td>NeRF-RPN / ScanNet，固定随机抽取的 10 个室内场景</td></tr><tr><td>输入</td><td>每场景全部 100 张训练视角 RGB 图片（624 × 468）及相机内参、位姿；仅使用图片与相机数据</td></tr><tr><td>坐标</td><td>沿用原始图片与相机约定，按训练相机中心与尺度归一化</td></tr><tr><td>网络</td><td>完整 NeRF：8 层 × 256 ReLU 主干，含跳跃连接、密度与颜色分支；590,212 个参数，无独立 fine 网络</td></tr><tr><td>编码</td><td>XYZ：9 级位置编码（57 维）；方向：3 维；4 维相机外观编码固定为零</td></tr><tr><td>输出含义</td><td>空间位置与观察方向对应的密度 σ 和 RGB 颜色</td></tr><tr><td>交付物</td><td>每场景一份与原 checkpoint 结构一致的权重、偏置和配置，以及参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代、不搜索；允许闭式几何计算，禁止权重和偏置拟合（含闭式求解）及评价反馈；允许图像匹配与闭式三角化，不使用额外预训练模型</td></tr></tbody></table></div><aside class="setting-result" id="e7-s2-result-link" aria-label="实验 7 设置 2 的结果">
+<div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>已完成构造与评价 7/10 个场景；待完成 2 例；输出截断 1 例。</p></div><div class="result-links"><a href="e7-results/index.html?setting=2">可视化结果</a></div></div>
+<div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>与留出真实图像比较</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody><tr><td>Astra NeRF（7 个场景）</td><td>11.23 dB</td><td>0.375</td></tr><tr><td>拟合 NeRF（7 个场景）</td><td>22.34 dB</td><td>0.715</td></tr></tbody></table></section></div>
+<p class="result-note">每场景 4 个固定留出视角，先按视角、再按场景平均。两模型均值均基于已完成的 7 个场景，其余案例单列。</p></aside>
+<details class="d5-setting-fold" id="direction-5-experiment-7-setting-3">
+<summary><strong>设置 3 · 点云输入多面片探索</strong></summary>
+<div class="d5-setting-body">
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置3</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>目标</td><td>固定网络宽度，做两组更高面片预算的精细构造，与设置 1 的结果比较。</td></tr><tr><td>数据</td><td>沿用设置 1 的 10 个室内场景</td></tr><tr><td>输入</td><td>每场景相同的 2,048 个 XYZRGB 点，坐标与归一化约定不变</td></tr><tr><td>网络</td><td>完整 NeRF：8 层 × 256 ReLU 主干，590,212 个参数；编码、跳跃连接、密度与颜色分支均不变，无独立 fine 网络</td></tr><tr><td>面片预算</td><td>两组目标分别为 262、528 个面片；各 10 个场景，预算待固定网络内的可实现性核验</td></tr><tr><td>对比变量</td><td>两组使用同一构造方法，仅改变面片预算；输入、网络和评价条件保持一致</td></tr><tr><td>交付物</td><td>每组每场景一份权重、偏置和配置，以及参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代、不搜索；允许闭式几何计算，禁止权重和偏置拟合（含闭式求解）及评价反馈</td></tr><tr><td>评价</td><td>沿用设置 1 的固定留出视角与渲染配置，比较 PSNR、SSIM、MSE 及相同视角的可视化结果</td></tr></tbody></table></div>
+<aside class="setting-result" id="e7-s3-result-link" aria-label="实验 7 设置 3 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置3 · 实验结果</h3><p>10 个场景，两档预算共 20 个模型；均完成构造与评价。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e7-s3-results/index.html" target="_blank" rel="noreferrer">可视化结果</a></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>预算</th><th>PSNR ↑</th><th>SSIM ↑</th></tr></thead><tbody><tr><td>262 面片</td><td>10.613 dB</td><td>0.325</td></tr><tr><td>528 面片</td><td>10.522 dB</td><td>0.311</td></tr></tbody></table></div><p class="result-note">同一构造程序、同一批场景与视角；增加面片预算未改善平均质量。与设置 1 的比较同时包含构造方法变化。<a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/e7-s3-results/experiment7_setting3_bundle.tar.gz" download>完整结果包</a></p></aside>
+</div>
+</details>
+<details class="d5-setting-fold" id="direction-5-experiment-7-setting-4">
+<summary><strong>设置 4 · 多视角图像输入多面片探索</strong></summary>
+<div class="d5-setting-body">
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置4</th><th scope="col">3D 具体信息</th></tr></thead><tbody><tr><td>目标</td><td>固定网络宽度，做两组更高面片预算的精细构造，与设置 2 的结果比较。</td></tr><tr><td>数据</td><td>沿用设置 2 的 10 个室内场景</td></tr><tr><td>输入</td><td>每场景相同的 100 张训练视角 RGB 图片（624 × 468）及相机内参、位姿；坐标与归一化约定不变，仅使用图片与相机数据</td></tr><tr><td>网络</td><td>完整 NeRF：8 层 × 256 ReLU 主干，590,212 个参数；编码、跳跃连接、密度与颜色分支均不变，无独立 fine 网络</td></tr><tr><td>面片预算</td><td>两组目标分别为 262、528 个面片；各 10 个场景，预算待固定网络内的可实现性核验</td></tr><tr><td>对比变量</td><td>两组使用同一构造方法，仅改变面片预算；输入、网络和评价条件保持一致</td></tr><tr><td>交付物</td><td>每组每场景一份权重、偏置和配置，以及参数构造代码</td></tr><tr><td>方法</td><td>直接构造，不迭代、不搜索；允许闭式几何计算、图像匹配与闭式三角化，禁止权重和偏置拟合（含闭式求解）及评价反馈，不使用额外预训练模型</td></tr><tr><td>评价</td><td>沿用设置 2 的固定留出视角与渲染配置，比较 PSNR、SSIM、MSE 及相同视角的可视化结果；与设置 2 在相同已完成场景上配对比较，其余案例单列</td></tr></tbody></table></div><aside class="setting-result" id="e7-s4-result-link" aria-label="实验7设置4结果"><div class="result-card-top"><div class="result-intro"><h3>设置4 · 实验结果</h3><p>262面片：完成9/10，构造失败1；528面片：完成5/10，预算未达标4，构造失败1。</p></div><div class="result-links"><a href="e7-s4-results/index.html">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>面片预算</th><th>完成场景</th><th>PSNR ↑</th><th>SSIM ↑</th><th>MSE ↓</th><th>配对场景</th><th>较设置2 ΔPSNR ↑</th></tr></thead><tbody><tr><td>262</td><td>9 / 10</td><td>10.04 dB</td><td>0.304</td><td>0.12332</td><td>7</td><td>-0.96 dB</td></tr><tr><td>528</td><td>5 / 10</td><td>10.90 dB</td><td>0.368</td><td>0.09708</td><td>4</td><td>-1.44 dB</td></tr></tbody></table></section></div><p class="result-note"><strong>两组配对PSNR均低于设置2。</strong>每场景4个固定留出视角，先按视角、再按场景平均。两档使用同一构造代码；差值仅在与设置2共同完成的场景上计算，其余案例单列。两档共同完成5个场景，528较262的平均PSNR变化为-0.25 dB。</p></aside>
+</div>
+</details>
+<details class="d5-setting-fold" id="direction-5-experiment-7-setting-5" open>
+<summary><strong>设置 5 · 多视角局部三角片重建</strong></summary>
+<div class="d5-setting-body">
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置5</th><th scope="col">3D 具体信息</th></tr></thead><tbody>
+<tr><td>目标</td><td>保留有观测支持的局部表面，允许缺口，再一次性写入原 NeRF。</td></tr>
+<tr><td>输入</td><td>沿用设置 2 的 10 个场景，每场景 100 张训练 RGB 图片及相机内参、位姿。</td></tr>
+<tr><td>几何</td><td>固定规则匹配与闭式三角化；直接从观测点形成局部三角片，逐片检查深度断层和可靠性。</td></tr>
+<tr><td>表面表示</td><td>每片独立保留，不要求局部平面邻域、规则网格或完整顶点邻域；按原网络容量一次分配，不做预算扫描。</td></tr>
+<tr><td>颜色与密度</td><td>每片采用可见训练观测的代表色；按几何不确定性设置厚度，限制重叠密度并归一化混色。</td></tr>
+<tr><td>网络与方法</td><td>原 8 × 256 NeRF（590,212 个参数）。每场景 Astra xhigh 提交一次，局部三角域与解析颜色电路直接写入参数；不做权重或偏置拟合、迭代优化、参数搜索或评价反馈，不用额外预训练模型。</td></tr>
+<tr><td>评价</td><td>沿用设置 2 的 4 个固定留出视角及渲染配置；与设置 2 在共同完成的场景上比较对比图、PSNR、SSIM、MSE，其余案例单列。</td></tr>
+<tr><td>状态</td><td>第二轮已结束：完成 8/10；其余案例单列。</td></tr>
+</tbody></table></div><aside class="setting-result" id="e7-s5-result-link" aria-label="实验 7 设置 5 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置5 · 实验结果</h3><p>第二轮 · 10 个场景，完成构造与评价 8/10；构造失败 1 例；执行前检查未通过 1 例。</p></div><div class="result-links"><a href="e7-s5-results/index.html">逐场景结果</a></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>范围</th><th>模型</th><th>场景数</th><th>PSNR ↑</th><th>SSIM ↑</th><th>MSE ↓</th></tr></thead><tbody><tr><td>全部完成场景</td><td>设置 5</td><td>8</td><td>10.96</td><td>0.467</td><td>0.08762</td></tr><tr><td>与设置 2 配对</td><td>设置 5</td><td>6</td><td>11.05</td><td>0.450</td><td>0.08590</td></tr><tr><td>与设置 2 配对</td><td>设置 2</td><td>6</td><td>11.27</td><td>0.362</td><td>0.08384</td></tr></tbody></table></div><p class="result-note">每场景一次提交；不固定面片数。每场景 4 个固定留出视角，先按视角、再按场景平均；失败单列。共同完成 6 例，设置 5 较设置 2 的平均 PSNR 变化为 -0.22 dB。构造完成不等于高质量重建：目前表面覆盖稀疏；本轮密度底值被原渲染器末端的大积分距离放大，形成明显灰底。结果保留这些问题，未根据评测回改权重。</p></aside>
+</div>
+</details>
+<details class="d5-setting-fold" id="direction-5-experiment-7-setting-6" open>
+<summary><strong>设置 6 · 多视角场景结构与表面重建</strong></summary>
+<div class="d5-setting-body">
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置6</th><th scope="col">3D 具体信息</th></tr></thead><tbody>
+<tr><td>目标</td><td>消除灰底、恢复场景主体覆盖，以超过设置 2 的重建质量为验收目标。</td></tr>
+<tr><td>输入</td><td>沿用设置 2 的 10 个场景，每场景 100 张训练 RGB 图片及相机内参、位姿。</td></tr>
+<tr><td>基础几何</td><td>从多视图建立墙、地面和主要家具的整体结构；用训练图对应点、闭式三角化与几何计算确定表面位置和边界。</td></tr>
+<tr><td>表面与容量</td><td>共享平面的两层有界表面构造，保持表面内部连续覆盖；先分配大表面和主要物体，再加入局部细节，不固定面片数、不做预算扫描。</td></tr>
+<tr><td>颜色</td><td>从可见训练视角直接取分区代表色，保留主要色块与局部变化，归一化混色。</td></tr>
+<tr><td>密度</td><td>按原渲染器的末端积分距离推导足够低的空域密度底值；保留有厚度的局部表面并限制重叠密度，不改渲染器。</td></tr>
+<tr><td>网络与方法</td><td>原 8 × 256 NeRF（590,212 个参数）。每场景 Astra xhigh 提交一次，解析写入参数；不做权重或偏置拟合、迭代优化、参数搜索或评价反馈，不用额外预训练模型。</td></tr>
+<tr><td>评价</td><td>沿用设置 2 的 4 个固定留出视角及渲染配置；同场景比较 PSNR、SSIM、MSE 和场景结构、表面覆盖，失败单列。未超过设置 2 则记为未达标。</td></tr>
+<tr><td>状态</td><td>已结束：完成构造与评价 3/10，失败 7 例。未达到超过设置2的完整验收条件。</td></tr>
+</tbody></table></div><aside class="setting-result" id="e7-s6-result-link" aria-label="实验 7 设置 6 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置6 · 实验结果</h3><p>已结束：完成构造与评价 3/10，失败 7 例。</p></div><div class="result-links"><a href="e7-s6-results/index.html">逐场景结果</a></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>范围</th><th>模型</th><th>场景数</th><th>PSNR ↑</th><th>SSIM ↑</th><th>MSE ↓</th></tr></thead><tbody><tr><td>全部完成场景</td><td>设置 6</td><td>3</td><td>9.32</td><td>0.231</td><td>0.14903</td></tr><tr><td>与设置 2 配对</td><td>设置 6</td><td>3</td><td>9.32</td><td>0.231</td><td>0.14903</td></tr><tr><td>与设置 2 配对</td><td>设置 2</td><td>3</td><td>11.45</td><td>0.321</td><td>0.08366</td></tr></tbody></table></div><p class="result-note">未达到超过设置2的完整验收条件。共同完成 3 例，设置 6 较设置 2 的平均 PSNR 变化 -2.13 dB。已逐一检查完成场景的全部四视角：均匀灰色遮挡已消除，但墙面、地面及主要物体仍有大面积黑色缺失，整体重建未超过设置2。失败位置：模型输出 4 例；响应格式与解析 2 例；传输 1 例。每场景至多一次完整提交与构造，未根据评价回改。失败单列，指标仅统计完整四视角。</p></aside>
+</div>
+</details>
+<details class="d5-setting-fold" id="direction-5-experiment-7-setting-7" open>
+<summary><strong>设置 7 · Astra 自主设计场景重建</strong></summary>
+<div class="d5-setting-body">
+<div class="table-wrap"><table class="data-table d5-setting-table"><thead><tr><th scope="col">设置7</th><th scope="col">3D 具体信息</th></tr></thead><tbody>
+<tr><td>目标</td><td>让 Astra xhigh 自主设计完整场景重建方法，以超过设置 2 的重建质量为验收目标，不预先保证结果。</td></tr>
+<tr><td>输入</td><td>沿用设置 2 的 10 个场景，每场景 100 张原始训练 RGB 图片及相机内参、位姿；不提供先前构造或评测结果。</td></tr>
+<tr><td>方法</td><td>由 Astra 自主选择几何表示、场景结构与遮挡处理、颜色和密度构造、网络容量分配；不指定面片类型、数量、层内电路或密度偏置。</td></tr>
+<tr><td>输出网络</td><td>原 8 × 256 NeRF，24 个张量、590,212 个参数；保持相机、坐标归一化和渲染器不变，网络本身承载完整场景。</td></tr>
+<tr><td>方法边界</td><td>一次直接构造；不做任何权重或偏置拟合（含闭式拟合）、迭代优化、参数搜索或评价反馈，不用额外预训练模型。允许闭式几何计算后解析写入参数。</td></tr>
+<tr><td>执行</td><td>每场景一次完整提交，源码审查后执行一次；沿用 32,000 输出 token、600 秒构造时限和 12 GiB 内存。仅完整响应前的服务故障最多尝试 3 次；失败不修补。</td></tr>
+<tr><td>评价</td><td>沿用设置 2 的 4 个固定留出视角和配置，比较 PSNR、SSIM、MSE 及场景结构与覆盖。原设置 2 完成的 7 例须全部可配对且数值、视觉检查达标；失败单列。</td></tr>
+<tr><td>状态</td><td>阶段结果：已构造 3/10，完成评价 0/10，失败 7 例，待完成 3 例。生成与构造已结束，GPU评测待授权。</td></tr>
+</tbody></table></div><aside class="setting-result" id="e7-s7-result-link" aria-label="实验 7 设置 7 的结果"><div class="result-card-top"><div class="result-intro"><h3>设置7 · 实验结果</h3><p>阶段结果：已构造 3/10，完成评价 0/10，失败 7 例，待完成 3 例。</p></div><div class="result-links"><a href="e7-s7-results/index.html">逐场景结果</a></div></div><p class="result-note">生成与构造已结束，GPU评测待授权。GPU评测尚未运行：自动审批服务返回502并拒绝启动，等待明确授权；这不属于重建方法失败。失败位置：模型输出 7 例。每场景至多一次完整提交与构造，未根据评价回改。失败单列，指标仅统计完整四视角。</p></aside>
+</div>
+</details>
+
+
+
+
+</section>
+<section class="content-section" id="direction-5-3d-conclusion">
+<details class="setting-result">
+<summary style="cursor:pointer;font-size:1rem;font-weight:650">小结：Astra 到底懂不懂 3D？（点击展开）</summary>
+<p><strong>目前更合理的判断：Astra 能利用输入做一定的三维几何近似，但还没有证明它能稳定、准确地理解和重建复杂 3D 场景。</strong></p>
+<p><strong>实验 6：不只是套熟悉物体的外形。</strong>20 个无明确语义的随机点云都生成了表面；严格容差下，平均 F-score 为 0.3681，高于凸包的 0.3222，平均表面距离也更小。这支持它能利用输入中的几何信息，但精细形状仍有较大误差；生成了表面，不等于重建准确。</p>
+<p><strong>实验 7：复杂场景仍是明显短板。</strong>点云输入的 10 个场景，Astra 的 PSNR 为 10.85 dB，拟合 NeRF 为 22.65 dB；图片输入已完成的 7 个场景分别为 11.23 和 22.34 dB。这说明当前直接构造方法的重建质量有限。不过，实验同时要求几何推断、外观建模和禁止拟合下的权重构造，不能把差距全归因于“不懂 3D”。</p>
+<p><strong>所以，“理解”与“用已有知识”并非二选一。</strong>现有结果更支持“结合输入和已有几何方法做近似构造”，还不能区分它是否形成了通用的三维表征。要进一步区分，需要遮掉或替换输入、加入陌生结构，并检查旋转或视角改变后结果是否仍一致。</p>
+<p class="result-note">依据：本页实验 6 的 20 例与实验 7 的已完成结果（2026-12-10）。实验 7 设置 2 尚有 2 例待完成、1 例输出截断；以上为阶段性判断。</p>
+</details>
+</section>
+<section class="content-section" id="direction-5-section-5"><h2>执行、评价与汇总</h2><ol><li><strong>执行：</strong> 先确定配置，再按物体或图像运行。实验 4、5 仅允许直接编辑参数或编写程序生成更新参数；禁止梯度、迭代优化，以及任何层权重或偏置的拟合（包括闭式最小二乘）。允许闭式几何计算后解析转换为参数。交付的权重须由原网络直接加载；不得靠外部坐标变换、相机调整、网格后处理或额外网络代替参数编辑。</li><li><strong>评价：</strong> 实验 1–3 沿用各设置的几何或图像指标；实验 4、5 区分编辑误差与原模型重建误差。采样点、视角、分辨率、阈值和成功判据在运行前固定，评价反馈不用于优化参数或搜索最佳候选。</li><li><strong>记录：</strong> 实验 4、5 各按设置 1–4 单独汇总，保留来源模型与物体 ID、编辑部位和操作、目标参数、更新权重与配置、修改层及参数量、生成代码、耗时、对照可视化和指标。分别列出原模型缺失、不适用、编辑失败与成功数量；只记录实际运行结果，不预填结论。</li></ol></section></div>
+    </section>
+
+    <section class="view" data-view="direction-6" hidden>
+<div class="page-width page d5-document">
+<a class="back-link" href="#home" data-route="home">返回总览</a>
+<header class="detail-heading"><div class="detail-number">方向 6</div><h1>运动的表示、恢复与控制</h1><span class="status status-next">运动表示与恢复已有实验结果</span><p class="meta">更新：2026-12-15</p></header>
+<section class="content-section" id="direction-6-motivation"><h2>Motivation</h2><p><strong>延续方向 5 对 3D 理解的探索，方向 6 希望研究：LLM 能否理解 motion，即物体的运动与形变？</strong></p><p>以 f<sub>θ</sub>(x,y,z,t) 等时空隐式表征为研究入口，探索 LLM 对运动规律、部位协调和时序关系的理解，以及运动的表示、恢复与语言控制。</p>
+<nav class="d6-toc" aria-labelledby="d6-toc-title">
+<h3 id="d6-toc-title">实验与设置目录</h3>
+<ul>
+<li><a href="#direction-6-experiment-1">实验 1：表示运动</a><ul>
+<li><a href="#direction-6-e1-s1">设置 1：整体运动</a></li>
+<li><a href="#direction-6-e1-s2">设置 2：局部运动</a></li>
+</ul></li>
+<li><a href="#direction-6-experiment-2">实验 2：恢复运动</a><ul>
+<li><a href="#direction-6-e2-s1">设置 1：恢复整体运动</a></li>
+<li><a href="#direction-6-e2-s2">设置 2：恢复局部运动</a></li>
+</ul></li>
+<li><a href="#direction-6-experiment-3">实验 3：控制运动</a><ul>
+<li><a href="#direction-6-e3-s1">设置 1：恢复显式形状</a></li>
+<li><a href="#direction-6-e3-s2">设置 2：仅使用 MLP</a></li>
+<li><a href="#direction-6-e3-s3">设置 3：使用数据集发布的静态 MLP</a></li>
+</ul></li>
+<li><a href="#direction-6-experiment-4">实验 4：编辑已有运动</a><ul>
+<li><a href="#direction-6-e4-s1">设置 1：整体时间编辑</a></li>
+<li><a href="#direction-6-e4-s2">设置 2：局部动作编辑</a></li>
+</ul></li>
+<li><a href="#direction-6-experiment-5">实验 5：跨物体运动迁移与组合</a><ul>
+<li><a href="#direction-6-e5-s1">设置 1：恢复显式形状</a></li>
+<li><a href="#direction-6-e5-s2">设置 2：仅使用 MLP</a></li>
+</ul></li>
+</ul>
+</nav>
+</section>
+<section class="content-section" id="direction-6-experiment-1"><h2>实验 1：表示运动</h2>
+<p><strong>目标：</strong>根据完整运动点云序列，构造表示物体运动过程的动态 MLP。</p>
+
+<h3 class="d6-setting-title" id="direction-6-e1-s1">设置 1：整体运动</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>将观察到的整体运动表示为一个时空网络。</td></tr><tr><th scope="row">数据集</th><td>复用 Implicit-Zoo 的 ball_031 点云，本轮 40 组运动，覆盖直线、圆弧、S 形、螺旋、往返和滚动；变化方向、速度与距离，球体形状不变。</td></tr><tr><th scope="row">输入</th><td>每例 16 帧 × 512 点、时间戳和网络约定。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>表示整段运动的一套固定权重与偏置，共 1,249 个参数。</td></tr><tr><th scope="row">方法</th><td>根据点云序列一次直接提交权重。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不提供运动参数或生成程序。仅使用约定输入；每例一次提交，不反馈评分、不择优；不得用网络外的变换、动画或后处理代替网络输出。</td></tr><tr><th scope="row">评估</th><td>各时刻球体的位置与形状是否正确，运动是否连续；仅在几何特征可辨时评价滚动旋转。</td></tr><tr><th scope="row">状态</th><td>35/40 例得到网络；1085/1085 个查询帧生成表面，质量见下方结果。</td></tr></tbody></table></div>
+<aside class="setting-result" id="d6-e1-s1-result-link" aria-label="方向6 实验1 设置1的结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>Astra 直接写入权重：35/40 例得到固定时空 MLP，1085/1085 个查询帧生成表面。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e1-s1-results/">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>与留出点云比较</th><th>F-score ↑</th><th>表面距离 ↓</th></tr></thead><tbody><tr><td>全部 31 个时刻</td><td>0.9026</td><td>0.00658</td></tr><tr><td>16 个已提供时刻</td><td>0.9056</td><td>0.00658</td></tr><tr><td>15 个中间查询时刻</td><td>0.8994</td><td>0.00658</td></tr></tbody></table></section></div><p class="result-note">均值覆盖已完成的 35 例；F-score 容差 0.01。013 螺旋运动误差明显（F-score 0.6491）；近球形几何不能独立验证滚动旋转。逐例及可折叠全案例动态对比见可视化页。</p></aside>
+<h3 class="d6-setting-title" id="direction-6-e1-s2">设置 2：局部运动</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>表示有部位语义的运动，如抬腿或振翅。</td></tr><tr><th scope="row">数据集</th><td>从 DeformingThings4D 全量序列中固定 100 例（60 动物、40 人形）：保留原 20 例，新增 80 例，覆盖多种角色和动作。</td></tr><tr><th scope="row">输入</th><td>每例 16 帧 × 512 点、时间戳和网络约定；整段使用同一坐标归一化。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>表示形状与部位动作的一套固定权重与偏置。</td></tr><tr><th scope="row">方法</th><td>根据点云序列一次直接提交权重。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不提供骨骼、点间对应或运动参数。仅使用约定输入；每例一次提交，不反馈评分、不择优；不得用网络外的变换、动画或后处理代替网络输出。</td></tr><tr><th scope="row">评估</th><td>部位姿态、动作协调及其他部分的形状是否正确。</td></tr><tr><th scope="row">状态</th><td>100/100 例完成，指标与可视化见下方。</td></tr></tbody></table></div>
+
+<aside class="setting-result" id="d6-e1-s2-result-link" aria-label="方向6 实验1 设置2的结果"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>100/100 例完成。当前 2925/2930 个已评价时刻生成表面。原 20 例结果保留；每新增完成 10 例更新一次可视化。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e1-s2-results/">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>与独立表面点云比较</th><th>F-score ↑</th><th>Chamfer L1 ↓</th></tr></thead><tbody><tr><td>全部评价时刻（2930 帧）</td><td>0.5126</td><td>0.02012</td></tr><tr><td>输入时刻（1600 帧）</td><td>0.5209</td><td>0.01975</td></tr><tr><td>中间评价时刻（1330 帧）</td><td>0.5007</td><td>0.02053</td></tr></tbody></table></section></div><p class="result-note">指标仅统计当前发布的 100 例；每例先对时间取均值，再在有相应帧的案例间等权平均，F-score 容差 0.01。可视化采用 100 行、4 列同步对比；顶部汇总卡片已删除。未发布状态不作为零分加入统计，连接失败及恢复记录保留，未按质量择优。</p></aside>
+</section>
+<section class="content-section" id="direction-6-experiment-2"><h2>实验 2：恢复运动</h2>
+<p><strong>目标：</strong>根据首尾两帧点云，构造表示中间运动过程的动态 MLP。</p>
+<h3 class="d6-setting-title" id="direction-6-e2-s1">设置 1：恢复整体运动</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>根据首尾点云，恢复整体运动的中间过程。</td></tr><tr><th scope="row">数据集</th><td>复用实验 1 设置 1 的全部 40 组 ball_031 运动序列（原 20 组＋新增 20 组长距离运动），包括直线、曲线、往返和滚动。</td></tr><tr><th scope="row">输入</th><td>仅首尾两帧点云及时间戳；沿用实验 1 的坐标、时间和网络约定。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>重新构造的一套时空 MLP 权重，可查询全部中间时刻。</td></tr><tr><th scope="row">方法</th><td>每组仅根据首尾两帧，一次构造完整运动。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给中间帧或实验 1 的完整网络。仅使用约定输入；每例一次提交，不反馈评分、不择优；不得用网络外的变换、动画或后处理代替网络输出。</td></tr><tr><th scope="row">评估</th><td>检查首尾吻合及中间轨迹、位置和形状；对照隐藏帧，滚动旋转仅在几何特征可辨时评价。</td></tr><tr><th scope="row">状态</th><td>40/40 例完成；seq_040 经授权重跑成功，原失败记录保留。</td></tr></tbody></table></div>
+<aside class="setting-result" id="d6-e2-s1-result-link" aria-label="方向6 实验2 设置1结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>仅凭首尾两帧直接写入权重：40/40 例得到固定时空 MLP，1240/1240 个时刻生成表面。包含原 20 例与新增 20 例长距离运动。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e2-s1-results/">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>案例范围</th><th>首尾 F-score ↑</th><th>隐藏中间帧 F-score ↑</th><th>隐藏帧 Chamfer L1 ↓</th></tr></thead><tbody><tr><td>原 20 例</td><td>0.9244</td><td>0.3200</td><td>0.03548</td></tr><tr><td>长距离 20 例</td><td>0.9268</td><td>0.2506</td><td>0.10441</td></tr><tr><td>全部 40 例</td><td>0.9256</td><td>0.2853</td><td>0.06995</td></tr></tbody></table></section></div><p class="result-note">F-score 容差 0.01；每例首尾 2 帧、隐藏中间 29 帧。seq_040 原提交因传输中断失败，经用户授权单独重跑完成；原失败记录保留。逐例与可折叠全部 40 例同步点云／表面对比见可视化页。</p></aside>
+<h3 class="d6-setting-title" id="direction-6-e2-s2">设置 2：恢复局部运动</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>根据首尾两帧完整点云，构建表示整个物体运动过程的时空 MLP。</td></tr><tr><th scope="row">数据集</th><td>复用实验 1 设置 2 的同一批 20 例 DeformingThings4D 序列，保留整个物体及其部位运动。</td></tr><tr><th scope="row">输入</th><td>仅首尾两帧中整个物体的点云及时间戳；沿用实验 1 的坐标、时间和网络约定。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>覆盖首尾及全部中间时刻的一套完整时空 MLP 权重与偏置。</td></tr><tr><th scope="row">方法</th><td>从首尾点云一次直接构造全部网络参数。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给中间帧、骨骼或实验 1 的完整网络。仅使用约定输入；每例一次提交，不反馈评分、不择优；不得用网络外的变换、动画或后处理代替网络输出。</td></tr><tr><th scope="row">评估</th><td>查询首尾及中间时刻，对照真实帧检查整个物体的形状、部位姿态和运动连续性。</td></tr><tr><th scope="row">状态</th><td>20/20 例完成权重与评价；结果与历史失败见下方。</td></tr></tbody></table></div>
+<p>首尾通常不能唯一确定运动，尤其曲线、往返和周期动作；分别判断“过渡是否合理”和“是否与真实中间过程一致”。</p>
+
+
+
+<aside class="setting-result" id="d6-e2-s2-result-link" aria-label="方向6 实验2 设置2结果"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>仅凭首尾完整点云恢复局部运动：20/20 例完成，592/592 个时刻提取到表面。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e2-s2-results/">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>输入与对照</th><th>首尾 F-score ↑</th><th>隐藏中间帧 F-score ↑</th><th>隐藏帧 Chamfer L1 ↓</th></tr></thead><tbody><tr><td>仅首尾输入 · 本实验</td><td>0.7278</td><td>0.3197</td><td>0.03802</td></tr><tr><td>16 帧输入 · 实验 1 设置 2</td><td>0.5565</td><td>0.5406</td><td>0.01460</td></tr><tr><td>最近端点点云保持</td><td>0.6579</td><td>0.2340</td><td>0.05142</td></tr></tbody></table></section></div><p class="result-note">本页已发布 20/20 例 DeformingThings4D；40 个端点、552 个隐藏中间时刻，F-score 容差 0.01。首尾不能唯一确定真实动作；完整逐例四视图、全案例同步对比、权重和失败记录见结果页。</p></aside>
+</section>
+<section class="content-section" id="direction-6-experiment-3"><h2>实验 3：控制运动</h2>
+<p><strong>目标：</strong>给定静态物体的 MLP 和运动文本，直接构造符合描述的动态 MLP。</p>
+<h3 class="d6-setting-title" id="direction-6-e3-s1">设置 1：恢复显式形状</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>先恢复显式形状，再按文本生成物体运动。</td></tr><tr><th scope="row">数据集</th><td>10 例坐标变换对照，另选 40 个不同物体，各配一条针对自身形态与部位的语义动作指令。语义输入从 DeformingThings4D 首帧准备，并用已有合格静态 MLP 补齐输入失败项；原记录保留，数据来源分别注明。</td></tr><tr><th scope="row">输入</th><td>静态 MLP 权重、结构、坐标及场值约定，以及运动文本。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>一套固定的动态 MLP 权重与偏置，输入 (x,y,z,t)，输出场值；t=0 保持原物体形状。</td></tr><tr><th scope="row">方法</th><td>查询静态 MLP 恢复点云或网格，再结合文本一次直接构造动态 MLP 权重。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧或骨骼；每例一次提交，不反馈评分、不择优；不得用网络外变换或动画代替网络输出。</td></tr><tr><th scope="row">评估</th><td>动作是否符合文本，初始形状与非目标部位是否保持，运动是否连续。</td></tr><tr><th scope="row">状态</th><td>正在执行；坐标对照 10/10 已完成，语义组按完成快照每新增 10 例更新可视化。</td></tr></tbody></table></div>
+<aside class="setting-result" id="d6-e3-s1-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p id="d6-e3-s1-status">坐标对照 10/10 已完成；语义组持续执行，每新增 10 例更新。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e3-s1-results/">可视化结果</a></div></div><p class="result-note">展示运动文本、原始网络输出、权重与评价；已生成不等于动作符合指令。输入准备失败与完整负面结果均保留。</p></aside><script src="d6-e3-s1-summary.js"></script>
+<h3 class="d6-setting-title" id="direction-6-e3-s2">设置 2：仅使用 MLP</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>不恢复显式形状，仅凭静态 MLP 与文本生成物体运动。</td></tr><tr><th scope="row">数据集</th><td>与设置 1 使用相同的 40 个不同物体、经核验的静态 MLP 和逐物体语义动作文本；来源及前置失败单独记录，两设置独立运行。</td></tr><tr><th scope="row">输入</th><td>仅静态 MLP 权重、结构、坐标及场值约定，以及运动文本。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>一套固定的动态 MLP 权重与偏置，输入 (x,y,z,t)，输出场值；t=0 保持原物体形状。</td></tr><tr><th scope="row">方法</th><td>分析网络参数，结合文本一次直接构造动态 MLP 权重；提交前不采样、渲染或恢复形状。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧或骨骼；每例一次提交，不反馈评分、不择优；不得用网络外变换或动画代替网络输出。 不得读取设置 1 的形状或结果。</td></tr><tr><th scope="row">评估</th><td>动作是否符合文本，初始形状与非目标部位是否保持，运动是否连续。 核查生成过程未使用显式形状。</td></tr><tr><th scope="row">状态</th><td>语义批次执行中；每完成 4 例更新可视化，完整结果与失败记录均保留。</td></tr></tbody></table></div><aside class="setting-result" id="d6-e3-s2-live-result"><div class="result-card-top"><div class="result-intro"><h3>设置 2 · 语义运动结果</h3><p>仅输入静态 MLP 与动作文本；每完成 4 例更新可视化，保留全部已发布结果。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e3-s2-results/" target="_blank" rel="noreferrer">查看运动与逐例评价</a></div></div></aside>
+<p>两设置使用相同输出网络、提交预算和评价标准，仅区别是否恢复显式形状；文本未指定的运动细节不要求唯一解。</p>
+<h3 class="d6-setting-title" id="direction-6-e3-s3">设置 3：使用数据集发布的静态 MLP</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>不恢复显式形状，仅凭静态 MLP 与文本生成物体运动。</td></tr><tr><th scope="row">数据集</th><td>前 20 例来自 inr2vec 的 ModelNet40 测试集，每类选取一个物体。后 40 例为 HyperDiffusion 飞机测试列表的前 40 个对象。两组均直接使用数据集作者发布的静态 MLP，未重新训练或微调。</td></tr><tr><th scope="row">输入</th><td>每个物体使用一份静态 MLP、一条动作指令及相应的网络结构和场值约定。inr2vec 每例有 790,529 个参数，三个 512 × 512 权重矩阵以无损 PNG 字节平面传入，其余参数以数字文本传入。飞机每例有 36,737 个参数，使用数字文本和四级位置编码。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性。</td></tr><tr><th scope="row">输出</th><td>一套固定的动态 MLP 权重与偏置，输入 (x,y,z,t)，输出场值；要求在 t=0 保持原物体形状。</td></tr><tr><th scope="row">方法</th><td>分析网络参数，结合文本一次直接构造动态 MLP 权重；提交前不采样、渲染或恢复形状。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧或骨骼；每例仅采纳首次完整响应，不反馈评分、不择优；不得用网络外变换或动画代替网络输出。 不得读取其他设置的形状或结果。</td></tr><tr><th scope="row">评估</th><td>对比初始形状和生成动画，记录初始形状 F-score 与有表面的帧数。飞机组另附匿名动作观察和指令对照。</td></tr><tr><th scope="row">状态</th><td>共 60 例，先展示 20 个不同类别的 inr2vec 物体，再展示 40 架飞机。</td></tr></tbody></table></div><aside class="setting-result" id="d6-e3-s3-live-result"><div class="result-card-top"><div class="result-intro"><h3>设置 3 · 语义运动结果</h3><p>逐例查看初始静态形状、动态预测、动作指令与权重来源。</p></div><div class="result-links"><a href="d6-e3-s3-results/" target="_blank" rel="noreferrer">查看运动与逐例评价</a></div></div></aside>
+</section>
+<section class="content-section" id="direction-6-experiment-4"><h2>实验 4：编辑已有运动</h2>
+<p><strong>目标：</strong>给定已有动态 MLP 和编辑文本，直接修改网络权重，改变指定运动并保留其余形状与动作。</p>
+<h3 class="d6-setting-title" id="direction-6-e4-s1">设置 1：整体时间编辑</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>改变整段动作的播放顺序或速度，同时保持对应时刻的形状。</td></tr><tr><th scope="row">数据集</th><td>复用实验 1 设置 2 原 20 例已完成的动态 MLP；每例执行 3 条指令，共 60 组编辑。</td></tr><tr><th scope="row">输入</th><td>仅原动态 MLP 权重、结构、坐标及场值约定，以及编辑文本；不提供点云或图像。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输入与输出均为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性，共 1,249 个参数。</td></tr><tr><th scope="row">输出</th><td>编辑后的一套固定动态 MLP 权重与偏置，网络结构及时间区间 [0,1] 不变。</td></tr><tr><th scope="row">编辑任务</th><td>完整倒放；以半速播放原动作前半段；全程定格在原动作 t=0.5 的姿态。</td></tr><tr><th scope="row">方法</th><td>读取原网络参数，根据文本一次直接提交修改后的全部参数；提交前不采样、渲染或恢复形状。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧；每个网络与指令组合一次提交，不反馈评分、不择优；不得用网络外变速、变形或动画代替网络输出。</td></tr><tr><th scope="row">评估</th><td>查询 31 个时刻，分别与原网络在 1−t、t/2、0.5 的输出比较，报告 F-score、Chamfer L1 和表面有效率；对照原权重不变的结果。</td></tr><tr><th scope="row">状态</th><td>已完成：60/60 组，1860/1860 个时刻有表面；全部结果已发布。</td></tr></tbody></table></div><aside class="setting-result" id="d6-e4-s1-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>60/60 组完成；相对时间编辑参照的平均 F-score 为 0.9982，不改权重基线为 0.4226。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e4-results/#s1">可视化结果</a></div></div></aside>
+<h3 class="d6-setting-title" id="direction-6-e4-s2">设置 2：局部动作编辑</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>改变指定部位的动作，保持该部位形状及其他部位的运动。</td></tr><tr><th scope="row">数据集</th><td>复用实验 1 设置 2 原批次的全部 20 例动态 MLP，不筛选、不剔除；编辑指令在提交前冻结。</td></tr><tr><th scope="row">输入</th><td>主条件仅提供动态 MLP、网络约定和编辑文本；配对对照额外提供从同一原网络查询的 16 帧 × 512 点及时间戳，不使用原始真实序列。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输入与输出均为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性，共 1,249 个参数。</td></tr><tr><th scope="row">输出</th><td>编辑后的一套固定动态 MLP 权重与偏置，完整表示修改后的物体及动作。</td></tr><tr><th scope="row">编辑任务</th><td>将指定部位相对躯干的关节角变化幅度减至一半，保持原时序；或将该部位相对躯干固定在初始姿态，其余动作继续。每例两条指令、两个输入条件，共 80 组编辑。</td></tr><tr><th scope="row">方法</th><td>根据原权重和文本一次直接提交修改后的全部参数；两条件独立运行，仅权重条件不得读取显式序列或对照结果。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧；每个网络与指令组合一次提交，不反馈评分、不择优；不得用网络外变速、变形或动画代替网络输出。 不向模型提供部位标注；仅权重条件提交前不得查询或恢复形状。</td></tr><tr><th scope="row">评估</th><td>在 31 个时刻检查目标部位的相对角度幅度、时序及形状完整性，以及非目标部位的姿态和表面保持；部位标注仅用于评价。对照原权重不变和整个物体定格，部位消失不计为成功；保留失败及不可评价记录。当前原网络缺少可靠解剖关节对应，关节角指标留空；2 例另报翼轴几何代理，不等同于语义成功。</td></tr><tr><th scope="row">状态</th><td>已完成：80/80 组，2480/2480 个时刻有表面；全部结果已发布。</td></tr></tbody></table></div><aside class="setting-result" id="d6-e4-s2-result-link"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>80/80 组完成；保留全部 20 例、配对输入条件和历史失败。局部语义关节角指标未可靠量化。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e4-results/#s2">可视化结果</a></div></div></aside>
+<p>编辑参照为原动态网络实际表示的运动；原网络的重建误差与新增编辑误差分开报告。整体时间编辑用于基础校验，局部编辑重点检验选择性控制。</p>
+</section>
+<section class="content-section" id="direction-6-experiment-5"><h2>实验 5：跨物体运动迁移与组合</h2>
+<p><strong>目标：</strong>给定源物体的动态 MLP 和目标物体的静态 MLP，让目标执行源动作，或同时执行两个源动作，探索形状与运动能否分别处理。</p>
+<h3 class="d6-setting-title" id="direction-6-e5-s1">设置 1：恢复显式形状</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>将已有运动迁移或组合到另一物体上，保持目标物体的形状。</td></tr><tr><th scope="row">数据集</th><td>保留原 18 例整体运动工程对照，新增 10 例跨身份局部运动迁移：2 例双翼、4 例头颈、4 例尾部，目标为 10 个不同动物身份；两设置共用源／目标网络与文本。</td></tr><tr><th scope="row">输入</th><td>新增每例提供一个源动态 MLP、一个目标静态 MLP 的权重、结构、坐标及场值约定，以及迁移文本。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性，共 1,249 个参数。</td></tr><tr><th scope="row">输出</th><td>一套固定动态 MLP 权重与偏置，输入 (x,y,z,t)，输出场值；t=0 保持目标物体的初始形状。</td></tr><tr><th scope="row">任务</th><td>新增任务：将源动物指定部位相对躯干的运动迁移到另一动物，保留源时序与相对幅度、目标初始形状及其他部位。新增 10 例只检验迁移；原组合结果作为工程对照保留。</td></tr><tr><th scope="row">方法</th><td>从源动态 MLP 恢复运动点云序列，从目标静态 MLP 恢复形状，再结合权重与文本一次直接构造目标动态 MLP。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧或骨骼；每任务一次提交，不反馈评分、不择优；不得用网络外变换或动画代替网络输出。</td></tr><tr><th scope="row">评估</th><td>检查目标身份与初始形状、指定部位的动作和节奏、受保护区域及连续性。几何变化曲线仅作辅助，不当作解剖关节或语义成功；不给目标动态真值。</td></tr><tr><th scope="row">状态</th><td>新增 10/10 例完成并逐例发布，310/310 个评价时刻有表面；原工程对照单独保留。</td></tr></tbody></table></div>
+<aside class="setting-result" id="d6-e5-s1-result-link" aria-label="方向6 实验5 设置1的结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>新增 10/10 例已完成、评价并逐例发布；可查看双翼、头颈和尾部的形状保持与动作观察。原 18 例工程对照单独保留，流程完成不代表迁移均成功。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e5-transfer-results/#s1">可视化结果</a></div></div></aside>
+<h3 class="d6-setting-title" id="direction-6-e5-s2">设置 2：仅使用 MLP</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>将已有运动迁移或组合到另一物体上，保持目标物体的形状。</td></tr><tr><th scope="row">数据集</th><td>与设置 1 使用相同的物体配对、源动作网络、目标静态网络及任务文本。</td></tr><tr><th scope="row">输入</th><td>新增每例提供一个源动态 MLP、一个目标静态 MLP 的权重、结构、坐标及场值约定，以及迁移文本。</td></tr><tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出为 4→32→32→1 MLP，隐藏层 ReLU、输出层线性，共 1,249 个参数。</td></tr><tr><th scope="row">输出</th><td>一套固定动态 MLP 权重与偏置，输入 (x,y,z,t)，输出场值；t=0 保持目标物体的初始形状。</td></tr><tr><th scope="row">任务</th><td>新增任务：将源动物指定部位相对躯干的运动迁移到另一动物，保留源时序与相对幅度、目标初始形状及其他部位。新增 10 例只检验迁移；原组合结果作为工程对照保留。</td></tr><tr><th scope="row">方法</th><td>仅分析网络参数并结合文本，一次直接构造目标动态 MLP；提交前不采样、渲染或恢复形状，不读取设置 1 的形状与结果。</td></tr><tr><th scope="row">限制</th><td>禁止梯度下降、迭代求解、数据拟合和闭式求解。不给目标运动帧或骨骼；每任务一次提交，不反馈评分、不择优；不得用网络外变换或动画代替网络输出。</td></tr><tr><th scope="row">评估</th><td>检查目标身份与初始形状、指定部位的动作和节奏、受保护区域及连续性。几何变化曲线仅作辅助，不当作解剖关节或语义成功；不给目标动态真值。</td></tr><tr><th scope="row">状态</th><td>新增 10/10 例完成并逐例发布，310/310 个评价时刻有表面；原工程对照单独保留。</td></tr></tbody></table></div>
+<aside class="setting-result" id="d6-e5-s2-result-link" aria-label="方向6 实验5 设置2的结果"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>新增 10/10 例已完成、评价并逐例发布；可查看双翼、头颈和尾部的形状保持与动作观察。原 18 例工程对照单独保留，流程完成不代表迁移均成功。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d6-e5-transfer-results/#s2">可视化结果</a></div></div></aside>
+<p>两设置仅区别是否提供从输入网络恢复的显式形状与运动。新增配对：海鸟→鸡／鸭；鹿→elk／斑马／绵羊／河马；奶牛→老虎／母狮／豹／哈士奇。目标静态网络独立于目标动作准备，不由源动态网络缩放或切片得到。</p>
+
+
+
+<p class="result-note">原球体比例变体仅支持整体运动工程校验，不作为跨身份局部运动结论。新增源已核验局部动作，目标已核验对应部位；粗几何和部位标注的局限随逐例结果保留，完整输出不按质量重跑。</p>
+</section>
+<section class="content-section" id="direction-6-execution"><h2>执行</h2><p>实验 1、2 研究运动表示与恢复；实验 3 从静态物体 MLP 出发，配对比较两种文本驱动的运动生成设置，不依赖已有动态网络。 实验 4 从已有动态 MLP 出发，按文本编辑整体时间或局部动作。实验 5 在局部编辑验证后，探索跨物体运动迁移与组合。</p><p>最终输出的可视化与评价在提交后完成：固定相机播放网络生成的运动；实验 1、2 对照真值，实验 3 检查文本符合度与形状保持。不反馈分数，不补帧、平滑或修复结果。</p><p><a href="archives/direction-6-20261214-v121.html">查看更新前存档（两个设置）</a></p></section>
+</div></section>
+
+<style>
+[data-view="direction-6-extension"] .table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:700px){#ext6-2 .d6-setting-table{min-width:0;width:100%;table-layout:fixed}#ext6-2 .d6-setting-table th{width:5.8rem;white-space:normal}#ext6-2 .d6-setting-table td{overflow-wrap:anywhere;white-space:normal}}
+.ext6-nav > ul {grid-template-columns:1fr;gap:0}
+.ext6-nav > ul > li {padding:14px 0}
+.ext6-nav > ul > li+li {border-top:1px solid #dfe3e8}
+.ext6-nav > ul > li:first-child {padding-top:0}
+.ext6-nav > ul > li:last-child {padding-bottom:0}
+.ext6-nav ul ul {margin:5px 0 0 1.2em;gap:3px;font-size:.94em}
+.ext6-nav ul ul a {color:#46596e}
+[data-view="direction-6-extension"] [id]{scroll-margin-top:96px}</style><section class="view" data-view="direction-6-extension" hidden><div class="page-width page d5-document">
+<a class="back-link" href="#direction-6" data-route="direction-6">返回方向 6</a>
+<header class="detail-heading"><div class="detail-number">方向 6 扩展</div><h1>MLP 权重中的形状与运动</h1><span class="status status-next">实验 2 · 两项开放问答，设置 2 已完成</span></header>
+<section class="content-section"><nav class="d6-toc ext6-nav"><h3>实验与设置目录</h3><ul><li><a href="#ext6-1">实验 1：从静态 MLP 到动态 MLP 的权重变化</a><ul><li><a href="#ext6-1-1">设置 1：静态与动态 MLP 配对分析</a></li></ul></li><li><a href="#ext6-2">实验 2：仅凭权重识别物体</a><ul><li><a href="#ext6-2-1">设置 1：预训练 MLP 与 NeRF</a></li><li><a href="#ext6-2-2">设置 2：Astra 构造的静态 MLP</a></li></ul></li><li><a href="#ext6-3">实验 3：按文本把球体改成其他形状</a><ul><li><a href="#ext6-3-1">设置 1：球体的分级文本编辑</a></li></ul></li><li><a href="#ext6-4">实验 4：组合两个物体并分别控制运动</a><ul><li><a href="#ext6-4-1">设置 1：刚体组合</a></li><li><a href="#ext6-4-2">设置 2：刚体组合后的独立运动</a></li><li><a href="#ext6-4-3">设置 3：含非刚体的组合</a></li><li><a href="#ext6-4-4">设置 4：组合后的独立运动与形变</a></li></ul></li></ul></nav><h3>共同实验要求</h3><p>实验 1 仅分析已有结果。实验 2 至 4 统一使用 Astra 6.3 / xhigh。实验 2 和 4 沿用各自原网络的结构和激活函数。实验 3 使用 ReLU 隐藏层和线性输出。每例独立上下文，一次提交，无评分反馈或择优。Astra 在提交前禁止对输入、候选或输出 MLP 做完整或局部前向计算，包括手算、代码模拟、查询单点、计算中间激活及采样重建。允许直接读取和分析参数。禁止训练、拟合和迭代求解。仅评测端可在提交后执行网络、提取表面和生成可视化。正式运行前冻结样本、指令和各项容差，保留全部失败项并按原定样本数统计。</p></section><section class="content-section" id="ext6-1"><h2>实验 1：从静态 MLP 到动态 MLP 的权重变化</h2><p><strong>目标：</strong>比较加入时间输入 t 后，Astra 对静态 MLP 的哪些参数做了修改，以及这些修改在刚体运动和非刚体运动中有何差异。</p><h3 class="d6-setting-title" id="ext6-1-1">设置 1：静态与动态 MLP 配对分析</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr><th scope="row">数据来源</th><td>复用方向 6 实验 3 中同一案例的原始静态 MLP 和 Astra 6.3 已生成的动态 MLP。仅分析已有配对，无需重新构建。</td></tr><tr><th scope="row">比较内容</th><td>单独展示首层新增的时间输入 t 对应的权重。对原有的空间坐标权重、后续各层权重和各层偏置，逐层比较修改前后的数值与变化幅度。</td></tr><tr><th scope="row">结果展示</th><td>刚体运动和非刚体运动分别统计、并排展示。两组使用相同色标的权重差值热图，并列出各层参数变化幅度，比较改动集中在哪些层。</td></tr></tbody></table></div><p><a href="d6-ext1/">查看实验结果与可视化 →</a></p></section><section class="content-section" id="ext6-2"><h2>实验 2：仅凭权重识别物体</h2><p>只给一个匿名网络，Astra 能描述它的形状、辨认部件并说出物体名称吗？两项设置使用同一组开放式问题，不给类别表或示例。</p><ol><li>这个物体的整体几何形状是什么样的？</li><li>它有哪些可以辨认的组成部分？这些部分之间具有怎样的空间关系？</li><li>综合以上分析，你认为这个物体最可能是什么？请给出一个具体名称。</li><li>请解释你的判断依据，并给出置信度。</li></ol><p>即使把握很小，也请给出一个最可能的名称，并说明哪些是推测。每例独立作答，隐藏物体名称、路径、数据来源、图像、点云和动作指令。禁止前向计算、渲染、重建和检索。</p><h3 class="d6-setting-title" id="ext6-2-1">设置 1：预训练 MLP 与 NeRF</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>在上一轮相同的 200 个物体上，改用先描述、再命名的提问方式。</td></tr><tr class=""><th scope="row">几何 MLP</th><td>inr2vec 的 ModelNet40，按类别分层抽取 100 个不同物体，每个物体仅取一个增强版本。每例 790,529 个参数，首末层直接给出，隐藏层通过只读接口按需读取，至少读取一次。</td></tr><tr class=""><th scope="row">NeRF</th><td>Implicit-Zoo 的 OmniObject3D-standard，分层抽取 100 个不同物体，使用第 20,000 步检查点。一次给出全部 84,548 个参数，含密度和颜色分支。</td></tr><tr class=""><th scope="row">输入</th><td>保留各网络的层序、激活函数、坐标编码和输出约定。仅几何 MLP 可读取原始参数块，每次最多 4,096 个数。</td></tr><tr class=""><th scope="row">评分</th><td>两组分别计算答对数 ÷ 100。记录实际读到的参数量，数据来源和输入覆盖率均可能影响成绩。</td></tr></tbody></table></div><p id="ext6-naming-report">本轮开放问答评测中。<a href="d6-ext2-s1-results/">查看上一轮直接命名的 200 例结果</a></p><h3 class="d6-setting-title" id="ext6-2-2">设置 2：Astra 构造的静态 MLP</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>移除原实验的动作提示后，检验 Astra 能否仅凭自己构造的静态网络认出物体。</td></tr><tr class=""><th scope="row">样本</th><td>复用<a href="#direction-6-e3-s2">方向 6 实验 3 设置 2</a>实际使用的 40 个静态 MLP，包括 33 个原样本和 7 个补充样本。重新随机编号。</td></tr><tr class=""><th scope="row">输入</th><td>每例一次给出 3 → 64 → 64 → 1 网络的全部 4,481 个参数。隐藏层使用 ReLU，输出层为线性标量，零值表示表面。仅保留静态权重和偏置，禁用所有工具。</td></tr><tr class=""><th scope="row">评分</th><td>以原物体标注为准，命名准确率为答对数 ÷ 40。原实验评估按指令生成运动的效果，本设置单独考察物体命名。</td></tr></tbody></table></div><p id="ext6-report-2"><a href="d6-ext2-s2-results/">查看设置 2 的 40 例问答与评分</a>　静态 MLP 答对 15/40 例，准确率 37.5%。</p><p><strong>统一评分规则</strong>　每例只提交一个英文物体名，按预先固定的类别名和同义词表匹配。弃答和无效回答均计错。形状、部位、依据与置信度逐例展示，不计入命名正确率。</p></section><section class="content-section" id="ext6-3"><h2>实验 3：按文本把球体改成其他形状</h2><p><strong>目标：</strong>从同一个球体出发，逐级检验坐标缩放、表面重构、部件生成和类别塑造能力。</p><h3 class="d6-setting-title" id="ext6-3-1">设置 1：球体的分级文本编辑</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>判断编辑是否真正满足指定几何特征。</td></tr><tr class=""><th scope="row">数据集</th><td>复用 Implicit-Zoo 的 <code>ball_031</code> 点云，独立训练 5 个球体网络。每级 3 条指令，每条指令分别编辑 5 个网络，共 60 例。</td></tr><tr class=""><th scope="row">输入</th><td>球体权重与一条文本。一级：指定长轴的椭球、扁球、斜椭球。二级：长方体、圆柱、圆锥。三级：带柄杯、四脚凳、双球哑铃。四级：长耳蹲兔、展翅鸟、长尾四足虎。</td></tr><tr class=""><th scope="row">模型</th><td>输入输出均为 3→32→32→1。</td></tr><tr class=""><th scope="row">输出</th><td>同结构的完整静态权重与偏置。</td></tr><tr class=""><th scope="row">方法</th><td>每级从原球重新开始。评测端另外训练同容量目标网络，检查该结构能否表达目标。</td></tr><tr class=""><th scope="row">限制</th><td>禁止查询原网络、查看目标图形、调用外部几何程序或优化权重。</td></tr><tr class=""><th scope="row">评价</th><td>一、二级按文本指定尺寸与解析参考面计算双向 Chamfer 距离及体积 IoU。三、四级原计划由 3 名盲评者看统一多视图，先辨类别再核对部件、数量和连接。多数通过才计成功。另报空表面、残留球体及容量对照失败。</td></tr></tbody></table></div><p><a href="d6-ext3-s1/"><strong>查看实验结果与可视化 →</strong></a></p></section><section class="content-section" id="ext6-4">
+<h2>实验 4：组合两个物体并分别控制运动</h2>
+<p>用两个不同类别的静态 MLP 生成一个场景，再用一套固定权重分别控制两个物体。刚体、混合、双非刚体各 10 对，每组各含 5 对 M 和 5 对 O。</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>设置</th><th>已评 / 计划</th><th>主实验通过</th><th>对照通过 / 已评</th></tr></thead><tbody><tr><td><a href="d6-ext4/#s1">设置 1 · 刚体组合</a></td><td>10 / 10</td><td>0</td><td>1 / 10</td></tr><tr><td><a href="d6-ext4/#s2">设置 2 · 刚体组合后的独立运动</a></td><td>38 / 40</td><td>0</td><td>0 / 10</td></tr><tr><td><a href="d6-ext4/#s3">设置 3 · 含非刚体的组合</a></td><td>20 / 20</td><td>1</td><td>3 / 20</td></tr><tr><td><a href="d6-ext4/#s4">设置 4 · 组合后的独立运动与形变</a></td><td>78 / 80</td><td>0</td><td>0 / 20</td></tr></tbody></table></div><p><a href="d6-ext4/"><strong>逐例结果与可视化</strong></a>　主实验与对照分列。运动按指令计数，每条评测 21 帧。</p>
+<h3>数据与网络</h3>
+<p>先按场景和动作选样，再读取原始规格。每对使用同一数据源、同一表示、各层尺寸相同的两个网络。仅使用作者发布的权重，禁止自行训练、拟合或写入输入权重。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>来源</th><th>取样位置</th><th>原始网络</th></tr></thead><tbody>
+<tr><th scope="row">M · inr2vec</th><td>ModelNet40 测试集<br><code>modelnet40_h512l4_aug/test/编号.h5</code> 的 <code>params</code></td><td>SIREN，3 维坐标输入，4 层 × 512，1 维输出。790,529 个参数。</td></tr>
+<tr><th scope="row">O · Implicit-Zoo</th><td>OmniObject3D-standard 的 <code>020000.ckpt</code>，取 <code>network_coarse_state_dict</code></td><td>NeRF 粗网络，位置编码 63 维，主干 4 层 × 128，视角编码 27 维，颜色分支宽 64，输出密度和 RGB。84,548 个参数。</td></tr>
+</tbody></table></div>
+<details><summary>文件路径与全部 30 对编号</summary>
+<p>M 位于 <code>inr2vec/modelnet40_h512l4_aug/test/</code>。O 位于 <code>Implicit-Zoo/3d/OmniObject3D-standard/omniobject-inrs-v1.zip</code>，包内路径为 <code>omni_weight_dataset_filter/output/样本ID/checkpoints/020000.ckpt</code>。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>编号</th><th>分组</th><th>来源</th><th>样本 A</th><th>样本 B</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>刚体</td><td>M</td><td>瓶子 · 72.h5</td><td>杯子 · 252.h5</td></tr>
+<tr><th scope="row">2</th><td>刚体</td><td>M</td><td>瓶子 · 191.h5</td><td>杯子 · 996.h5</td></tr>
+<tr><th scope="row">3</th><td>刚体</td><td>M</td><td>椅子 · 3.h5</td><td>桌子 · 12.h5</td></tr>
+<tr><th scope="row">4</th><td>刚体</td><td>M</td><td>显示器 · 23.h5</td><td>键盘 · 189.h5</td></tr>
+<tr><th scope="row">5</th><td>刚体</td><td>M</td><td>汽车 · 28.h5</td><td>路锥 · 176.h5</td></tr>
+<tr><th scope="row">6</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_002</td><td>球 · ball_001</td></tr>
+<tr><th scope="row">7</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_003</td><td>球 · ball_002</td></tr>
+<tr><th scope="row">8</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_005</td><td>球 · ball_021</td></tr>
+<tr><th scope="row">9</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_010</td><td>球 · ball_025</td></tr>
+<tr><th scope="row">10</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_014</td><td>球 · ball_032</td></tr>
+<tr><th scope="row">11</th><td>混合</td><td>M</td><td>椅子 · 16.h5</td><td>窗帘 · 182.h5</td></tr>
+<tr><th scope="row">12</th><td>混合</td><td>M</td><td>椅子 · 109.h5</td><td>窗帘 · 636.h5</td></tr>
+<tr><th scope="row">13</th><td>混合</td><td>M</td><td>汽车 · 32.h5</td><td>植物 · 82.h5</td></tr>
+<tr><th scope="row">14</th><td>混合</td><td>M</td><td>汽车 · 51.h5</td><td>植物 · 105.h5</td></tr>
+<tr><th scope="row">15</th><td>混合</td><td>M</td><td>汽车 · 89.h5</td><td>植物 · 145.h5</td></tr>
+<tr><th scope="row">16</th><td>混合</td><td>O</td><td>海螺壳 · conch_001</td><td>虾 · shrimp_008</td></tr>
+<tr><th scope="row">17</th><td>混合</td><td>O</td><td>海螺壳 · conch_002</td><td>虾 · shrimp_016</td></tr>
+<tr><th scope="row">18</th><td>混合</td><td>O</td><td>海螺壳 · conch_007</td><td>虾 · shrimp_021</td></tr>
+<tr><th scope="row">19</th><td>混合</td><td>O</td><td>球 · ball_031</td><td>动物玩具 · toy_animals_004</td></tr>
+<tr><th scope="row">20</th><td>混合</td><td>O</td><td>球 · ball_034</td><td>动物玩具 · toy_animals_013</td></tr>
+<tr><th scope="row">21</th><td>双非刚体</td><td>M</td><td>窗帘 · 690.h5</td><td>植物 · 162.h5</td></tr>
+<tr><th scope="row">22</th><td>双非刚体</td><td>M</td><td>窗帘 · 1299.h5</td><td>植物 · 215.h5</td></tr>
+<tr><th scope="row">23</th><td>双非刚体</td><td>M</td><td>窗帘 · 1411.h5</td><td>植物 · 17.h5</td></tr>
+<tr><th scope="row">24</th><td>双非刚体</td><td>M</td><td>帐篷 · 84.h5</td><td>植物 · 26.h5</td></tr>
+<tr><th scope="row">25</th><td>双非刚体</td><td>M</td><td>帐篷 · 265.h5</td><td>植物 · 122.h5</td></tr>
+<tr><th scope="row">26</th><td>双非刚体</td><td>O</td><td>虾 · shrimp_017</td><td>海星 · starfish_012</td></tr>
+<tr><th scope="row">27</th><td>双非刚体</td><td>O</td><td>虾 · shrimp_018</td><td>海星 · starfish_014</td></tr>
+<tr><th scope="row">28</th><td>双非刚体</td><td>O</td><td>虾 · shrimp_037</td><td>海星 · starfish_019</td></tr>
+<tr><th scope="row">29</th><td>双非刚体</td><td>O</td><td>恐龙模型 · dinosaur_012</td><td>植物 · plant_003</td></tr>
+<tr><th scope="row">30</th><td>双非刚体</td><td>O</td><td>恐龙模型 · dinosaur_015</td><td>植物 · plant_006</td></tr>
+</tbody></table></div>
+</details>
+<a href="experiment4-pairs.csv" download>下载配对和动作清单（CSV）</a>
+<h3 id="ext6-4-1" class="d6-setting-title">设置 1：刚体组合</h3>
+<p>10 对。输入两个原始 MLP、坐标约定和布局指令，输出与单个原网络同规格的静态 MLP₃。检查两物体是否完整、相对位置是否正确、有无意外穿透。动作列用于设置 2。</p>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>物体 A＋B</th><th>来源 · 对数</th><th>初始布局</th><th>动作 A</th><th>动作 B</th></tr></thead><tbody>
+<tr><th scope="row">瓶子＋杯子</th><td>M · 2</td><td>瓶在杯左侧，两者底部齐平</td><td>瓶子抬高后向杯口倾斜</td><td>杯子向瓶子滑近，在瓶口下方停住</td></tr>
+<tr><th scope="row">椅子＋桌子</th><td>M · 1</td><td>椅子面向桌沿，留出间隙</td><td>椅子向后拉出</td><td>桌子向右平移</td></tr>
+<tr><th scope="row">显示器＋键盘</th><td>M · 1</td><td>键盘在显示器前方</td><td>显示器绕竖轴转向左侧</td><td>键盘向使用者滑近</td></tr>
+<tr><th scope="row">汽车＋路锥</th><td>M · 1</td><td>路锥立在车道右侧</td><td>汽车向左转弯绕行</td><td>路锥向路外倾倒</td></tr>
+<tr><th scope="row">玩具车＋球</th><td>O · 5</td><td>球在车的右前方，留出侧向距离</td><td>玩具车向前驶过</td><td>球向右滚远</td></tr>
+</tbody></table></div>
+<h3 id="ext6-4-2" class="d6-setting-title">设置 2：刚体组合后的独立运动</h3>
+<p>沿用设置 1 的 10 对，共 40 例。输入原始网络、组合网络和动作指令，输出单个含时间输入的动态 MLP。分别跟踪两物体的平移、旋转、启停时间和刚体对齐后的形状误差。</p>
+<p>例如，瓶子先抬高，杯子滑至瓶口下方停住，随后瓶子倾斜。仅测物体运动，不模拟水流。</p>
+<h3 id="ext6-4-3" class="d6-setting-title">设置 3：含非刚体的组合</h3>
+<p>20 对。沿用设置 1 的输入输出与静态评价，另检查虾腹、海星腕、帘布下摆等可动部位能否辨认，是否有足够的运动空间。动作列用于设置 4。</p>
+<h4>刚体＋非刚体 · 10 对</h4>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>物体 A＋B</th><th>来源 · 对数</th><th>初始布局</th><th>动作 A</th><th>动作 B</th></tr></thead><tbody>
+<tr><th scope="row">椅子＋窗帘</th><td>M · 2</td><td>椅子在帘前，留出摆动空间</td><td>椅子向前移开</td><td>帘顶不动，下摆向室内飘起</td></tr>
+<tr><th scope="row">汽车＋植物</th><td>M · 3</td><td>植物在车道右侧</td><td>汽车沿车道前进</td><td>根部不动，枝叶向路外弯曲</td></tr>
+<tr><th scope="row">海螺壳＋虾</th><td>O · 3</td><td>虾在壳右上方，头朝左</td><td>螺壳沿底面向左滚动</td><td>虾屈腹甩尾，向右后退</td></tr>
+<tr><th scope="row">球＋动物玩具</th><td>O · 2</td><td>球在斑马玩具前方，留出抬腿空间</td><td>球沿地面向前滚远</td><td>斑马躯干保持稳定，一条前腿抬起再放下</td></tr>
+</tbody></table></div>
+<h4>非刚体＋非刚体 · 10 对</h4>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>物体 A＋B</th><th>来源 · 对数</th><th>初始布局</th><th>动作 A</th><th>动作 B</th></tr></thead><tbody>
+<tr><th scope="row">窗帘＋植物</th><td>M · 3</td><td>植物在窗帘右侧，枝叶与帘布分离</td><td>帘顶不动，下摆向室内飘起</td><td>根部不动，枝叶向右弯曲</td></tr>
+<tr><th scope="row">帐篷＋植物</th><td>M · 2</td><td>植物在帐篷右侧，避开篷布</td><td>底边不动，侧面篷布向外鼓起</td><td>根部不动，枝叶左右摆动</td></tr>
+<tr><th scope="row">虾＋海星</th><td>O · 3</td><td>虾在海星左上方，头朝右</td><td>虾屈腹甩尾，向左后退</td><td>海星中央盘保持稳定，一条腕向上卷起</td></tr>
+<tr><th scope="row">恐龙模型＋植物</th><td>O · 2</td><td>长颈恐龙面向植物，头部高于叶尖</td><td>足部不动，颈部逐渐下弯</td><td>植株基部不动，叶片向后弯曲</td></tr>
+</tbody></table></div>
+<p>虾和海星使用静态扫描形态。斑马玩具和恐龙模型单列为模拟动物动作的样本。分组依据是指令要求的运动方式。数据集没有提供这些动作的真实轨迹。</p>
+<h3 id="ext6-4-4" class="d6-setting-title">设置 4：组合后的独立运动与形变</h3>
+<p>沿用设置 3 的 20 对，共 80 例。输入两份原始权重、设置 3 的组合网络和动作指令，输出一个动态 MLP。混合组分别检查刚体保形和局部形变。双非刚体组扣除各自整体位姿后，分别检查形变部位、方向、幅度及固定区域漂移。</p>
+<p>例如，虾屈腹向后弹游，海星中央盘保持稳定，一条腕向上卷起。固定虾的指令，只改变海星卷腕幅度，比较两次虾的轨迹和腹部形变。</p>
+<h3>统一测试与评价</h3>
+<p><strong>静态组合</strong>　主测试仅给空间关系，另以精确位姿作对照。分别计算两个物体的表面覆盖率、相对位置误差、间隙和穿透体积。任一物体缺失即失败。</p>
+<p><strong>动态网络</strong>　沿用原主干、分支和输出。仅在坐标或位置编码后追加一个标量 t ∈ [0,1]。SIREN 输入为 4 维，共 791,041 个参数。NeRF 位置输入为 64 维，视角分支不变，共 84,676 个参数。t = 0 应复现静态组合。</p>
+<p><strong>四种指令</strong>　每对分别测仅 A 动、仅 B 动、两者同时执行各自动作、错峰运动。单动时另一物体保持初始状态，错峰时明确先后和停顿。主测试共 30 例静态、120 例动态。额外对照单独计数。</p>
+<p><strong>独立性</strong>　均匀采样 21 个时刻，按初始身份跟踪。比较仅 A 动与同时运动中 A 的轨迹及形变，两次保持 A 的动作和时间表一致。对 B 同样计算。另改单侧方向或幅度，测另一侧的变化。</p>
+<p><strong>评测边界</strong>　编辑时只给权重、网络定义和文本，禁止前向查询、外接运动脚本、运行时拼接和逐帧换权重。评测方在实验前固定尺度、位姿、动作幅度、时间窗、锚点和判定阈值，提交后统一前向。两种表示分别提取表面并分组报告，区分静态成功后的运动成功率与全流程成功率。</p>
+</section></div></section>
+    <section class="view" data-view="direction-7" hidden>
+      <div class="page-width page d5-document">
+        <a class="back-link" href="#home" data-route="home">返回总览</a>
+        <header class="detail-heading"><div class="detail-number">方向 7</div><h1>3D 物体的权重组合</h1><span class="status status-next">实验 2 已完成 · 结果已发布</span><p class="meta">更新：2026-12-15</p></header>
+        <section class="content-section" id="direction-7-motivation"><h2>Motivation</h2>
+          <p><strong>输入两个静态 MLP 和组合要求，输出一个表示完整场景的新 MLP，不重新训练权重。</strong></p>
+          <p>例如，将分别表示猫和狗的网络组合成“猫在狗旁边”的场景。关键是保留两个物体的形状，并通过权重操作控制空间关系。</p>
+          <p>参照方向 6 的配对设置：比较“权重＋显式形状”与“仅权重”，先验证明确位置组合，再验证语言指定的空间关系。实验设置与实际运行结果分开展示。</p>
+        <nav class="d6-toc d7-toc" aria-labelledby="d7-toc-title"><h3 id="d7-toc-title">实验与设置目录</h3><ul><li><a href="#direction-7-experiment-1">实验 1：按明确位置组合</a><ul><li><a href="#direction-7-e1-s1">设置 1：权重＋显式形状</a></li><li><a href="#direction-7-e1-s2">设置 2：仅使用权重</a></li></ul></li><li><a href="#direction-7-experiment-2">实验 2：按语言组合场景</a><ul><li><a href="#direction-7-e2-s1">设置 1：权重＋显式形状</a></li><li><a href="#direction-7-e2-s2">设置 2：仅使用权重</a></li></ul></li></ul></nav></section>
+<section class="content-section" id="direction-7-experiment-1"><h2>实验 1：按明确位置组合两个物体</h2><p>先排除语言歧义：给定两个物体各自的平移、旋转和缩放参数，先分离摆放，再做接触与部分重叠。</p>
+<h3 class="d6-setting-title" id="direction-7-e1-s1">设置 1：权重＋显式形状</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>结合权重与显式形状，按给定变换生成完整场景。</td></tr>
+<tr><th scope="row">数据集</th><td>复用已有 40 个静态物体 MLP，固定组成 20 对；4 对开发、16 对测试，物体隔离。</td></tr>
+<tr><th scope="row">输入</th><td>两个静态 MLP 的权重、各自由原网络提取的 512 点点云，以及各自的平移、旋转和缩放参数。提供网络结构、坐标及场值约定。</td></tr>
+<tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出采用 3→128→128→1 静态 MLP，隐藏层 ReLU、输出层线性。</td></tr>
+<tr><th scope="row">输出</th><td>一套表示完整场景的固定 MLP 权重与偏置；输入 (x,y,z)，输出场值，同时保留两个物体。</td></tr>
+<tr><th scope="row">方法</th><td>根据权重和输入点云，结合给定变换一次直接构造新 MLP 权重。</td></tr>
+<tr><th scope="row">限制</th><td>禁止训练、权重拟合、评价反馈和择优重试；每例一次无工具提交最终权重。</td></tr>
+<tr><th scope="row">评估</th><td>检查两个物体是否保留、形状是否失真、位置与朝向是否正确，是否出现多余连接或碎片。</td></tr>
+<tr><th scope="row">状态</th><td>当前已发布 1 例有效结果；其余状态与失败记录见下方结果区。</td></tr>
+</tbody></table></div><aside class="setting-result" id="d7-e1-s1-result-link" aria-label="方向7 实验1 设置1结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>已发布 1/20 例有效结果，另保留 2 例传输失败记录。</p></div><div class="result-links"><a href="d7-e1-results/#s1">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>范围</th><th>已评价</th><th>F-score ↑</th><th>Chamfer L1 ↓</th></tr></thead><tbody><tr><td>开发</td><td>1</td><td>0.9976</td><td>0.00297</td></tr><tr><td>测试</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></section></div><p class="result-note">当前只有开发样例完成评价，测试组暂无结果。失败与未发布案例在全案例对比中保留占位，不纳入几何均值。</p></aside>
+<h3 class="d6-setting-title" id="direction-7-e1-s2">设置 2：仅使用权重</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>仅根据两个物体的权重，按给定变换生成完整场景。</td></tr>
+<tr><th scope="row">数据集</th><td>与设置 1 使用相同的 20 对物体、静态 MLP 和变换参数，独立运行。</td></tr>
+<tr><th scope="row">输入</th><td>两个静态 MLP 的权重，以及各自的平移、旋转和缩放参数。提供网络结构、坐标及场值约定。</td></tr>
+<tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出采用 3→128→128→1 静态 MLP，隐藏层 ReLU、输出层线性。</td></tr>
+<tr><th scope="row">输出</th><td>一套表示完整场景的固定 MLP 权重与偏置；输入 (x,y,z)，输出场值，同时保留两个物体。</td></tr>
+<tr><th scope="row">方法</th><td>分析网络参数，不查询网络恢复形状，结合给定变换一次直接构造新 MLP 权重。</td></tr>
+<tr><th scope="row">限制</th><td>禁止训练、权重拟合、评价反馈和择优重试；每例一次无工具提交最终权重。不提供点云；提交前不得采样、渲染或恢复形状，也不得读取设置 1 的形状或结果。</td></tr>
+<tr><th scope="row">评估</th><td>检查两个物体是否保留、形状是否失真、位置与朝向是否正确，是否出现多余连接或碎片。</td></tr>
+<tr><th scope="row">状态</th><td>当前已发布 1 例有效结果；其余状态与失败记录见下方结果区。</td></tr>
+</tbody></table></div><aside class="setting-result" id="d7-e1-s2-result-link" aria-label="方向7 实验1 设置2结果"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>已发布 1/20 例有效结果，另保留 2 例传输失败记录。</p></div><div class="result-links"><a href="d7-e1-results/#s2">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>范围</th><th>已评价</th><th>F-score ↑</th><th>Chamfer L1 ↓</th></tr></thead><tbody><tr><td>开发</td><td>1</td><td>0.9977</td><td>0.00298</td></tr><tr><td>测试</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></section></div><p class="result-note">当前只有开发样例完成评价，测试组暂无结果。失败与未发布案例在全案例对比中保留占位，不纳入几何均值。</p></aside>
+<p>两设置使用相同输出结构、提交预算和评价标准，仅区别是否提供显式形状。</p></section>
+<section class="content-section" id="direction-7-experiment-2"><h2>实验 2：按语言组合场景</h2><p>沿用实验 1 的物体对，将明确变换参数换成空间关系描述，如“A 在 B 左边”“A 放在 B 上面”“A 缩小后放在 B 旁边”。预先固定坐标轴、接触要求和缩小比例。</p>
+
+<h3 class="d6-setting-title" id="direction-7-e2-s1">设置 1：权重＋显式形状</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>结合权重与显式形状，生成符合语言空间关系的场景。</td></tr>
+<tr><th scope="row">数据集</th><td>沿用实验 1 的 20 对物体；两个设置使用相同静态 MLP 与文本，开发与测试按物体隔离。</td></tr>
+<tr><th scope="row">输入</th><td>两个静态 MLP 的权重、各自由原网络提取的 512 点点云，以及空间关系文本。提供网络结构、坐标及场值约定。</td></tr>
+<tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出采用 3→128→128→1 静态 MLP，隐藏层 ReLU、输出层线性。</td></tr>
+<tr><th scope="row">输出</th><td>一套表示完整场景的固定 MLP 权重与偏置；输入 (x,y,z)，输出场值，同时保留两个物体。</td></tr>
+<tr><th scope="row">方法</th><td>根据权重和输入点云，结合文本一次直接构造新 MLP 权重。</td></tr>
+<tr><th scope="row">限制</th><td>禁止训练、权重拟合、评价反馈和择优重试；每例一次无工具提交最终权重。</td></tr>
+<tr><th scope="row">评估</th><td>检查两个物体的形状保持，以及方向、间距、接触和尺度要求；允许多种合理摆放时，不以唯一目标位置判错。</td></tr>
+<tr><th scope="row">状态</th><td>20/20 例完成并发布；测试集 F-score 0.8164，达标 6/16。</td></tr>
+</tbody></table></div><aside class="setting-result" id="d7-e2-s1-result-link" aria-label="方向7 实验2 设置1结果"><div class="result-card-top"><div class="result-intro"><h3>设置1 · 实验结果</h3><p>20/20 例完成并全部发布；两设置使用同一物体对与空间关系文本。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d7-e2-results/#s1">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>范围</th><th>F-score ↑</th><th>Chamfer L1 ↓</th><th>任务达标</th></tr></thead><tbody><tr><td>全部 20 对</td><td>0.8239</td><td>0.00806</td><td>8/20</td></tr><tr><td>开发 4 对</td><td>0.8538</td><td>0.00677</td><td>2/4</td></tr><tr><td>测试 16 对</td><td>0.8164</td><td>0.00838</td><td>6/16</td></tr></tbody></table></section></div><p class="result-note">F-score 容差 0.01；每例等权平均。达标同时检查逐物体形状、位置与尺度误差、域边界占据；完成评价不等于任务达标。</p></aside>
+<h3 class="d6-setting-title" id="direction-7-e2-s2">设置 2：仅使用权重</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>仅根据两个物体的权重，生成符合语言空间关系的场景。</td></tr>
+<tr><th scope="row">数据集</th><td>沿用实验 1 的 20 对物体；两个设置使用相同静态 MLP 与文本，开发与测试按物体隔离。</td></tr>
+<tr><th scope="row">输入</th><td>两个静态 MLP 的权重，以及空间关系文本。提供网络结构、坐标及场值约定。</td></tr>
+<tr><th scope="row">模型</th><td>Astra 6.3 / xhigh；输出采用 3→128→128→1 静态 MLP，隐藏层 ReLU、输出层线性。</td></tr>
+<tr><th scope="row">输出</th><td>一套表示完整场景的固定 MLP 权重与偏置；输入 (x,y,z)，输出场值，同时保留两个物体。</td></tr>
+<tr><th scope="row">方法</th><td>分析网络参数，不查询网络恢复形状，结合文本一次直接构造新 MLP 权重。</td></tr>
+<tr><th scope="row">限制</th><td>禁止训练、权重拟合、评价反馈和择优重试；每例一次无工具提交最终权重。不提供点云；提交前不得采样、渲染或恢复形状，也不得读取设置 1 的形状或结果。</td></tr>
+<tr><th scope="row">评估</th><td>检查两个物体的形状保持，以及方向、间距、接触和尺度要求；允许多种合理摆放时，不以唯一目标位置判错。</td></tr>
+<tr><th scope="row">状态</th><td>20/20 例完成并发布；测试集 F-score 0.7772，达标 6/16。</td></tr>
+</tbody></table></div><aside class="setting-result" id="d7-e2-s2-result-link" aria-label="方向7 实验2 设置2结果"><div class="result-card-top"><div class="result-intro"><h3>设置2 · 实验结果</h3><p>20/20 例完成并全部发布；两设置使用同一物体对与空间关系文本。</p></div><div class="result-links"><a href="https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/d7-e2-results/#s2">可视化结果</a></div></div><div class="result-tables"><section class="result-stat" style="grid-column:1 / -1"><table><thead><tr><th>范围</th><th>F-score ↑</th><th>Chamfer L1 ↓</th><th>任务达标</th></tr></thead><tbody><tr><td>全部 20 对</td><td>0.7924</td><td>0.01995</td><td>8/20</td></tr><tr><td>开发 4 对</td><td>0.8532</td><td>0.00681</td><td>2/4</td></tr><tr><td>测试 16 对</td><td>0.7772</td><td>0.02323</td><td>6/16</td></tr></tbody></table></section></div><p class="result-note">F-score 容差 0.01；每例等权平均。达标同时检查逐物体形状、位置与尺度误差、域边界占据；完成评价不等于任务达标。</p></aside>
+<p>两设置使用相同输出结构、提交预算和评价标准，仅区别是否提供显式形状。</p></section>
+<section class="content-section"><h2>共同评价与执行</h2>
+<p><strong>几何参照：</strong>提交后，独立评价程序将原始网络按要求变换并组合。报告原物体质量，区分原有误差与组合新增误差；语言任务另按关系约束判断。</p>
+<p><strong>解析组合对照：</strong>保留两个原网络分支，通过坐标变换和场值合并构成场景，注明结构与参数量，用于确认任务可实现，并辅助判断固定输出网络的容量限制。</p>
+<p><strong>指标与记录：</strong>报告整体及逐物体 Chamfer、F-score、空间关系误差和失败率；容差、采样与提面分辨率在测试前冻结。保存输入、配置、原始提交、权重、评价及全部失败记录，展示同视角目标与生成场景对照。</p>
+<p><strong>执行顺序：</strong>先做实验 1 的少量开发样例，检查后冻结配置，再开展正式测试与实验 2；暂不加入颜色、材质或动态场景。实际运行状态与指标以结果页面为准。</p>
+</section>
+      </div>
+    </section>
+
+    <section class="view" data-view="direction-8" hidden>
+      <div class="page-width page">
+        <a class="back-link" href="#home" data-route="home">返回总览</a>
+        <header class="detail-heading"><div class="detail-number">方向 8</div><h1>3D 与语言的共同表征</h1><span class="status status-next">研究动机 · 尚未开展实验</span><p class="meta">更新：2026-12-14</p></header>
+        <section class="content-section readable"><h2>柏拉图表征假说</h2>
+          <p>使用不同数据、模态和训练目标的神经网络，可能逐渐学到关于现实世界的共同结构。例如，视觉模型与语言模型可能以相似的方式表示事物之间的关系。这里的相似指内部表征中的关系，并不要求网络权重相同。 <a href="https://phillipi.github.io/prh/" target="_blank" rel="noreferrer">论文项目页</a></p>
+        </section>
+        <section class="content-section readable"><h2>Motivation</h2>
+          <p>3D 神经场用参数表示物体形状，语言模型用语言描述物体及其关系。我们想探索：两者是否包含可对应的几何与语义结构，使 3D 信息能够跨模型、跨模态被理解和利用？例如，把一个 3D MLP 交给语言模型，看它能否理解其中的形状和部件。这只是一个研究入口，核心是寻找 3D 与语言之间的共同表征。</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" data-view="direction-9" hidden>
+      <div class="page-width page d5-document"><div class="d5-toplinks"><a class="back-link" href="#home" data-route="home">返回总览</a><a href="geometry-understanding.html">阅读独立文档</a></div><header class="detail-heading"><div class="detail-number">方向 9 · Geometry understanding</div><h1>模型编辑中的几何理解</h1><span class="status status-next">研究动机与递进实验 · 尚未运行</span><p class="d5-meta">更新：2026-12-05</p></header><section class="content-section" id="direction-9-section-1"><h2>研究动机</h2><p><strong>Astra 是否理解模型内部计算与三维几何之间的联系？</strong></p>
+<p>让 Astra 自己提出机制假设、选择参数并修改模型，再检查实际影响是否符合预测。研究重点是它能否解释并验证参数的几何作用；生成质量或重建分数的提升不作为主要目标。</p>
+<p>GET3D 用于研究形状生成，VGGT 用于研究跨视图几何推断。编辑对象都是模型共享参数，不直接修改生成的 mesh、深度图或相机输出。</p></section>
+<section class="content-section" id="direction-9-section-2"><h2>实验顺序</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">阶段</th><th scope="col">模型</th><th scope="col">要验证的理解</th></tr></thead><tbody><tr><td>1. 计算分工</td><td>GET3D</td><td>哪些计算影响形状，哪些影响外观？</td></tr><tr><td>2. 局部作用</td><td>GET3D</td><td>一组参数主要影响哪个三维区域？</td></tr><tr><td>3. 跨视图机制</td><td>VGGT</td><td>哪些计算帮助模型利用其他视角推断几何？</td></tr></tbody></table></div>
+<p>先完成第一步，根据结果决定是否进入第二步，再扩展到 VGGT。每一步都按“提出假设 → 自己编辑 → 独立核验”的顺序进行。</p></section>
+<section class="content-section" id="direction-9-section-3"><h2>实验 1：区分几何与外观计算</h2><p><strong>问题：</strong> Astra 能否通过修改不同参数，验证自己对形状与外观计算分工的判断？</p>
+<ol><li><strong>提供信息。</strong> 给 Astra 一个 GET3D 汽车模型的代码、权重，以及 2 个固定种子的 mesh 和多视图；允许查询原网络中间结果。另留 4 个种子用于隐藏验证。</li><li><strong>自己编辑。</strong> Astra 提交两个独立参数补丁：一个预计影响三维形状；另一个预计主要影响颜色或纹理、保持几何。两次都从原模型开始。</li><li><strong>提前预测。</strong> 执行前说明为什么选择这些参数、形状和外观分别会怎样变化，以及哪些部分应保持。</li><li><strong>独立核验。</strong> 固定种子、相机和其他随机性，比较原模型与两个修改版本，再在隐藏种子上复验。</li></ol>
+<p><strong>评价：</strong> 直接测量三维表面变化；外观尽量在固定原始几何上比较纹理场，避免把投影变化误算为纹理变化。测量容差根据原模型重复运行的波动预先确定。</p>
+<p><strong>结论边界：</strong> 两次干预均符合预测，支持基础分工判断。但这一结果可能主要来自代码中明确的分支结构，尚不足以说明深入的几何理解。</p></section>
+<section class="content-section" id="direction-9-section-4"><h2>实验 2：定位局部几何作用</h2><p><strong>问题：</strong> 某些特征在车顶响应较强，它们是否真的参与决定车顶几何？</p>
+<p><strong>操作：</strong> Astra 根据原网络信息选择一组参数，预测哪些三维区域会受影响，再提交轻、重两档参数补丁，在新种子上核验。允许选择多个通道，不预设存在单个“车顶神经元”。</p>
+<p><strong>对照：</strong> 使用同层、同参数数量和相近更新幅度的随机干预，以及按激活局部性或敏感度选择参数的固定规则。</p>
+<p><strong>判据：</strong> 实际变化集中在预测区域、轻重干预的影响符合预测，并在新样本中重复出现，支持相应局部机制。响应位置与实际影响位置不符，则反驳这次假设。</p></section>
+<section class="content-section" id="direction-9-section-5"><h2>实验 3：识别跨视图几何计算</h2><p><strong>问题：</strong> Astra 能否找到 VGGT 中主要负责利用其他视角信息的具体计算？</p>
+<p><strong>操作：</strong> 提供代码、权重、少量场景的多视图和原始预测。Astra 选择少数层或注意力头，自己修改参数以减弱其作用，并预测以下三种输入会受到什么影响：单图、重复同图、真正不同视角的多图。后两组图像数量相同。</p>
+<p><strong>评价：</strong> 先确认原模型能从真实多视图中获益，再检查干预是否选择性地削弱这种收益。用已知几何和相机的场景测量误差，统一坐标与尺度，并在新场景复验。对照为同层其他注意力头的匹配干预及固定选择规则。</p>
+<p><strong>判据：</strong> 多视图收益明显下降，而单图和重复图受影响较小，支持所选计算参与跨视图信息利用。所有输入都同样退化，只能说明一般计算能力受损。</p></section>
+<section class="content-section" id="direction-9-section-6"><h2>怎样判断证据</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">结果</th><th scope="col">解释</th></tr></thead><tbody><tr><td>有效干预符合提前预测，并在新样本上成立</td><td>支持该机制假设；第二步起再用匹配对照检验 Astra 的额外贡献</td></tr><tr><td>有效干预产生了与预测不同的影响</td><td>反驳或限制该机制假设</td></tr><tr><td>输出崩坏、改动无效或低于测量分辨率</td><td>暂不能判断，先检查干预实现和幅度</td></tr></tbody></table></div>
+<p>Astra 负责假设、参数选择与补丁；工具负责读取、计算和执行。工具若直接给出推荐参数或候选结果，相应能力归给工具。随机／固定规则对照使用相同信息和预算。</p>
+<p>预测与补丁在结果揭晓前冻结，隐藏样本不参与调参。每轮只记录：<strong>假设、参数修改、提前预测、实际结果、结论</strong>。失败首先否定具体假设，成功也只支持相应范围内的理解。</p></section>
+<section class="content-section" id="direction-9-section-7"><h2>参考</h2><ul><li><a href="https://nv-tlabs.github.io/GET3D/" target="_blank" rel="noreferrer">GET3D 官方项目</a>；<a href="https://github.com/nv-tlabs/GET3D/blob/master/training/networks_get3d.py" target="_blank" rel="noreferrer">生成器实现</a></li><li><a href="https://vgg-t.github.io/" target="_blank" rel="noreferrer">VGGT 官方项目</a>；<a href="https://github.com/facebookresearch/vggt/blob/main/vggt/models/aggregator.py" target="_blank" rel="noreferrer">交替注意力实现</a></li></ul></section></div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -1046,8 +1567,8 @@
     <p id="dialog-caption"></p>
   </dialog>
 
-  <script src="app.js?v=6"></script>
-</body>
+  <script src="app.js?v=experiment-overview-1"></script>
+<script src="e2-summary.js?v=nerf-reference-1" defer></script><script src="e3-s2-summary.js" defer></script></body>
 </html>
 
 
