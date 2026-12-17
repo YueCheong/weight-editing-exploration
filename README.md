@@ -6,7 +6,7 @@
 
 ## 版本与数据
 
-页面内容来自 2026 年 12 月 17 日的[原站](https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/#home)第 216 版。原站的动态实验状态在这里以静态快照展示。原页面引用的独立实验站点和外部资料保留原链接。
+页面内容来自 2026 年 12 月 17 日的[原站](https://yuecheong-weight-editing-private.cheongyue-cn.chatgpt.site/#home)第 217 版。原站的动态实验状态在这里以静态快照展示。原页面引用的独立实验站点和外部资料保留原链接。
 
 - `gh-pages` 包含网站、结果清单、可视化脚本、图片、视频和下载文件。
 - `experiment-data` 保存方向 6 实验 1、2、4、5 的大型运动序列、网格与点云。查看器按需从 GitHub 加载压缩文件。
