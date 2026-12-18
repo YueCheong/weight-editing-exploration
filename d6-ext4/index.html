@@ -4,27 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>双物体组合与运动 · 方向 6 扩展实验 4</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=list1">
 <script defer src="draw.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=list1"></script>
 </head>
 <body>
 <main>
 <header><a href="../#ext6-4">← 返回实验 4</a><span>方向 6 扩展　/　实验 4</span></header>
 <h1>双物体组合与运动</h1>
-<nav><select id="group" aria-label="实验分组"></select><div class="row"><button id="back" aria-label="上一个案例">‹</button><select id="choice" aria-label="选择案例"></select><button id="next" aria-label="下一个案例">›</button></div></nav>
-<div id="summary"></div>
-<article hidden>
-<div class="heading"><h2 id="title"></h2><span id="status"></span></div>
-<p id="motion"></p>
-<div id="hint">拖动旋转，滚轮缩放。每列的点云和表面同步变化。<button id="reset">重置视角</button></div>
-<div class="jump"><button id="orig">原始 A、B</button><button id="pair">组合 C、D</button></div>
-<div class="scroll"><div id="matrix"></div></div>
-<div id="player"><button id="play">暂停</button><input type="range" id="time" aria-label="视频帧" value="0" min="0" max="20"><output id="stamp"></output></div>
-<div id="metrics"></div>
-<details id="details"><summary>实验条件与评价方法</summary><div id="info"></div></details>
-</article>
+<nav><select id="group" aria-label="实验分组"></select><div id="summary" aria-live="polite"></div></nav>
+<p id="hint">拖动前三列的模型可旋转，滚轮可缩放，双击可复位。每列的点云和表面视角同步。</p>
 <div role="alert" id="notice"></div>
+<div id="cases"></div>
+<template id="case">
+<article>
+<div class="heading"><h2><a class="number"></a><span class="title"></span></h2><div class="status"></div></div>
+<p class="motion"></p>
+<div class="matrix"></div>
+<div class="controls">
+<button class="reset">重置视角</button>
+<div class="player"><button class="play">播放</button><input type="range" aria-label="视频帧" value="0" min="0" max="20"><output></output></div>
+</div>
+<div class="error" role="alert"></div>
+<details><summary>指标与评价方法</summary><div class="metrics"></div><div class="info"></div></details>
+</article>
+</template>
 </main>
 </body>
 </html>
