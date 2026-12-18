@@ -3,7 +3,7 @@
 body{margin:0;background:white}
 main{max-width:1340px;margin:auto;padding:24px 4% 60px}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-header,nav,.heading,h2,.status,.player,.controls,.metrics{display:flex;align-items:center;gap:12px}
+.filters,header,nav,.heading,h2,.status,.player,.controls,.metrics{display:flex;align-items:center;gap:12px}
 header,nav,.heading,.controls{justify-content:space-between}
 header,#hint,#summary,details,.status,.controls,.error{font-size:14px;color:var(--muted)}
 h1{margin:14px 0 0;font-size:clamp(25px,2.3vw,34px);letter-spacing:-.02em}
@@ -36,7 +36,7 @@ summary{cursor:pointer;max-width:fit-content}
 @media(max-width:760px){
  main{padding:15px 3% 50px}
  nav{gap:5px;padding:8px 0}
- #group{width:100%;font-size:15px}
+ .filters{width:100%;font-size:15px}.filters select{flex:1;min-width:0}
  #summary,#hint,.status,details,.controls{font-size:12px}
  .heading{gap:4px 12px}
  h2{font-size:19px;gap:8px}

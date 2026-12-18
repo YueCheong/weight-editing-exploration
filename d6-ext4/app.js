@@ -53,13 +53,13 @@ function createCase(r){
  article.id=r.id;
  article.setAttribute('aria-labelledby','title-'+r.id);
  find('h2').id='title-'+r.id;
- find('.number').textContent=r.id.slice(1);
+ find('.number').textContent=String(r.number).padStart(2,'0');
  find('.number').href='#'+r.id;
  find('.title').textContent=r.title;
  find('.motion').textContent='目标动作　'+r.motion;
  if(r.review) find('.motion').after(el('p',r.review,'review'));
  if(r.id==='m29'||(pilot&&r.title==='让行')){
-  const link=el('a','查看自然布局复测 →','comparison');
+  const link=el('a','查看复测 →','comparison');
   link.href=r.id==='m29'?'#l03':'#l12';
   const msg=el('p',r.id==='m29'?'原布局中手与提手分离。':'原布局中车辆朝向有误。','review');
   if(all.some(x=>'#'+x.id===link.hash))msg.append('　',link);
@@ -179,8 +179,8 @@ function createCase(r){
 
  }else{
   note('Astra 根据两个原始网络的权重和布局生成同结构的 C，动态阶段只读取 C 和文字指令。D 仅在第一层增加时间输入。');
-  note(r.group.includes('ModelNet')?'源模型为 ModelNet40 的四隐藏层正弦网络，每层宽 512。':'源模型为实验 3 设置 2 的两隐藏层 ReLU 网络，每层宽 64。');
-  note('两个物体分别缩放至原来的 '+(r.group.includes('ModelNet')?'0.30':'0.55')+' 倍，两个物体的局部原点分别位于 '+(r.group.includes('ModelNet')?'z':'x')+' 轴的 −0.39 和 0.39 处。');
+  note(r.source==='ModelNet40'?'源模型为 ModelNet40 的四隐藏层正弦网络，每层宽 512。':'源模型为实验 3 设置 2 的两隐藏层 ReLU 网络，每层宽 64。');
+  note('两个物体分别缩放至原来的 '+(r.source==='ModelNet40'?'0.30':'0.55')+' 倍，两个物体的局部原点分别位于 '+(r.source==='ModelNet40'?'z':'x')+' 轴的 −0.39 和 0.39 处。');
   note('沿世界坐标左右分区评价。两侧在距离 0.05 下的精确率和召回率均须达到 70%，质心误差不超过 0.075。动态首帧分别与 C 和原始目标布局比较。存在等值面只说明能提取表面，动作是否符合指令需另行判断。');
   if(r.details)note(r.details);
   if(r.id==='m10')note('本组因多次返回不完整而补跑。静态阶段沿用前九轮的权重读取记录，补跑时要求 Astra 用较少的分块和覆盖项提交权重。');
@@ -190,30 +190,41 @@ function createCase(r){
 }
 function show(){
  const hash=location.hash.slice(1);
- const legacy={s1:'ModelNet40 · 刚体',s2:'ModelNet40 · 刚体',s3:'ModelNet40 · 含形变',s4:'ModelNet40 · 含形变'};
  const target=all.find(x=>x.id===hash);
- const group=target?.group||all.find(x=>x.group===legacy[hash])?.group||all[0].group;
+ const source=target?.source||'ModelNet40';
+ const motion=target?.motionType||(['s3','s4'].includes(hash)?'含形变':'刚体');
+ const group=source+motion;
  if(group!==activeGroup){
   cleanup.forEach(fn=>fn());cleanup=[];
   activeGroup=group;
-  $('group').value=group;
-  const rows=all.filter(x=>x.group===group);
-  const pilot=rows[0].id.startsWith('p');
-  $('summary').textContent='已展示 '+rows.length+'/10 · 静态几何通过 '+rate(rows,x=>x.static)+(pilot?' · 动态几何通过 '+rate(rows,x=>x.dynamic)+' · 均通过 '+rate(rows,x=>x.joint):' · 首帧几何通过 '+rate(rows,x=>x.metrics?.initial));
+  $('source').value=source;
+  $('group').value=motion;
+  const rows=all.filter(x=>x.source===source&&x.motionType===motion);
+  const evaluated=rows.filter(x=>typeof x.metrics?.initial==='boolean');
+  const summary=[rows.length+' 组','静态几何通过 '+rate(rows,x=>x.static)];
+  if(evaluated.length===rows.length)summary.push('首帧几何通过 '+rate(rows,x=>x.metrics.initial));
+  $('summary').textContent=summary.join(' · ');
   $('cases').replaceChildren(...rows.map(createCase));
  }
- if(target&&target.id===$('cases').firstElementChild.id)window.scrollTo(0,0);
- else if(target)$(target.id).scrollIntoView();
+ if(target&&target.id!==$('cases').firstElementChild.id)$(target.id).scrollIntoView();
  else window.scrollTo(0,0);
 }
-$('group').onchange=()=>{
- const id=all.find(x=>x.group===$('group').value).id;
- history.pushState(null,'','#'+id);
- show();window.scrollTo(0,0);
+$('source').onchange=$('group').onchange=()=>{
+ const first=all.find(x=>x.source===$('source').value&&x.motionType===$('group').value);
+ history.pushState(null,'','#'+first.id);
+ show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','layout','pilot'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
- all=data.flat();if(!all.length)throw Error('empty');
- for(const group of new Set(all.map(x=>x.group)))$('group').add(new Option(group,group));
+Promise.all(['main','pilot','layout'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+ const counts=new Map();
+ all=data.flat().map(r=>{
+  const source=r.group.includes('ModelNet')?'ModelNet40':'Astra 构建';
+  const motionType=r.group.includes('含形变')?'含形变':'刚体';
+  const key=source+motionType;
+  const number=(counts.get(key)||0)+1;
+  counts.set(key,number);
+  return {...r,source,motionType,number};
+ });
+ if(counts.size!==4)throw Error('incomplete case list');
  show()
 }).catch(err=>{$('notice').textContent='无法加载案例清单，请刷新页面。';console.error(err)});
