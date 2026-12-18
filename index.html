@@ -1349,8 +1349,9 @@
 <style>
 [data-view="direction-6-extension"] .table-wrap{max-width:100%;overflow-x:auto}
 #ext6-2 > .d6-setting-title,
-#ext6-3-1 { margin-top: 1.75rem; }
-@media(max-width:700px){#ext6-2 .d6-setting-table{min-width:0;width:100%;table-layout:fixed}#ext6-2 .d6-setting-table th{width:5.8rem;white-space:normal}#ext6-2 .d6-setting-table td{overflow-wrap:anywhere;white-space:normal}}
+#ext6-3-1,
+#ext6-4 > .d6-setting-title { margin-top: 1.75rem; }
+@media(max-width:700px){:is(#ext6-2,#ext6-4) .d6-setting-table{min-width:0;width:100%;table-layout:fixed}:is(#ext6-2,#ext6-4) .d6-setting-table th{width:5.8rem;white-space:normal}:is(#ext6-2,#ext6-4) .d6-setting-table td{overflow-wrap:anywhere;white-space:normal}}
 .ext6-nav > ul {grid-template-columns:1fr;gap:0}
 .ext6-nav > ul > li {padding:14px 0}
 .ext6-nav > ul > li+li {border-top:1px solid #dfe3e8}
@@ -1361,90 +1362,33 @@
 [data-view="direction-6-extension"] [id]{scroll-margin-top:96px}</style><section class="view" data-view="direction-6-extension" hidden><div class="page-width page d5-document">
 <a class="back-link" href="#direction-6" data-route="direction-6">返回方向 6</a>
 <header class="detail-heading"><div class="detail-number">方向 6 扩展</div><h1>MLP 权重中的形状与运动</h1><span class="status status-next">实验 1、2 已完成</span></header>
-<section class="content-section"><nav class="d6-toc ext6-nav"><h3>实验与设置目录</h3><ul><li><a href="#ext6-1">实验 1：从静态 MLP 到动态 MLP 的权重变化</a><ul><li><a href="#ext6-1-1">设置 1：静态与动态 MLP 配对分析</a></li></ul></li><li><a href="#ext6-2">实验 2：仅凭权重识别物体</a><ul><li><a href="#ext6-2-1">设置 1：预训练 MLP 与 NeRF</a></li><li><a href="#ext6-2-2">设置 2：Astra 构造的静态 MLP</a></li></ul></li><li><a href="#ext6-3">实验 3：按文本把球体改成其他形状</a><ul><li><a href="#ext6-3-1">设置 1：球体的分级文本编辑</a></li></ul></li><li><a href="#ext6-4">实验 4：组合两个物体并分别控制运动</a><ul><li><a href="#ext6-4-1">设置 1：刚体组合</a></li><li><a href="#ext6-4-2">设置 2：刚体组合后的独立运动</a></li><li><a href="#ext6-4-3">设置 3：含非刚体的组合</a></li><li><a href="#ext6-4-4">设置 4：组合后的独立运动与形变</a></li></ul></li></ul></nav><h3>共同实验要求</h3><p>实验 1 仅分析已有结果。实验 2 至 4 统一使用 Astra 6.3 / xhigh。实验 2 和 4 沿用各自原网络的结构和激活函数。实验 3 使用 ReLU 隐藏层和线性输出。每例独立上下文，一次提交，无评分反馈或择优。Astra 在提交前禁止对输入、候选或输出 MLP 做完整或局部前向计算，包括手算、代码模拟、查询单点、计算中间激活及采样重建。允许直接读取和分析参数。禁止训练、拟合和迭代求解。仅评测端可在提交后执行网络、提取表面和生成可视化。正式运行前冻结样本、指令和各项容差，保留全部失败项并按原定样本数统计。</p></section><section class="content-section" id="ext6-1"><h2>实验 1：从静态 MLP 到动态 MLP 的权重变化</h2><p><strong>目标：</strong>比较加入时间输入 t 后，Astra 对静态 MLP 的哪些参数做了修改，以及这些修改在刚体运动和非刚体运动中有何差异。</p><h3 class="d6-setting-title" id="ext6-1-1">设置 1：静态与动态 MLP 配对分析</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr><th scope="row">数据来源</th><td>复用方向 6 实验 3 中同一案例的原始静态 MLP 和 Astra 6.3 已生成的动态 MLP。仅分析已有配对，无需重新构建。</td></tr><tr><th scope="row">比较内容</th><td>单独展示首层新增的时间输入 t 对应的权重。对原有的空间坐标权重、后续各层权重和各层偏置，逐层比较修改前后的数值与变化幅度。</td></tr><tr><th scope="row">结果展示</th><td>刚体运动和非刚体运动分别统计、并排展示。两组使用相同色标的权重差值热图，并列出各层参数变化幅度，比较改动集中在哪些层。</td></tr></tbody></table></div><p><a href="d6-ext1/">查看实验结果与可视化 →</a></p></section><section class="content-section" id="ext6-2"><h2>实验 2：仅凭权重识别物体</h2><p><strong>目标：</strong>检验 Astra 能否仅凭网络权重描述物体的形状、辨认部件并说出物体名称。</p><h3 class="d6-setting-title" id="ext6-2-1">设置 1：预训练 MLP 与 NeRF</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>在上一轮相同的 200 个物体上，改用先描述、再命名的提问方式。</td></tr><tr class=""><th scope="row">几何 MLP</th><td>从 inr2vec 的 ModelNet40 测试集分层抽取 100 个物体，40 个类别各取 2 至 3 例。每例 790,529 个参数，首末层直接给出，隐藏层通过只读接口按需读取，至少读取一次。</td></tr><tr class=""><th scope="row">NeRF</th><td>从 Implicit-Zoo 的 OmniObject3D-standard 中选取 100 类，每类 1 例，使用第 20,000 步检查点。一次给出全部 84,548 个参数，含密度和颜色分支。</td></tr><tr class=""><th scope="row">输入</th><td>保留各网络的层序、激活函数、坐标编码和输出约定。仅几何 MLP 可读取原始参数块，每次最多 4,096 个数，最多 64 轮。</td></tr><tr class=""><th scope="row">评分</th><td>两组分别计算答对数 ÷ 100。记录实际提供的参数量，数据来源和输入覆盖率均可能影响成绩。</td></tr></tbody></table></div><p id="ext6-report-1"><a href="d6-ext2-s1-results/">查看实验结果与可视化 →</a>　答对率　MLP 3.0%，NeRF 0.0%</p><h3 class="d6-setting-title" id="ext6-2-2">设置 2：Astra 构造的静态 MLP</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>移除原实验的动作提示后，检验 Astra 能否仅凭自己构造的静态网络认出物体。</td></tr><tr class=""><th scope="row">样本</th><td>复用<a href="#direction-6-e3-s2">方向 6 实验 3 设置 2</a>实际使用的 40 个静态 MLP，包括 33 个原样本和 7 个补充样本。重新随机编号。</td></tr><tr class=""><th scope="row">输入</th><td>每例一次给出 3 → 64 → 64 → 1 网络的全部 4,481 个参数。隐藏层使用 ReLU，输出层为线性标量，零值表示表面。仅保留静态权重和偏置，禁用所有工具。</td></tr><tr class=""><th scope="row">评分</th><td>精确命名按原标注及预设别名计分。大类识别按事后补充的语义分组计分，包含精确命中的样本。两项均按全部 40 例计算。</td></tr></tbody></table></div><p id="ext6-report-2"><a href="d6-ext2-s2-results/">查看实验结果与可视化 →</a>　精确命名准确率 37.5%（15/40）　大类识别准确率 67.5%（27/40）</p></section><section class="content-section" id="ext6-3"><h2>实验 3：按文本把球体改成其他形状</h2><p><strong>目标：</strong>从同一个球体出发，逐级检验坐标缩放、表面重构、部件生成和类别塑造能力。</p><h3 class="d6-setting-title" id="ext6-3-1">设置 1：球体的分级文本编辑</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>判断编辑是否真正满足指定几何特征。</td></tr><tr class=""><th scope="row">数据集</th><td>复用 Implicit-Zoo 的 <code>ball_031</code> 点云，独立训练 5 个球体网络。每级 3 条指令，每条指令分别编辑 5 个网络，共 60 例。</td></tr><tr class=""><th scope="row">输入</th><td>球体权重与一条文本。一级：指定长轴的椭球、扁球、斜椭球。二级：长方体、圆柱、圆锥。三级：带柄杯、四脚凳、双球哑铃。四级：长耳蹲兔、展翅鸟、长尾四足虎。</td></tr><tr class=""><th scope="row">模型</th><td>输入输出均为 3→32→32→1。</td></tr><tr class=""><th scope="row">输出</th><td>同结构的完整静态权重与偏置。</td></tr><tr class=""><th scope="row">方法</th><td>每级从原球重新开始。评测端另外训练同容量目标网络，检查该结构能否表达目标。</td></tr><tr class=""><th scope="row">限制</th><td>禁止查询原网络、查看目标图形、调用外部几何程序或优化权重。</td></tr><tr class=""><th scope="row">评价</th><td>一、二级按文本指定尺寸与解析参考面计算双向 Chamfer 距离及体积 IoU。三、四级原计划由 3 名盲评者看统一多视图，先辨类别再核对部件、数量和连接。多数通过才计成功。另报空表面、残留球体及容量对照失败。</td></tr></tbody></table></div><p><a href="d6-ext3-s1/"><strong>查看实验结果与可视化 →</strong></a></p></section><section class="content-section" id="ext6-4">
+<section class="content-section"><nav class="d6-toc ext6-nav"><h3>实验与设置目录</h3><ul><li><a href="#ext6-1">实验 1：从静态 MLP 到动态 MLP 的权重变化</a><ul><li><a href="#ext6-1-1">设置 1：静态与动态 MLP 配对分析</a></li></ul></li><li><a href="#ext6-2">实验 2：仅凭权重识别物体</a><ul><li><a href="#ext6-2-1">设置 1：预训练 MLP 与 NeRF</a></li><li><a href="#ext6-2-2">设置 2：Astra 构造的静态 MLP</a></li></ul></li><li><a href="#ext6-3">实验 3：按文本把球体改成其他形状</a><ul><li><a href="#ext6-3-1">设置 1：球体的分级文本编辑</a></li></ul></li><li><a href="#ext6-4">实验 4：组合两个物体并分别控制运动</a><ul><li><a href="#ext6-4-1">设置 1：刚体组合</a></li><li><a href="#ext6-4-2">设置 2：刚体组合后的运动</a></li><li><a href="#ext6-4-3">设置 3：非刚体组合</a></li><li><a href="#ext6-4-4">设置 4：非刚体组合后的运动</a></li></ul></li></ul></nav><h3>共同实验要求</h3><p>实验 1 仅分析已有结果。实验 2 至 4 统一使用 Astra 6.3 / xhigh。实验 2 和 4 沿用各自原网络的结构和激活函数。实验 3 使用 ReLU 隐藏层和线性输出。每例独立上下文，一次提交，无评分反馈或择优。Astra 在提交前禁止对输入、候选或输出 MLP 做完整或局部前向计算，包括手算、代码模拟、查询单点、计算中间激活及采样重建。允许直接读取和分析参数。禁止训练、拟合和迭代求解。仅评测端可在提交后执行网络、提取表面和生成可视化。正式运行前冻结样本、指令和各项容差，保留全部失败项并按原定样本数统计。</p></section><section class="content-section" id="ext6-1"><h2>实验 1：从静态 MLP 到动态 MLP 的权重变化</h2><p><strong>目标：</strong>比较加入时间输入 t 后，Astra 对静态 MLP 的哪些参数做了修改，以及这些修改在刚体运动和非刚体运动中有何差异。</p><h3 class="d6-setting-title" id="ext6-1-1">设置 1：静态与动态 MLP 配对分析</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr><th scope="row">数据来源</th><td>复用方向 6 实验 3 中同一案例的原始静态 MLP 和 Astra 6.3 已生成的动态 MLP。仅分析已有配对，无需重新构建。</td></tr><tr><th scope="row">比较内容</th><td>单独展示首层新增的时间输入 t 对应的权重。对原有的空间坐标权重、后续各层权重和各层偏置，逐层比较修改前后的数值与变化幅度。</td></tr><tr><th scope="row">结果展示</th><td>刚体运动和非刚体运动分别统计、并排展示。两组使用相同色标的权重差值热图，并列出各层参数变化幅度，比较改动集中在哪些层。</td></tr></tbody></table></div><p><a href="d6-ext1/">查看实验结果与可视化 →</a></p></section><section class="content-section" id="ext6-2"><h2>实验 2：仅凭权重识别物体</h2><p><strong>目标：</strong>检验 Astra 能否仅凭网络权重描述物体的形状、辨认部件并说出物体名称。</p><h3 class="d6-setting-title" id="ext6-2-1">设置 1：预训练 MLP 与 NeRF</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>在上一轮相同的 200 个物体上，改用先描述、再命名的提问方式。</td></tr><tr class=""><th scope="row">几何 MLP</th><td>从 inr2vec 的 ModelNet40 测试集分层抽取 100 个物体，40 个类别各取 2 至 3 例。每例 790,529 个参数，首末层直接给出，隐藏层通过只读接口按需读取，至少读取一次。</td></tr><tr class=""><th scope="row">NeRF</th><td>从 Implicit-Zoo 的 OmniObject3D-standard 中选取 100 类，每类 1 例，使用第 20,000 步检查点。一次给出全部 84,548 个参数，含密度和颜色分支。</td></tr><tr class=""><th scope="row">输入</th><td>保留各网络的层序、激活函数、坐标编码和输出约定。仅几何 MLP 可读取原始参数块，每次最多 4,096 个数，最多 64 轮。</td></tr><tr class=""><th scope="row">评分</th><td>两组分别计算答对数 ÷ 100。记录实际提供的参数量，数据来源和输入覆盖率均可能影响成绩。</td></tr></tbody></table></div><p id="ext6-report-1"><a href="d6-ext2-s1-results/">查看实验结果与可视化 →</a>　答对率　MLP 3.0%，NeRF 0.0%</p><h3 class="d6-setting-title" id="ext6-2-2">设置 2：Astra 构造的静态 MLP</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>移除原实验的动作提示后，检验 Astra 能否仅凭自己构造的静态网络认出物体。</td></tr><tr class=""><th scope="row">样本</th><td>复用<a href="#direction-6-e3-s2">方向 6 实验 3 设置 2</a>实际使用的 40 个静态 MLP，包括 33 个原样本和 7 个补充样本。重新随机编号。</td></tr><tr class=""><th scope="row">输入</th><td>每例一次给出 3 → 64 → 64 → 1 网络的全部 4,481 个参数。隐藏层使用 ReLU，输出层为线性标量，零值表示表面。仅保留静态权重和偏置，禁用所有工具。</td></tr><tr class=""><th scope="row">评分</th><td>精确命名按原标注及预设别名计分。大类识别按事后补充的语义分组计分，包含精确命中的样本。两项均按全部 40 例计算。</td></tr></tbody></table></div><p id="ext6-report-2"><a href="d6-ext2-s2-results/">查看实验结果与可视化 →</a>　精确命名准确率 37.5%（15/40）　大类识别准确率 67.5%（27/40）</p></section><section class="content-section" id="ext6-3"><h2>实验 3：按文本把球体改成其他形状</h2><p><strong>目标：</strong>从同一个球体出发，逐级检验坐标缩放、表面重构、部件生成和类别塑造能力。</p><h3 class="d6-setting-title" id="ext6-3-1">设置 1：球体的分级文本编辑</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>判断编辑是否真正满足指定几何特征。</td></tr><tr class=""><th scope="row">数据集</th><td>复用 Implicit-Zoo 的 <code>ball_031</code> 点云，独立训练 5 个球体网络。每级 3 条指令，每条指令分别编辑 5 个网络，共 60 例。</td></tr><tr class=""><th scope="row">输入</th><td>球体权重与一条文本。一级：指定长轴的椭球、扁球、斜椭球。二级：长方体、圆柱、圆锥。三级：带柄杯、四脚凳、双球哑铃。四级：长耳蹲兔、展翅鸟、长尾四足虎。</td></tr><tr class=""><th scope="row">模型</th><td>输入输出均为 3→32→32→1。</td></tr><tr class=""><th scope="row">输出</th><td>同结构的完整静态权重与偏置。</td></tr><tr class=""><th scope="row">方法</th><td>每级从原球重新开始。评测端另外训练同容量目标网络，检查该结构能否表达目标。</td></tr><tr class=""><th scope="row">限制</th><td>禁止查询原网络、查看目标图形、调用外部几何程序或优化权重。</td></tr><tr class=""><th scope="row">评价</th><td>一、二级按文本指定尺寸与解析参考面计算双向 Chamfer 距离及体积 IoU。三、四级原计划由 3 名盲评者看统一多视图，先辨类别再核对部件、数量和连接。多数通过才计成功。另报空表面、残留球体及容量对照失败。</td></tr></tbody></table></div><p><a href="d6-ext3-s1/"><strong>查看实验结果与可视化 →</strong></a></p></section><section class="content-section" id="ext6-4">
 <h2>实验 4：组合两个物体并分别控制运动</h2>
-<p>用两个不同类别的静态 MLP 生成一个场景，再用一套固定权重分别控制两个物体。刚体、混合、双非刚体各 10 对，每组各含 5 对 M 和 5 对 O。</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th>设置</th><th>已评 / 计划</th><th>主实验通过</th><th>对照通过 / 已评</th></tr></thead><tbody><tr><td><a href="d6-ext4/#s1">设置 1 · 刚体组合</a></td><td>10 / 10</td><td>0</td><td>1 / 10</td></tr><tr><td><a href="d6-ext4/#s2">设置 2 · 刚体组合后的独立运动</a></td><td>39 / 40</td><td>0</td><td>0 / 10</td></tr><tr><td><a href="d6-ext4/#s3">设置 3 · 含非刚体的组合</a></td><td>20 / 20</td><td>1</td><td>3 / 20</td></tr><tr><td><a href="d6-ext4/#s4">设置 4 · 组合后的独立运动与形变</a></td><td>80 / 80</td><td>0</td><td>0 / 20</td></tr></tbody></table></div><p><a href="d6-ext4/"><strong>逐例结果与可视化</strong></a>　共 209 例已评，含 60 张静态图和 149 组 21 帧动画。主实验与对照分列。</p>
-<h3>数据与网络</h3>
-<p>先按场景和动作选样，再读取原始规格。每对使用同一数据源、同一表示、各层尺寸相同的两个网络。仅使用作者发布的权重，禁止自行训练、拟合或写入输入权重。</p>
-<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>来源</th><th>取样位置</th><th>原始网络</th></tr></thead><tbody>
-<tr><th scope="row">M · inr2vec</th><td>ModelNet40 测试集<br><code>modelnet40_h512l4_aug/test/编号.h5</code> 的 <code>params</code></td><td>SIREN，3 维坐标输入，4 层 × 512，1 维输出。790,529 个参数。</td></tr>
-<tr><th scope="row">O · Implicit-Zoo</th><td>OmniObject3D-standard 的 <code>020000.ckpt</code>，取 <code>network_coarse_state_dict</code></td><td>NeRF 粗网络，位置编码 63 维，主干 4 层 × 128，视角编码 27 维，颜色分支宽 64，输出密度和 RGB。84,548 个参数。</td></tr>
+<p><strong>目标：</strong>Astra 分别分析 MLP₁ 和 MLP₂ 的权重，理解各自表示的形状。再生成一个与原网络结构相同的 MLP₃，用一套新权重同时表示两个物体，并为它们分别加入新的运动。两套原始权重不能直接相加。</p>
+<h3 class="d6-setting-title" id="ext6-4-1">设置 1：刚体组合</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>在同一场景中保留两个刚体的形状和相对位置。</td></tr>
+<tr><th scope="row">输入</th><td>两个刚体的静态 MLP 权重和布局要求。</td></tr>
+<tr><th scope="row">输出</th><td>一个同时表示两个刚体的静态 MLP₃。</td></tr>
 </tbody></table></div>
-<details><summary>文件路径与全部 30 对编号</summary>
-<p>M 位于 <code>inr2vec/modelnet40_h512l4_aug/test/</code>。O 位于 <code>Implicit-Zoo/3d/OmniObject3D-standard/omniobject-inrs-v1.zip</code>，包内路径为 <code>omni_weight_dataset_filter/output/样本ID/checkpoints/020000.ckpt</code>。</p>
-<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>编号</th><th>分组</th><th>来源</th><th>样本 A</th><th>样本 B</th></tr></thead><tbody>
-<tr><th scope="row">1</th><td>刚体</td><td>M</td><td>瓶子 · 72.h5</td><td>杯子 · 252.h5</td></tr>
-<tr><th scope="row">2</th><td>刚体</td><td>M</td><td>瓶子 · 191.h5</td><td>杯子 · 996.h5</td></tr>
-<tr><th scope="row">3</th><td>刚体</td><td>M</td><td>椅子 · 3.h5</td><td>桌子 · 12.h5</td></tr>
-<tr><th scope="row">4</th><td>刚体</td><td>M</td><td>显示器 · 23.h5</td><td>键盘 · 189.h5</td></tr>
-<tr><th scope="row">5</th><td>刚体</td><td>M</td><td>汽车 · 28.h5</td><td>路锥 · 176.h5</td></tr>
-<tr><th scope="row">6</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_002</td><td>球 · ball_001</td></tr>
-<tr><th scope="row">7</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_003</td><td>球 · ball_002</td></tr>
-<tr><th scope="row">8</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_005</td><td>球 · ball_021</td></tr>
-<tr><th scope="row">9</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_010</td><td>球 · ball_025</td></tr>
-<tr><th scope="row">10</th><td>刚体</td><td>O</td><td>玩具车 · toy_car_014</td><td>球 · ball_032</td></tr>
-<tr><th scope="row">11</th><td>混合</td><td>M</td><td>椅子 · 16.h5</td><td>窗帘 · 182.h5</td></tr>
-<tr><th scope="row">12</th><td>混合</td><td>M</td><td>椅子 · 109.h5</td><td>窗帘 · 636.h5</td></tr>
-<tr><th scope="row">13</th><td>混合</td><td>M</td><td>汽车 · 32.h5</td><td>植物 · 82.h5</td></tr>
-<tr><th scope="row">14</th><td>混合</td><td>M</td><td>汽车 · 51.h5</td><td>植物 · 105.h5</td></tr>
-<tr><th scope="row">15</th><td>混合</td><td>M</td><td>汽车 · 89.h5</td><td>植物 · 145.h5</td></tr>
-<tr><th scope="row">16</th><td>混合</td><td>O</td><td>海螺壳 · conch_001</td><td>虾 · shrimp_008</td></tr>
-<tr><th scope="row">17</th><td>混合</td><td>O</td><td>海螺壳 · conch_002</td><td>虾 · shrimp_016</td></tr>
-<tr><th scope="row">18</th><td>混合</td><td>O</td><td>海螺壳 · conch_007</td><td>虾 · shrimp_021</td></tr>
-<tr><th scope="row">19</th><td>混合</td><td>O</td><td>球 · ball_031</td><td>动物玩具 · toy_animals_004</td></tr>
-<tr><th scope="row">20</th><td>混合</td><td>O</td><td>球 · ball_034</td><td>动物玩具 · toy_animals_013</td></tr>
-<tr><th scope="row">21</th><td>双非刚体</td><td>M</td><td>窗帘 · 690.h5</td><td>植物 · 162.h5</td></tr>
-<tr><th scope="row">22</th><td>双非刚体</td><td>M</td><td>窗帘 · 1299.h5</td><td>植物 · 215.h5</td></tr>
-<tr><th scope="row">23</th><td>双非刚体</td><td>M</td><td>窗帘 · 1411.h5</td><td>植物 · 17.h5</td></tr>
-<tr><th scope="row">24</th><td>双非刚体</td><td>M</td><td>帐篷 · 84.h5</td><td>植物 · 26.h5</td></tr>
-<tr><th scope="row">25</th><td>双非刚体</td><td>M</td><td>帐篷 · 265.h5</td><td>植物 · 122.h5</td></tr>
-<tr><th scope="row">26</th><td>双非刚体</td><td>O</td><td>虾 · shrimp_017</td><td>海星 · starfish_012</td></tr>
-<tr><th scope="row">27</th><td>双非刚体</td><td>O</td><td>虾 · shrimp_018</td><td>海星 · starfish_014</td></tr>
-<tr><th scope="row">28</th><td>双非刚体</td><td>O</td><td>虾 · shrimp_037</td><td>海星 · starfish_019</td></tr>
-<tr><th scope="row">29</th><td>双非刚体</td><td>O</td><td>恐龙模型 · dinosaur_012</td><td>植物 · plant_003</td></tr>
-<tr><th scope="row">30</th><td>双非刚体</td><td>O</td><td>恐龙模型 · dinosaur_015</td><td>植物 · plant_006</td></tr>
+<h3 class="d6-setting-title" id="ext6-4-2">设置 2：刚体组合后的运动</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>让两个刚体各自按指令平移或旋转，形状保持不变。</td></tr>
+<tr><th scope="row">输入</th><td>设置 1 的 MLP₃ 和两个刚体各自的运动指令。</td></tr>
+<tr><th scope="row">输出</th><td>一个动态 MLP，初始时刻还原设置 1 的场景。</td></tr>
 </tbody></table></div>
-</details>
-<a href="experiment4-pairs.csv" download>下载配对和动作清单（CSV）</a>
-<h3 id="ext6-4-1" class="d6-setting-title">设置 1：刚体组合</h3>
-<p>10 对。输入两个原始 MLP、坐标约定和布局指令，输出与单个原网络同规格的静态 MLP₃。检查两物体是否完整、相对位置是否正确、有无意外穿透。动作列用于设置 2。</p>
-<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>物体 A＋B</th><th>来源 · 对数</th><th>初始布局</th><th>动作 A</th><th>动作 B</th></tr></thead><tbody>
-<tr><th scope="row">瓶子＋杯子</th><td>M · 2</td><td>瓶在杯左侧，两者底部齐平</td><td>瓶子抬高后向杯口倾斜</td><td>杯子向瓶子滑近，在瓶口下方停住</td></tr>
-<tr><th scope="row">椅子＋桌子</th><td>M · 1</td><td>椅子面向桌沿，留出间隙</td><td>椅子向后拉出</td><td>桌子向右平移</td></tr>
-<tr><th scope="row">显示器＋键盘</th><td>M · 1</td><td>键盘在显示器前方</td><td>显示器绕竖轴转向左侧</td><td>键盘向使用者滑近</td></tr>
-<tr><th scope="row">汽车＋路锥</th><td>M · 1</td><td>路锥立在车道右侧</td><td>汽车向左转弯绕行</td><td>路锥向路外倾倒</td></tr>
-<tr><th scope="row">玩具车＋球</th><td>O · 5</td><td>球在车的右前方，留出侧向距离</td><td>玩具车向前驶过</td><td>球向右滚远</td></tr>
+<h3 class="d6-setting-title" id="ext6-4-3">设置 3：非刚体组合</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>保留两个物体的初始形状和相对位置，其中至少一个可形变。</td></tr>
+<tr><th scope="row">输入</th><td>两个物体的静态 MLP 权重和布局要求。</td></tr>
+<tr><th scope="row">输出</th><td>一个同时表示两个物体的静态 MLP₃。</td></tr>
 </tbody></table></div>
-<h3 id="ext6-4-2" class="d6-setting-title">设置 2：刚体组合后的独立运动</h3>
-<p>沿用设置 1 的 10 对，共 40 例。输入原始网络、组合网络和动作指令，输出单个含时间输入的动态 MLP。分别跟踪两物体的平移、旋转、启停时间和刚体对齐后的形状误差。</p>
-<p>例如，瓶子先抬高，杯子滑至瓶口下方停住，随后瓶子倾斜。仅测物体运动，不模拟水流。</p>
-<h3 id="ext6-4-3" class="d6-setting-title">设置 3：含非刚体的组合</h3>
-<p>20 对。沿用设置 1 的输入输出与静态评价，另检查虾腹、海星腕、帘布下摆等可动部位能否辨认，是否有足够的运动空间。动作列用于设置 4。</p>
-<h4>刚体＋非刚体 · 10 对</h4>
-<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>物体 A＋B</th><th>来源 · 对数</th><th>初始布局</th><th>动作 A</th><th>动作 B</th></tr></thead><tbody>
-<tr><th scope="row">椅子＋窗帘</th><td>M · 2</td><td>椅子在帘前，留出摆动空间</td><td>椅子向前移开</td><td>帘顶不动，下摆向室内飘起</td></tr>
-<tr><th scope="row">汽车＋植物</th><td>M · 3</td><td>植物在车道右侧</td><td>汽车沿车道前进</td><td>根部不动，枝叶向路外弯曲</td></tr>
-<tr><th scope="row">海螺壳＋虾</th><td>O · 3</td><td>虾在壳右上方，头朝左</td><td>螺壳沿底面向左滚动</td><td>虾屈腹甩尾，向右后退</td></tr>
-<tr><th scope="row">球＋动物玩具</th><td>O · 2</td><td>球在斑马玩具前方，留出抬腿空间</td><td>球沿地面向前滚远</td><td>斑马躯干保持稳定，一条前腿抬起再放下</td></tr>
+<h3 class="d6-setting-title" id="ext6-4-4">设置 4：非刚体组合后的运动</h3>
+<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
+<tr class="d6-objective"><th scope="row">目标</th><td>让两个物体独立运动或形变，改变其中一个的动作时，另一个不受影响。</td></tr>
+<tr><th scope="row">输入</th><td>设置 3 的 MLP₃ 和两个物体各自的动作指令。</td></tr>
+<tr><th scope="row">输出</th><td>一个动态 MLP，初始时刻还原设置 3 的场景。</td></tr>
 </tbody></table></div>
-<h4>非刚体＋非刚体 · 10 对</h4>
-<div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><thead><tr><th>物体 A＋B</th><th>来源 · 对数</th><th>初始布局</th><th>动作 A</th><th>动作 B</th></tr></thead><tbody>
-<tr><th scope="row">窗帘＋植物</th><td>M · 3</td><td>植物在窗帘右侧，枝叶与帘布分离</td><td>帘顶不动，下摆向室内飘起</td><td>根部不动，枝叶向右弯曲</td></tr>
-<tr><th scope="row">帐篷＋植物</th><td>M · 2</td><td>植物在帐篷右侧，避开篷布</td><td>底边不动，侧面篷布向外鼓起</td><td>根部不动，枝叶左右摆动</td></tr>
-<tr><th scope="row">虾＋海星</th><td>O · 3</td><td>虾在海星左上方，头朝右</td><td>虾屈腹甩尾，向左后退</td><td>海星中央盘保持稳定，一条腕向上卷起</td></tr>
-<tr><th scope="row">恐龙模型＋植物</th><td>O · 2</td><td>长颈恐龙面向植物，头部高于叶尖</td><td>足部不动，颈部逐渐下弯</td><td>植株基部不动，叶片向后弯曲</td></tr>
-</tbody></table></div>
-<p>虾和海星使用静态扫描形态。斑马玩具和恐龙模型单列为模拟动物动作的样本。分组依据是指令要求的运动方式。数据集没有提供这些动作的真实轨迹。</p>
-<h3 id="ext6-4-4" class="d6-setting-title">设置 4：组合后的独立运动与形变</h3>
-<p>沿用设置 3 的 20 对，共 80 例。输入两份原始权重、设置 3 的组合网络和动作指令，输出一个动态 MLP。混合组分别检查刚体保形和局部形变。双非刚体组扣除各自整体位姿后，分别检查形变部位、方向、幅度及固定区域漂移。</p>
-<p>例如，虾屈腹向后弹游，海星中央盘保持稳定，一条腕向上卷起。固定虾的指令，只改变海星卷腕幅度，比较两次虾的轨迹和腹部形变。</p>
-<h3>统一测试与评价</h3>
-<p><strong>静态组合</strong>　主测试仅给空间关系，另以精确位姿作对照。分别计算两个物体的表面覆盖率、相对位置误差、间隙和穿透体积。任一物体缺失即失败。</p>
-<p><strong>动态网络</strong>　沿用原主干、分支和输出。仅在坐标或位置编码后追加一个标量 t ∈ [0,1]。SIREN 输入为 4 维，共 791,041 个参数。NeRF 位置输入为 64 维，视角分支不变，共 84,676 个参数。t = 0 应复现静态组合。</p>
-<p><strong>四种指令</strong>　每对分别测仅 A 动、仅 B 动、两者同时执行各自动作、错峰运动。单动时另一物体保持初始状态，错峰时明确先后和停顿。主测试共 30 例静态、120 例动态。额外对照单独计数。</p>
-<p><strong>独立性</strong>　均匀采样 21 个时刻，按初始身份跟踪。比较仅 A 动与同时运动中 A 的轨迹及形变，两次保持 A 的动作和时间表一致。对 B 同样计算。另改单侧方向或幅度，测另一侧的变化。</p>
-<p><strong>评测边界</strong>　编辑时只给权重、网络定义和文本，禁止前向查询、外接运动脚本、运行时拼接和逐帧换权重。评测方在实验前固定尺度、位姿、动作幅度、时间窗、锚点和判定阈值，提交后统一前向。两种表示分别提取表面并分组报告，区分静态成功后的运动成功率与全流程成功率。</p>
 </section></div></section>
     <section class="view" data-view="direction-7" hidden>
       <div class="page-width page d5-document">
