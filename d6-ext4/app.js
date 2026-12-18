@@ -57,7 +57,7 @@ function createCase(r){
  find('.number').href='#'+r.id;
  find('.title').textContent=r.title;
  find('.motion').textContent='目标动作　'+r.motion;
- if(r.review) find('.motion').after(el('p',r.review,'review'));
+ if(r.review&&(!r.objects||!r.static||!r.metrics.initial)) find('.motion').after(el('p',r.review,'review'));
  if(r.id==='m29'||(pilot&&r.title==='让行')){
   const link=el('a','查看复测 →','comparison');
   link.href=r.id==='m29'?'#l03':'#l12';
@@ -69,7 +69,10 @@ function createCase(r){
  for(const [label,pass] of [['静态几何',r.static],[pilot?'动态几何':'首帧几何',pilot?r.dynamic:r.metrics?.initial]]){
   if(typeof pass==='boolean')find('.status').append(el('span',label+result(pass),pass?'ok':'fail'));
  }
- const box=find('.matrix'), pairs=[[],[],[]], videos=[],resetters=[];
+ const sources=r.objects||[r.a,r.b], keys=sources.length===3?['A','B','E','C']:['A','B','C'];
+ const labels=[...sources,'静态组合'];
+ const box=find('.matrix'), pairs=keys.map(()=>[]), videos=[],resetters=[];
+ box.style.setProperty('--columns',keys.length+1);
  const button=find('.play'), slider=find('input'), error=find('.error');
  const cancel=new AbortController();
  let visible=false,auto=true,anim,version=0,loaded=false;
@@ -111,12 +114,12 @@ function createCase(r){
   videos.forEach(v=>v.currentTime=(i+.2)/r.fps);
  };
  find('.reset').onclick=()=>resetters.forEach(fn=>fn());
- box.append(...['','原始 A · '+r.a,'原始 B · '+r.b,'静态组合 C','动态组合 D'].map(t=>el('div',t)));
+ box.append(...['',...sources.map((name,i)=>'原始 '+(i+1)+' · '+name),'静态组合','动态组合'].map(t=>el('div',t)));
  for(const [kind,label] of [['cloud','点云'],['surface','表面']]){
   box.append(el('div',label,'label'));
-  for(let i=0;i<3;i++){
+  for(let i=0;i<keys.length;i++){
    const c=el('canvas');c.width=640;c.height=480;c.tabIndex=0;
-   c.setAttribute('aria-label',[r.a,r.b,'静态组合'][i]+label+'，方向键旋转，加减键缩放');
+   c.setAttribute('aria-label',labels[i]+label+'，方向键旋转，加减键缩放');
    pairs[i].push(c);box.append(c);
   }
   const v=el('video');v.loop=v.playsInline=v.muted=true;v.preload='none';
@@ -132,14 +135,14 @@ function createCase(r){
    }
   }
   loaded=true;sync();
-  for(const [i,k] of [...'ABC'].entries()){
+  for(const [i,k] of keys.entries()){
    fetch(r.url+'/'+k+'.bin',{signal:cancel.signal}).then(res=>{
     if(!res.ok)throw Error(res.status);
     return res.arrayBuffer();
    }).then(buf=>{
     if(!cancel.signal.aborted)makePair(readGeometry(buf),pairs[i],r,k,resetters);
    }).catch(()=>{
-    if(!cancel.signal.aborted)error.textContent=k+' 的三维数据加载失败，请刷新。';
+    if(!cancel.signal.aborted)error.textContent=labels[i]+' 的三维数据加载失败，请刷新。';
    });
   }
  });
@@ -171,6 +174,12 @@ function createCase(r){
   for(const [key,text] of [['scores','逐例指标'],['frames','逐帧指标'],['weight_audit','权重检查'],['extent','范围检查']]){
    const link=el('a',text+'（CSV）');link.href='pilot/'+key+'.csv';link.download=key+'.csv';info.append(link,'　')
   }
+ }else if(r.objects){
+  note('初始布局　'+r.layout);
+  note('画面复核　'+r.review);
+  note('Astra 读取 '+sources.length+' 套独立权重，分析部件和空间关系，生成一个 3 → 64 → 64 → 1 的组合网络，再为首层添加时间权重。');
+  note('本批使用稀疏 ReLU 权重，每个场景最多用 10 个可倾斜的块体描述形状。轮廓和弯曲是分段近似。各原物体单独缩放展示，组合与视频共用初始视角。');
+  note('按最近的源物体分配组合表面的采样点。每个物体在距离 0.05 下的精确率和召回率均须达到 70%，质心误差不超过 0.075。F@0.02 为各物体 F1 的平均值。接触面合并可能改变采样分布。首帧同时与静态组合和目标布局比较，后续动作另行复核。');
  }else if(r.layout){
   note('初始布局　'+r.layout);
   note('Astra 先读取两套权重，分析部件、朝向和空间关系，再生成单个同结构静态网络 C。动态阶段根据 C、布局与动作指令生成含时间输入的 D。两个隐藏层各有 64 个 ReLU 单元。');
@@ -215,7 +224,7 @@ $('source').onchange=$('group').onchange=()=>{
  show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot','layout'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','pilot','layout','more'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
  all=data.flat().map(r=>{
   const source=r.group.includes('ModelNet')?'ModelNet40':'Astra 构建';
@@ -225,6 +234,6 @@ Promise.all(['main','pilot','layout'].map(k=>fetch(k+'.json',{cache:'no-cache'})
   counts.set(key,number);
   return {...r,source,motionType,number};
  });
- if(counts.size!==4)throw Error('incomplete case list');
+ if(counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
  show()
 }).catch(err=>{$('notice').textContent='无法加载案例清单，请刷新页面。';console.error(err)});

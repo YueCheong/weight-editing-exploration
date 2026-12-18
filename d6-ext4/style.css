@@ -20,7 +20,7 @@ h2{font-size:22px;margin:0}
 p{margin:5px 0 8px}
 .motion{font-size:15px}
 .reset{color:var(--blue);border:0;padding:0;white-space:nowrap}
-.matrix{display:grid;grid-template-columns:40px repeat(4,minmax(0,1fr));gap:9px;text-align:center;align-items:center;margin:14px 0 4px;font-size:15px;font-weight:600}
+.matrix{display:grid;grid-template-columns:40px repeat(var(--columns,4),minmax(0,1fr));gap:9px;text-align:center;align-items:center;margin:14px 0 4px;font-size:15px;font-weight:600}
 .label{font-weight:500;color:var(--muted);font-size:14px}
 canvas,video,.blank{width:100%;height:auto;display:block;aspect-ratio:4/3;border-radius:6px;background:#f4f7f9}
 canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
@@ -42,7 +42,7 @@ summary{cursor:pointer;max-width:fit-content}
  h2{font-size:19px;gap:8px}
  .number,.motion{font-size:14px}
  .status{gap:8px}
- .matrix{grid-template-columns:1.2em repeat(4,minmax(0,1fr));gap:4px;font-size:12px}
+ .matrix{grid-template-columns:1.2em repeat(var(--columns,4),minmax(0,1fr));gap:4px;font-size:12px}
  .label{font-size:12px}
  canvas{touch-action:pan-y pinch-zoom}
  .controls,.player{gap:6px}
