@@ -57,8 +57,16 @@ function createCase(r){
  find('.number').href='#'+r.id;
  find('.title').textContent=r.title;
  find('.motion').textContent='目标动作　'+r.motion;
+ if(r.review) find('.motion').after(el('p',r.review,'review'));
+ if(r.id==='m29'||(pilot&&r.title==='让行')){
+  const link=el('a','查看自然布局复测 →','comparison');
+  link.href=r.id==='m29'?'#l03':'#l12';
+  const msg=el('p',r.id==='m29'?'原布局中手与提手分离。':'原布局中车辆朝向有误。','review');
+  if(all.some(x=>'#'+x.id===link.hash))msg.append('　',link);
+  find('.motion').after(msg);
+ }
  find('.status').title=pilot?'两阶段独立评估':'首帧通过并不代表后续动作符合指令';
- for(const [label,pass] of [['静态',r.static],[pilot?'动态':'动态首帧',pilot?r.dynamic:r.metrics?.initial]]){
+ for(const [label,pass] of [['静态几何',r.static],[pilot?'动态几何':'首帧几何',pilot?r.dynamic:r.metrics?.initial]]){
   if(typeof pass==='boolean')find('.status').append(el('span',label+result(pass),pass?'ok':'fail'));
  }
  const box=find('.matrix'), pairs=[[],[],[]], videos=[],resetters=[];
@@ -148,7 +156,7 @@ function createCase(r){
  if(pilot){
   metrics.push('动态平均 F@0.02　'+r.mean02.toFixed(3),'几何通过帧　'+r.valid+' / '+r.frames);
   if(r.error)metrics.push('末帧位移误差 A / B　'+r.error.map(x=>x.toFixed(4)).join(' / '))
- }else if(r.metrics)metrics.push('存在等值面的帧　'+r.metrics.nonempty+' / '+r.frames,'动作语义需结合视频判断');
+ }else if(r.metrics)metrics.push('存在等值面的帧　'+r.metrics.nonempty+' / '+r.frames);
  find('.metrics').replaceChildren(...metrics.map(t=>el('span',t)));
  if(pilot&&r.reason)find('.metrics').append(el('div',r.reason,'fail'));
  const info=find('.info');info.replaceChildren();
@@ -163,12 +171,19 @@ function createCase(r){
   for(const [key,text] of [['scores','逐例指标'],['frames','逐帧指标'],['weight_audit','权重检查'],['extent','范围检查']]){
    const link=el('a',text+'（CSV）');link.href='pilot/'+key+'.csv';link.download=key+'.csv';info.append(link,'　')
   }
+ }else if(r.layout){
+  note('初始布局　'+r.layout);
+  note('Astra 先读取两套权重，分析部件、朝向和空间关系，再生成单个同结构静态网络 C。动态阶段根据 C、布局与动作指令生成含时间输入的 D。两个隐藏层各有 64 个 ReLU 单元。');
+  note('前两列按场景朝向单独展示源物体。将组合表面采样点分给最近的目标物体。距离阈值 0.05 下，两个物体各自的精确率和召回率均须达到 70%，质心误差不超过 0.075。首帧同时对照静态组合与目标布局。');
+  note('几何指标不判定手是否握住提手、轮胎是否着地或运动是否自然。');
+
  }else{
   note('Astra 根据两个原始网络的权重和布局生成同结构的 C，动态阶段只读取 C 和文字指令。D 仅在第一层增加时间输入。');
   note(r.group.includes('ModelNet')?'源模型为 ModelNet40 的四隐藏层正弦网络，每层宽 512。':'源模型为实验 3 设置 2 的两隐藏层 ReLU 网络，每层宽 64。');
   note('两个物体分别缩放至原来的 '+(r.group.includes('ModelNet')?'0.30':'0.55')+' 倍，两个物体的局部原点分别位于 '+(r.group.includes('ModelNet')?'z':'x')+' 轴的 −0.39 和 0.39 处。');
   note('沿世界坐标左右分区评价。两侧在距离 0.05 下的精确率和召回率均须达到 70%，质心误差不超过 0.075。动态首帧分别与 C 和原始目标布局比较。存在等值面只说明能提取表面，动作是否符合指令需另行判断。');
   if(r.details)note(r.details);
+  if(r.id==='m10')note('本组因多次返回不完整而补跑。静态阶段沿用前九轮的权重读取记录，补跑时要求 Astra 用较少的分块和覆盖项提交权重。');
  }
  note('点云与表面均由对应网络的零等值面生成。两段视频共用一个进度条，每段展示 21 个时间点。')
  return article;
@@ -184,7 +199,7 @@ function show(){
   $('group').value=group;
   const rows=all.filter(x=>x.group===group);
   const pilot=rows[0].id.startsWith('p');
-  $('summary').textContent='已展示 '+rows.length+'/10 · 静态通过 '+rate(rows,x=>x.static)+(pilot?' · 动态通过 '+rate(rows,x=>x.dynamic)+' · 均通过 '+rate(rows,x=>x.joint):' · 动态首帧通过 '+rate(rows,x=>x.metrics?.initial));
+  $('summary').textContent='已展示 '+rows.length+'/10 · 静态几何通过 '+rate(rows,x=>x.static)+(pilot?' · 动态几何通过 '+rate(rows,x=>x.dynamic)+' · 均通过 '+rate(rows,x=>x.joint):' · 首帧几何通过 '+rate(rows,x=>x.metrics?.initial));
   $('cases').replaceChildren(...rows.map(createCase));
  }
  if(target&&target.id===$('cases').firstElementChild.id)window.scrollTo(0,0);
@@ -197,7 +212,7 @@ $('group').onchange=()=>{
  show();window.scrollTo(0,0);
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','layout','pilot'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  all=data.flat();if(!all.length)throw Error('empty');
  for(const group of new Set(all.map(x=>x.group)))$('group').add(new Option(group,group));
  show()
