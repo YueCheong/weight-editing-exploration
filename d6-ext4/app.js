@@ -174,12 +174,6 @@ function createCase(r){
   for(const [key,text] of [['scores','逐例指标'],['frames','逐帧指标'],['weight_audit','权重检查'],['extent','范围检查']]){
    const link=el('a',text+'（CSV）');link.href='pilot/'+key+'.csv';link.download=key+'.csv';info.append(link,'　')
   }
- }else if(r.objects){
-  note('初始布局　'+r.layout);
-  note('画面复核　'+r.review);
-  note('Astra 读取 '+sources.length+' 套独立权重，分析部件和空间关系，生成一个 3 → 64 → 64 → 1 的组合网络，再为首层添加时间权重。');
-  note('本批使用稀疏 ReLU 权重，每个场景最多用 10 个可倾斜的块体描述形状。轮廓和弯曲是分段近似。各原物体单独缩放展示，组合与视频共用初始视角。');
-  note('按最近的源物体分配组合表面的采样点。每个物体在距离 0.05 下的精确率和召回率均须达到 70%，质心误差不超过 0.075。F@0.02 为各物体 F1 的平均值。接触面合并可能改变采样分布。首帧同时与静态组合和目标布局比较，后续动作另行复核。');
  }else if(r.layout){
   note('初始布局　'+r.layout);
   note('Astra 先读取两套权重，分析部件、朝向和空间关系，再生成单个同结构静态网络 C。动态阶段根据 C、布局与动作指令生成含时间输入的 D。两个隐藏层各有 64 个 ReLU 单元。');
@@ -202,8 +196,8 @@ function createCase(r){
 const displayOrder = [
   'm09 m04 m08 m05 m03 m02 m07 m01 m10 m06',
   'm15 m11 m13 m16 m14 m19 m17 m20 m12 m18',
-  'l11 l15 l13 l18 l12 l16 l17 l14 n26 n28 l19 n29 n27 l20 p01 p06 p07 p02 p08 p10 p04 n30 p03 p05 p09',
-  'n18 n20 n04 n17 n25 n09 n16 n22 n03 n21 n10 n01 n23 n15 n12 n24 n06 n13 n05 n02 n07 n14 n08 l03 m24 n11 n19 l07 m30 m22 m28 m29 m27 l05 m21 l06 l04 m26 l10 l01 l02 l09 l08 m23 m25',
+  'l12 p01 p06 p07 p02 p08 p10 p04 p03 p05 p09',
+  'l03 m24 l07 m30 m22 m28 m29 m27 l05 m21 l06 l04 m26 l10 l01 l02 l09 l08 m23 m25',
 ].join(' ').split(' ');
 const rank = new Map(displayOrder.map((id,i)=>[id,i]));
 const priority = r=>rank.get(r.id)??rank.size;
@@ -235,7 +229,7 @@ $('source').onchange=$('group').onchange=()=>{
  show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot','layout','more'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','pilot','layout'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
  all=data.flat().sort((a,b)=>priority(a)-priority(b)).map(r=>{
   const source=r.group.includes('ModelNet')?'ModelNet40':'Astra 构建';
