@@ -23,7 +23,9 @@ function build(c,big=false,source=null){
  const el=document.createElement('article'),plane=c.id.startsWith('plane'),m=c.metrics;
  if(!big)el.id=c.id;
  el.innerHTML='<div class="top"><div class="ident"><a href="#'+c.id+'">'+c.id+'</a><span>'+(plane?'HyperDiffusion':'inr2vec · ModelNet40')+'</span></div><h2>'+esc(c.label)+'</h2><p>'+esc(c.text)+'</p></div>';
- const provenance='<details><summary>网络来源与核验</summary><p>'+esc(c.source)+'<br><code>'+esc(c.member)+'</code></p><p>检查点 SHA-256<br><code>'+esc(c.hash)+'</code></p>'+(m?'<p>动态网络共 '+c.params.toLocaleString()+' 个参数。首帧最大场值差 '+m.initial_field_max_abs+'，双向平均最近距离 '+m.initial_chamfer+'。全域静态表面'+(m.static_edge?'已触边':'未触边')+'，动态表面 '+m.edge_frames+' 帧触边。与首帧比较，'+m.changed_frames+' 帧有网格点场值变号。</p>':'')+'<a href="legacy.html#'+c.id+'" target="_blank" rel="noopener">查看旧版同一案例 ↗</a></details>';
+ const v=c.inheritance;
+ const audit=v?'<p>已逐字节核对原网络的 '+v.identical_tensors+' 个张量，全部 '+v.original_params.toLocaleString()+' 个参数保持一致。新增的 '+v.added_params+' 个参数与模型提交的三个矩阵一致。</p><p>静态权重文件 SHA-256<br><code>'+esc(v.static_sha)+'</code></p><p>动态权重文件 SHA-256<br><code>'+esc(v.dynamic_sha)+'</code></p>':'';
+ const provenance='<details><summary>网络来源与核验</summary><p>'+esc(c.source)+'<br><code>'+esc(c.member)+'</code></p><p>检查点 SHA-256<br><code>'+esc(c.hash)+'</code></p>'+audit+(m?'<p>动态网络共 '+c.params.toLocaleString()+' 个参数。首帧最大场值差 '+m.initial_field_max_abs+'，双向平均最近距离 '+m.initial_chamfer+'。全域静态表面'+(m.static_edge?'已触边':'未触边')+'，动态表面 '+m.edge_frames+' 帧触边。与首帧比较，'+m.changed_frames+' 帧有网格点场值变号。</p>':'')+'<a href="legacy.html#'+c.id+'" target="_blank" rel="noopener">查看旧版同一案例 ↗</a></details>';
  if(!c.available){
   el.innerHTML+='<div class="failure">'+(c.state==='failed_transport'?'上游未返回完整响应，暂无动态网络。':c.state==='failed_output'?'完整响应未通过权重校验。':'尚未完成评测。')+'</div><div class="bottom">'+provenance+'</div>';
   return {el};
