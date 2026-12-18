@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>多物体组合与运动 · 方向 6 扩展实验 4</title>
-<link rel="stylesheet" href="style.css?v=multi30a">
+<link rel="stylesheet" href="style.css?v=dt4d01">
 <script defer src="draw.js"></script>
-<script defer src="app.js?v=verified51"></script>
+<script defer src="app.js?v=dt4d05"></script>
 </head>
 <body>
 <main>
@@ -14,7 +14,7 @@
 <h1>多物体组合与运动</h1>
 <nav><div class="filters">
 <select id="source" aria-label="权重来源"><option>ModelNet40</option><option selected>Astra 构建</option></select>
-<select id="group" aria-label="运动类型"><option>刚体</option><option>含形变</option></select>
+<select id="group" aria-label="运动类型"><option>刚体</option><option selected>含形变</option></select>
 </div><div id="summary" aria-live="polite"></div></nav>
 <p id="hint">拖动原始物体或静态组合可旋转，滚轮可缩放，双击可复位。每列的点云和表面视角同步。</p>
 <div role="alert" id="notice"></div>
@@ -29,7 +29,7 @@
 <div class="player"><button class="play">播放</button><input type="range" aria-label="视频帧" value="0" min="0" max="20"><output></output></div>
 </div>
 <div class="error" role="alert"></div>
-<details><summary>指标与评价方法</summary><div class="metrics"></div><div class="info"></div></details>
+<details><summary>指标、评价与权重来源</summary><div class="metrics"></div><div class="info"></div></details>
 </article>
 </template>
 </main>
