@@ -197,10 +197,21 @@ function createCase(r){
  note('点云与表面均由对应网络的零等值面生成。两段视频共用一个进度条，每段展示 21 个时间点。')
  return article;
 }
+// Visual review within each source and motion type. Keep stable case IDs for links.
+// Prioritize clear shapes, plausible contact, and motion without breakup across frames.
+const displayOrder = [
+  'm09 m04 m08 m05 m03 m02 m07 m01 m10 m06',
+  'm15 m11 m13 m16 m14 m19 m17 m20 m12 m18',
+  'l11 l15 l13 l18 l12 l16 l17 l14 n26 n28 l19 n29 n27 l20 p01 p06 p07 p02 p08 p10 p04 n30 p03 p05 p09',
+  'n18 n20 n04 n17 n25 n09 n16 n22 n03 n21 n10 n01 n23 n15 n12 n24 n06 n13 n05 n02 n07 n14 n08 l03 m24 n11 n19 l07 m30 m22 m28 m29 m27 l05 m21 l06 l04 m26 l10 l01 l02 l09 l08 m23 m25',
+].join(' ').split(' ');
+const rank = new Map(displayOrder.map((id,i)=>[id,i]));
+const priority = r=>rank.get(r.id)??rank.size;
+
 function show(){
  const hash=location.hash.slice(1);
  const target=all.find(x=>x.id===hash);
- const source=target?.source||'ModelNet40';
+ const source=target?.source||(/^s[1-4]$/.test(hash)?'ModelNet40':'Astra 构建');
  const motion=target?.motionType||(['s3','s4'].includes(hash)?'含形变':'刚体');
  const group=source+motion;
  if(group!==activeGroup){
@@ -226,7 +237,7 @@ $('source').onchange=$('group').onchange=()=>{
 window.addEventListener('hashchange',show);
 Promise.all(['main','pilot','layout','more'].map(k=>fetch(k+'.json',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
- all=data.flat().map(r=>{
+ all=data.flat().sort((a,b)=>priority(a)-priority(b)).map(r=>{
   const source=r.group.includes('ModelNet')?'ModelNet40':'Astra 构建';
   const motionType=r.group.includes('含形变')?'含形变':'刚体';
   const key=source+motionType;
