@@ -214,7 +214,7 @@ const displayOrder = [
   'm09 m04 m08 m05 m03 m02 m07 m01 m10 m06',
   'm15 m11 m13 m16 m14 m19 m17 m20 m12 m18',
   'l12 p01 p06 p07 p02 p08 p10 p04 p03 p05 p09',
-  'w04 l03 w01 m24 w21 l07 m30 m22 m28 w13 m29 m27 l05 m21 l06 l04 m26 l10 l01 l02 l09 l08 m23 m25 w12',
+  'w04 l03 w01 m24 w23 w21 w03 l07 w02 m30 m22 m28 w13 m29 m27 l05 m21 l06 l04 w22 m26 l10 l01 l02 l09 l08 m23 m25 w11 w12',
 ].join(' ').split(' ');
 const rank = new Map(displayOrder.map((id,i)=>[id,i]));
 const priority = r=>rank.get(r.id)??rank.size;
@@ -248,7 +248,7 @@ $('source').onchange=$('group').onchange=()=>{
  show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot','layout','existing','origins'].map(k=>fetch(k+'.json?v=dt4d05',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','pilot','layout','existing','origins'].map(k=>fetch(k+'.json?v=dt4d10',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
  const origins=data.pop();
  all=data.flat().sort((a,b)=>priority(a)-priority(b)).map(r=>{
@@ -259,6 +259,6 @@ Promise.all(['main','pilot','layout','existing','origins'].map(k=>fetch(k+'.json
   counts.set(key,number);
   return {...r,source,motionType,number,origin:origins[r.id]};
  });
- if(all.length!==56||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
+ if(all.length!==61||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
  show()
 }).catch(err=>{$('notice').textContent='无法加载案例清单，请刷新页面。';console.error(err)});
