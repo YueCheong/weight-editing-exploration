@@ -1,3 +1,33 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方向 6 · 实验 3 设置 3 · 语义运动</title><link rel="stylesheet" href="../d6-e3-s2-results/results.css"></head><body>
-<header class="wrap"><a href="../index.html#direction-6">返回方向 6</a><p class="eyebrow">实验 3 · 设置 3</p><h1>从数据集发布的静态 MLP 生成语义运动</h1><p>前 20 例来自 inr2vec 的 ModelNet40 测试集，涵盖 20 个类别。后 40 例来自 HyperDiffusion 飞机测试集。每例使用数据集发布的静态权重和单独编写的动作指令。</p><div class="statusbar"><p id="status" role="status" aria-live="polite">正在读取已发布结果…</p><button id="refresh">刷新结果</button></div><p class="note">每张动画左侧是初始静态 MLP，右侧是动态输出。生成模型仅接收网络参数、结构约定与动作文本。</p><div class="filters"><label>显示 <select id="filter"><option value="all">当前任务</option><option value="available">已有结果</option><option value="pending">无有效结果</option></select></label><label>搜索 <input id="search" type="search" placeholder="数据集、动作或编号"></label><span id="shown"></span></div></header>
-<main class="wrap"><div id="empty" class="empty">没有匹配的案例。</div><div id="cases" class="grid"></div><details class="protocol"><summary>如何阅读这些结果</summary><p>初始形状 F-score 比较 t=0 的动态输出与输入静态 MLP，距离容差为 0.01。该分数只反映初始几何的一致性。</p><p>inr2vec 组按文件编号从小到大取各选定类别的第一个测试对象。直接读取 H5 中的 params，按 3→512→512→512→512→1 的 SIREN 网络解释，隐藏层使用 sin(30x)。静态参考取单位球坐标下接近度 logit 的零等值面。生成时不读取点云。</p><p>每份 inr2vec 网络有 790,529 个参数。为适应上下文长度，中间三层矩阵用 PNG 保存每个浮点数的四个原始字节，并附同一矩阵的灰度表示。其余参数使用数字文本。编码可无损还原，但无法确认视觉模型能逐值精确读取。两组网络结构、参数传输方式和物体不同，分数不宜直接比较。</p><p>飞机组按 test_split.lst 顺序取前 40 个对象，使用四级位置编码和 27→128→128→128→1 网络。该组另附独立模型的匿名动作观察与助手对照记录。inr2vec 组直接展示动画和几何指标，未做独立动作评审。</p><p>输出为 4→32→32→1 时空 MLP，共 1,249 个参数。固定权重查询 31 个时刻，192³ 提面。保留原始提面结果和所有完整响应。</p><p>页面仅发布渲染动画、摘要与检查点标识。权重、原始响应和完整评价文件保留在实验服务器。</p></details></main><script src="viewer.js" defer></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静态 MLP 的时间编辑 · 方向 6 实验 3 设置 3</title>
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<header>
+<nav><a href="../index.html#direction-6-e3-s3">← 返回方向 6</a><a href="legacy.html">旧版对照 · 从头生成 ↗</a></nav>
+<div class="kicker">实验 3　/　设置 3　　 GPT-6.3-Astra · xhigh</div>
+<h1>给静态 MLP 加上时间维度</h1>
+<p id="status" role="status">正在读取实验结果…</p>
+<p>左侧固定显示原静态网络，右侧播放独立动态网络的输出。拖动点云可同步旋转，点击「首帧」可暂停核对初始形状。</p>
+<details id="protocol"><summary>权重如何编辑，首帧如何核验</summary>
+<p>每个新网络完整保留原有各层，在输入编码前加入时间调制残差层。模型读取静态参数、结构与动作指令，直接提交 156 个数值，分为 12×4、12×6 和 3×12 三个矩阵。原静态文件保持不变。生成时不提供几何、目标帧、工具或评测反馈，也不做优化、拟合、求解或择优。</p>
+<p>在位置 p 和时间 t，先计算 h = ReLU(S[p,1])、g = T[t, sin(πt), sin(2πt), 1−cos(2πt), sin(4πt), 1−cos(4πt)]，再计算 F(p,t) = F₀(p + O(h ⊙ g))。t = 0 时 g 为零，结构保证初始形状一致。后续动作仍可能出现变形、方向错误、碎片或裁切。</p>
+<p>两侧独立计算 192³ 个网格值，提取零等值面，以相同随机种子各采样 8,192 点。首帧 F-score 的距离容差为 0.01。每帧重新采样，点的闪烁可能来自采样变化。没有目标轨迹，首帧一致和存在表面都不能证明动作正确。</p>
+<p>inr2vec 使用 ModelNet40 测试集原始 SIREN，范围 ±1，790,529 个原参数。中间三层矩阵以 PNG 字节平面无损传入，模型能否逐值读出尚未验证。HyperDiffusion 使用飞机测试集前 40 个带四级位置编码的网络，36,737 个原参数。全部网络以同一套固定权重查询 31 个时刻。</p>
+<p>飞机在 ±0.9 全域提面，超出训练区域的推断可能产生额外碎片。默认只显示映射回静态坐标后位于 ±0.5 训练采样立方体内的点，可切换「完整范围」。两个视图都使用原始点坐标，统计始终基于完整范围。「触边」表示等值面到达评测网格边缘，可能发生截断。</p>
+</details>
+</header>
+<section class="bar" aria-label="筛选与播放"><div class="tools">
+<select id="filter" aria-label="筛选数据集与状态"><option value="all">全部案例</option><option value="inr">inr2vec</option><option value="plane">HyperDiffusion</option><option value="edge">有触边帧</option><option value="failed">无有效输出</option></select>
+<input id="search" type="search" placeholder="搜索动作或编号" aria-label="搜索动作或编号">
+<span id="shown"></span>
+<div class="group"><button id="first">全部回到首帧</button><button id="pause">全部暂停</button></div>
+</div></section>
+<main><div id="cases"></div><p id="empty" hidden>没有匹配的案例。</p></main>
+<dialog id="zoom"><div id="large"></div><button id="close">关闭</button></dialog>
+</body></html>
