@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双物体组合与运动 · 方向 6 扩展实验 4</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="draw.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../#ext6-4">← 返回实验 4</a><span>方向 6 扩展　/　实验 4</span></header>
+<h1>双物体组合与运动</h1>
+<nav><select id="group" aria-label="实验分组"></select><div class="row"><button id="back" aria-label="上一个案例">‹</button><select id="choice" aria-label="选择案例"></select><button id="next" aria-label="下一个案例">›</button></div></nav>
+<div id="summary"></div>
+<article hidden>
+<div class="heading"><h2 id="title"></h2><span id="status"></span></div>
+<p id="motion"></p>
+<div id="hint">拖动旋转，滚轮缩放。每列的点云和表面同步变化。<button id="reset">重置视角</button></div>
+<div class="jump"><button id="orig">原始 A、B</button><button id="pair">组合 C、D</button></div>
+<div class="scroll"><div id="matrix"></div></div>
+<div id="player"><button id="play">暂停</button><input type="range" id="time" aria-label="视频帧" value="0" min="0" max="20"><output id="stamp"></output></div>
+<div id="metrics"></div>
+<details id="details"><summary>实验条件与评价方法</summary><div id="info"></div></details>
+</article>
+<div role="alert" id="notice"></div>
+</main>
+</body>
+</html>
