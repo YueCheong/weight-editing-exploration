@@ -1434,7 +1434,7 @@
 <h3 class="d6-setting-title" id="ext6-5-1">设置 1：迭代训练与几何缺陷</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>追踪从训练数据到网络权重的过程，定位表面凹凸或部件断裂的来源。</td></tr>
-<tr><th scope="row">已有模型</th><td>从 <code>/data/dataset/wsp</code> 选取 HyperDiffusion、inr2vec 的几何 MLP 和 Implicit-Zoo 的物体 NeRF。核对采样方式、监督信号和损失函数，比较同类物体中重建完整和有缺陷的样本。</td></tr>
+<tr><th scope="row">已有模型</th><td>从 <code>/data/dataset/wsp</code> 选取 HyperDiffusion 和 inr2vec 的几何 MLP，以及 Implicit-Zoo 和 ShapeNeRF-Text 的物体 NeRF。核对采样方式、监督信号和损失函数，比较同类物体中重建完整和有缺陷的样本。</td></tr>
 <tr><th scope="row">自行训练</th><td>选少量物体，沿用原网络结构重新训练，分阶段保存权重。每次只改变采样密度或初始化，跟踪同一部位的缺陷何时出现或消失。</td></tr>
 <tr><th scope="row">缺陷定位</th><td>在同一位置对照原始数据、场值切片和重建表面。固定权重，分别改变网格分辨率和等值面阈值，检查缺陷是否由表面提取引入。</td></tr>
 </tbody></table></div>
