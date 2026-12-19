@@ -1372,6 +1372,8 @@
 <tr class="d6-objective"><th scope="row">目标</th><td>检验 Astra 能否直接从三维点的空间分布认出物体。</td></tr>
 <tr><th scope="row">输入</th><td>仅提供物体表面的点云，每个点用三维坐标 (x, y, z) 表示。</td></tr>
 <tr><th scope="row">方法</th><td>Astra 直接根据坐标判断形状和部件，不提供网络权重或参考图像。</td></tr>
+<tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
+<tr><th scope="row">样本</th><td>计划测试 40 例。</td></tr>
 <tr><th scope="row">进度</th><td>待测。</td></tr>
 </tbody></table></div>
 <h3 class="d6-setting-title" id="ext6-2-2">设置 2：输入 MLP 或 NeRF，允许前向计算</h3>
@@ -1379,6 +1381,8 @@
 <tr class="d6-objective"><th scope="row">目标</th><td>检验 Astra 能否利用网络输出恢复形状并认出物体。</td></tr>
 <tr><th scope="row">输入</th><td>提供单个 MLP 或 NeRF 的网络结构、权重和偏置，不提供原始点云或图像。</td></tr>
 <tr><th scope="row">方法</th><td>允许 Astra 运行给定网络做前向计算（inference）。可查询 MLP 的几何场并提取表面，或查询 NeRF 的密度和颜色并渲染视图，再据此命名。</td></tr>
+<tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
+<tr><th scope="row">样本</th><td>计划测试 40 例（MLP 与 NeRF 合计）。</td></tr>
 <tr><th scope="row">进度</th><td>待测。</td></tr>
 </tbody></table></div>
 <h3 class="d6-setting-title" id="ext6-2-3">设置 3：输入 MLP 或 NeRF，仅读取权重</h3>
