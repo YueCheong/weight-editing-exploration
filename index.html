@@ -1372,10 +1372,12 @@
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>仅凭点云识别物体。动态点云另测动作识别。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
-<tr><th scope="row">静态点云</th><td>ModelNet40、Astra 构造的静态 MLP、ShapeNeRF-Text、OmniObject3D 各 40 例。评测端从对应网络提取表面并采样 2,048 个点，Astra 只读三维坐标。</td></tr>
+<tr><th scope="row">静态点云（MLP）</th><td>ModelNet40 与 Astra 构造的静态 MLP 各 40 例，共 80 例。</td></tr>
+<tr><th scope="row">静态点云（NeRF）</th><td>ShapeNeRF-Text 与 OmniObject3D 各 40 例，共 80 例。</td></tr>
+<tr><th scope="row">静态采样</th><td>评测端从对应网络提取表面，每例采样 2,048 个点。Astra 只读三维坐标。</td></tr>
 <tr><th scope="row">动态点云</th><td>DeformingThings4D 另取 40 例。每例均匀抽取 8 帧，按时间顺序提供同一批 256 个点的三维坐标。</td></tr>
-<tr><th scope="row">评分</th><td>静态组按来源统计物体命名准确率。动态组单独统计物体、动作及两者都答对的比例。</td></tr>
-<tr><th scope="row">进度</th><td>静态 160 例，动态 40 例，共 200 例，均待测。</td></tr>
+<tr><th scope="row">评分</th><td>静态点云按 MLP 和 NeRF 分组，分别统计各来源及组内总体的物体命名准确率。动态组单独统计物体、动作及两者都答对的比例。</td></tr>
+<tr><th scope="row">进度</th><td>MLP 和 NeRF 各 80 例，动态点云 40 例，共 200 例，均待测。</td></tr>
 </tbody></table></div>
 <h3 class="d6-setting-title" id="ext6-2-2">设置 2：输入 MLP 或 NeRF，允许前向计算</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
