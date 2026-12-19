@@ -1363,32 +1363,44 @@
 .ext6-nav ul ul a {color:#46596e}
 [data-view="direction-6-extension"] [id]{scroll-margin-top:96px}</style><section class="view" data-view="direction-6-extension" hidden><div class="page-width page d5-document">
 <a class="back-link" href="#direction-6" data-route="direction-6">返回方向 6</a>
-<header class="detail-heading"><div class="detail-number">方向 6 扩展</div><h1>MLP 权重中的形状与运动</h1><span class="status status-next">实验 1 已完成，实验 2 部分完成，实验 5 两项设置已完成</span></header>
+<header class="detail-heading"><div class="detail-number">方向 6 扩展</div><h1>MLP 权重中的形状与运动</h1><span class="status status-next">实验 1、2 已完成，实验 5 两项设置已完成</span></header>
 <section class="content-section"><nav class="d6-toc ext6-nav"><h3>实验与设置目录</h3><ul><li><a href="#ext6-1">实验 1：从静态 MLP 到动态 MLP 的权重变化</a><ul><li><a href="#ext6-1-1">设置 1：静态与动态 MLP 配对分析</a></li></ul></li><li><a href="#ext6-2">实验 2：从点云或网络权重识别物体</a><ul><li><a href="#ext6-2-1">设置 1：直接读取静态或动态点云</a></li><li><a href="#ext6-2-2">设置 2：输入 MLP 或 NeRF，允许前向计算</a></li><li><a href="#ext6-2-3">设置 3：输入 MLP 或 NeRF，仅读取权重</a></li></ul></li><li><a href="#ext6-3">实验 3：按文本把球体改成其他形状</a><ul><li><a href="#ext6-3-1">设置 1：球体的分级文本编辑</a></li><li><a href="#ext6-3-2">设置 2：原球到新形状的权重插值</a></li><li><a href="#ext6-3-3">设置 3：隐藏神经元重排</a></li></ul></li><li><a href="#ext6-4">实验 4：多物体组合与运动</a><ul><li><a href="#ext6-4-1">设置 1：刚体组合</a></li><li><a href="#ext6-4-2">设置 2：刚体组合后的运动</a></li><li><a href="#ext6-4-3">设置 3：非刚体组合</a></li><li><a href="#ext6-4-4">设置 4：非刚体组合后的运动</a></li></ul></li><li><a href="#ext6-5">实验 5：MLP 和 NeRF 如何表示三维物体</a><ul><li><a href="#ext6-5-1">设置 1：迭代训练与几何缺陷</a></li><li><a href="#ext6-5-2">设置 2：Astra 的直接构造与局部编辑</a></li></ul></li></ul></nav><h3>共同实验要求</h3><p>实验 1 仅分析已有结果。实验 2 至 4 使用 Astra 6.3，最终作答均采用 xhigh。实验 2 中的网络和实验 4 的输入网络均沿用原结构和激活函数。实验 3 使用 ReLU 隐藏层和线性输出。每例独立作答，只对最终提交评分，无评分反馈或择优。实验 2 按各设置规定使用点云或网络，只有设置 2 允许 Astra 运行给定网络。实验 3 和 4 中，Astra 在提交前禁止对输入、候选或输出 MLP 做完整或局部前向计算，包括手算、代码模拟、查询单点、计算中间激活及采样重建。允许直接读取和分析参数。Astra 不得训练、拟合或迭代求解权重。实验 3 和 4 仅由评测端在提交后执行网络、提取表面和生成可视化。正式运行前冻结样本、指令和各项容差，保留全部失败项并按原定样本数统计。</p></section><section class="content-section" id="ext6-1"><h2>实验 1：从静态 MLP 到动态 MLP 的权重变化</h2><p><strong>目标：</strong>比较加入时间输入 t 后，Astra 对静态 MLP 的哪些参数做了修改，以及这些修改在刚体运动和非刚体运动中有何差异。</p><h3 class="d6-setting-title" id="ext6-1-1">设置 1：静态与动态 MLP 配对分析</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr><th scope="row">数据来源</th><td>复用方向 6 实验 3 中同一案例的原始静态 MLP 和 Astra 6.3 已生成的动态 MLP。仅分析已有配对，无需重新构建。</td></tr><tr><th scope="row">比较内容</th><td>单独展示首层新增的时间输入 t 对应的权重。对原有的空间坐标权重、后续各层权重和各层偏置，逐层比较修改前后的数值与变化幅度。</td></tr><tr><th scope="row">结果展示</th><td>刚体运动和非刚体运动分别统计、并排展示。两组使用相同色标的权重差值热图，并列出各层参数变化幅度，比较改动集中在哪些层。</td></tr></tbody></table></div><p><a href="d6-ext1/">查看实验结果与可视化 →</a></p></section><section class="content-section" id="ext6-2">
 <h2>实验 2：从点云或网络权重识别物体</h2>
 <p><strong>目标</strong>　在同一批物体上，比较 Astra 直接读点云、允许前向计算和仅读权重时的物体识别准确率。</p>
+<p>静态对照共 160 例。OmniObject3D 按设置 3 的编号顺序取前 40 个能提取表面的网络，跳过 11 个在采样范围内密度全为零的网络。</p>
 <h3 class="d6-setting-title" id="ext6-2-1">设置 1：直接读取静态或动态点云</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>直接从静态点云识别物体，从动态点云同时识别物体和动作。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
 <tr><th scope="row">输入</th><td>每例仅提供点云的三维坐标，不提供网络权重、图像或类别提示。</td></tr>
-<tr><th scope="row">静态点云</th><td><b>MLP 80 例</b>（ModelNet40、Astra 构造的静态 MLP 各 40 例），<b>NeRF 80 例</b>（ShapeNeRF-Text、OmniObject3D 各 40 例）。</td></tr>
+<tr><th scope="row">静态点云</th><td><b>MLP 80 例</b>（ModelNet40、Astra 静态 MLP 各 40 例），<b>NeRF 80 例</b>（ShapeNeRF-Text、OmniObject3D 各 40 例）。</td></tr>
 <tr><th scope="row">动态点云</th><td>DeformingThings4D 动物子集 40 例，10 个动物模型各取 4 段不同动作的动画。</td></tr>
 <tr><th scope="row">采样</th><td>静态组由评测端从对应网络提取表面，每例采样 2,048 个点。动态组从原始动画网格均匀选取 8 帧，在同一坐标系下按时间顺序给出同一批 256 个表面点的坐标。</td></tr>
-<tr><th scope="row">评分</th><td>静态组按 MLP、NeRF 及各自来源统计物体命名准确率。动态组分别统计物体、动作及两者都答对的比例，分母均为 40。动作按片段标注和预设同义词判定。</td></tr>
-<tr><th scope="row">进度</th><td>静态 160 例，动态 40 例，共 200 例，均待测。</td></tr>
+<tr><th scope="row">评分</th><td>物体名称沿用设置 3 的标注和预设别名。动态组另按片段标注和预设同义词判断动作。</td></tr>
+<tr><th scope="row">结果</th><td>静态组中，MLP 答对 <strong>44/80（55.0%）</strong>，NeRF 答对 <strong>36/80（45.0%）</strong>。合计 <strong>80/160（50.0%）</strong>。</td></tr>
+<tr><th scope="row">结果说明</th><td><b>ModelNet40（MLP）</b>　每例 790,529 个参数，答对 22/40 例。<br>
+<b>Astra 构造的静态 MLP</b>　每例 4,481 个参数，答对 22/40 例。<br>
+<b>ShapeNeRF-Text（NeRF）</b>　每例 18,432 个参数，答对 27/40 例。<br>
+<b>OmniObject3D（NeRF）</b>　每例 84,548 个参数，答对 9/40 例。</td></tr>
+<tr><th scope="row">动态结果</th><td>物体答对 20/40（50.0%），动作答对 29/40（72.5%），两者都答对 <strong>14/40（35.0%）</strong>。</td></tr>
 </tbody></table></div>
+<p id="ext6-report-1"><a href="d6-ext2-s1-results/"><strong>查看实验结果与可视化 →</strong></a></p>
 <h3 class="d6-setting-title" id="ext6-2-2">设置 2：输入 MLP 或 NeRF，允许前向计算</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>检验 Astra 能否通过前向计算恢复物体形状并识别物体。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
-<tr><th scope="row">输入</th><td>提供一个 MLP 或 NeRF 的网络结构、权重和偏置，不提供原始点云、图像或类别提示。</td></tr>
-<tr><th scope="row">几何 MLP</th><td>ModelNet40（每例 790,529 个参数）与 Astra 构造的静态 MLP（每例 4,481 个参数）各 40 例，共 80 例。</td></tr>
-<tr><th scope="row">NeRF</th><td>ShapeNeRF-Text（每例 18,432 个参数）与 OmniObject3D（每例 84,548 个参数）各 40 例，共 80 例。</td></tr>
-<tr><th scope="row">方法</th><td>允许 Astra 对给定网络做前向计算（inference）。可查询 MLP 的几何场并提取表面，或查询 NeRF 的密度和颜色并渲染视图，再据此命名。</td></tr>
-<tr><th scope="row">评分</th><td>按 MLP、NeRF 及各自来源统计物体命名准确率，与设置 1 的静态组和设置 3 的对应样本逐例比较。</td></tr>
-<tr><th scope="row">进度</th><td>MLP 80 例，NeRF 80 例，共 160 例，均待测。</td></tr>
+<tr><th scope="row">输入</th><td>提供一个 MLP 或 NeRF 的网络结构和前 16 个参数，完整权重和偏置可按需读取。不提供原始点云、图像或类别提示。</td></tr>
+<tr><th scope="row">几何 MLP</th><td>ModelNet40 与 Astra 构造的静态 MLP 各 40 例，共 80 例。</td></tr>
+<tr><th scope="row">NeRF</th><td>ShapeNeRF-Text 与 OmniObject3D 各 40 例，共 80 例。</td></tr>
+<tr><th scope="row">方法</th><td>允许 Astra 调用前向计算工具（inference）。工具根据缓存的网络前向结果，按指定角度返回表面六视图。NeRF 还可显示预测的表面颜色。</td></tr>
+<tr><th scope="row">评分</th><td>物体名称沿用设置 3 的标注和预设别名。</td></tr>
+<tr><th scope="row">结果</th><td>MLP 答对 <strong>35/80（43.8%）</strong>，NeRF 答对 <strong>34/80（42.5%）</strong>。合计 <strong>69/160（43.1%）</strong>。</td></tr>
+<tr><th scope="row">结果说明</th><td><b>ModelNet40（MLP）</b>　每例 790,529 个参数，答对 16/40 例。<br>
+<b>Astra 构造的静态 MLP</b>　每例 4,481 个参数，答对 19/40 例。<br>
+<b>ShapeNeRF-Text（NeRF）</b>　每例 18,432 个参数，答对 20/40 例。<br>
+<b>OmniObject3D（NeRF）</b>　每例 84,548 个参数，答对 14/40 例。</td></tr>
 </tbody></table></div>
+<p id="ext6-report-2"><a href="d6-ext2-s2-results/"><strong>查看实验结果与可视化 →</strong></a></p>
 <h3 class="d6-setting-title" id="ext6-2-3">设置 3：输入 MLP 或 NeRF，仅读取权重</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>检验 Astra 能否从权重本身读出形状和部件，并认出物体。</td></tr>
