@@ -70,9 +70,16 @@ function createCase(r){
  for(const [label,pass] of [['静态几何',r.static],[pilot?'动态几何':'首帧几何',pilot?r.dynamic:r.metrics?.initial]]){
   if(typeof pass==='boolean')find('.status').append(el('span',label+result(pass),pass?'ok':'fail'));
  }
- const sources=r.objects||[r.a,r.b], keys=sources.length===3?['A','B','E','C']:['A','B','C'];
+ const sources=r.objects||[r.a,r.b], keys=[...'ABEFG'.slice(0,sources.length),'C'];
  const labels=[...sources,'静态组合'];
  const box=find('.matrix'), pairs=keys.map(()=>[]), videos=[],resetters=[];
+ if(r.id.startsWith('j')){
+  box.classList.add('joint');
+  box.style.setProperty('--sources',sources.length);
+  const slow=el('button','慢放','slow');slow.setAttribute('aria-pressed','false');
+  slow.onclick=()=>{const on=slow.getAttribute('aria-pressed')!=='true';slow.setAttribute('aria-pressed',String(on));videos.forEach(v=>v.playbackRate=on?.5:1)};
+  find('.player').prepend(slow);
+ }
  box.style.setProperty('--columns',keys.length+1);
  const button=find('.play'), slider=find('input'), error=find('.error');
  const cancel=new AbortController();
@@ -179,7 +186,11 @@ function createCase(r){
   note('初始布局　'+r.layout);
   if(r.review)note('画面复核　'+r.review);
   if(r.kind==='刚体与形变')note('第二个物体保持固定姿态做刚体平移。');
-  note('本组复用方向 6 实验 3 中已有的静态权重。Astra 读取各物体的完整参数和指定布局，在同一套 3 → 64 → 64 → 1 的 ReLU 权重中重新组织特征，再读组合权重，加入时间输入和对应的连接。视频由单个 4 → 64 → 64 → 1 网络逐帧求值。');
+  if(r.id.startsWith('j')){
+   note('本组按部位控制动作。人物和动物取自实验 3 的静态 MLP，Astra 读取完整权重和预设布局，提交分组参数，编译为单个 3 → 64 → 64 → 1 静态 ReLU 网络。');
+   if(r.origin.some(x=>x.dataset.includes('ModelNet40')))note('场景中的道具来自 ModelNet40。Astra 读取这些网络的首尾参数及等值面分层统计。');
+   note('Astra 再读静态组合权重和分部位动作指令，选择周期、侧别、起止位置和两种幅度。固定的动作模板将参数编译成时间和局部空间控制层，接入静态网络。视频由这个四维网络逐帧求值。');
+  }else note('本组复用方向 6 实验 3 中已有的静态权重。Astra 读取各物体的完整参数和指定布局，在同一套 3 → 64 → 64 → 1 的 ReLU 权重中重新组织特征，再读组合权重，加入时间输入和对应的连接。视频由单个 4 → 64 → 64 → 1 网络逐帧求值。');
   note('原物体按场景朝向单独放大。组合表面的采样点分给最近的源物体。每个物体在距离 0.05 内的精确率和召回率须达到 70%，质心误差须在 0.075 以内。F@0.02 取各物体的平均值。首帧另与静态组合比较，几何指标不评价动作语义。');
   note('各物体静态 F@0.02　'+r.scores.map((s,i)=>sources[i]+' '+s.f02.toFixed(3)).join('　'));
  }else if(r.layout){
@@ -196,7 +207,7 @@ function createCase(r){
   if(r.details)note(r.details);
   if(r.id==='m10')note('本组因多次返回不完整而补跑。静态阶段沿用前九轮的权重读取记录，补跑时要求 Astra 用较少的分块和覆盖项提交权重。');
  }
- note('点云与表面均由对应网络的零等值面生成。两段视频共用一个进度条，每段展示 21 个时间点。')
+ note('点云与表面均由对应网络的零等值面生成。两段视频共用一个进度条，每段展示 '+r.frames+' 个时间点。')
  const provenance=el('details');
  provenance.append(el('summary','原始权重与 SHA-256'));
  r.origin.forEach((src,i)=>{
@@ -214,7 +225,7 @@ const displayOrder = [
   'm09 m04 m08 m05 m03 m02 m07 m01 m10 m06',
   'm15 m11 m13 m16 m14 m19 m17 m20 m12 m18',
   'l12 p01 p06 p07 p02 p08 p10 p04 p03 p05 p09',
-  'w04 w27 w25 l03 w01 m24 w23 w21 w06 w03 l07 w07 w29 w16 w02 m30 w19 w28 m22 w24 m28 w13 w09 w26 m29 m27 l05 m21 l06 w10 w30 l04 w22 m26 w14 w20 l10 l01 w15 l02 w08 l09 w05 l08 m23 m25 w18 w11 w12 w17',
+  'j02 w04 w27 w25 l03 j01 w01 m24 w23 w21 w06 w03 l07 w07 w29 w16 w02 m30 w19 w28 j05 m22 w24 m28 w13 w09 w26 m29 m27 l05 j04 m21 l06 w10 w30 l04 w22 m26 w14 w20 l10 l01 w15 l02 w08 j07 l09 w05 l08 m23 m25 w18 w11 w12 w17',
 ].join(' ').split(' ');
 const rank = new Map(displayOrder.map((id,i)=>[id,i]));
 const priority = r=>rank.get(r.id)??rank.size;
@@ -233,8 +244,8 @@ function show(){
   const rows=all.filter(x=>x.source===source&&x.motionType===motion);
   const evaluated=rows.filter(x=>typeof x.metrics?.initial==='boolean');
   const summary=[rows.length+' 组','静态几何通过 '+rate(rows,x=>x.static)];
-  const triples=rows.filter(r=>r.objects?.length===3);
-  if(triples.length)summary.push('其中三物体 '+triples.length+' 组');
+  const triples=rows.filter(r=>r.objects?.length>=3);
+  if(triples.length)summary.push('三物体及以上 '+triples.length+' 组');
   if(evaluated.length===rows.length)summary.push('首帧几何通过 '+rate(rows,x=>x.metrics.initial));
   $('summary').textContent=summary.join(' · ');
   $('cases').replaceChildren(...rows.map(createCase));
@@ -248,7 +259,7 @@ $('source').onchange=$('group').onchange=()=>{
  show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot','layout','existing','origins'].map(k=>fetch(k+'.json?v=dt4d30',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch(k+'.json?v=joints05',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
  const origins=data.pop();
  all=data.flat().sort((a,b)=>priority(a)-priority(b)).map(r=>{
@@ -257,8 +268,8 @@ Promise.all(['main','pilot','layout','existing','origins'].map(k=>fetch(k+'.json
   const key=source+motionType;
   const number=(counts.get(key)||0)+1;
   counts.set(key,number);
-  return {...r,source,motionType,number,origin:origins[r.id]};
+  return {...r,source,motionType,number,origin:r.origin||origins[r.id]};
  });
- if(all.length!==81||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
+ if(all.length!==86||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
  show()
 }).catch(err=>{$('notice').textContent='无法加载案例清单，请刷新页面。';console.error(err)});

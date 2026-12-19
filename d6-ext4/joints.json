@@ -1,0 +1,579 @@
+[
+ {
+  "id": "j01",
+  "group": "Astra · 含形变",
+  "objects": [
+   "狗",
+   "人"
+  ],
+  "kind": "双物体",
+  "title": "回到主人身边",
+  "a": "狗",
+  "b": "人",
+  "motion": "狗向右小跑，主人屈身伸手迎接，鼻尖停在手前。",
+  "layout": "狗 (-0.53, 0.00, -0.19)　人 (0.59, 0.00, 0.03)",
+  "url": "joints/01",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.07162017601727244,
+   -0.005830107974198556,
+   0.7622662687280802
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8773176282480617,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "0d3c8126f59cf9b01f6684fd2f5921023683aadd4580d42d72f54a42f67b7811",
+   "3aeeff4f51bc4a12897aacd85933cf56431ff0b3d18b22362a24157201648166"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.75,
+    [
+     -0.53,
+     0,
+     -0.19182
+    ]
+   ],
+   [
+    [
+     2,
+     -1,
+     3
+    ],
+    0.94,
+    [
+     0.59,
+     0,
+     0.02706
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8204440692016708,
+    "precision": 0.994661921708185,
+    "recall": 1.0,
+    "position": 0.012064039459868605,
+    "chamfer": 0.012725078719898954,
+    "valid": true
+   },
+   {
+    "f02": 0.9341911872944526,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.013385994566432583,
+    "chamfer": 0.010261082737499101,
+    "valid": true
+   }
+  ],
+  "review": "狗的前后脚交替迈出，主人前倾。末帧手与狗鼻之间仍有空隙。"
+ },
+ {
+  "id": "j02",
+  "group": "Astra · 含形变",
+  "objects": [
+   "狗",
+   "海鸟"
+  ],
+  "kind": "双物体",
+  "title": "沿岸追风",
+  "a": "狗",
+  "b": "海鸟",
+  "motion": "狗交替蹬地，海鸟在它前上方连拍双翼爬升。",
+  "layout": "狗 (-0.48, 0.00, -0.16)　海鸟 (0.15, 0.02, 0.35)",
+  "url": "joints/02",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.017634081070727337,
+   -0.09667542036836796,
+   0.7110644761526744
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8895479068865865,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_030",
+    "identity": "animals/seabirdKK",
+    "sha256": "41388385980d622db8e59b76329d2e541391a92b5cf7e00cd403aec86499d75a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_030/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "e78064660d675a4b0d1143ed8ad52e15496793d1d3bfb648d3bcb10331c599a9",
+   "9259b96cafb7f2e83d697f65e39cd8066471e12e6a600cccab45c4cd00537441"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.85,
+    [
+     -0.48,
+     0,
+     -0.16406
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.93,
+    [
+     0.15,
+     0.02,
+     0.35
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8787369369601123,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.010344706983790404,
+    "chamfer": 0.011158135792376636,
+    "valid": true
+   },
+   {
+    "f02": 0.9003588768130606,
+    "precision": 1.0,
+    "recall": 0.9956,
+    "position": 0.012772830034070972,
+    "chamfer": 0.011135589249799235,
+    "valid": true
+   }
+  ],
+  "review": "狗的足端交替离地，海鸟翼根先下压，翼尖随之弯折。鸟足有细小断点。"
+ },
+ {
+  "id": "j05",
+  "group": "Astra · 含形变",
+  "objects": [
+   "狗",
+   "人",
+   "桌子",
+   "椅子",
+   "凳子"
+  ],
+  "kind": "五物体",
+  "title": "露台召回",
+  "a": "狗",
+  "b": "人",
+  "motion": "桌椅和高凳靠后，前方小狗跑向俯身招手的人。",
+  "layout": "狗 (-0.57, -0.35, -0.24)　人 (0.55, -0.28, 0.03)　桌子 (-0.08, 0.43, -0.11)　椅子 (0.60, 0.43, -0.14)　凳子 (-0.68, 0.43, -0.22)",
+  "url": "joints/05",
+  "az": 0.27,
+  "el": -0.36,
+  "view": [
+   0.013700011690898461,
+   0.13550213955136584,
+   0.6510039184514751
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.7570633632623192,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "35.h5",
+    "identity": "桌子",
+    "sha256": "4ce5b23d665e62622ee21340646e237dccdba53c6f1fda76402fd8b2d671057b",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/35.h5",
+    "dataset": "inr2vec · ModelNet40"
+   },
+   {
+    "case": "119.h5",
+    "identity": "椅子",
+    "sha256": "ec3931c610d548a194e94ba034fa97159384e2ac9494e9560bb0c592f8474847",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/119.h5",
+    "dataset": "inr2vec · ModelNet40"
+   },
+   {
+    "case": "271.h5",
+    "identity": "凳子",
+    "sha256": "4f3775dc3936ed1c8b734f923aeb5a312fdbcff62112fe285d9e1b7ab4b122ae",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/271.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "904d0b3ddaf151b38a62e85a8bea27c938d9d80d950a40c4e2656dcb9e8febfa",
+   "72c02738f2a1e45707e5ec64a3beb08bda3487329afbcd7db3021fa10631876b"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.56,
+    [
+     -0.57,
+     -0.35,
+     -0.24456
+    ]
+   ],
+   [
+    [
+     2,
+     -1,
+     3
+    ],
+    0.94,
+    [
+     0.55,
+     -0.28,
+     0.02706
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.45,
+    [
+     -0.08,
+     0.43,
+     -0.10833
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.32,
+    [
+     0.6,
+     0.43,
+     -0.13664
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.18,
+    [
+     -0.68,
+     0.43,
+     -0.2205
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.7927985682613458,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.01055211409117806,
+    "chamfer": 0.013732556530512533,
+    "valid": true
+   },
+   {
+    "f02": 0.5863052986796734,
+    "precision": 0.9005864283719631,
+    "recall": 0.9354,
+    "position": 0.03263991988269969,
+    "chamfer": 0.021305031078323003,
+    "valid": true
+   },
+   {
+    "f02": 0.8312317431856606,
+    "precision": 1.0,
+    "recall": 0.9098,
+    "position": 0.05033400614846277,
+    "chamfer": 0.016744139129265694,
+    "valid": true
+   },
+   {
+    "f02": 0.7966647120812533,
+    "precision": 1.0,
+    "recall": 0.8526,
+    "position": 0.021382617000205547,
+    "chamfer": 0.018454169980424283,
+    "valid": true
+   },
+   {
+    "f02": 0.7783164941036629,
+    "precision": 1.0,
+    "recall": 0.9958,
+    "position": 0.03988523225938431,
+    "chamfer": 0.014425899375459333,
+    "valid": true
+   }
+  ],
+  "review": "桌椅和高凳位于后方，狗在前方迈步。狗身和人物四肢偏细，招手幅度较小。"
+ },
+ {
+  "id": "j04",
+  "group": "Astra · 含形变",
+  "objects": [
+   "鹿",
+   "斑马"
+  ],
+  "kind": "双物体",
+  "title": "斑马领跑",
+  "a": "鹿",
+  "b": "斑马",
+  "motion": "斑马在前，鹿从左后方跟上，两者错拍换步。",
+  "layout": "鹿 (-0.60, 0.00, -0.16)　斑马 (0.08, 0.09, -0.16)",
+  "url": "joints/04",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.0251120394083027,
+   0.12660810443521903,
+   0.6858085189733478
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8635914588870757,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_012",
+    "identity": "animals/deer2MB",
+    "sha256": "c4be63c5eadda54a1a25a0148b43a0ad40bf666cd0db1f08f40a828cd043a2ca",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_012/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_015",
+    "identity": "animals/zebraBM",
+    "sha256": "c806f5cf4dc042a8d258830bed966d2f02236e1f1270d933bae36d019cee7538",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_015/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "6dc1c901c1f53791baa67678f29d584bc28548067d3d59c5f16d0c2802b933a5",
+   "e35efd6ab12c84eabe4c18ceacafa0ca3b746bd1eec2e067446d505df9b27cc1"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.74,
+    [
+     -0.6,
+     0,
+     -0.1573
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.84,
+    [
+     0.08,
+     0.09,
+     -0.15655
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8559487693491105,
+    "precision": 0.9964604275803483,
+    "recall": 1.0,
+    "position": 0.013737823235257254,
+    "chamfer": 0.012198328944721969,
+    "valid": true
+   },
+   {
+    "f02": 0.871234148425041,
+    "precision": 0.9682102363039101,
+    "recall": 0.9992,
+    "position": 0.011314687316987348,
+    "chamfer": 0.012577659055202141,
+    "valid": true
+   }
+  ],
+  "review": "两只动物可以看出换步，右侧斑马头颈和后腿轮廓失真。"
+ },
+ {
+  "id": "j07",
+  "group": "Astra · 含形变",
+  "objects": [
+   "哈士奇",
+   "狗"
+  ],
+  "kind": "双物体",
+  "title": "双犬并跑",
+  "a": "哈士奇",
+  "b": "狗",
+  "motion": "两只狗在前后两条跑道上错拍摆腿，哈士奇在远侧。",
+  "layout": "哈士奇 (-0.37, 0.26, -0.24)　狗 (-0.32, -0.30, -0.18)",
+  "url": "joints/07",
+  "az": 0.27,
+  "el": -0.36,
+  "view": [
+   -0.027603189891802882,
+   0.24103937913132853,
+   0.8472734988231843
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.7853098663158266,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_007",
+    "identity": "animals/huskydog3T",
+    "sha256": "717244f55857dd7382dc62859d5b61176d2271ed3acf8a14cc9cd4558c2784d0",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_007/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "7bc5516f0e32857854e78a06ea655af5ded208b8a7f4b31d3b2704580db33fc8",
+   "065016a4a22149a45e4db1e9a7542a6b5478dbc0a9ebe2b2a5f8dc6214744fed"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.93,
+    [
+     -0.37,
+     0.26,
+     -0.23707
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.78,
+    [
+     -0.32,
+     -0.3,
+     -0.18349
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.6872351131306637,
+    "precision": 0.9841907476998834,
+    "recall": 0.9752,
+    "position": 0.026188997927587748,
+    "chamfer": 0.017238395703161664,
+    "valid": true
+   },
+   {
+    "f02": 0.8833846195009895,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.0022476674744880067,
+    "chamfer": 0.010760790752379108,
+    "valid": true
+   }
+  ],
+  "review": "两只狗的腿有错拍，但躯干在当前视角下重叠，远侧犬头有分离。"
+ }
+]
