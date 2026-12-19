@@ -77,47 +77,63 @@ input{flex:1;min-width:35px;accent-color:var(--teal);margin:0}
 output{font-size:14px;min-width:75px;text-align:center}
 .player .btn{padding-inline:11px}
 .pic{background:#f8f8f8;position:relative;border-radius:6px;overflow:hidden}
-.pic span,.pic small,.pic i{position:absolute;font-style:normal;font-size:12px;line-height:1.5;z-index:1}
-.pic span{bottom:3px;right:4px;color:#00695f;font-weight:600;background:#effbf7e8;border-radius:4px;padding:0 4px}
-.pic .bad{color:var(--rust);background:#fff0eae8}
-.pic small{left:5px;top:3px;color:#435d6c}
-.pic i{inset:0;display:grid;place-items:center;color:#963f2a}
-.pic.edge{outline:2px solid #e4a43e;outline-offset:-2px}
-.pic.edge:after{content:'';position:absolute;inset:0;border:2px solid #e4a43e;border-radius:6px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}
-.controls .pic span{font-size:11px;bottom:1px;right:1px}
-.controls .pic small{font-size:11px;top:1px;left:3px}
-.controls .pic i{font-size:11px}
-.orig canvas{width:100%;max-width:174px;margin:0 auto}
-.orig{background:#f8f8f8}
-.orig small{color:#05665c;font-weight:600}
-.orig span{font-size:14px}
+.pic i{position:absolute;inset:0;display:grid;place-items:center;color:var(--rust);font-style:normal;font-size:13px}
+.pic.edge{box-shadow:inset 0 0 0 2px #e7b667}
+.pic.edge:after{content:'';position:absolute;inset:0;border:2px solid #e7b667;border-radius:6px}
+.legend b{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px}
+.green{background:#75b9b5}.yellow{background:#e7b667}.red{background:#bc5b43}
+.view{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin:12px 0 4px}
+.view button{padding:6px 11px}
+.item h4{font-weight:600;color:#155a60}
+.path{min-width:0}
+.track{position:relative;display:block;width:100%;height:26px;cursor:crosshair;touch-action:pan-y}
+.track:before{content:'';position:absolute;inset:7px 0;background:var(--frames);border-radius:2px}
+.track:after{content:'';position:absolute;top:4px;bottom:4px;left:clamp(1px,var(--cursor),100% - 1px);width:2px;transform:translateX(-50%);background:#173245;box-shadow:0 0 0 1px #ffffff90}
+.score{color:var(--teal);font-size:13px;line-height:1.4}
+.score:hover{text-decoration:underline}
+.bad{color:var(--rust)}
+.controls,.ctrl-title{display:none}
+.compare .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 5px}
+.compare .ctrl-title{display:block;color:var(--dim);border-top:1px solid var(--line);margin:8px 0 4px;padding-top:6px;font-size:12px}
+.controls small{display:block;color:var(--dim);font-size:12px}
+.controls .score,.controls .pic i{font-size:12px}
+.controls .track{height:22px}
+.controls .track:before{inset:6px 0}
+.controls .track:after{top:3px;bottom:3px}
 @media(min-width:921px) and (max-width:1060px){nav{gap:10px}}
-@media(max-width:920px){.player{max-width:none;width:100%}}
+@media(max-width:920px){.player{max-width:none;width:100%}.item h4{font-size:12px}}
 @media(max-width:690px){
  .player{gap:3px}
  .player .btn,.player .modes button{padding:6px 7px}
  .player output{min-width:62px;font-size:12px}
- .item{display:grid;grid-template-columns:32px 1.36fr 4fr;align-items:center;gap:4px}
- .controls{grid-template-columns:repeat(4,1fr);gap:2px;margin:0}
- .empty{grid-column:2/-1}
- .pic span,.controls .pic span{font-size:10px;line-height:1.1;bottom:0;right:0;padding:1px 2px}
- .pic small,.controls .pic small{font-size:10px;top:0;left:2px;line-height:1.1}
- .pic i,.controls .pic i{font-size:10px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .item+.item{border:0}.item{padding:0}.item h4{padding-bottom:4px}
+ .score{font-size:12px}
+ .compare .grid{grid-template-columns:1fr;gap:12px}
+ .compare .item{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:4px 10px}
+ .compare .item+.item{border-top:1px solid var(--line);padding-top:10px}
+ .compare .ctrl-title{grid-area:1/2;margin:0;padding:0;border:0}
+ .compare .controls{grid-area:2/2}
+ .compare .controls canvas{max-width:97px;margin:auto}
+ .compare .empty{grid-area:1/2/3}
+ .legend{gap:3px 10px}
 }
+@media(max-width:430px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){
- .item{grid-template-columns:27px 1.27fr 4fr;gap:2px}
  .player .btn,.player .modes button{padding:5px;font-size:12px}
  .player output{min-width:54px;font-size:11px}
- .pic span,.controls .pic span{font-size:9px}
+ .view button{font-size:12px;padding:6px 7px}
 }
 </style></head>
 <body class="s2"><main>
 <header><a href="../index.html#ext6-3-2">← 方向 6 扩展</a><span>实验 3 · 设置 2</span><a href="../d6-ext3-s3/">设置 3 · 神经元重排 →</a></header>
 <div class="hero"><h1>从球到新形状的权重插值</h1>
-<p class="lead" id="lead"></p>
-<p class="hint">每组大图从原球出发，4 张小图从其他球出发，终点都是同一个编辑结果。</p>
-<p class="hint">图中百分比为相邻帧最大变化（1 − 体素 IoU），越小越平滑。任一帧全空或全满即为「中断」，黄边表示当前帧触边。</p></div>
+<p class="lead">大图展示每个球到自己编辑结果的插值。例如，球 1 → 用球 1 改出的椭球，球 2 → 用球 2 改出的椭球。</p>
+<div class="view"><div class="modes" role="group" aria-label="选择插值路径"><button id="own" aria-pressed="true">只看各自的插值</button><button id="compare" aria-pressed="false">同时看另外 4 个起点</button></div>
+<span class="hint" id="lead"></span></div>
+<p class="hint" id="explain">想知道从别的球出发会怎样？展开对照后，球 1 下的四张小图都以球 1 的编辑结果为终点，只把起点换成球 2、3、4、5。</p>
+<div class="legend"><span><b class="green"></b>有表面</span><span><b class="yellow"></b>触边，可能被截断</span><span><b class="red"></b>无表面，插值中断</span><span>黑线是当前帧。点色条跳到该帧，点百分比或「中断」查看变化最大或首次中断的帧。</span></div>
+</div>
 <div class="bar">
 <nav id="jump" aria-label="跳转到编辑级别"></nav>
 <div class="player">
@@ -129,6 +145,7 @@ output{font-size:14px;min-width:75px;text-align:center}
 <div class="modes" id="modes" role="group" aria-label="采样帧数"></div>
 </div></div>
 <div id="all"></div>
+<p class="hint">百分比是相邻两帧之间最大的形状变化（1 − 体素 IoU），越小越平滑。全空或全满的帧都记为无表面。</p>
 <p id="pairs" class="hint"></p>
 <footer><span>长方体 · 球 1 在设置 1 缺失。插值连续性不能单独证明编辑方式。</span><div class="links"><a href="paths.csv" download>路径汇总 ↓</a><a href="frames.csv" download>逐帧数据 ↓</a></div></footer>
 </main><script>
@@ -170,22 +187,36 @@ function anchor(){
  if(m||/^level[1-4]$/.test(hash))$(m?'case'+m[1]:hash)?.closest(m?'article':'section').scrollIntoView();
 }
 const paths=[],pct=v=>(100*v).toFixed(1)+'%';
-let N=81,f=80,playing=false,clock=0;
+let compare=false,N=81,f=80,playing=false,clock=0;
 function fill(el,r,j){
  const id=key(r,j),g=data.paths[id];
- if(!g){node('div',el,'empty missing','缺失');return}
- const name=data.names[r]+' · 球 '+(j+1);
+ el.querySelector('h4').textContent='球 '+(j+1)+' → 自己的结果';
+ if(!g){node('div',el,'empty missing','缺少编辑结果');return}
+
  el.querySelector('h4').title='设置 1 '+(data.pass[id]?'通过':'未通过')+(r>=6?'（AI 代评）':'')+' · 保留原值 '+data.kept[id]+'/1,217';
  const group={el,parts:[],near:false,visible:false};
  let controls;
  g.forEach((a,i)=>{
-  if(i===1)controls=node('div',el,'controls');
-  const pic=node('div',i?controls:el,'pic'+(i?'':' orig'));
-  const canvas=node('canvas',pic),size=i?108:192;canvas.width=canvas.height=size;
-  const label=i?'球 '+(a.i+1):'原球';
-  node('small',pic,'',label);
-  const msg=node('i',pic,'','加载中'),score=node('span',pic);
-  const p={group,r,a,i,pic,canvas,size,ctx:canvas.getContext('2d'),msg,score,label:name+' · '+(i?'对照起点 '+label:label),url:id+'_'+a.i+'.webp'};
+  if(i===1){
+   node('div',el,'ctrl-title','对照 · 都到球 '+(j+1)+' 的结果');
+   controls=node('div',el,'controls')
+  }
+  const path=node('div',i?controls:el,'path'+(i?'':' orig'));
+  const label=data.names[r]+' · 球 '+(a.i+1)+' → 球 '+(j+1)+' 的编辑结果';
+  if(i)node('small',path,'','从球 '+(a.i+1)+' 出发');
+  const pic=node('div',path,'pic'),canvas=node('canvas',pic),size=i?108:192;canvas.width=canvas.height=size;
+  const msg=node('i',pic,'','加载中'),track=node('button',path,'track'),score=node('button',path,'score');
+  const p={group,r,a,i,pic,canvas,size,ctx:canvas.getContext('2d'),msg,score,track,label,url:id+'_'+a.i+'.webp'};
+  track.setAttribute('aria-label',label+'，点击色条选帧，用左右键逐帧查看');
+  track.onclick=e=>{
+   if(!e.detail){stop();draw(p.jump);return}
+   const box=track.getBoundingClientRect();
+   stop();draw(Math.max(0,Math.min(N-1,Math.floor(N*(e.clientX-box.left)/box.width)))*80/(N-1))
+  };
+  track.onkeydown=e=>{
+   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();stop();draw(f+(e.key==='ArrowRight'?1:-1)*80/(N-1))}
+  };
+  score.onclick=()=>{stop();draw(p.jump)};
   group.parts.push(p);paths.push(p)
  });
  el.group=group;
@@ -209,10 +240,10 @@ async function load(p){
  try{
   const response=await fetch(p.url);if(!response.ok)throw Error();
   const blob=await response.blob();
-  if(!p.group.near)return;
+  if(!p.group.near||p.i&&!compare)return;
   const side=p.size*9;
   const bm=await createImageBitmap(blob,{resizeWidth:side,resizeHeight:side,resizeQuality:'low'});
-  if(!p.group.near){bm.close();return}
+  if(!p.group.near||p.i&&!compare){bm.close();return}
   p.bitmap=bm;paint(p)
  }catch{p.msg.textContent='加载失败';p.failed=true}
  finally{p.loading=false;busy--;pump()}
@@ -220,7 +251,7 @@ async function load(p){
 function pump(){
  if(busy>=4)return;
  const waiting=[];
- for(const g of nearby)for(const p of g.parts)if(!p.bitmap&&!p.loading&&!p.failed)waiting.push(p);
+ for(const g of nearby)for(const p of g.parts)if((!p.i||compare)&&!p.bitmap&&!p.loading&&!p.failed)waiting.push(p);
  waiting.sort((a,b)=>Number(b.group.visible)-Number(a.group.visible)||a.i-b.i);
  while(busy<4&&waiting.length)load(waiting.shift())
 }
@@ -244,6 +275,7 @@ const watch=new IntersectionObserver(entries=>{
 });
 function draw(v){
  f=Math.min(80,Math.max(0,v));$('pos').value=f;
+ $('all').style.setProperty('--cursor',100*((f/80)*(N-1)+.5)/N+'%');
  $('time').textContent='t = '+(f/80).toFixed(f%4?4:2);
  for(const g of onScreen)g.parts.forEach(paint)
 }
@@ -260,22 +292,42 @@ function start(){
 function render(v){
  N=+v;mark(N);const step=80/(N-1);$('pos').step=step;
  const {orig:a,control:b,wins,pairs}=data.stats[N];
- $('lead').innerHTML='全程有表面　原球 <strong>'+pct(a.complete/a.total)+'</strong>（'+a.complete+'/'+a.total+'），对照 <strong>'+pct(b.complete/b.total)+'</strong>（'+b.complete+'/'+b.total+'）。';
+ $('lead').innerHTML='全程有表面　各自插值 <strong>'+a.complete+'/'+a.total+'（'+pct(a.complete/a.total)+'）</strong>'+(compare?'　换起点 <strong>'+b.complete+'/'+b.total+'（'+pct(b.complete/b.total)+'）</strong>':'');
+ $('pairs').hidden=!compare;
  $('pairs').textContent='完整路径的最大单步变化中位数为原球 '+pct(a.median)+'、对照 '+pct(b.median)+'。同一终点下，双方都完整的 '+pairs+' 对中，原球有 '+wins+' 对变化更小。';
  for(const p of paths){
   const e=p.a.e.filter(x=>x%step===0);
-  p.ok=!e.length;p.score.textContent=p.ok?pct(Math.max(...p.a[N])):'中断';
-  p.caption=p.ok?'最大单步变化 '+p.score.textContent:e.length+' 帧无表面';
-  p.score.className=p.ok?'':'bad'
+  p.ok=!e.length;
+  const peak=p.ok?Math.max(...p.a[N]):null;
+  p.jump=p.ok?(p.a[N].indexOf(peak)+1)*step:e[0];
+  p.score.textContent=p.ok?(p.i?'':'最大变化 ')+pct(peak):'中断';
+  p.caption=p.ok?'最大单步变化 '+pct(peak):e.length+' 帧无表面';
+  p.score.className='score'+(p.ok?'':' bad');
+  p.score.title=p.label+' · '+p.caption+'，点击定位';
+  p.score.setAttribute('aria-label',p.score.title);
+  const bands=[];
+  for(let j=0;j<N;j++){
+   const z=j*step,color=p.a.e.includes(z)?'#bc5b43':p.a.b.includes(z)?'#e7b667':'#75b9b5';
+   if(bands.at(-1)?.color!==color)bands.push({color,start:100*j/N});
+  }
+  p.track.style.setProperty('--frames','linear-gradient(to right,'+bands.map((b,i)=>b.color+' '+b.start+'% '+(bands[i+1]?.start??100)+'%').join(',')+')');
  }
  function counts(list){
   const ratio=g=>g.filter(p=>p.ok).length+'/'+g.length;
-  return '原球 '+ratio(list.filter(p=>!p.i))+'　对照 '+ratio(list.filter(p=>p.i))
+  return '各自插值 '+ratio(list.filter(p=>!p.i))+(compare?'　换起点 '+ratio(list.filter(p=>p.i)):'')
  }
  for(let i=0;i<4;i++)$('total'+i).textContent='全程有表面　'+counts(paths.filter(p=>Math.floor(p.r/3)===i));
  for(let i=0;i<12;i++)$('detail'+i).textContent='完整路径　'+counts(paths.filter(p=>p.r===i));
  draw(Math.round(f/step)*step);if(playing)start()
 }
+function setView(show){
+ if(compare===show)return;
+ compare=show;$('all').classList.toggle('compare',show);
+ $('own').setAttribute('aria-pressed',!show);$('compare').setAttribute('aria-pressed',show);
+ if(!show)for(const p of paths)if(p.i){p.bitmap?.close();p.bitmap=null;p.failed=false;p.msg.textContent='加载中';p.ctx.clearRect(0,0,p.size,p.size)}
+ render(N);pump()
+}
+$('own').onclick=()=>setView(false);$('compare').onclick=()=>setView(true);
 build(data.names,fill);
 for(const el of document.querySelectorAll('.item'))if(el.group){preload.observe(el);watch.observe(el)}
 $('pos').oninput=()=>{stop();draw(+$('pos').value)};
