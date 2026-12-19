@@ -124,6 +124,18 @@ function createCase(r){
  };
  find('.reset').onclick=()=>resetters.forEach(fn=>fn());
  box.append(...['',...sources.map((name,i)=>'原始 '+(i+1)+' · '+name),'静态组合','动态组合'].map(t=>el('div',t)));
+ if(r.id.startsWith('j')){
+  const zoom=el('button','动态组合 ⤢','enlarge');
+  zoom.title='放大动态画面';zoom.setAttribute('aria-pressed','false');
+  box.lastElementChild.replaceChildren(zoom);
+  zoom.onclick=()=>{
+   const large=box.classList.toggle('expanded');
+   zoom.setAttribute('aria-pressed',String(large));
+   zoom.title=large?'恢复原比例':'放大动态画面';
+   zoom.textContent=large?'恢复原比例 ↙':'动态组合 ⤢';
+   box.scrollLeft=box.scrollWidth;
+  };
+ }
  for(const [kind,label] of [['cloud','点云'],['surface','表面']]){
   box.append(el('div',label,'label'));
   for(let i=0;i<keys.length;i++){
@@ -226,7 +238,7 @@ const displayOrder = [
   'm09 m04 m08 m05 m03 m02 m07 m01 m10 m06',
   'm15 m11 m13 m16 m14 m19 m17 m20 m12 m18',
   'l12 p01 p06 p07 p02 p08 p10 p04 p03 p05 p09',
-  'j03 j02 j06 w04 w27 w25 j08 l03 j01 w01 m24 w23 j18 w21 w06 j15 w03 l07 w07 w29 w16 w02 m30 w19 w28 j05 m22 w24 m28 w13 j14 w09 j11 w26 m29 m27 l05 j04 m21 l06 w10 w30 j12 l04 w22 j13 m26 w14 w20 l10 j09 l01 w15 l02 w08 j07 l09 w05 l08 m23 m25 w18 w11 w12 w17',
+  'j03 j02 j19 j06 w04 w27 w25 j08 l03 j01 w01 m24 w23 j18 w21 w06 j15 w03 l07 w07 w29 w16 w02 j20 m30 w19 j22 w28 j05 m22 w24 m28 w13 j14 w09 j11 w26 m29 m27 l05 j04 m21 j24 l06 w10 w30 j12 l04 j17 w22 j13 m26 w14 w20 l10 j09 l01 w15 l02 w08 j07 l09 w05 l08 m23 m25 w18 w11 w12 w17',
 ].join(' ').split(' ');
 const rank = new Map(displayOrder.map((id,i)=>[id,i]));
 const priority = r=>rank.get(r.id)??rank.size;
@@ -260,7 +272,7 @@ $('source').onchange=$('group').onchange=()=>{
  show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch(k+'.json?v=joints15',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch(k+'.json?v=joints20',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
  const origins=data.pop();
  all=data.flat().sort((a,b)=>priority(a)-priority(b)).map(r=>{
@@ -271,6 +283,6 @@ Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch
   counts.set(key,number);
   return {...r,source,motionType,number,origin:r.origin||origins[r.id]};
  });
- if(all.length!==96||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
+ if(all.length!==101||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
  show()
 }).catch(err=>{$('notice').textContent='无法加载案例清单，请刷新页面。';console.error(err)});

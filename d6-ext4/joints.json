@@ -1700,5 +1700,611 @@
    }
   ],
   "review": "小狗靠近时人有前倾，但手臂未充分伸出。沙发靠背重建不完整。"
+ },
+ {
+  "id": "j20",
+  "group": "Astra · 含形变",
+  "objects": [
+   "浣熊",
+   "猫"
+  ],
+  "kind": "双物体",
+  "title": "一前一后",
+  "a": "浣熊",
+  "b": "猫",
+  "motion": "浣熊短步追随，猫向前轻跑并摆尾。",
+  "layout": "浣熊 (-0.53, 0.00, -0.25)　猫 (0.10, 0.04, -0.26)",
+  "url": "joints/20",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.011142520525054822,
+   0.24382971497197092,
+   0.6772992670659282
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.7858679133868922,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_011",
+    "identity": "animals/raccoonVGG",
+    "sha256": "a1219987de1b97f857e235f408e82c4322245219032e1ccfb625a119ca8c865b",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_011/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_005",
+    "identity": "animals/catBG",
+    "sha256": "4d7c0aec02d8c763914e6f6af0c06d744e619fc6b9ccd18506bd9d43b59cd7da",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_005/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "29b7ea41eab54eb64a4f1d558558ed2de1d4a021a5dc571e8919699dcf5f8134",
+   "5d09b335414cdc94b328c503c032251ed2dc0513e8727adbd00b5f2a661ee73c"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.67,
+    [
+     -0.53,
+     0,
+     -0.25198
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.75,
+    [
+     0.1,
+     0.04,
+     -0.25613
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8130729849816893,
+    "precision": 0.991414369633981,
+    "recall": 0.9976,
+    "position": 0.01836703867925698,
+    "chamfer": 0.013637877144391625,
+    "valid": true
+   },
+   {
+    "f02": 0.7586628417920951,
+    "precision": 0.9546286610878661,
+    "recall": 0.9576,
+    "position": 0.017230930555247586,
+    "chamfer": 0.015946243027730657,
+    "valid": true
+   }
+  ],
+  "review": "猫迈步时前后腿交错，浣熊步幅较小。两条尾巴的动作较轻。"
+ },
+ {
+  "id": "j17",
+  "group": "Astra · 含形变",
+  "objects": [
+   "人",
+   "狗",
+   "奶牛"
+  ],
+  "kind": "三物体",
+  "title": "放牧归途",
+  "a": "人",
+  "b": "狗",
+  "motion": "人挥臂迈步，牧犬小跑跟在慢行的奶牛后面。",
+  "layout": "人 (-0.72, 0.09, 0.03)　狗 (-0.26, -0.08, -0.26)　奶牛 (0.27, 0.11, -0.22)",
+  "url": "joints/17",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   0.06071349013724314,
+   -0.03575817667470993,
+   0.6811131545894025
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.659796774948357,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_018",
+    "identity": "animals/milkcow10L",
+    "sha256": "bf48a35ca14a57f5097b23d4a9e2e60bdfbff0acbd533e5e0b5f36d99ffaa0ba",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_018/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "57eb88b70f2983abacd0afa623a91d1c77a879dfbfb0d55562ab1e5f4c68be81",
+   "08099713a7cc22f27f6420acef53a81b8c883b958edd1e4886480f01efc92f8c"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.94,
+    [
+     -0.72,
+     0.09,
+     0.02706
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.52,
+    [
+     -0.26,
+     -0.08,
+     -0.25566
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.76,
+    [
+     0.27,
+     0.11,
+     -0.22264
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.5667871687652053,
+    "precision": 0.9822446652549275,
+    "recall": 0.9778,
+    "position": 0.02124412964375352,
+    "chamfer": 0.019022542294428728,
+    "valid": true
+   },
+   {
+    "f02": 0.8847842552126374,
+    "precision": 0.9985642498205313,
+    "recall": 0.996,
+    "position": 0.010244089883972239,
+    "chamfer": 0.01047838080711783,
+    "valid": true
+   },
+   {
+    "f02": 0.5278189008672285,
+    "precision": 0.9673927392739274,
+    "recall": 0.9954,
+    "position": 0.017852895268761465,
+    "chamfer": 0.020708825190492417,
+    "valid": true
+   }
+  ],
+  "review": "人的手臂和牧犬的腿有交替动作。牛的四肢太细，狗鼻一度靠近牛尾。"
+ },
+ {
+  "id": "j22",
+  "group": "Astra · 含形变",
+  "objects": [
+   "猫",
+   "海鸟",
+   "凳子"
+  ],
+  "kind": "三物体",
+  "title": "追逐羽影",
+  "a": "猫",
+  "b": "海鸟",
+  "motion": "猫从凳前压低前躯跟步，海鸟连拍上升。",
+  "layout": "猫 (-0.45, -0.14, -0.24)　海鸟 (0.13, 0.02, 0.26)　凳子 (0.66, 0.32, -0.21)",
+  "url": "joints/22",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.022176740686964347,
+   -0.0412260665504712,
+   0.6842771198218109
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.6281271751649555,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_005",
+    "identity": "animals/catBG",
+    "sha256": "4d7c0aec02d8c763914e6f6af0c06d744e619fc6b9ccd18506bd9d43b59cd7da",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_005/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_030",
+    "identity": "animals/seabirdKK",
+    "sha256": "41388385980d622db8e59b76329d2e541391a92b5cf7e00cd403aec86499d75a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_030/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "271.h5",
+    "identity": "凳子",
+    "sha256": "4f3775dc3936ed1c8b734f923aeb5a312fdbcff62112fe285d9e1b7ab4b122ae",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/271.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "5906f26350df21526ffacdfd629cb505a604cee1c0255a0e50f7d6c3d7715df0",
+   "e1b4a92f4e8a38e96f1b4044dbdbecdfc79b6a6a4ba3609f0a2569511d26d660"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.84,
+    [
+     -0.45,
+     -0.14,
+     -0.23887
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.82,
+    [
+     0.13,
+     0.02,
+     0.26
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.19,
+    [
+     0.66,
+     0.32,
+     -0.21053
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.7389384104705159,
+    "precision": 0.9696835255841467,
+    "recall": 0.9906,
+    "position": 0.02184227260983452,
+    "chamfer": 0.015253690031622774,
+    "valid": true
+   },
+   {
+    "f02": 0.7529462961198486,
+    "precision": 0.948320787492762,
+    "recall": 1.0,
+    "position": 0.03073287456248099,
+    "chamfer": 0.0158822060378863,
+    "valid": true
+   },
+   {
+    "f02": 0.3924968189045019,
+    "precision": 0.9865724381625441,
+    "recall": 0.914,
+    "position": 0.0492064408810586,
+    "chamfer": 0.024642863117979925,
+    "valid": true
+   }
+  ],
+  "review": "海鸟拍翼幅度大，猫低下头跟随，后腿起伏可见。猫背棱角较突出。"
+ },
+ {
+  "id": "j19",
+  "group": "Astra · 含形变",
+  "objects": [
+   "熊",
+   "兔子"
+  ],
+  "kind": "双物体",
+  "title": "小径相遇",
+  "a": "熊",
+  "b": "兔子",
+  "motion": "熊交替迈步，兔子在它前面蹬腿连跳。",
+  "layout": "熊 (-0.53, 0.00, -0.16)　兔子 (0.19, 0.00, -0.24)",
+  "url": "joints/19",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.05110110526613576,
+   0.1522127792928914,
+   0.7021531125993854
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8544869899310208,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_010",
+    "identity": "animals/bear3EP",
+    "sha256": "db01a4689c54cc962c99529f1412a81f29845b826be8d9fe46d9560e1f9729ea",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_010/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_009",
+    "identity": "animals/rabbit7L6",
+    "sha256": "013b5ab8104de4ea0c2a7feaf3c4d629e6cf7bd1d1c4e458edd9770cb1be2a9f",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_009/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "cbb6f611ce63b0c390dcfb8b9333ac0adf5060c4f368e78e9fafe43a1fed2301",
+   "f8cf60ee1d49afcc6870e0500eb90571884d6dad164dda7043f28456f4233e17"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.91,
+    [
+     -0.53,
+     0,
+     -0.15696
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.5,
+    [
+     0.19,
+     0,
+     -0.23642
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.7772399415543798,
+    "precision": 0.9743222891566266,
+    "recall": 0.9704,
+    "position": 0.0030373878879153457,
+    "chamfer": 0.015422286200103861,
+    "valid": true
+   },
+   {
+    "f02": 0.9317340383076619,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.010617641945038364,
+    "chamfer": 0.009017000883690077,
+    "valid": true
+   }
+  ],
+  "review": "兔子连续两次蹬地、腾空收腿再落地，熊的步幅较小，两个动作区分清楚。"
+ },
+ {
+  "id": "j24",
+  "group": "Astra · 含形变",
+  "objects": [
+   "人",
+   "哈士奇",
+   "路锥",
+   "椅子"
+  ],
+  "kind": "四物体",
+  "title": "公园练步",
+  "a": "人",
+  "b": "哈士奇",
+  "motion": "人和狗从椅前经过，狗保持在前，朝路锥跑去。",
+  "layout": "人 (-0.57, -0.29, 0.03)　哈士奇 (0.01, -0.28, -0.28)　路锥 (0.77, -0.19, -0.32)　椅子 (0.27, 0.36, -0.12)",
+  "url": "joints/24",
+  "az": 0.27,
+  "el": -0.36,
+  "view": [
+   0.03571121430746771,
+   0.0797212050560353,
+   0.750770663174643
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8998107100045489,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_007",
+    "identity": "animals/huskydog3T",
+    "sha256": "717244f55857dd7382dc62859d5b61176d2271ed3acf8a14cc9cd4558c2784d0",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_007/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "80.h5",
+    "identity": "路锥",
+    "sha256": "09554e8f49e90076724629afdbe08ecf6c6019d199929b966845e007e8af96c9",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/80.h5",
+    "dataset": "inr2vec · ModelNet40"
+   },
+   {
+    "case": "119.h5",
+    "identity": "椅子",
+    "sha256": "ec3931c610d548a194e94ba034fa97159384e2ac9494e9560bb0c592f8474847",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/119.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "6eaf16953d3d3958308fcd548c39640a593a8b7b80ed1b55197eef2a597d55fa",
+   "7f9e6b5e174b80373bb6ed06d4dd965e3fc9920222646be4d5af023cde4ad3dd"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.94,
+    [
+     -0.57,
+     -0.29,
+     0.02706
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.68,
+    [
+     0.01,
+     -0.28,
+     -0.28087
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.18,
+    [
+     0.77,
+     -0.19,
+     -0.31941
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.34,
+    [
+     0.27,
+     0.36,
+     -0.12018
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8728422186025506,
+    "precision": 0.9965617082880927,
+    "recall": 1.0,
+    "position": 0.011857282117018397,
+    "chamfer": 0.012151767445022211,
+    "valid": true
+   },
+   {
+    "f02": 0.8998990409764124,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.012290208514454577,
+    "chamfer": 0.011310693843384616,
+    "valid": true
+   },
+   {
+    "f02": 0.9841527834213735,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.005246320833768158,
+    "chamfer": 0.007283529574299194,
+    "valid": true
+   },
+   {
+    "f02": 0.8423487970178589,
+    "precision": 0.9830949284785435,
+    "recall": 0.9536,
+    "position": 0.02335647047379703,
+    "chamfer": 0.014329377564509641,
+    "valid": true
+   }
+  ],
+  "review": "人迈步靠近椅子，狗的前后腿有换步。狗身偏扁，末段与路锥轮廓相接。"
  }
 ]

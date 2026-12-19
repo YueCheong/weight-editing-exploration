@@ -61,11 +61,14 @@ summary{cursor:pointer;max-width:fit-content}
 @media(max-width:760px){.matrix{overflow-wrap:anywhere}}
 
 .joint{grid-template-columns:36px repeat(var(--sources),minmax(0,1fr)) repeat(2,minmax(0,1.66fr))}
+.enlarge{font:inherit;color:var(--blue);padding:0;border:none}
+.joint.expanded{overflow-x:auto;grid-template-columns:30px repeat(var(--sources),160px) repeat(2,minmax(0,min(640px,48vw,50vh)))}
 .panHint{display:none}
 .slow{white-space:nowrap}
 .slow[aria-pressed=true]{background:#165c99;color:white}
 @media(max-width:900px){
  .panHint{display:inline}
+ .joint.expanded{grid-template-columns:22px repeat(var(--sources),114px) repeat(2,min(84vw,48vh))}
  .joint{overflow-x:auto;grid-template-columns:22px repeat(var(--sources),minmax(100px,1fr)) repeat(2,minmax(174px,1.6fr));padding-bottom:5px}
  .joint .label{position:sticky;left:0;background:white}
  .slow{padding:5px 7px}
