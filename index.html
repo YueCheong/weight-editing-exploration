@@ -1363,7 +1363,7 @@
 .ext6-nav ul ul a {color:#46596e}
 [data-view="direction-6-extension"] [id]{scroll-margin-top:96px}</style><section class="view" data-view="direction-6-extension" hidden><div class="page-width page d5-document">
 <a class="back-link" href="#direction-6" data-route="direction-6">返回方向 6</a>
-<header class="detail-heading"><div class="detail-number">方向 6 扩展</div><h1>MLP 权重中的形状与运动</h1><span class="status status-next">实验 1 已完成，实验 2 部分完成，实验 5 待开展</span></header>
+<header class="detail-heading"><div class="detail-number">方向 6 扩展</div><h1>MLP 权重中的形状与运动</h1><span class="status status-next">实验 1 已完成，实验 2 部分完成，实验 5 两项设置已完成</span></header>
 <section class="content-section"><nav class="d6-toc ext6-nav"><h3>实验与设置目录</h3><ul><li><a href="#ext6-1">实验 1：从静态 MLP 到动态 MLP 的权重变化</a><ul><li><a href="#ext6-1-1">设置 1：静态与动态 MLP 配对分析</a></li></ul></li><li><a href="#ext6-2">实验 2：从点云或网络权重识别物体</a><ul><li><a href="#ext6-2-1">设置 1：直接读取静态或动态点云</a></li><li><a href="#ext6-2-2">设置 2：输入 MLP 或 NeRF，允许前向计算</a></li><li><a href="#ext6-2-3">设置 3：输入 MLP 或 NeRF，仅读取权重</a></li></ul></li><li><a href="#ext6-3">实验 3：按文本把球体改成其他形状</a><ul><li><a href="#ext6-3-1">设置 1：球体的分级文本编辑</a></li><li><a href="#ext6-3-2">设置 2：原球到新形状的权重插值</a></li><li><a href="#ext6-3-3">设置 3：隐藏神经元重排</a></li></ul></li><li><a href="#ext6-4">实验 4：多物体组合与运动</a><ul><li><a href="#ext6-4-1">设置 1：刚体组合</a></li><li><a href="#ext6-4-2">设置 2：刚体组合后的运动</a></li><li><a href="#ext6-4-3">设置 3：非刚体组合</a></li><li><a href="#ext6-4-4">设置 4：非刚体组合后的运动</a></li></ul></li><li><a href="#ext6-5">实验 5：MLP 和 NeRF 如何表示三维物体</a><ul><li><a href="#ext6-5-1">设置 1：迭代训练与几何缺陷</a></li><li><a href="#ext6-5-2">设置 2：Astra 的直接构造与局部编辑</a></li></ul></li></ul></nav><h3>共同实验要求</h3><p>实验 1 仅分析已有结果。实验 2 至 4 使用 Astra 6.3，最终作答均采用 xhigh。实验 2 中的网络和实验 4 的输入网络均沿用原结构和激活函数。实验 3 使用 ReLU 隐藏层和线性输出。每例独立作答，只对最终提交评分，无评分反馈或择优。实验 2 按各设置规定使用点云或网络，只有设置 2 允许 Astra 运行给定网络。实验 3 和 4 中，Astra 在提交前禁止对输入、候选或输出 MLP 做完整或局部前向计算，包括手算、代码模拟、查询单点、计算中间激活及采样重建。允许直接读取和分析参数。Astra 不得训练、拟合或迭代求解权重。实验 3 和 4 仅由评测端在提交后执行网络、提取表面和生成可视化。正式运行前冻结样本、指令和各项容差，保留全部失败项并按原定样本数统计。</p></section><section class="content-section" id="ext6-1"><h2>实验 1：从静态 MLP 到动态 MLP 的权重变化</h2><p><strong>目标：</strong>比较加入时间输入 t 后，Astra 对静态 MLP 的哪些参数做了修改，以及这些修改在刚体运动和非刚体运动中有何差异。</p><h3 class="d6-setting-title" id="ext6-1-1">设置 1：静态与动态 MLP 配对分析</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr><th scope="row">数据来源</th><td>复用方向 6 实验 3 中同一案例的原始静态 MLP 和 Astra 6.3 已生成的动态 MLP。仅分析已有配对，无需重新构建。</td></tr><tr><th scope="row">比较内容</th><td>单独展示首层新增的时间输入 t 对应的权重。对原有的空间坐标权重、后续各层权重和各层偏置，逐层比较修改前后的数值与变化幅度。</td></tr><tr><th scope="row">结果展示</th><td>刚体运动和非刚体运动分别统计、并排展示。两组使用相同色标的权重差值热图，并列出各层参数变化幅度，比较改动集中在哪些层。</td></tr></tbody></table></div><p><a href="d6-ext1/">查看实验结果与可视化 →</a></p></section><section class="content-section" id="ext6-2">
 <h2>实验 2：从点云或网络权重识别物体</h2>
 <p><strong>目标</strong>　在同一批物体上，比较 Astra 直接读点云、允许前向计算和仅读权重时的物体识别准确率。</p>
@@ -1443,6 +1443,7 @@
 <tr><th scope="row">自行训练</th><td>选少量物体，沿用原网络结构重新训练，分阶段保存权重。每次只改变采样密度或初始化，跟踪同一部位的缺陷何时出现或消失。</td></tr>
 <tr><th scope="row">缺陷定位</th><td>在同一位置对照原始数据、场值切片和重建表面。固定权重，分别改变网格分辨率和等值面阈值，检查缺陷是否由表面提取引入。</td></tr>
 </tbody></table></div>
+<p><a href="d6-ext5-s1/"><strong>查看实验结果与可视化 →</strong></a></p>
 <h3 class="d6-setting-title" id="ext6-5-2">设置 2：Astra 的直接构造与局部编辑</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>分析 Astra 如何用权重和偏置表示部件的位置、大小和连接关系。</td></tr>
@@ -1451,6 +1452,7 @@
 <tr><th scope="row">独立测试</th><td>在新对话中只给 Astra 匿名权重、偏置和网络约定，禁止前向计算。先让它识别物体和部件，再要求它按指令修改权重，例如“加长椅腿，保持座面不变”。</td></tr>
 <tr><th scope="row">对照评价</th><td>用同一物体、同一结构的训练模型做对照。MLP 和 NeRF 分别比较重建误差、部件识别准确率、目标部位的编辑误差和其他部位的变化。</td></tr>
 </tbody></table></div>
+<p><a href="d6-ext5-s2/"><strong>查看实验结果与可视化 →</strong></a></p>
 </section>
 </div></section>
     <section class="view" data-view="direction-7" hidden>
