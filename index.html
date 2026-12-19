@@ -1444,7 +1444,7 @@
 <h3 class="d6-setting-title" id="ext6-5-2">设置 2：Astra 的直接构造与局部编辑</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>分析 Astra 如何用权重和偏置表示部件的位置、大小和连接关系。</td></tr>
-<tr><th scope="row">构造过程</th><td>对照方向 5 <a href="#direction-5-section-2">实验 1</a> 和 <a href="#direction-5-section-3">实验 2</a> 的构造代码与权重，追踪点云或多视图中的几何信息如何写入各层参数。</td></tr>
+<tr><th scope="row">构造过程</th><td>对照<a href="#direction-5-section-2">方向 5 实验 1</a>、<a href="#direction-5-section-3">方向 5 实验 2</a> 和<a href="#direction-6-experiment-1">方向 6 实验 1</a> 的构造代码与权重。追踪 Astra 如何把点云或多视图中的形状写入静态网络，以及如何把点云序列中的形状和运动写入时空 MLP。</td></tr>
 <tr><th scope="row">机制验证</th><td>根据代码预测一组参数的作用，例如它是否控制椅腿长度。评测端只改这组参数，检查椅腿长度和其他部位的变化。</td></tr>
 <tr><th scope="row">独立测试</th><td>在新对话中只给 Astra 匿名权重、偏置和网络约定，禁止前向计算。先让它识别物体和部件，再要求它按指令修改权重，例如“加长椅腿，保持座面不变”。</td></tr>
 <tr><th scope="row">对照评价</th><td>用同一物体、同一结构的训练模型做对照。MLP 和 NeRF 分别比较重建误差、部件识别准确率、目标部位的编辑误差和其他部位的变化。</td></tr>
