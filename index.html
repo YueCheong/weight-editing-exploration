@@ -1372,8 +1372,8 @@
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
 <tr class="d6-objective"><th scope="row">目标</th><td>静态点云只识别物体，动态点云同时识别物体和动作。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
-<tr><th scope="row">静态点云</th><td>ModelNet40 测试集 40 例，每类 1 例。每例使用 2,048 个原始点，与设置 2 和 3 的 ModelNet40 网络一一对应。<details><summary style="cursor:pointer">查看 40 个类别与设置 3 的样本编号</summary>airplane 024　·　bathtub 161　·　bed 171　·　bench 011　·　bookshelf 018　·　bottle 162　·　bowl 014　·　car 131　·　chair 027　·　cone 199　·　cup 092　·　curtain 103　·　desk 175　·　door 115　·　dresser 169　·　flower pot 164　·　glass box 107　·　guitar 067　·　keyboard 085　·　lamp 090　·　laptop 143　·　mantel 198　·　monitor 010　·　night stand 095　·　person 139　·　piano 055　·　plant 050　·　radio 089　·　range hood 146　·　sink 111　·　sofa 029　·　stairs 058　·　stool 031　·　table 157　·　tent 119　·　toilet 064　·　tv stand 151　·　vase 196　·　wardrobe 062　·　xbox 123</details></td></tr>
-<tr><th scope="row">动态点云</th><td>DeformingThings4D 动物子集 40 例。从原始动画网格采样点云。选取熊、鹿、狗、狐狸、驼鹿、美洲狮、兔、浣熊、虎、马鹿各 1 个模型，每个模型选取行走、奔跑、跳跃、游泳各 1 段。<details><summary style="cursor:pointer">查看动物模型与动作片段</summary>片段后缀依次对应行走、奔跑、跳跃、游泳。<br>熊（bear3EP）　WalkforwardRM、RunforwardRM、Jump、SwimforwardRM<br>鹿（deerFEL）　WalkforwardRM、RunforwardRM、Jump、SwimforwardRM<br>狗（doggieMN5）　walkforwardRM、runforwardRM、Jump、SwimforwardRM<br>狐狸（foxYSY）　walkforwardRM、runforwardRM、Jump、SwimforwardRM<br>驼鹿（moose1DOG）　WalkforwardRM、RunforwardRM、Jump、SwimforwardRM<br>美洲狮（pumaRW）　Walk0、Run0、Jump0、Swim0<br>兔（rabbitFKP）　Walk4、Run0、Jump1、Swim0<br>浣熊（raccoonVGG）　Walk10、Run0、Jump0、Swim2<br>虎（tigerD8H）　Walk0、Run0、Jump0、Swim0<br>马鹿（elkML）　Walk0、Run0、Jump0、Swim0</details></td></tr>
+<tr><th scope="row">静态点云</th><td>ModelNet40 测试集 40 例，每类 1 例。每例使用 2,048 个原始点，与设置 2 和 3 的 ModelNet40 网络一一对应。</td></tr>
+<tr><th scope="row">动态点云</th><td>DeformingThings4D 动物子集 40 例。从原始动画网格采样点云。选取熊、鹿、狗、狐狸、驼鹿、美洲狮、兔、浣熊、虎、马鹿各 1 个模型，每个模型选取行走、奔跑、跳跃、游泳各 1 段。</td></tr>
 <tr><th scope="row">输入</th><td>仅提供三维坐标。动态组均匀抽取 8 帧，按时间顺序给出同一批 256 个表面点的坐标，整段共用同一坐标系。两组每例均为 2,048 个点。</td></tr>
 <tr><th scope="row">评分</th><td>静态组统计物体命名准确率。动态组分别统计物体正确、动作正确、两者都正确的比例，分母均为 40。动作按片段标注及预设同义词判定。</td></tr>
 <tr><th scope="row">进度</th><td>静态 40 例、动态 40 例，共 80 例，均待测。</td></tr>
@@ -1383,7 +1383,7 @@
 <tr class="d6-objective"><th scope="row">目标</th><td>检验 Astra 能否利用网络输出恢复形状并认出物体。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
 <tr><th scope="row">几何 MLP</th><td>ModelNet40 测试集 40 例，每类 1 例，每例 790,529 个参数。与设置 1 静态点云逐例配对，沿用设置 3 的同一批 MLP。</td></tr>
-<tr><th scope="row">NeRF</th><td>ShapeNeRF-Text 测试集 40 例，每例 18,432 个参数。沿用设置 3 的 221–260 号网络，灯具 4 例，其余 12 类各 3 例。<details><summary style="cursor:pointer">查看 13 个类别与设置 3 的样本编号</summary>aeroplane 237、239、256　·　bench 236、244、248　·　cabinet 222、258、260　·　car 223、234、255　·　chair 221、229、232　·　display 240、251、252　·　lamp 225、242、243、250　·　rifle 235、245、246　·　sofa 226、238、247　·　speaker 231、249、254　·　table 224、227、259　·　telephone 233、253、257　·　watercraft 228、230、241</details></td></tr>
+<tr><th scope="row">NeRF</th><td>ShapeNeRF-Text 测试集 40 例，每例 18,432 个参数。沿用设置 3 的 221–260 号网络，灯具 4 例，其余 12 类各 3 例。</td></tr>
 <tr><th scope="row">输入</th><td>仅提供单个网络的结构、权重和偏置，不提供原始点云、图像或类别提示。</td></tr>
 <tr><th scope="row">方法</th><td>允许 Astra 运行给定网络做前向计算（inference）。可查询 MLP 的几何场并提取表面，或查询 NeRF 的密度和颜色并渲染视图，再据此命名。</td></tr>
 <tr><th scope="row">评分</th><td>MLP 和 NeRF 分别统计命名准确率，与设置 3 中各自的同一批网络逐例比较。</td></tr>
