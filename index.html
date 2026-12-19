@@ -1391,8 +1391,12 @@
 <tr><th scope="row">输入</th><td>提供单个 MLP 或 NeRF 的网络结构、权重和偏置，不提供点云、图像或动作提示。</td></tr>
 <tr><th scope="row">方法</th><td>只分析参数。禁止对给定网络做任何前向计算，包括手算、单点查询和计算中间激活。禁止重建或渲染。</td></tr>
 <tr><th scope="row">样本</th><td>100 个几何 MLP（60 个预训练网络、40 个 Astra 构造的静态网络）和 140 个 NeRF。</td></tr>
-<tr><th scope="row">精确命名</th><td>MLP 答对 <strong>38/100（38.0%）</strong>，NeRF 答对 <strong>14/140（10.0%）</strong>。合计 52/240（21.7%）。</td></tr>
-<tr><th scope="row">结果说明</th><td>HyperDiffusion 的 20 例均为飞机，全部命中。各组类别分布不同，合计准确率仅描述这批样本。</td></tr>
+<tr><th scope="row">结果</th><td>MLP 答对 <strong>38/100（38.0%）</strong>，NeRF 答对 <strong>14/140（10.0%）</strong>。合计 52/240（21.7%）。</td></tr>
+<tr><th scope="row">结果说明</th><td><b>ModelNet40（MLP）</b>　每例 790,529 个参数，答对 3/40 例。<br>
+<b>HyperDiffusion（MLP）</b>　每例 36,737 个参数，答对 20/20 例，全部为飞机。<br>
+<b>Astra 构造的静态 MLP</b>　每例 4,481 个参数，答对 15/40 例。<br>
+<b>OmniObject3D（NeRF）</b>　每例 84,548 个参数，答对 0/100 例。<br>
+<b>ShapeNeRF-Text（NeRF）</b>　每例 18,432 个参数，答对 14/40 例。</td></tr>
 </tbody></table></div>
 <p id="ext6-report-3"><a href="d6-ext2-s3-results/"><strong>查看分组结果与 240 例问答 →</strong></a></p>
 </section><section class="content-section" id="ext6-3"><h2>实验 3：按文本把球体改成其他形状</h2><p><strong>目标：</strong>从同一个球体出发，逐级检验坐标缩放、表面重构、部件生成和类别塑造能力。</p><h3 class="d6-setting-title" id="ext6-3-1">设置 1：球体的分级文本编辑</h3><div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody><tr class="d6-objective"><th scope="row">目标</th><td>判断编辑是否真正满足指定几何特征。</td></tr><tr class=""><th scope="row">数据集</th><td>复用 Implicit-Zoo 的 <code>ball_031</code> 点云，独立训练 5 个球体网络。每级 3 条指令，每条指令分别编辑 5 个网络，共 60 例。</td></tr><tr class=""><th scope="row">输入</th><td>球体权重与一条文本。一级：指定长轴的椭球、扁球、斜椭球。二级：长方体、圆柱、圆锥。三级：带柄杯、四脚凳、双球哑铃。四级：长耳蹲兔、展翅鸟、长尾四足虎。</td></tr><tr class=""><th scope="row">模型</th><td>输入输出均为 3→32→32→1。</td></tr><tr class=""><th scope="row">输出</th><td>同结构的完整静态权重与偏置。</td></tr><tr class=""><th scope="row">方法</th><td>每级从原球重新开始。评测端另外训练同容量目标网络，检查该结构能否表达目标。</td></tr><tr class=""><th scope="row">限制</th><td>禁止查询原网络、查看目标图形、调用外部几何程序或优化权重。</td></tr><tr class=""><th scope="row">评价</th><td>一、二级按文本指定尺寸与解析参考面计算双向 Chamfer 距离及体积 IoU。三、四级原计划由 3 名盲评者看统一多视图，先辨类别再核对部件、数量和连接。多数通过才计成功。另报空表面、残留球体及容量对照失败。</td></tr></tbody></table></div><p><a href="d6-ext3-s1/"><strong>查看实验结果与可视化 →</strong></a></p></section><section class="content-section" id="ext6-4">
