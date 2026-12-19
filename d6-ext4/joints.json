@@ -1152,5 +1152,553 @@
    }
   ],
   "review": "鸭翼下拍明显，头身细节丢失。鹿前腿局部有粘连。"
+ },
+ {
+  "id": "j15",
+  "group": "Astra · 含形变",
+  "objects": [
+   "哈士奇",
+   "海鸟"
+  ],
+  "kind": "双物体",
+  "title": "迎面掠过",
+  "a": "哈士奇",
+  "b": "海鸟",
+  "motion": "哈士奇向左奔跑，海鸟朝相反方向扇动双翼。",
+  "layout": "哈士奇 (0.50, 0.00, -0.23)　海鸟 (-0.29, 0.02, 0.28)",
+  "url": "joints/15",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   0.1212190327994932,
+   -0.05057381931974153,
+   0.7311621491906753
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.79473498882765,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_007",
+    "identity": "animals/huskydog3T",
+    "sha256": "717244f55857dd7382dc62859d5b61176d2271ed3acf8a14cc9cd4558c2784d0",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_007/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_030",
+    "identity": "animals/seabirdKK",
+    "sha256": "41388385980d622db8e59b76329d2e541391a92b5cf7e00cd403aec86499d75a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_030/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "b7e74b9716592ebdc38fd312ae7d0af71938492bb31c7b6c2e0f0e073fe03889",
+   "10c2e9f66c038a3981deda3c4083912c6e5ddea0aed44ccf73e16e8cf075ab13"
+  ],
+  "poses": [
+   [
+    [
+     2,
+     -1,
+     3
+    ],
+    0.96,
+    [
+     0.5,
+     0,
+     -0.23181
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.89,
+    [
+     -0.29,
+     0.02,
+     0.28
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.6933266326628957,
+    "precision": 0.9978856488415118,
+    "recall": 0.9968,
+    "position": 0.01099482823233729,
+    "chamfer": 0.016333341934922193,
+    "valid": true
+   },
+   {
+    "f02": 0.8961433449924044,
+    "precision": 1.0,
+    "recall": 0.9966,
+    "position": 0.012444886303306878,
+    "chamfer": 0.010824245981659517,
+    "valid": true
+   }
+  ],
+  "review": "海鸟向右拍翼，犬向左换步。犬腿较短，前后掌偶有重叠。"
+ },
+ {
+  "id": "j03",
+  "group": "Astra · 含形变",
+  "objects": [
+   "鲸类",
+   "海鸟"
+  ],
+  "kind": "双物体",
+  "title": "鲸背上空",
+  "a": "鲸类",
+  "b": "海鸟",
+  "motion": "鲸尾上下推进，海鸟从鲸背上方拍翼掠过。",
+  "layout": "鲸类 (-0.17, 0.00, -0.23)　海鸟 (-0.28, 0.02, 0.38)",
+  "url": "joints/03",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   0.011521225395272061,
+   -0.14341720227009416,
+   0.718563413696728
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.6849541380932778,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_025",
+    "identity": "animals/cetaceaUW",
+    "sha256": "f6ffa51eeb9faa0ad76f41fe3f69d2a4a5630b33365e7453c39e839f9af0169a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_025/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_030",
+    "identity": "animals/seabirdKK",
+    "sha256": "41388385980d622db8e59b76329d2e541391a92b5cf7e00cd403aec86499d75a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_030/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "d793f6c6325e534bc4c9c3c189cf4286711fd45545a7d46e9aa32e982a066bc7",
+   "51a20c9b1ac2c1e518c2f28a386d5409c41ffd723dd44a3819bde6975a647235"
+  ],
+  "poses": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    1.35,
+    [
+     -0.17,
+     0,
+     -0.23
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    1.04,
+    [
+     -0.28,
+     0.02,
+     0.38
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.6468441373486389,
+    "precision": 0.9932170542635659,
+    "recall": 0.9652,
+    "position": 0.0037962377680387433,
+    "chamfer": 0.018457411944330974,
+    "valid": true
+   },
+   {
+    "f02": 0.7230641388379168,
+    "precision": 0.8928802588996764,
+    "recall": 0.9972,
+    "position": 0.0416895115561042,
+    "chamfer": 0.017969857832169738,
+    "valid": true
+   }
+  ],
+  "review": "海鸟翼尖弯折、上收和鲸尾起伏都很清晰。鲸尾的分叉较浅。"
+ },
+ {
+  "id": "j14",
+  "group": "Astra · 含形变",
+  "objects": [
+   "鲸类",
+   "海鸟",
+   "鸭"
+  ],
+  "kind": "三物体",
+  "title": "航道上下",
+  "a": "鲸类",
+  "b": "海鸟",
+  "motion": "鲸摆尾前游，上方两只鸟用不同节奏振翅。",
+  "layout": "鲸类 (-0.27, 0.00, -0.26)　海鸟 (-0.54, 0.02, 0.27)　鸭 (0.24, 0.02, 0.31)",
+  "url": "joints/14",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.055559647898092535,
+   -0.03520793157009969,
+   0.7570273362613975
+  ],
+  "static": false,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.7272380051796351,
+  "metrics": {
+   "initial": false,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_025",
+    "identity": "animals/cetaceaUW",
+    "sha256": "f6ffa51eeb9faa0ad76f41fe3f69d2a4a5630b33365e7453c39e839f9af0169a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_025/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_030",
+    "identity": "animals/seabirdKK",
+    "sha256": "41388385980d622db8e59b76329d2e541391a92b5cf7e00cd403aec86499d75a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_030/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_028",
+    "identity": "animals/duck",
+    "sha256": "f505c899aef42908987269d1dae1cb760c2181c9e29c8eb150ca4e95c976f32b",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_028/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "ea33a3f784c1904accadd7d8891c871908c9539d8009c77c3341c2e28afd8f6a",
+   "7b46773bc789d2b0aeecd447102af62b31172e8d82d153eccdb73ea71b50694c"
+  ],
+  "poses": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    1.12,
+    [
+     -0.27,
+     0,
+     -0.26
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.68,
+    [
+     -0.54,
+     0.02,
+     0.27
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.65,
+    [
+     0.24,
+     0.02,
+     0.31
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.716064206853131,
+    "precision": 0.9177798682972719,
+    "recall": 0.975,
+    "position": 0.06918908890830897,
+    "chamfer": 0.018042189501774754,
+    "valid": true
+   },
+   {
+    "f02": 0.9416407687409023,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.015902466908306805,
+    "chamfer": 0.009560973388536297,
+    "valid": true
+   },
+   {
+    "f02": 0.5240090399448717,
+    "precision": 0.662240381341505,
+    "recall": 0.701,
+    "position": 0.05550993268707053,
+    "chamfer": 0.04455560524142514,
+    "valid": false
+   }
+  ],
+  "review": "鲸尾起伏与两只鸟的拍翼节奏分开，鲸头轮廓有分叉，鸭身较小。"
+ },
+ {
+  "id": "j18",
+  "group": "Astra · 含形变",
+  "objects": [
+   "豹",
+   "鹿"
+  ],
+  "kind": "双物体",
+  "title": "草甸竞逐",
+  "a": "豹",
+  "b": "鹿",
+  "motion": "豹低身潜行，鹿抬蹄加速拉开间距。",
+  "layout": "豹 (-0.57, 0.00, -0.26)　鹿 (0.11, 0.07, -0.14)",
+  "url": "joints/18",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.04246386967909821,
+   0.13300632582124503,
+   0.6837530427161622
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8094796900791905,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_003",
+    "identity": "animals/leopardSLM",
+    "sha256": "eaa8eae78e6a28b0219400f1477315d154c2c6373042338763c08c4402ae9790",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_003/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_012",
+    "identity": "animals/deer2MB",
+    "sha256": "c4be63c5eadda54a1a25a0148b43a0ad40bf666cd0db1f08f40a828cd043a2ca",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_012/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "f9040150a839cc73f813bcf8664cc3d6d18dbf2cf41cbdda979c9b21c1337da2",
+   "25941ec8b2eb248d7cdd347ae26adbfaa551f8b599a176c626bc2b351707f762"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.74,
+    [
+     -0.57,
+     0,
+     -0.25916
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.79,
+    [
+     0.11,
+     0.07,
+     -0.1409
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8124752002506274,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.013354546620540721,
+    "chamfer": 0.011777545748413717,
+    "valid": true
+   },
+   {
+    "f02": 0.8064841799077538,
+    "precision": 0.9948459143133255,
+    "recall": 0.9822,
+    "position": 0.015706821336807144,
+    "chamfer": 0.012948886681521603,
+    "valid": true
+   }
+  ],
+  "review": "豹低头迈步，鹿的抬蹄动作清楚，两者之间的距离逐渐增大。鹿腿偏细。"
+ },
+ {
+  "id": "j09",
+  "group": "Astra · 含形变",
+  "objects": [
+   "狗",
+   "人",
+   "沙发"
+  ],
+  "kind": "三物体",
+  "title": "客厅游戏",
+  "a": "狗",
+  "b": "人",
+  "motion": "沙发前留出跑道，小狗向主人跑去，主人伸手俯身。",
+  "layout": "狗 (-0.57, -0.25, -0.21)　人 (0.55, -0.19, 0.03)　沙发 (0.00, 0.43, -0.14)",
+  "url": "joints/09",
+  "az": 0.27,
+  "el": -0.36,
+  "view": [
+   0.0029640461138961682,
+   0.06315135146551126,
+   0.6311173369499924
+  ],
+  "static": false,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.4809618243278843,
+  "metrics": {
+   "initial": false,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "15.h5",
+    "identity": "沙发",
+    "sha256": "9d22e38b7bcdc80d0fa13bac6781ef387e9436d1947266e5eff1be2cf8574e3f",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/15.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "f2952db551c8e7c1e17e7f1d292430776f39869f1284dee74178edb9e17de7cf",
+   "2116f8f1ab9056a158d178edf331b9b62653b8f2934676ce81c5d5511297b7f2"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.67,
+    [
+     -0.57,
+     -0.25,
+     -0.21402
+    ]
+   ],
+   [
+    [
+     2,
+     -1,
+     3
+    ],
+    0.94,
+    [
+     0.55,
+     -0.19,
+     0.02706
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.79,
+    [
+     0,
+     0.43,
+     -0.14024
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.542694792558574,
+    "precision": 0.97815362931642,
+    "recall": 0.9956,
+    "position": 0.014648291159995027,
+    "chamfer": 0.019995933357647308,
+    "valid": true
+   },
+   {
+    "f02": 0.7439470087816392,
+    "precision": 1.0,
+    "recall": 0.9966,
+    "position": 0.014287735125379133,
+    "chamfer": 0.015369875942932553,
+    "valid": true
+   },
+   {
+    "f02": 0.1562436716434397,
+    "precision": 0.7811036299765808,
+    "recall": 0.5078,
+    "position": 0.024335225748231912,
+    "chamfer": 0.05081368148033878,
+    "valid": false
+   }
+  ],
+  "review": "小狗靠近时人有前倾，但手臂未充分伸出。沙发靠背重建不完整。"
  }
 ]
