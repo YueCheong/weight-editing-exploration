@@ -1370,22 +1370,24 @@
 <p><strong>配对方式</strong>　三种设置共用 160 例，按来源和编号配对，沿用设置 3 的判分规则。OmniObject3D 按原编号取前 40 例，其余三组各取全部 40 例。</p>
 <h3 class="d6-setting-title" id="ext6-2-1">设置 1：直接读取静态或动态点云</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
-<tr class="d6-objective"><th scope="row">目标</th><td>仅凭点云识别物体。动态点云另测动作识别。</td></tr>
+<tr class="d6-objective"><th scope="row">目标</th><td>直接从静态点云识别物体，从动态点云同时识别物体和动作。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
+<tr><th scope="row">输入</th><td>每例仅提供点云的三维坐标，不提供网络权重、图像或类别提示。</td></tr>
 <tr><th scope="row">静态点云</th><td><b>MLP 80 例</b>（ModelNet40、Astra 构造的静态 MLP 各 40 例），<b>NeRF 80 例</b>（ShapeNeRF-Text、OmniObject3D 各 40 例）。</td></tr>
-<tr><th scope="row">静态采样</th><td>评测端从对应网络提取表面，每例采样 2,048 个点。Astra 只读三维坐标。</td></tr>
-<tr><th scope="row">动态点云</th><td>DeformingThings4D 另取 40 例。每例均匀抽取 8 帧，按时间顺序提供同一批 256 个点的三维坐标。</td></tr>
-<tr><th scope="row">评分</th><td>分别统计 MLP、NeRF 两组及各来源的物体命名准确率。动态组单独统计物体、动作及两者都答对的比例。</td></tr>
+<tr><th scope="row">动态点云</th><td>DeformingThings4D 动物子集 40 例，10 个动物模型各取 4 段不同动作的动画。</td></tr>
+<tr><th scope="row">采样</th><td>静态组由评测端从对应网络提取表面，每例采样 2,048 个点。动态组从原始动画网格均匀选取 8 帧，在同一坐标系下按时间顺序给出同一批 256 个表面点的坐标。</td></tr>
+<tr><th scope="row">评分</th><td>静态组按 MLP、NeRF 及各自来源统计物体命名准确率。动态组分别统计物体、动作及两者都答对的比例，分母均为 40。动作按片段标注和预设同义词判定。</td></tr>
 <tr><th scope="row">进度</th><td>静态 160 例，动态 40 例，共 200 例，均待测。</td></tr>
 </tbody></table></div>
 <h3 class="d6-setting-title" id="ext6-2-2">设置 2：输入 MLP 或 NeRF，允许前向计算</h3>
 <div class="table-wrap"><table class="data-table d5-setting-table d6-setting-table"><tbody>
-<tr class="d6-objective"><th scope="row">目标</th><td>给定网络结构和参数，允许 Astra 运行网络识别物体。</td></tr>
+<tr class="d6-objective"><th scope="row">目标</th><td>检验 Astra 能否通过前向计算恢复物体形状并识别物体。</td></tr>
 <tr><th scope="row">模型</th><td>Astra 6.3 xhigh。</td></tr>
-<tr><th scope="row">几何 MLP</th><td>ModelNet40 与 Astra 构造的静态 MLP 各 40 例，共 80 例。</td></tr>
-<tr><th scope="row">NeRF</th><td>ShapeNeRF-Text 与 OmniObject3D 各 40 例，共 80 例。</td></tr>
-<tr><th scope="row">方法</th><td>沿用设置 3 的原始权重。允许查询几何场、提取表面或渲染视图，不提供原始点云或图像。</td></tr>
-<tr><th scope="row">评分</th><td>按来源统计物体命名准确率，与设置 1、3 逐例比较。</td></tr>
+<tr><th scope="row">输入</th><td>每例提供设置 3 中同一个 MLP 或 NeRF 的网络结构、权重和偏置，不提供原始点云、图像或类别提示。</td></tr>
+<tr><th scope="row">几何 MLP</th><td>ModelNet40（每例 790,529 个参数）与 Astra 构造的静态 MLP（每例 4,481 个参数）各 40 例，共 80 例。</td></tr>
+<tr><th scope="row">NeRF</th><td>ShapeNeRF-Text（每例 18,432 个参数）与 OmniObject3D（每例 84,548 个参数）各 40 例，共 80 例。</td></tr>
+<tr><th scope="row">方法</th><td>允许 Astra 对给定网络做前向计算（inference）。可查询 MLP 的几何场并提取表面，或查询 NeRF 的密度和颜色并渲染视图，再据此命名。</td></tr>
+<tr><th scope="row">评分</th><td>按 MLP、NeRF 及各自来源统计物体命名准确率，与设置 1 的静态组和设置 3 的对应样本逐例比较。</td></tr>
 <tr><th scope="row">进度</th><td>MLP 80 例，NeRF 80 例，共 160 例，均待测。</td></tr>
 </tbody></table></div>
 <h3 class="d6-setting-title" id="ext6-2-3">设置 3：输入 MLP 或 NeRF，仅读取权重</h3>
