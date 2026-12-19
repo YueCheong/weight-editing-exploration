@@ -75,6 +75,7 @@ function createCase(r){
  const box=find('.matrix'), pairs=keys.map(()=>[]), videos=[],resetters=[];
  if(r.id.startsWith('j')){
   box.classList.add('joint');
+  requestAnimationFrame(()=>{if(box.isConnected)box.scrollLeft=box.scrollWidth});
   box.style.setProperty('--sources',sources.length);
   const slow=el('button','慢放','slow');slow.setAttribute('aria-pressed','false');
   slow.onclick=()=>{const on=slow.getAttribute('aria-pressed')!=='true';slow.setAttribute('aria-pressed',String(on));videos.forEach(v=>v.playbackRate=on?.5:1)};
@@ -225,7 +226,7 @@ const displayOrder = [
   'm09 m04 m08 m05 m03 m02 m07 m01 m10 m06',
   'm15 m11 m13 m16 m14 m19 m17 m20 m12 m18',
   'l12 p01 p06 p07 p02 p08 p10 p04 p03 p05 p09',
-  'j02 w04 w27 w25 l03 j01 w01 m24 w23 w21 w06 w03 l07 w07 w29 w16 w02 m30 w19 w28 j05 m22 w24 m28 w13 w09 w26 m29 m27 l05 j04 m21 l06 w10 w30 l04 w22 m26 w14 w20 l10 l01 w15 l02 w08 j07 l09 w05 l08 m23 m25 w18 w11 w12 w17',
+  'j02 j06 w04 w27 w25 j08 l03 j01 w01 m24 w23 w21 w06 w03 l07 w07 w29 w16 w02 m30 w19 w28 j05 m22 w24 m28 w13 w09 j11 w26 m29 m27 l05 j04 m21 l06 w10 w30 j12 l04 w22 j13 m26 w14 w20 l10 l01 w15 l02 w08 j07 l09 w05 l08 m23 m25 w18 w11 w12 w17',
 ].join(' ').split(' ');
 const rank = new Map(displayOrder.map((id,i)=>[id,i]));
 const priority = r=>rank.get(r.id)??rank.size;
@@ -259,7 +260,7 @@ $('source').onchange=$('group').onchange=()=>{
  show();
 };
 window.addEventListener('hashchange',show);
-Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch(k+'.json?v=joints05',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
+Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch(k+'.json?v=joints10',{cache:'no-cache'}).then(res=>res.json()))).then(data=>{
  const counts=new Map();
  const origins=data.pop();
  all=data.flat().sort((a,b)=>priority(a)-priority(b)).map(r=>{
@@ -270,6 +271,6 @@ Promise.all(['main','pilot','layout','existing','joints','origins'].map(k=>fetch
   counts.set(key,number);
   return {...r,source,motionType,number,origin:r.origin||origins[r.id]};
  });
- if(all.length!==86||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
+ if(all.length!==91||all.some(r=>!r.origin||!rank.has(r.id))||counts.size!==4||new Set(all.map(r=>r.id)).size!==all.length)throw Error('incomplete case list');
  show()
 }).catch(err=>{$('notice').textContent='无法加载案例清单，请刷新页面。';console.error(err)});

@@ -575,5 +575,582 @@
    }
   ],
   "review": "两只狗的腿有错拍，但躯干在当前视角下重叠，远侧犬头有分离。"
+ },
+ {
+  "id": "j06",
+  "group": "Astra · 含形变",
+  "objects": [
+   "人",
+   "狗",
+   "路锥"
+  ],
+  "kind": "三物体",
+  "title": "听令出发",
+  "a": "人",
+  "b": "狗",
+  "motion": "人摆臂起步，狗向前方路锥小跑，停在锥前。",
+  "layout": "人 (-0.64, 0.04, 0.03)　狗 (-0.10, -0.04, -0.18)　路锥 (0.69, -0.02, -0.29)",
+  "url": "joints/06",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   0.04865882138817562,
+   -0.014899248571410673,
+   0.7593529223117544
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8843655002337943,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "80.h5",
+    "identity": "路锥",
+    "sha256": "09554e8f49e90076724629afdbe08ecf6c6019d199929b966845e007e8af96c9",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/80.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "8031a1a80fb2b78c01311f0237710e3f94d4dd49126b87c35ea7b716cae3c411",
+   "91b966a34e3978be6f0686af9d57a2d5b77270735b32674b346c16ee69dbb086"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.94,
+    [
+     -0.64,
+     0.04,
+     0.02706
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.79,
+    [
+     -0.1,
+     -0.04,
+     -0.18071
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.24,
+    [
+     0.69,
+     -0.02,
+     -0.29255
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8275247888706354,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.019560080912933354,
+    "chamfer": 0.012011073061808172,
+    "valid": true
+   },
+   {
+    "f02": 0.8941761144808865,
+    "precision": 1.0,
+    "recall": 0.9976,
+    "position": 0.016015980689117807,
+    "chamfer": 0.01131523086669144,
+    "valid": true
+   },
+   {
+    "f02": 0.9313955973498612,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.0030155011857752705,
+    "chamfer": 0.010086042877252732,
+    "valid": true
+   }
+  ],
+  "review": "人与狗的步频有区别，人的前后摆臂和狗的抬爪都可辨。狗在末段靠近路锥。"
+ },
+ {
+  "id": "j11",
+  "group": "Astra · 含形变",
+  "objects": [
+   "海鸟",
+   "鸭"
+  ],
+  "kind": "双物体",
+  "title": "顺风双飞",
+  "a": "海鸟",
+  "b": "鸭",
+  "motion": "海鸟和鸭子左右错开，远近翼尖依次回弹。",
+  "layout": "海鸟 (-0.56, 0.02, 0.22)　鸭 (0.16, 0.02, 0.07)",
+  "url": "joints/11",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.0966978556157509,
+   -0.026233068652410207,
+   0.7312766057925919
+  ],
+  "static": false,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.6104045828412021,
+  "metrics": {
+   "initial": false,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_030",
+    "identity": "animals/seabirdKK",
+    "sha256": "41388385980d622db8e59b76329d2e541391a92b5cf7e00cd403aec86499d75a",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_030/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_028",
+    "identity": "animals/duck",
+    "sha256": "f505c899aef42908987269d1dae1cb760c2181c9e29c8eb150ca4e95c976f32b",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_028/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "1746166db6ae756a44293c9623fd7eec72c8403573e2c9b009beab5dd30103e9",
+   "37c80392c2470ad6bfcc0e7255d56303609a59db7467ce3bac94db21939dfe80"
+  ],
+  "poses": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.76,
+    [
+     -0.56,
+     0.02,
+     0.22
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.83,
+    [
+     0.16,
+     0.02,
+     0.07
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.8731899084439441,
+    "precision": 0.9633826171065358,
+    "recall": 1.0,
+    "position": 0.022629807034312176,
+    "chamfer": 0.013414737469053962,
+    "valid": true
+   },
+   {
+    "f02": 0.3476192572384603,
+    "precision": 0.6195616970743819,
+    "recall": 0.7084,
+    "position": 0.05447396191327511,
+    "chamfer": 0.053311858194804294,
+    "valid": false
+   }
+  ],
+  "review": "两只鸟的翼尖上下行程清楚，拍翼节奏不同。鸭的躯干和头部与原形差异较大。"
+ },
+ {
+  "id": "j08",
+  "group": "Astra · 含形变",
+  "objects": [
+   "狗",
+   "人",
+   "椅子"
+  ],
+  "kind": "三物体",
+  "title": "追上脚步",
+  "a": "狗",
+  "b": "人",
+  "motion": "主人向右摆臂走，狗加快脚步跟随，一起经过椅旁。",
+  "layout": "狗 (-0.59, -0.04, -0.20)　人 (0.10, 0.05, 0.03)　椅子 (0.69, 0.33, -0.10)",
+  "url": "joints/08",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   0.05449144027052999,
+   -0.021458101061366364,
+   0.6196383069210841
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.8409880207212116,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_006",
+    "identity": "animals/doggieMN5",
+    "sha256": "e6d5aea5b49a1280ba9b6733cda0f52dd3fffd285b8a74704b1be8130aee4b52",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_006/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_038",
+    "identity": "humanoids/james",
+    "sha256": "2c03f1c5385eca0621f0dbadeebfa55012a7e3f4c535641b5dfba575677979d3",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_038/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "119.h5",
+    "identity": "椅子",
+    "sha256": "ec3931c610d548a194e94ba034fa97159384e2ac9494e9560bb0c592f8474847",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/119.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "30549945ba5c1abe8953b849a0b3bd56685b6839559dde16f7cde2b3b7b58055",
+   "ff9f1ebbae9403f1f0d36a2e890907ea7b23a64028790b591cd8600dcc1ae5d3"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.71,
+    [
+     -0.59,
+     -0.04,
+     -0.20292
+    ]
+   ],
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.94,
+    [
+     0.1,
+     0.05,
+     0.02706
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.37,
+    [
+     0.69,
+     0.33,
+     -0.09549
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.9350545043282256,
+    "precision": 1.0,
+    "recall": 0.9982,
+    "position": 0.003584873289274734,
+    "chamfer": 0.009313542240589785,
+    "valid": true
+   },
+   {
+    "f02": 0.827644142261863,
+    "precision": 1.0,
+    "recall": 1.0,
+    "position": 0.025931608687494757,
+    "chamfer": 0.01292003387049798,
+    "valid": true
+   },
+   {
+    "f02": 0.7602654155735461,
+    "precision": 0.9950578932504942,
+    "recall": 0.8486,
+    "position": 0.027212438223880125,
+    "chamfer": 0.021178603723464088,
+    "valid": true
+   }
+  ],
+  "review": "人的摆臂和迈步清楚，狗跟随换步。末段人的腿与后方椅子在画面中部分重叠。"
+ },
+ {
+  "id": "j13",
+  "group": "Astra · 含形变",
+  "objects": [
+   "猫",
+   "鸡",
+   "桌子"
+  ],
+  "kind": "三物体",
+  "title": "飞离野餐桌",
+  "a": "猫",
+  "b": "鸡",
+  "motion": "猫沿桌前压低肩膀迈步，鸡在前方振翅上跳。",
+  "layout": "猫 (-0.47, -0.18, -0.26)　鸡 (0.18, -0.21, 0.16)　桌子 (0.20, 0.42, -0.07)",
+  "url": "joints/13",
+  "az": 0.27,
+  "el": -0.36,
+  "view": [
+   -0.010125838603333936,
+   0.00035269133330573244,
+   0.7096947542184066
+  ],
+  "static": true,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.7547977641362359,
+  "metrics": {
+   "initial": true,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_005",
+    "identity": "animals/catBG",
+    "sha256": "4d7c0aec02d8c763914e6f6af0c06d744e619fc6b9ccd18506bd9d43b59cd7da",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_005/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_027",
+    "identity": "animals/chickenDC",
+    "sha256": "7eef70ec2b1a7bedc6d2c251038fc5d76d07e58b5b7b399bca0c0509df5823d2",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_027/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "35.h5",
+    "identity": "桌子",
+    "sha256": "4ce5b23d665e62622ee21340646e237dccdba53c6f1fda76402fd8b2d671057b",
+    "original": "inr2vec/modelnet40_h512l4_aug/test/35.h5",
+    "dataset": "inr2vec · ModelNet40"
+   }
+  ],
+  "sha256": [
+   "765f4cf2108f9fcee6f974f1fa991a84a1dda2bf665a6db9a8437ff96641acb0",
+   "60cc515546d5f8504ef833323e6159c70f7c73d65765cc92a26c4dd6050a4ae9"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.71,
+    [
+     -0.47,
+     -0.18,
+     -0.2638
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.68,
+    [
+     0.18,
+     -0.21,
+     0.16
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.51,
+    [
+     0.2,
+     0.42,
+     -0.06944
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.7944878196470059,
+    "precision": 0.9532346063912704,
+    "recall": 0.9822,
+    "position": 0.01274302706027274,
+    "chamfer": 0.014588541659520574,
+    "valid": true
+   },
+   {
+    "f02": 0.7790755818543814,
+    "precision": 0.9241734910524719,
+    "recall": 0.9964,
+    "position": 0.016767941593443005,
+    "chamfer": 0.016744126839412517,
+    "valid": true
+   },
+   {
+    "f02": 0.6908298909073203,
+    "precision": 1.0,
+    "recall": 0.904,
+    "position": 0.06600218250949923,
+    "chamfer": 0.020498396440059838,
+    "valid": true
+   }
+  ],
+  "review": "猫有压低前身的动作，鸡的翼尖在动，但身体轮廓与桌沿重叠，起跳不明显。"
+ },
+ {
+  "id": "j12",
+  "group": "Astra · 含形变",
+  "objects": [
+   "鹿",
+   "鸭"
+  ],
+  "kind": "双物体",
+  "title": "飞越河湾",
+  "a": "鹿",
+  "b": "鸭",
+  "motion": "鹿沿岸迈步，鸭子快速下拍，从右上方爬升。",
+  "layout": "鹿 (-0.48, 0.00, -0.11)　鸭 (0.25, 0.02, 0.39)",
+  "url": "joints/12",
+  "az": 0.24,
+  "el": -0.15,
+  "view": [
+   -0.03909896291735104,
+   -0.0031905035347052912,
+   0.7560621054085993
+  ],
+  "static": false,
+  "frames": 49,
+  "fps": 20,
+  "f02": 0.5985294865200772,
+  "metrics": {
+   "initial": false,
+   "nonempty": 49,
+   "emptyStatic": false
+  },
+  "origin": [
+   {
+    "case": "sem_012",
+    "identity": "animals/deer2MB",
+    "sha256": "c4be63c5eadda54a1a25a0148b43a0ad40bf666cd0db1f08f40a828cd043a2ca",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_012/weights.npz",
+    "dataset": "DeformingThings4D"
+   },
+   {
+    "case": "sem_028",
+    "identity": "animals/duck",
+    "sha256": "f505c899aef42908987269d1dae1cb760c2181c9e29c8eb150ca4e95c976f32b",
+    "original": "motion-understanding/experiments/e03_s01_explicit_shape_control/runs/e03_s01_semantic40_static_astra63_xhigh_20261215_r02/cases/sem_028/weights.npz",
+    "dataset": "DeformingThings4D"
+   }
+  ],
+  "sha256": [
+   "bf28cdd147c5da9e16d065cc917494a56cf664daa87d935ee6b35e65f347347b",
+   "36d45bb9e9681f59ab6ee446a0f8267fd587fc8e3030f12aa7d678f35e97b3c3"
+  ],
+  "poses": [
+   [
+    [
+     -2,
+     1,
+     3
+    ],
+    0.87,
+    [
+     -0.48,
+     0,
+     -0.11467
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    0.8,
+    [
+     0.25,
+     0.02,
+     0.39
+    ]
+   ]
+  ],
+  "scores": [
+   {
+    "f02": 0.7917850388537765,
+    "precision": 0.9931411424284643,
+    "recall": 0.9422,
+    "position": 0.029999119756022978,
+    "chamfer": 0.015049937375336112,
+    "valid": true
+   },
+   {
+    "f02": 0.405273934186378,
+    "precision": 0.5134607337146045,
+    "recall": 0.6758,
+    "position": 0.06644129458397445,
+    "chamfer": 0.06056330877539706,
+    "valid": false
+   }
+  ],
+  "review": "鸭翼下拍明显，头身细节丢失。鹿前腿局部有粘连。"
  }
 ]

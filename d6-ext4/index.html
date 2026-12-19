@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>多物体组合与运动 · 方向 6 扩展实验 4</title>
-<link rel="stylesheet" href="style.css?v=joints05">
+<link rel="stylesheet" href="style.css?v=joints10">
 <script defer src="draw.js"></script>
-<script defer src="app.js?v=joints05"></script>
+<script defer src="app.js?v=joints10"></script>
 </head>
 <body>
 <main>
@@ -16,7 +16,7 @@
 <select id="source" aria-label="权重来源"><option>ModelNet40</option><option selected>Astra 构建</option></select>
 <select id="group" aria-label="运动类型"><option>刚体</option><option selected>含形变</option></select>
 </div><div id="summary" aria-live="polite"></div></nav>
-<p id="hint">拖动原始物体或静态组合可旋转，滚轮可缩放，双击可复位。每列的点云和表面视角同步。</p>
+<p id="hint">拖动原始物体或静态组合可旋转，滚轮可缩放，双击可复位。每列的点云和表面视角同步。<span class="panHint">左右滑动可查看全部物体。</span></p>
 <div role="alert" id="notice"></div>
 <div id="cases"></div>
 <template id="case">
