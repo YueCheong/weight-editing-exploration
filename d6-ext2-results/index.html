@@ -61,24 +61,50 @@ header small{margin:0}h1{margin:15px 0}
 #why{font-size:15px;margin:6px 0 12px}
 .tabs{gap:0 23px}
 .tabs button[aria-pressed=true]{font-weight:600}
-#map{margin:10px 0 20px}
-#map h4{font-size:13px;margin:13px 0 5px;font-weight:600}
-.matrix{display:grid;grid-template-columns:68px repeat(40,minmax(0,1fr));gap:3px;align-items:center;margin-bottom:5px}
-.matrix span{font-size:12px;color:var(--muted)}
-.matrix button{font-size:11px;padding:0;border:0;border-radius:3px;height:21px;line-height:1}
-.matrix .yes{background:#d4efe5}.matrix .no{background:#fae2da}
-.matrix button[data-id]:hover,.matrix button[aria-current=true]{outline:2px solid var(--blue);outline-offset:0}
-#legend{margin:2px 0}#legend span{font-weight:600;margin-right:12px}
+#overview .line{flex-wrap:wrap;margin:2px 0 12px}
+#overview select{font-size:14px;max-width:100%;min-width:0}
+#legend{margin:0;font-size:13px}#legend span{font-weight:600;margin-right:12px}
+#map{margin:0 0 20px;max-height:min(58vh,560px);overflow:auto;border-block:1px solid var(--line);scroll-padding-top:68px}
+#map table{margin:0;border-collapse:separate;border-spacing:0}
+#map th,#map td{padding:6px 10px;width:auto;text-align:left;vertical-align:middle}
+#map tr>:first-child{width:7%;font-size:13px;color:var(--muted)}
+#map thead th{position:sticky;top:0;background:#f3f6fa;color:#253d5a;font-size:13px;z-index:1;font-weight:600}
+#map th small{display:block;font-size:12px;font-weight:400}
+#map tbody th{font-weight:600;color:inherit}
+#map tbody tr:last-child>*{border-bottom:none}
+#map tbody tr:hover,#map tbody tr.current{background:#f1f6fd}
+#map button{display:flex;align-items:baseline;text-align:left;border:none;padding:2px 0;gap:7px;line-height:1.4;background:none;overflow-wrap:anywhere;width:100%}
+#map button:hover{text-decoration:underline}
+#map button::before{content:"×";font-weight:600}
+#map button.yes::before{content:"✓"}
+#map td[data-label]::before{display:none}
 #credit{margin:7px 0 0;font-size:12px}
-@media(max-width:940px){.matrix{gap:2px;grid-template-columns:58px repeat(20,minmax(0,1fr))}.tabs{gap:0 14px}.stats{grid-template-columns:auto;gap:0}}
-@media(max-width:700px){.tabs{gap:6px}.fold:last-of-type{margin-bottom:16px}.stats table,#pred{font-size:13px}.stats th,.stats td{padding:6px 2px}.matrix{grid-template-columns:54px repeat(10,minmax(0,1fr))}.matrix button{height:24px}.matrix span{font-size:11px}#pred th{padding-left:6px}#pred td:last-child{width:15%}.stats p,#legend{font-size:13px}#summary{font-size:13px}.tools{row-gap:8px}h1{font-size:21px}#case{max-width:min(148px,38vw)}}
+@media(max-width:940px){.tabs{gap:0 14px}.stats{grid-template-columns:auto;gap:0}}
+@media(max-width:760px){
+ #map{scroll-padding-top:0}
+ #map thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #map table,#map tbody{display:block}
+ #map tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+ #map tbody tr>:first-child{width:auto;padding-right:10px}
+ #map td,#map th{padding:0;border:0}
+ #map td[data-label]{display:grid;grid-column:1/-1;grid-template-columns:44% minmax(0,1fr);align-items:center}
+ #map td[data-label]::before{display:block;content:attr(data-label);color:var(--muted);font-size:12px}
+ #map button{min-height:31px;padding:6px 0}
+ #map th[scope=row]{font-size:14px}
+ #map th[scope=row]::before{content:"实际物体　";font-size:12px;color:var(--muted);font-weight:400}
+ #map tbody tr.dynamic td:first-child{grid-column:1/-1;margin-bottom:3px}
+ #map tbody tr.dynamic td.actual{padding:4px 0;font-weight:600}
+ #map tbody tr.dynamic td.actual::before{font-weight:400}
+ #overview .line{gap:7px}
+}
+@media(max-width:700px){.tabs{gap:6px}.fold:last-of-type{margin-bottom:16px}.stats table,#pred{font-size:13px}.stats th,.stats td{padding:6px 2px}#pred th{padding-left:6px}#pred td:last-child{width:15%}.stats p,#legend{font-size:13px}#summary{font-size:13px}.tools{row-gap:8px}h1{font-size:21px}#case{max-width:min(148px,38vw)}}
 </style>
 <main>
 <nav><a href="../index.html#ext6-2">← 返回实验 2</a><small>Astra 6.3 xhigh</small></nav>
 <header><h1>物体识别结果与可视化</h1><small>静态 160 例　动态 40 例</small></header>
 <details class="fold" id="overview"><summary>整体情况概览</summary>
-<p id="legend"><span class="yes">✓ 正确</span><span class="no">× 错误</span>每列对应一个样本，点击格子查看该次回答。</p>
-<div id="map"></div></details>
+<div class="line"><select id="source" aria-label="概览数据集"></select><p id="legend"><span class="yes">✓ 正确</span><span class="no">× 错误</span>点击预测名称查看该例详情。</p></div>
+<div id="map" role="region" aria-label="实际标注与预测对照" tabindex="0"></div></details>
 <details class="fold" id="compare"><summary>静态物体与动态点云识别结果</summary>
 <div class="stats">
 <section><h3>静态物体识别</h3><p>三种设置使用相同的 160 个样本进行比较，模型均为 Astra 6.3 xhigh。</p>
@@ -122,9 +148,9 @@ const score=(a,fn)=>a.filter(fn).length+'/'+a.length
 const pct=(a,fn)=>(100*a.filter(fn).length/a.length).toFixed(1)+'%'
 let active,subset=[],timer,ticket=0,cache=new Map(),setting=0
 function jump(r,j){
+ $('overview').open=$('compare').open=false
  setting=group(r)===4?0:j
  choose(group(r),r.id)
- $('overview').open=$('compare').open=false
  $('tabs').scrollIntoView({block:'nearest'})
  $('pred').querySelector('button[aria-pressed=true]')?.focus({preventScroll:true})
 }
@@ -138,31 +164,47 @@ dyn.forEach((fn,j)=>{
  add(add(row,'th',''),'button',metrics[j]).onclick=()=>jump(active.id>160?active:data[160],0)
  add(row,'td',score(groups[4],fn));add(row,'td',pct(groups[4],fn))
 })
-function paintMap(){
- const cols=innerWidth<=700?10:innerWidth<=940?20:40
- $('map').replaceChildren()
- groups.forEach((a,k)=>{
- const dynamic=k===4
- add($('map'),'h4',sources[k]+'　'+pad(a[0].id)+' – '+pad(a.at(-1).id))
- for(let start=0;start<40;start+=cols){
-  const block=add($('map'),'div','');block.className='matrix'
-  const names=dynamic?['物体','动作','两者']:['设置 1','设置 2','设置 3']
-  names.forEach((name,j)=>{
-   add(block,'span',name)
-   for(const r of a.slice(start,start+cols)){
-    const ok=dynamic?dyn[j](r):hit(r,j),btn=add(block,'button',ok?'✓':'×')
-    btn.className=ok?'yes':'no';btn.dataset.id=r.id
-    btn.title=pad(r.id)+' · '+fmt(r.truth)+(dynamic?' · '+fmt(r.action):'')+' · '+name+' '+(ok?'正确':'错误')
-    btn.setAttribute('aria-label',btn.title)
-    if(active===r&&(dynamic||setting===j))btn.setAttribute('aria-current','true')
-    btn.onclick=()=>jump(r,j)
-   }
-  })
- }
+groups.forEach((a,k)=>$('source').add(new Option((k===4?'动态点云 · 设置 1':sources[k])+'（'+a.length+' 例）',k)))
+function paintMap(k){
+ const dynamic=k===4,rows=groups[k],box=$('map')
+ $('source').value=k
+ box.replaceChildren()
+ const table=add(box,'table',''),tr=table.createTHead().insertRow(),body=table.createTBody()
+ table.setAttribute('aria-label',sources[k]+'实际标注与预测')
+ const titles=dynamic?['编号','实际物体','预测物体','实际动作','预测动作']:['编号','实际物体','设置 1 预测','设置 2 预测','设置 3 预测']
+ const notes=dynamic?['','','设置 1 · '+score(rows,dyn[0]),'','设置 1 · '+score(rows,dyn[1])]:['','',...['点云','允许前向','仅读权重'].map((name,i)=>name+' · '+score(rows,r=>hit(r,i)))]
+ titles.forEach((name,i)=>{
+  const th=add(tr,'th',name);th.scope='col'
+  if(notes[i])add(th,'small',notes[i])
  })
+ for(const r of rows){
+  const row=body.insertRow()
+  if(dynamic)row.classList.add('dynamic')
+  if(r===active)row.classList.add('current')
+  add(row,'td',pad(r.id))
+  function actual(value){
+   const cell=add(row,dynamic?'td':'th',fmt(value));cell.className='actual'
+   if(dynamic)cell.dataset.label=titles[cell.cellIndex]
+   else cell.scope='row'
+  }
+  function prediction(value,correct,j){
+   const td=row.insertCell(),name=value?fmt(value):'无有效回答',btn=add(td,'button',name)
+   td.dataset.label=titles[td.cellIndex]
+   btn.className=correct?'yes':'no';btn.dataset.id=r.id
+   btn.setAttribute('aria-label',pad(r.id)+' '+td.dataset.label+' '+name+'，'+(correct?'正确':'错误'))
+   btn.onclick=()=>jump(r,j)
+  }
+  actual(r.truth)
+  r.answers.forEach((a,j)=>prediction(a.name,a.correct,j))
+  if(dynamic){actual(r.action);prediction(r.answers[0].motion,r.motion_correct,0)}
+ }
+ box.scrollTop=0
+ const current=body.querySelector('.current')
+ if(current&&current.offsetTop-body.offsetTop+current.offsetHeight>box.clientHeight-table.tHead.offsetHeight)
+  box.scrollTop=current.offsetTop-body.offsetTop-box.clientHeight/2
 }
-$('overview').ontoggle=()=>{if($('overview').open)paintMap()}
-window.addEventListener('resize',()=>{if($('overview').open)paintMap()})
+$('source').onchange=()=>paintMap(Number($('source').value))
+$('overview').ontoggle=()=>{if($('overview').open)paintMap(group(active))}
 const filters=[['全部',r=>true],['回答有对有错',r=>r.answers.some(a=>a.correct)&&r.answers.some(a=>!a.correct)],['全部答对',r=>r.answers.every(a=>a.correct)],['全部答错',r=>r.answers.every(a=>!a.correct)]]
 for(let j=0;j<3;j++)for(const yes of [true,false])filters.push(['设置 '+(j+1)+(yes?' 答对':' 答错'),r=>hit(r,j)===yes])
 const dynfilters=[['全部',r=>true],['两者都对',r=>r.both],['物体答错',r=>!hit(r,0)],['动作答错',r=>!r.motion_correct],['两者都错',r=>!r.motion_correct&&!hit(r,0)]]
@@ -216,7 +258,7 @@ async function show(r){
  $('shape').textContent=a.shape||'';$('parts').textContent=a.parts||''
  $('note').textContent=dynamic?'物体和动作分别按标注与预设别名评分。':'点击设置名称可切换判断依据和视图。物体名称按标注和预设别名评分。'+(k===3?' 按设置 3 原编号顺序，选取前 40 个能提取表面的网络。':'')
  $('credit').hidden=k!==2
- if($('overview').open)paintMap()
+ if($('overview').open)paintMap(k)
  const stage=$('stage'),photo=j===1,file='../d6-ext2-s'+(photo?2:1)+'-results/'+(photo?r.photo:r.cloud)
  stage.textContent='正在加载…';$('controls').replaceChildren();$('caption').textContent=''
  stage.className=photo?'photo':''
